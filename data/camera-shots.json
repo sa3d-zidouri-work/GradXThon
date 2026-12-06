@@ -9,9 +9,9 @@
     },
     {
       "id": "seating",
-      "position": [60, 45, 70],
-      "target": [-10, 0, 0],
-      "fov": 45
+      "position": [175, 58, 62],
+      "target": [-30, 0, -4],
+      "fov": 40
     },
     {
       "id": "certificate",
