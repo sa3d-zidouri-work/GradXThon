@@ -1,0 +1,50 @@
+// Plays the judge tour: moves the time machine and the open station step by step, with
+// pause, next, previous and stop. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
+// and offline).
+import { useEffect, useState } from "react";
+import { useJourneyStore } from "@/state/journey-store";
+import type { TourStep } from "./tour-steps";
+
+export type TourStatus = "idle" | "playing" | "paused" | "finished";
+
+export function useTourPlayer(steps: TourStep[]) {
+  const [status, setStatus] = useState<TourStatus>("idle");
+  const [stepIndex, setStepIndex] = useState(0);
+  const isRunning = status === "playing" || status === "paused";
+
+  // Show the step: the time machine jumps to its moment and its station opens.
+  useEffect(() => {
+    if (!isRunning) return;
+    const step = steps[stepIndex];
+    const journey = useJourneyStore.getState();
+    journey.setSimulatedNow(step.moment);
+    journey.selectStation(step.stationId);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [isRunning, stepIndex, steps]);
+
+  // Move on when the step's time is up.
+  useEffect(() => {
+    if (status !== "playing") return;
+    const timer = setTimeout(() => {
+      if (stepIndex + 1 < steps.length) setStepIndex(stepIndex + 1);
+      else setStatus("finished");
+    }, steps[stepIndex].seconds * 1000);
+    return () => clearTimeout(timer);
+  }, [status, stepIndex, steps]);
+
+  const goTo = (index: number) => setStepIndex(Math.min(Math.max(index, 0), steps.length - 1));
+  return {
+    status,
+    stepIndex,
+    step: steps[stepIndex],
+    start: () => {
+      setStepIndex(0);
+      setStatus("playing");
+    },
+    pause: () => setStatus("paused"),
+    resume: () => setStatus("playing"),
+    next: () => goTo(stepIndex + 1),
+    previous: () => goTo(stepIndex - 1),
+    stop: () => setStatus("idle"),
+  };
+}

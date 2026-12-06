@@ -1,0 +1,54 @@
+// The judge tour's start panel: what the tour does, the persona switcher, and start, or
+// replay and back to real time once a tour has finished. Feature 46 (judge tour).
+// Owner: stream 4 (moments, sharing and offline).
+"use client";
+
+import { useJourneyStore } from "@/state/journey-store";
+import { PersonaPicker } from "./PersonaPicker";
+
+interface TourPanelProps {
+  hasFinished: boolean;
+  onStart: () => void;
+  onClose: () => void;
+}
+
+export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
+  const hasProfile = useJourneyStore((state) => state.profile !== null);
+  const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
+
+  return (
+    <div
+      role="dialog"
+      aria-label="جولة المحكّمين"
+      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-3 rounded-xl border border-gold/50 bg-night-raised p-4 shadow-lg shadow-black/50"
+    >
+      <h2 className="text-lg font-bold text-gold">جولة المحكّمين</h2>
+      <p className="text-sm text-text-quiet">
+        {hasFinished
+          ? "انتهت الجولة. أعدها بخريج آخر، أو عد إلى الوقت الحقيقي."
+          : "اختر خريجًا من بيانات المنظمين، وشاهد المحطات كلها تمر وحدها من أول يوم حتى ليلة الحفل."}
+      </p>
+      <PersonaPicker />
+      <div className="flex flex-wrap gap-2">
+        <button
+          className="rounded bg-gold px-4 py-2 font-bold text-night disabled:opacity-50"
+          onClick={onStart}
+          disabled={!hasProfile}
+        >
+          {hasFinished ? "أعد الجولة" : "ابدأ الجولة"}
+        </button>
+        {hasFinished && (
+          <button
+            className="rounded border border-line px-4 py-2"
+            onClick={() => setSimulatedNow(null)}
+          >
+            العودة إلى الوقت الحقيقي
+          </button>
+        )}
+        <button className="ms-auto rounded px-4 py-2 text-text-quiet" onClick={onClose}>
+          إغلاق
+        </button>
+      </div>
+    </div>
+  );
+}
