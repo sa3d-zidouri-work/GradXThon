@@ -1,0 +1,54 @@
+{
+  "estimate": true,
+  "note": "Six lines from the Class 56 bus plan scan. Stops and paths are traced by stream 1.",
+  "lines": [
+    {
+      "id": "brown",
+      "name": "الخط البني",
+      "color": "#8B5A2B",
+      "serves": "طلاب محطة 303",
+      "stops": [],
+      "path": []
+    },
+    {
+      "id": "blue",
+      "name": "الخط الأزرق",
+      "color": "#2F6FD6",
+      "serves": "العوائل",
+      "stops": [],
+      "path": []
+    },
+    {
+      "id": "green",
+      "name": "الخط الأخضر",
+      "color": "#2E9E5B",
+      "serves": "الطلاب والأفراد",
+      "stops": [],
+      "path": []
+    },
+    {
+      "id": "orange",
+      "name": "الخط البرتقالي",
+      "color": "#E08A1E",
+      "serves": "أعضاء هيئة التدريس",
+      "stops": [],
+      "path": []
+    },
+    {
+      "id": "pink",
+      "name": "الخط الوردي",
+      "color": "#D9549E",
+      "serves": "الطالبات إلى مواقف المدارس",
+      "stops": [],
+      "path": []
+    },
+    {
+      "id": "purple",
+      "name": "الخط البنفسجي",
+      "color": "#7B4FC4",
+      "serves": "عوائل السفارة",
+      "stops": [],
+      "path": []
+    }
+  ]
+}

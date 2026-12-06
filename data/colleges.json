@@ -1,0 +1,47 @@
+{
+  "note": "Men's field order runs north to south (from the tech guide). Colors are a design choice, not official.",
+  "colleges": [
+    {
+      "code": "CPG",
+      "name": "كلية البترول وعلوم الأرض",
+      "color": "#C9822B",
+      "menFieldOrder": 1,
+      "graduateCount": null
+    },
+    {
+      "code": "CCH",
+      "name": "كلية الكيمياء والمواد",
+      "color": "#8A5CC7",
+      "menFieldOrder": 2,
+      "graduateCount": null
+    },
+    {
+      "code": "CDB",
+      "name": "كلية التصميم والبيئة المبنية",
+      "color": "#2F9C8F",
+      "menFieldOrder": 3,
+      "graduateCount": null
+    },
+    {
+      "code": "KBS",
+      "name": "كلية إدارة الأعمال",
+      "color": "#C24C5A",
+      "menFieldOrder": 4,
+      "graduateCount": null
+    },
+    {
+      "code": "CCM",
+      "name": "كلية الحوسبة والرياضيات",
+      "color": "#3B74E0",
+      "menFieldOrder": 5,
+      "graduateCount": null
+    },
+    {
+      "code": "CEP",
+      "name": "كلية الهندسة والفيزياء",
+      "color": "#4CA352",
+      "menFieldOrder": 6,
+      "graduateCount": null
+    }
+  ]
+}

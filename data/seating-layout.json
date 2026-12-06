@@ -1,0 +1,395 @@
+{
+  "estimate": true,
+  "note": "PLACEHOLDER layout so the 3D work can start. Frame: origin at the field center, meters, +x away from the stage (ENE), +z toward the south stands, +y up. Stream 1 replaces this with the CAD seating plan.",
+  "field": {
+    "length": 105,
+    "width": 68
+  },
+  "stage": {
+    "center": [-62, 0],
+    "width": 36.3,
+    "depth": 17.6
+  },
+  "screens": [
+    {
+      "id": "S1",
+      "center": [-62, 6, -45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S2",
+      "center": [-42, 6, -45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S3",
+      "center": [-22, 6, -45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S4",
+      "center": [-2, 6, -45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S5",
+      "center": [18, 6, -45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S6",
+      "center": [38, 6, -45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S7",
+      "center": [-62, 6, 45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S8",
+      "center": [-42, 6, 45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S9",
+      "center": [-22, 6, 45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S10",
+      "center": [-2, 6, 45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S11",
+      "center": [18, 6, 45],
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "S12",
+      "center": [38, 6, 45],
+      "width": 3,
+      "height": 2
+    }
+  ],
+  "gates": [
+    {
+      "id": 1,
+      "position": [-95, 0]
+    },
+    {
+      "id": 2,
+      "position": [0, -60]
+    },
+    {
+      "id": 3,
+      "position": [95, 0]
+    },
+    {
+      "id": 4,
+      "position": [0, 60]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "CPG-FB",
+      "collegeCode": "CPG",
+      "group": "women",
+      "degreeGroup": "bachelor",
+      "origin": [-30.0, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CPG-FG",
+      "collegeCode": "CPG",
+      "group": "women",
+      "degreeGroup": "graduate",
+      "origin": [-24.5, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCH-FB",
+      "collegeCode": "CCH",
+      "group": "women",
+      "degreeGroup": "bachelor",
+      "origin": [-19.0, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCH-FG",
+      "collegeCode": "CCH",
+      "group": "women",
+      "degreeGroup": "graduate",
+      "origin": [-13.5, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CDB-FB",
+      "collegeCode": "CDB",
+      "group": "women",
+      "degreeGroup": "bachelor",
+      "origin": [-8.0, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CDB-FG",
+      "collegeCode": "CDB",
+      "group": "women",
+      "degreeGroup": "graduate",
+      "origin": [-2.5, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "KBS-FB",
+      "collegeCode": "KBS",
+      "group": "women",
+      "degreeGroup": "bachelor",
+      "origin": [3.0, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "KBS-FG",
+      "collegeCode": "KBS",
+      "group": "women",
+      "degreeGroup": "graduate",
+      "origin": [8.5, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCM-FB",
+      "collegeCode": "CCM",
+      "group": "women",
+      "degreeGroup": "bachelor",
+      "origin": [14.0, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCM-FG",
+      "collegeCode": "CCM",
+      "group": "women",
+      "degreeGroup": "graduate",
+      "origin": [19.5, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CEP-FB",
+      "collegeCode": "CEP",
+      "group": "women",
+      "degreeGroup": "bachelor",
+      "origin": [25.0, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CEP-FG",
+      "collegeCode": "CEP",
+      "group": "women",
+      "degreeGroup": "graduate",
+      "origin": [30.5, -30],
+      "rows": 4,
+      "seatsPerRow": 8,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CPG-MB",
+      "collegeCode": "CPG",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [-30, -22.0],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CPG-MG",
+      "collegeCode": "CPG",
+      "group": "men",
+      "degreeGroup": "graduate",
+      "origin": [0, -22.0],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCH-MB",
+      "collegeCode": "CCH",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [-30, -13.5],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCH-MG",
+      "collegeCode": "CCH",
+      "group": "men",
+      "degreeGroup": "graduate",
+      "origin": [0, -13.5],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CDB-MB",
+      "collegeCode": "CDB",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [-30, -5.0],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CDB-MG",
+      "collegeCode": "CDB",
+      "group": "men",
+      "degreeGroup": "graduate",
+      "origin": [0, -5.0],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "KBS-MB",
+      "collegeCode": "KBS",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [-30, 3.5],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "KBS-MG",
+      "collegeCode": "KBS",
+      "group": "men",
+      "degreeGroup": "graduate",
+      "origin": [0, 3.5],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCM-MB",
+      "collegeCode": "CCM",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [-30, 12.0],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCM-MG",
+      "collegeCode": "CCM",
+      "group": "men",
+      "degreeGroup": "graduate",
+      "origin": [0, 12.0],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CEP-MB",
+      "collegeCode": "CEP",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [-30, 20.5],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CEP-MG",
+      "collegeCode": "CEP",
+      "group": "men",
+      "degreeGroup": "graduate",
+      "origin": [0, 20.5],
+      "rows": 6,
+      "seatsPerRow": 30,
+      "rowSpacing": 1.0,
+      "seatSpacing": 0.6,
+      "rotationDeg": 0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "estimate": true,
+  "note": "PLACEHOLDER. Same frame as the seating layout (meters, origin at the field center). frameBearingDeg is the compass bearing of +x. Positions of 27 and 68 are rough estimates from Google Earth.",
+  "frameBearingDeg": 70,
+  "buildings": [
+    {
+      "id": "36",
+      "name": "الاستاد الرياضي (مبنى 36)",
+      "footprint": [
+        [-95, -60],
+        [95, -60],
+        [95, 60],
+        [-95, 60]
+      ],
+      "height": 14
+    },
+    {
+      "id": "27",
+      "name": "المركز الطبي (مبنى 27)",
+      "footprint": [
+        [-247, 86],
+        [-207, 86],
+        [-207, 126],
+        [-247, 126]
+      ],
+      "height": 12
+    },
+    {
+      "id": "68",
+      "name": "مبنى العمادات (مبنى 68)",
+      "footprint": [
+        [-536, -493],
+        [-496, -493],
+        [-496, -453],
+        [-536, -453]
+      ],
+      "height": 15
+    }
+  ],
+  "roads": [],
+  "landmarks": []
+}

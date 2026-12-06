@@ -1,0 +1,30 @@
+/* Design tokens and base styles. Owner: stream 3 (app shell and cards). */
+@import "tailwindcss";
+@import "@fontsource-variable/readex-pro";
+
+:root {
+  --night: #0b1020;
+  --night-raised: #151c33;
+  --line: #2a3354;
+  --text: #f3f1ea;
+  --text-quiet: #aab1c8;
+  --gold: #f5c542;
+  --green: #3fae6a;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-quiet: var(--text-quiet);
+  --color-gold: var(--gold);
+  --color-green: var(--green);
+  --font-sans: "Readex Pro Variable", system-ui, sans-serif;
+}
+
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--font-sans);
+}

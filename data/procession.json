@@ -1,0 +1,32 @@
+{
+  "estimate": true,
+  "note": "Pace and start offset are guesses until the organizers confirm them. Order of the two women's groups is unconfirmed.",
+  "startOffsetMinutes": 40,
+  "paceSecondsPerGraduate": 4,
+  "route": [
+    [55, 38],
+    [55, -38],
+    [-55, -38],
+    [-55, 0],
+    [-55, 38],
+    [55, 38]
+  ],
+  "stageCrossing": [-55, 0],
+  "groups": [
+    {
+      "id": "men",
+      "name": "الخريجون",
+      "order": 1
+    },
+    {
+      "id": "women-bachelor",
+      "name": "الخريجات بكالوريوس",
+      "order": 2
+    },
+    {
+      "id": "women-graduate",
+      "name": "الخريجات دراسات عليا",
+      "order": 3
+    }
+  ]
+}

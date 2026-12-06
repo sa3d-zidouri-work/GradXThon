@@ -1,0 +1,33 @@
+{
+  "estimate": true,
+  "note": "From the organizers' briefing: about 10,000 visitors and 5,000 cars, entry from 4 PM with a peak near 6 PM; about 54 vehicles at exit (7 for families with elderly or disabled members); transfer ends about 90 minutes after the ceremony.",
+  "visitors": 10000,
+  "cars": 5000,
+  "arrival": [
+    {
+      "time": "16:00",
+      "share": 0.1
+    },
+    {
+      "time": "17:00",
+      "share": 0.25
+    },
+    {
+      "time": "18:00",
+      "share": 0.35
+    },
+    {
+      "time": "19:00",
+      "share": 0.2
+    },
+    {
+      "time": "19:30",
+      "share": 0.1
+    }
+  ],
+  "exit": {
+    "vehicles": 54,
+    "accessibleVehicles": 7,
+    "transferMinutes": 90
+  }
+}

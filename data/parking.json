@@ -1,0 +1,107 @@
+{
+  "estimate": true,
+  "note": "Lots and fill order from the organizers' briefing; capacities per lot are not known yet (only per category, tech guide page 20). Polygons come from satellite tracing.",
+  "categories": [
+    {
+      "id": "family",
+      "name": "العوائل",
+      "capacity": 5274,
+      "fillOrder": ["59", "42", "73"]
+    },
+    {
+      "id": "singles",
+      "name": "الأفراد",
+      "capacity": null,
+      "fillOrder": ["46", "64", "63"]
+    },
+    {
+      "id": "vip",
+      "name": "كبار الشخصيات",
+      "capacity": 999,
+      "fillOrder": []
+    },
+    {
+      "id": "male-students",
+      "name": "الطلاب الساكنون خارج الجامعة",
+      "capacity": 1170,
+      "fillOrder": ["P71"]
+    },
+    {
+      "id": "female-students",
+      "name": "الطالبات الساكنات خارج الجامعة",
+      "capacity": 500,
+      "fillOrder": ["P1"]
+    },
+    {
+      "id": "overflow",
+      "name": "المواقف الإضافية",
+      "capacity": 1150,
+      "fillOrder": ["P74"]
+    }
+  ],
+  "lots": [
+    {
+      "id": "59",
+      "name": "موقف 59",
+      "categoryId": "family",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "42",
+      "name": "موقف 42",
+      "categoryId": "family",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "73",
+      "name": "موقف 73",
+      "categoryId": "family",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "46",
+      "name": "موقف 46",
+      "categoryId": "singles",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "64",
+      "name": "موقف 64",
+      "categoryId": "singles",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "63",
+      "name": "موقف 63",
+      "categoryId": "singles",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "P71",
+      "name": "موقف P71",
+      "categoryId": "male-students",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "P1",
+      "name": "موقف P1",
+      "categoryId": "female-students",
+      "capacity": null,
+      "polygon": []
+    },
+    {
+      "id": "P74",
+      "name": "موقف P74",
+      "categoryId": "overflow",
+      "capacity": null,
+      "polygon": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "opening": {
+    "video": null,
+    "poster": null,
+    "durationSeconds": 6,
+    "caption": "الدفعة 57"
+  },
+  "chapters": [
+    {
+      "stationId": "graduation-status",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "حالة التخرج"
+    },
+    {
+      "stationId": "gown-schedule",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "موعد الزي"
+    },
+    {
+      "stationId": "gown-pickup",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "استلام الزي"
+    },
+    {
+      "stationId": "invitations",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "الدعوات"
+    },
+    {
+      "stationId": "rehearsal",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "البروفة"
+    },
+    {
+      "stationId": "parking",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "المواقف"
+    },
+    {
+      "stationId": "buses",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "الحافلات"
+    },
+    {
+      "stationId": "gate",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "الطريق إلى البوابة"
+    },
+    {
+      "stationId": "seating",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "الجلوس"
+    },
+    {
+      "stationId": "certificate",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "الشهادة"
+    },
+    {
+      "stationId": "after",
+      "video": null,
+      "poster": null,
+      "durationSeconds": 5,
+      "caption": "بعد الحفل"
+    }
+  ]
+}

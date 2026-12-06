@@ -1,0 +1,29 @@
+{
+  "note": "Camera positions per station, in the stadium frame (meters). Owned by stream 5.",
+  "shots": [
+    {
+      "id": "overview",
+      "position": [160, 120, 160],
+      "target": [0, 0, 0],
+      "fov": 45
+    },
+    {
+      "id": "seating",
+      "position": [60, 45, 70],
+      "target": [-10, 0, 0],
+      "fov": 45
+    },
+    {
+      "id": "certificate",
+      "position": [-10, 25, 55],
+      "target": [-55, 0, 0],
+      "fov": 45
+    },
+    {
+      "id": "campus",
+      "position": [400, 420, 500],
+      "target": [-150, 0, 0],
+      "fov": 45
+    }
+  ]
+}
