@@ -9,7 +9,6 @@ import type { Group } from "three";
 import type { GroundPoint } from "@/contracts/data-files";
 import type { CampusPin } from "./campus-view";
 import { pathLength, pointAlongPath, ribbonGeometry } from "./ground-geometry";
-import { MapLabel } from "./MapLabel";
 
 const safeGreen = "#7cf29a";
 const marchingLights = 10;
@@ -46,19 +45,16 @@ function SafePath({ path }: { path: GroundPoint[] }) {
 
 function Pin({ pin }: { pin: CampusPin }) {
   return (
-    <group>
-      <mesh position={[pin.at[0], 12, pin.at[1]]}>
-        <cylinderGeometry args={[1.2, 1.2, 24, 12]} />
-        <meshStandardMaterial
-          color="#f5c542"
-          emissive="#f5c542"
-          emissiveIntensity={1.2}
-          transparent
-          opacity={0.8}
-        />
-      </mesh>
-      <MapLabel at={pin.at} text={pin.name} height={28} isYours />
-    </group>
+    <mesh position={[pin.at[0], 12, pin.at[1]]}>
+      <cylinderGeometry args={[1.2, 1.2, 24, 12]} />
+      <meshStandardMaterial
+        color="#f5c542"
+        emissive="#f5c542"
+        emissiveIntensity={1.2}
+        transparent
+        opacity={0.8}
+      />
+    </mesh>
   );
 }
 

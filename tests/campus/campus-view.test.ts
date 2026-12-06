@@ -1,9 +1,11 @@
-// Each campus station frames the right places: your lot, your stop then your line, and the
-// stadium when the data has nothing traced yet. Feature 16. Owner: stream 7.
+// Each campus station frames the right places: your lot, your stop then your line, your walk
+// to your seat, and the stadium when the data has nothing traced yet. Features 16, 18.
+// Owner: stream 7.
 import { describe, expect, it } from "vitest";
 import type { Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import { getCampusView } from "@/three/campus/campus-view";
+import { seatForProfile } from "@/three/stadium/seat-layout";
 import { dataWithKnownPlans } from "../exit/fixtures";
 
 const man: Profile = { gender: "male", collegeCode: "CCM", degree: "bachelor" };
@@ -31,6 +33,14 @@ describe("campus view", () => {
     const view = getCampusView(data, man, null, "gate");
     expect(view.walkPaths).toEqual([data.campus.arrivalPlans[0].walkPath]);
     expect(view.pins.map((pin) => pin.name)).toContain(data.meta.gates[2].name);
+  });
+
+  it("walk mode goes from the gathering building through your gate to your seat", () => {
+    const view = getCampusView(data, man, null, "gate");
+    const seat = seatForProfile(data.seating.blocks, man, null);
+    expect(seat).not.toBeNull();
+    expect(view.walkRoute.slice(0, -2)).toEqual(data.campus.arrivalPlans[0].walkPath);
+    expect(view.walkRoute.at(-1)).toEqual([seat?.x, seat?.z]);
   });
 
   it("after plays the exit crowd and pins your family meeting point", () => {

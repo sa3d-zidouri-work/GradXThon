@@ -3,7 +3,7 @@
 // places, or walking you to your seat. Features 16, 18, 21 to 24. Owner: stream 7.
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { JourneyData } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
 import { ExitSimulationControls } from "@/components/exit/ExitSimulationControls";
@@ -12,9 +12,13 @@ import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { BusLines } from "./BusLines";
 import { Campus } from "./Campus";
+import { CampusLabels } from "./CampusLabels";
+import { getCampusLabels } from "./campus-labels";
 import { cameraShotFor } from "./camera-frame";
 import type { CampusView } from "./campus-view";
 import { ExitCrowd } from "./ExitCrowd";
+import { LabelBoard } from "./label-board";
+import { LabelTracker } from "./LabelTracker";
 import { ParkingLots } from "./ParkingLots";
 import { useCampusTour } from "./use-campus-tour";
 import { useExitSimulation } from "./use-exit-simulation";
@@ -42,13 +46,15 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
   const walk = useMemo(() => walkStops(view.walkRoute), [view.walkRoute]);
   const { currentStop, isWalking, stopTour, startWalk } = useCampusTour(stops, walk, stationId);
   const exit = useExitSimulation(data, tier, view.showsExitCrowd);
+  const labels = useMemo(() => getCampusLabels(data, view), [data, view]);
+  const [labelBoard] = useState(() => new LabelBoard());
   const colorOf = useCallback(
     (code: string) => data.colleges.find((college) => college.code === code)?.color ?? "#ffffff",
     [data],
   );
 
   return (
-    <div className="relative h-full" onPointerDown={stopTour} onWheel={stopTour}>
+    <div className="relative isolate h-full" onPointerDown={stopTour} onWheel={stopTour}>
       <WorldCanvas shot={overview} view={currentStop} tier={tier}>
         <Campus data={data} />
         <ParkingLots data={data} yourLotId={view.yourLotId} fills={fills} />
@@ -63,7 +69,9 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
             yourCollegeCode={collegeCode}
           />
         )}
+        <LabelTracker board={labelBoard} />
       </WorldCanvas>
+      <CampusLabels labels={labels} board={labelBoard} isHidden={isWalking} />
       {walk.length > 0 && (
         <button
           type="button"

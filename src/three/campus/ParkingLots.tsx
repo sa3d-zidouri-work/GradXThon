@@ -10,8 +10,7 @@ import type { MeshStandardMaterial } from "three";
 import type { JourneyData } from "@/contracts/domain";
 import { fillColor } from "@/components/exit/fill-color";
 import type { ParkingLot } from "@/components/exit/plan-types";
-import { centerOf, groundShape } from "./ground-geometry";
-import { MapLabel } from "./MapLabel";
+import { groundShape } from "./ground-geometry";
 
 interface LotProps {
   lot: ParkingLot;
@@ -44,7 +43,6 @@ function Lot({ lot, share, isYours }: LotProps) {
         />
       </mesh>
       <Line points={outline} color={isYours ? "#f5c542" : "#e8e4da"} lineWidth={isYours ? 3 : 1} />
-      <MapLabel at={centerOf(lot.polygon)} text={isYours ? lot.name : lot.id} isYours={isYours} />
     </group>
   );
 }

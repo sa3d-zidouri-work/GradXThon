@@ -7,7 +7,6 @@ import { useMemo } from "react";
 import type { JourneyData } from "@/contracts/domain";
 import type { BusLine } from "@/components/exit/plan-types";
 import { ribbonGeometry } from "./ground-geometry";
-import { MapLabel } from "./MapLabel";
 import { MovingBus } from "./MovingBus";
 
 /** Enough buses to read as a busy line without crowding a phone. */
@@ -50,10 +49,6 @@ function BusRoute({ line, layer, isYours, isDimmed, busCount }: RouteProps) {
           </mesh>
         </group>
       ))}
-      {isYours &&
-        line.stops.map((stop) => (
-          <MapLabel key={stop.id} at={stop.position} text={stop.name} height={12} isYours />
-        ))}
       {line.path.length >= 2 &&
         Array.from({ length: busCount }, (_, index) => (
           <MovingBus key={index} path={line.path} color={line.color} phase={index / busCount} />
