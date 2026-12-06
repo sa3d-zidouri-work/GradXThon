@@ -202,6 +202,31 @@ export const campusFileSchema = z.object({
   ),
   roads: z.array(z.object({ id: z.string(), path: z.array(groundPointSchema), width: z.number() })),
   landmarks: z.array(z.object({ id: z.string(), name: z.string(), position: groundPointSchema })),
+  /** Where the frame origin (field center) sits on Earth, for the phone compass. */
+  origin: z.object({ latitude: z.number(), longitude: z.number() }).optional(),
+  /** Walk from the gathering building to the stadium gate, one plan per gender. */
+  arrivalPlans: z
+    .array(
+      z.object({
+        gender: z.enum(["male", "female"]),
+        gatheringBuildingId: z.string(),
+        gateId: z.number().int(),
+        walkPath: z.array(groundPointSchema),
+      }),
+    )
+    .default([]),
+  /** Walk from each stadium exit to the meeting point and its bus stop. */
+  exitPlans: z
+    .array(
+      z.object({
+        exitName: z.string(),
+        exitPosition: groundPointSchema,
+        meetingPoint: z.object({ name: z.string(), position: groundPointSchema }),
+        walkPath: z.array(groundPointSchema),
+        busStopId: z.string(),
+      }),
+    )
+    .default([]),
 });
 
 export const prayerFileSchema = z.object({

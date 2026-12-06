@@ -3,7 +3,7 @@
     "video": null,
     "poster": null,
     "durationSeconds": 6,
-    "caption": "الدفعة 57"
+    "caption": "الدفعة 57 · ليلة التخرج تبدأ هنا"
   },
   "chapters": [
     {
@@ -11,77 +11,77 @@
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "حالة التخرج"
+      "caption": "اسمك في قائمة التخرج"
     },
     {
       "stationId": "gown-schedule",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "موعد الزي"
+      "caption": "موعدك مع الزي"
     },
     {
       "stationId": "gown-pickup",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "استلام الزي"
+      "caption": "زيّك بانتظارك"
     },
     {
       "stationId": "invitations",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "الدعوات"
+      "caption": "دعوات أحبّتك"
     },
     {
       "stationId": "rehearsal",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "البروفة"
+      "caption": "الملعب يستعد"
     },
     {
       "stationId": "parking",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "المواقف"
+      "caption": "الطريق إلى الحفل"
     },
     {
       "stationId": "buses",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "الحافلات"
+      "caption": "الحافلات في انتظارك"
     },
     {
       "stationId": "gate",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "الطريق إلى البوابة"
+      "caption": "على بُعد خطوات"
     },
     {
       "stationId": "seating",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "الجلوس"
+      "caption": "مقعدك في الملعب"
     },
     {
       "stationId": "certificate",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "الشهادة"
+      "caption": "لحظتك على المنصة"
     },
     {
       "stationId": "after",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "بعد الحفل"
+      "caption": "ألف مبروك"
     }
   ]
 }
