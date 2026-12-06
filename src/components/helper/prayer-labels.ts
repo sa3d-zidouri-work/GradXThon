@@ -10,3 +10,8 @@ export const prayerLabels: Record<PrayerName, string> = {
   maghrib: "المغرب",
   isha: "العشاء",
 };
+
+/** How each calculation method in data/prayer.json is named on screen. */
+export const prayerMethodLabels: Record<string, string> = {
+  UmmAlQura: "تقويم أم القرى",
+};
