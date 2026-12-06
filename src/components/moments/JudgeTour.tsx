@@ -25,12 +25,18 @@ export function JudgeTour() {
     return <TourBar player={player} total={steps.length} />;
   }
   if (!isOpen) {
+    // Below xl a round button the size of the helper's, so both fit their 4.5rem corners.
     return (
       <button
-        className="fixed start-4 bottom-4 z-30 rounded-full border border-gold bg-night-raised px-4 py-2.5 text-sm font-bold text-gold shadow-lg shadow-black/40"
+        aria-label="جولة المحكّمين"
+        title="جولة المحكّمين"
+        className="fixed start-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full border border-gold bg-night-raised text-gold shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5"
         onClick={() => setOpenChoice(true)}
       >
-        جولة المحكّمين
+        <svg aria-hidden viewBox="0 0 24 24" className="size-6 fill-current">
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+        </svg>
+        <span className="hidden text-sm font-bold xl:inline">جولة المحكّمين</span>
       </button>
     );
   }

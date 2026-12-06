@@ -3,9 +3,7 @@
 // Owner: stream 4 (moments, sharing and offline).
 import type { MetadataRoute } from "next";
 import { getJourneyData } from "@/data";
-
-/** Matches --night in globals.css, so the splash screen and the app share one color. */
-const nightColor = "#0b1020";
+import { nightColor } from "@/lib/theme-colors";
 
 export default function manifest(): MetadataRoute.Manifest {
   const { meta } = getJourneyData();
