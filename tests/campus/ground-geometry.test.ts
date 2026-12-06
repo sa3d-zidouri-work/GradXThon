@@ -2,7 +2,7 @@
 // turning the stadium frame into a north-up map. Feature 16. Owner: stream 7.
 import { describe, expect, it } from "vitest";
 import { northUpProjection } from "@/components/exit/map-projection";
-import { isInside, pathLength, pointAlongPath } from "@/three/campus/ground-geometry";
+import { isInside, pathLength, pathPieces, pointAlongPath } from "@/three/campus/ground-geometry";
 
 const path: [number, number][] = [
   [0, 0],
@@ -44,5 +44,18 @@ describe("north-up map", () => {
     const [x, y] = northUpProjection(70)([100, 0]);
     expect(x).toBeGreaterThan(0);
     expect(y).toBeLessThan(0);
+  });
+});
+
+describe("route pieces", () => {
+  it("cuts a long route into pieces that cover it end to end", () => {
+    const route: [number, number][] = [
+      [0, 0],
+      [1000, 0],
+    ];
+    const pieces = pathPieces(route, 250);
+    expect(pieces).toHaveLength(4);
+    expect(pieces[0][0]).toEqual([0, 0]);
+    expect(pieces.at(-1)?.at(-1)).toEqual([1000, 0]);
   });
 });

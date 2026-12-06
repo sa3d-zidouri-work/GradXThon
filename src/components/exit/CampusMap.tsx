@@ -19,8 +19,7 @@ interface CampusMapProps {
 export function CampusMap({ data, view, fills }: CampusMapProps) {
   const project = northUpProjection(data.campus.frameBearingDeg);
   const points = (path: GroundPoint[]) => toSvgPoints(path, project);
-  const focus = view.cameraStops.at(-1) ?? [[0, 0]];
-  const box = boxAround(focus.map(project), smallestMapSide);
+  const box = boxAround(view.mapFocus.map(project), smallestMapSide);
   const textSize = box.width / 26;
   const { length, width } = data.seating.field;
   const field: GroundPoint[] = [
@@ -147,8 +146,10 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
           <g key={stop.id}>{label([stop.position[0], stop.position[1] - 14], stop.name, true)}</g>
         ))}
       <text
-        x={box.minX + textSize}
+        x={box.minX + box.width - textSize}
         y={box.minY + textSize * 1.5}
+        direction="ltr"
+        textAnchor="end"
         fontSize={textSize}
         fill="#aab1c8"
       >

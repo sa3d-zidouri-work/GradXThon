@@ -57,7 +57,7 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
       <WorldCanvas shot={overview} tier={tier}>
         <Campus data={data} />
         <ParkingLots data={data} yourLotId={view.yourLotId} fills={fills} />
-        <BusLines data={data} yourLineId={view.yourLineId} yourLotId={view.yourLotId} />
+        <BusLines data={data} yourLineId={view.yourLineId} />
         <WalkPaths paths={view.walkPaths} pins={view.pins} />
         <Stadium data={data} highlightCollegeCode={collegeCode} />
         {exit.simulation && (

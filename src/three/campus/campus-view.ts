@@ -4,7 +4,7 @@
 import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { findYourPlan, type YourPlan } from "@/components/exit/your-plan";
-import { centerOf } from "./ground-geometry";
+import { centerOf, pathPieces } from "./ground-geometry";
 
 export interface CampusPin {
   at: GroundPoint;
@@ -21,7 +21,12 @@ export interface CampusView {
   walkRoute: GroundPoint[];
   /** Groups of places the camera frames one after another; it rests on the last group. */
   cameraStops: GroundPoint[][];
+  /** Everything the station is about, for the flat map, which can show it all at once. */
+  mapFocus: GroundPoint[];
 }
+
+/** Long bus routes are followed in pieces about this long, so the camera stays close. */
+const metersPerRoutePiece = 380;
 
 type StationLayers = Pick<
   CampusView,
@@ -80,11 +85,20 @@ const layersByStationId: Record<
   string,
   (data: JourneyData, plan: YourPlan) => Partial<StationLayers>
 > = {
-  parking: (data, { lot }) => ({
-    cameraStops: [lot?.polygon ?? [], [...(lot?.polygon ?? []), ...stadiumOutline(data)]],
+  parking: (_data, { lot, bus }) => ({
+    cameraStops: [
+      lot?.polygon ?? [],
+      [...(lot?.polygon ?? []), ...(bus ? [bus.pickup.position] : [])],
+    ],
   }),
   buses: (_data, { bus }) => ({
-    cameraStops: [bus ? [bus.pickup.position] : [], bus?.line.path ?? []],
+    cameraStops: bus
+      ? [
+          [bus.pickup.position],
+          ...pathPieces(bus.line.path, metersPerRoutePiece),
+          [bus.dropOff.position],
+        ]
+      : [],
   }),
   gate: gateLayers,
   after: afterLayers,
@@ -107,5 +121,6 @@ export function getCampusView(
     showsExitCrowd: layers.showsExitCrowd ?? false,
     walkRoute: layers.walkRoute ?? [],
     cameraStops: cameraStops.length > 0 ? cameraStops : [stadiumOutline(data)],
+    mapFocus: cameraStops.length > 0 ? cameraStops.flat() : stadiumOutline(data),
   };
 }

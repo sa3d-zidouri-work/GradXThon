@@ -76,3 +76,17 @@ export function isInside([x, z]: GroundPoint, outline: GroundPoint[]): boolean {
   }
   return inside;
 }
+
+/** Cuts a path into pieces about pieceLength long, each a list of points, so a camera can
+ *  follow a long route one piece at a time instead of backing away until it is a thread. */
+export function pathPieces(path: GroundPoint[], pieceLength: number): GroundPoint[][] {
+  const length = pathLength(path);
+  const pieces = Math.max(1, Math.round(length / pieceLength));
+  return Array.from({ length: pieces }, (_, piece) => {
+    const samples = 6;
+    return Array.from({ length: samples + 1 }, (_, sample) => {
+      const share = (piece + sample / samples) / pieces;
+      return pointAlongPath(path, share * length).point;
+    });
+  });
+}

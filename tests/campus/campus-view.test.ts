@@ -18,10 +18,13 @@ describe("campus view", () => {
     expect(view.cameraStops[0]).toEqual(data.parking.lots[2].polygon);
   });
 
-  it("buses flies to your stop, then along your line", () => {
+  it("buses flies to your stop, follows your line in pieces and ends at the drop-off", () => {
     const view = getCampusView(data, man, null, "buses");
+    const line = data.busLines.lines[0];
     expect(view.yourLineId).toBe("green");
-    expect(view.cameraStops).toEqual([[[10, 95]], data.busLines.lines[0].path]);
+    expect(view.cameraStops[0]).toEqual([line.stops[0].position]);
+    expect(view.cameraStops.at(-1)).toEqual([line.stops[1].position]);
+    expect(view.mapFocus).toEqual(expect.arrayContaining([line.path[0], line.path[1]]));
   });
 
   it("gate draws your walk from the gathering building and pins the gate", () => {
