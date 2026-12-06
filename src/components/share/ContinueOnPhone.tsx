@@ -5,6 +5,7 @@
 
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
+import { nightColor } from "@/lib/theme-colors";
 import { type JourneyLink, journeyLinkQuery } from "./share-link";
 
 export function ContinueOnPhone({ link }: { link: JourneyLink }) {
@@ -16,7 +17,7 @@ export function ContinueOnPhone({ link }: { link: JourneyLink }) {
     QRCode.toString(`${window.location.origin}/?${query}`, {
       type: "svg",
       margin: 1,
-      color: { dark: "#0b1020", light: "#f3f1ea" },
+      color: { dark: nightColor, light: "#f3f1ea" },
     }).then((svg) => {
       if (isCurrent) setQrImage(`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`);
     });
