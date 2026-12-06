@@ -1,6 +1,7 @@
 // Prayer times and prayer spots for ceremony day, shown on the gate station (feature 50).
 // Times are worked out for the stadium's location; the prayers between this station opening
 // and the ceremony start are marked, and on ceremony day the next prayer counts down.
+// Spots the organizers have not confirmed (prayer.json estimate) are labelled as estimates.
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
@@ -99,12 +100,20 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
 
       {spots.length > 0 && (
         <section aria-label="أماكن الصلاة">
-          <h4 className="text-sm font-bold">أماكن الصلاة القريبة</h4>
+          <h4 className="text-sm font-bold">
+            أماكن الصلاة القريبة
+            {data.prayer.estimate && (
+              <span className="font-normal text-text-quiet"> (تقديرية)</span>
+            )}
+          </h4>
           <ul className="list-disc ps-5 text-sm">
             {spots.map((spot) => (
               <li key={spot.id}>{spot.name}</li>
             ))}
           </ul>
+          {data.prayer.estimate && (
+            <p className="text-xs text-text-quiet">أماكن تقديرية حتى يؤكدها المنظمون.</p>
+          )}
         </section>
       )}
 
