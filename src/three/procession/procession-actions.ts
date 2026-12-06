@@ -24,6 +24,15 @@ export function yourCrossingAt(plan: ProcessionPlan): number {
 }
 
 /**
+ * Whether your moment is happening on the clock: within a few seconds of your crossing,
+ * widened at high speed so the moment stays on screen for about two real seconds.
+ */
+export function isYourMomentOnStage(plan: ProcessionPlan, time: number, speed: number): boolean {
+  if (!plan.yourPlace) return false;
+  return Math.abs(time - yourCrossingAt(plan)) <= Math.max(8_000, speed * 2_000);
+}
+
+/**
  * Sets the clock up the first time a plan is shown: live during the procession, otherwise
  * a minute before your moment, playing unless the phone asks for reduced motion.
  */
