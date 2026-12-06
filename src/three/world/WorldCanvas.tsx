@@ -3,11 +3,13 @@
 // Features 17, 28 and 44. Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import type { CameraShot, DeviceTier } from "@/contracts/scene";
 import { isLifeSizeShot } from "./camera-shots";
 import { CameraRig } from "./CameraRig";
+import { stepDownTier } from "./device-tier";
 import { KeyLight } from "./KeyLight";
 import { MiniatureEffects } from "./MiniatureEffects";
 import { SkyDome } from "./SkyDome";
@@ -49,6 +51,7 @@ export function WorldCanvas({ shot, tier, view, lighting, children }: WorldCanva
         {children}
         <CameraRig shot={shot} view={view} />
         {isFull && <MiniatureEffects tiltShift={!isLifeSize} />}
+        {isFull && <PerformanceMonitor onDecline={stepDownTier} />}
       </WorldSettingsProvider>
     </Canvas>
   );

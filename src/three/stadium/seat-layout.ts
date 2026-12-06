@@ -101,3 +101,11 @@ export function seatForProfile(
   const [x, z] = seatPosition(block, row, number);
   return { blockId: block.id, collegeCode: block.collegeCode, row, number, x, z };
 }
+
+/**
+ * The seat zone a block belongs to. A zone too big for one regular block is split into
+ * blocks named after it with a number, e.g. "CCM-MB", "CCM-MB-2", "CCM-MB-3".
+ */
+export function zoneOf(blockId: string): string {
+  return blockId.replace(/-\d+$/, "");
+}

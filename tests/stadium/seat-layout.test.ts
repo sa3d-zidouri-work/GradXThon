@@ -9,6 +9,7 @@ import {
   seatForProfile,
   seatPosition,
   type SeatBlock,
+  zoneOf,
 } from "@/three/stadium/seat-layout";
 
 const data = getJourneyData();
@@ -74,5 +75,18 @@ describe("finding a graduate's chair", () => {
         }
       }
     }
+  });
+});
+
+describe("seat zones", () => {
+  it("name the zone a split block belongs to", () => {
+    expect(zoneOf("CCM-MB")).toBe("CCM-MB");
+    expect(zoneOf("CCM-MB-2")).toBe("CCM-MB");
+    expect(zoneOf("CCM-MB-10")).toBe("CCM-MB");
+  });
+
+  it("give every graduate's seat a zone that has blocks", () => {
+    const zones = new Set(blocks.map((block) => zoneOf(block.id)));
+    for (const graduate of data.graduates) expect(zones.has(zoneOf(graduate.seat.zone))).toBe(true);
   });
 });
