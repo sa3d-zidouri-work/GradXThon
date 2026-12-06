@@ -41,6 +41,12 @@ the feature menu in the plan doc.
 | 9   | Helper, live mode and prayer | 31; views for 42 and 50                              | `src/components/helper/`, `src/app/api/ask/`, `data/faq.json`                                                                                                                                                                  |
 | 10  | Integration, QA and README   | 36, 38, 39; merging; every screen size               | everything else: configs, `package.json`, `src/contracts/`, `src/data/`, `src/lib/`, `src/state/`, `src/registry/`, `src/app/layout.tsx`, `src/app/page.tsx`, `tests/e2e/`, `tests/data/`, `README.md`, `CLAUDE.md`, this file |
 
+Each stream also owns one folder under `tests/` for unit tests of its own logic: 1
+`tests/content/`, 2 `tests/engine/`, 3 `tests/shell/`, 4 `tests/moments/`, 5 `tests/stadium/`,
+6 `tests/procession/`, 7 `tests/campus/`, 8 `tests/chapters/`, 9 `tests/helper/`. Vitest runs
+every `tests/**/*.test.ts`. Browser tests in `tests/e2e/` stay with stream 10; ask there for a
+new screen check.
+
 ## Where each stream starts
 
 1. **Data and content.** Replace the placeholders marked `estimate: true`: transcribe the CAD
