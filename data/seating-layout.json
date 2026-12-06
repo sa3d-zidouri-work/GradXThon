@@ -572,18 +572,6 @@
       "rotationDeg": 0
     },
     {
-      "id": "CCM-MB-10",
-      "collegeCode": "CCM",
-      "group": "men",
-      "degreeGroup": "bachelor",
-      "origin": [26.28, 18.75],
-      "rows": 4,
-      "seatsPerRow": 21,
-      "rowSpacing": 0.5,
-      "seatSpacing": 1.203,
-      "rotationDeg": 0
-    },
-    {
       "id": "CCM-MB-2",
       "collegeCode": "CCM",
       "group": "men",
@@ -674,6 +662,18 @@
       "degreeGroup": "bachelor",
       "origin": [26.28, 16.25],
       "rows": 2,
+      "seatsPerRow": 21,
+      "rowSpacing": 0.5,
+      "seatSpacing": 1.203,
+      "rotationDeg": 0
+    },
+    {
+      "id": "CCM-MB-10",
+      "collegeCode": "CCM",
+      "group": "men",
+      "degreeGroup": "bachelor",
+      "origin": [26.28, 18.75],
+      "rows": 4,
       "seatsPerRow": 21,
       "rowSpacing": 0.5,
       "seatSpacing": 1.203,

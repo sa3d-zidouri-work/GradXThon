@@ -129,11 +129,13 @@ def name_zones(blocks: list[Block]) -> list[Block]:
             )
         else:
             block.degree_group = "bachelor"
-    blocks = _split_men_graduate_lines(blocks)
+    blocks = sorted(_split_men_graduate_lines(blocks), key=lambda b: b.front_to_back)
     count_by_zone: dict[str, int] = {}
-    for block in sorted(blocks, key=lambda b: b.front_to_back):
+    for block in blocks:
         zone = f"{block.college_code}-{'F' if block.group == 'women' else 'M'}"
         zone += "G" if block.degree_group == "graduate" else "B"
         count_by_zone[zone] = count_by_zone.get(zone, 0) + 1
         block.id = zone if count_by_zone[zone] == 1 else f"{zone}-{count_by_zone[zone]}"
-    return sorted(blocks, key=lambda b: (b.group != "women", b.id))
+    # Listed zone by zone, each zone from the stage backward (a stable sort keeps that order):
+    # the order its graduates walk in.
+    return sorted(blocks, key=lambda b: (b.group != "women", b.id.split("-")[:2]))
