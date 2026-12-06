@@ -7,6 +7,7 @@ import type { StationPanelProps } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
 import { getExitWindow } from "@/engine";
 import { formatInZone } from "@/lib/time-zone";
+import { arabicMinutes } from "./arabic-minutes";
 import { BusCard } from "./BusCard";
 import { busCardCode, cardHolderName } from "./bus-card-code";
 import { EstimateNote } from "./EstimateNote";
@@ -15,11 +16,18 @@ import { PlaceCompass } from "./PlaceCompass";
 import { findRideHome, findYourExitName } from "./your-exit";
 import { findYourPlan } from "./your-plan";
 
-export function ExitPanel({ profile, graduate }: StationPanelProps) {
+/** Minutes left before a moment, when it is less than three hours away. */
+function minutesUntil(moment: number, now: number): number | null {
+  const minutes = Math.ceil((moment - now) / 60_000);
+  return minutes > 0 && minutes <= 180 ? minutes : null;
+}
+
+export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
   const data = getJourneyData();
   const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
   const exitName = findYourExitName(data, profile, graduate);
   const yourWave = getExitWindow(data, profile);
+  const leavesIn = yourWave && minutesUntil(yourWave.leaveAt, now);
   const photos = getPhotoWindow(data, profile);
   const { lot, bus, exit: plan } = findYourPlan(data, profile, graduate);
   const rideHome = plan && findRideHome(data, plan, bus, lot);
@@ -40,6 +48,7 @@ export function ExitPanel({ profile, graduate }: StationPanelProps) {
               <>
                 {" "}
                 مع كليتك الساعة <b>{time(yourWave.leaveAt)}</b>
+                {leavesIn && <> (بعد {arabicMinutes(leavesIn)})</>}
               </>
             )}
             .
