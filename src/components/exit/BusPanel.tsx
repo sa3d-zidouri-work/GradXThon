@@ -6,26 +6,20 @@
 import type { StationPanelProps } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
 import { BusCard } from "./BusCard";
-import { busCardCode } from "./bus-card-code";
+import { busCardCode, cardHolderName } from "./bus-card-code";
 import { EstimateNote } from "./EstimateNote";
 import { findYourPlan } from "./your-plan";
 
-const graduateWord = { male: "خريج", female: "خريجة" } as const;
-
 export function BusPanel({ profile, graduate }: StationPanelProps) {
   const data = getJourneyData();
-  const { lot, bus } = findYourPlan(data, profile.gender);
+  const { lot, bus } = findYourPlan(data, profile, graduate);
   if (!bus) return null;
   return (
     <section aria-label="حافلتك" className="flex flex-col gap-2">
       <BusCard
         bus={bus}
         lot={lot}
-        holderName={
-          graduate?.name ??
-          profile.name ??
-          `${graduateWord[profile.gender]} الدفعة ${data.meta.batch}`
-        }
+        holderName={cardHolderName(data.meta.batch, profile, graduate)}
         code={busCardCode(data.meta.batch, profile, bus)}
       />
       {data.busLines.estimate && (

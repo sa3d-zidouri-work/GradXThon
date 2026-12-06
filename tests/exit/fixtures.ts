@@ -10,7 +10,7 @@ const square = (x: number, z: number): [number, number][] => [
   [x, z + 40],
 ];
 
-/** The real data with three known lots and two known bus lines. */
+/** The real data with known lots, two bus lines, and exit and arrival plans. */
 export function dataWithKnownPlans(): JourneyData {
   const data = getJourneyData();
   return {
@@ -33,6 +33,41 @@ export function dataWithKnownPlans(): JourneyData {
           polygon: square(0, 90),
         },
         { id: "46", name: "موقف 46", categoryId: "singles", capacity: null, polygon: [] },
+      ],
+    },
+    campus: {
+      ...data.campus,
+      origin: { latitude: 26.3077, longitude: 50.1517 },
+      arrivalPlans: [
+        {
+          gender: "male",
+          gatheringBuildingId: "27",
+          gateId: 3,
+          walkPath: [
+            [230, -40],
+            [95, 0],
+          ],
+        },
+      ],
+      exitPlans: [
+        {
+          exitName: "مخرج الخريجين",
+          exitPosition: [-30, 75],
+          meetingPoint: { name: "ساحة العيادة", position: [-150, 150] },
+          walkPath: [
+            [-30, 75],
+            [-150, 150],
+            [-200, 100],
+          ],
+          busStopId: "clinic",
+        },
+        {
+          exitName: "مخرج الخريجات",
+          exitPosition: [100, -10],
+          meetingPoint: { name: "ساحة مبنى 54", position: [220, -10] },
+          walkPath: [],
+          busStopId: "b60",
+        },
       ],
     },
     busLines: {

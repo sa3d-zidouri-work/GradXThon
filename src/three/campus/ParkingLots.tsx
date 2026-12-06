@@ -28,18 +28,19 @@ function Lot({ lot, share, isYours }: LotProps) {
   const material = useRef<MeshStandardMaterial>(null);
   useFrame(({ clock }) => {
     if (isYours && material.current) {
-      material.current.emissiveIntensity = 0.35 + 0.25 * Math.sin(clock.elapsedTime * 3);
+      material.current.emissiveIntensity = 0.45 + 0.3 * Math.sin(clock.elapsedTime * 3);
     }
   });
+  const color = fillColor(share);
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]} receiveShadow>
         <shapeGeometry args={[shape]} />
         <meshStandardMaterial
           ref={material}
-          color={fillColor(share)}
-          emissive={isYours ? "#f5c542" : "#000000"}
-          emissiveIntensity={0}
+          color={color}
+          emissive={isYours ? "#f5c542" : color}
+          emissiveIntensity={0.25}
         />
       </mesh>
       <Line points={outline} color={isYours ? "#f5c542" : "#e8e4da"} lineWidth={isYours ? 3 : 1} />

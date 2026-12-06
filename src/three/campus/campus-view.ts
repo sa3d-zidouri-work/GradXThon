@@ -1,16 +1,32 @@
-// What the campus scene shows on each station: which lot and bus line light up, and the
-// places the camera visits in turn (your lot, then your stop, then your line...).
-// Features 16, 21, 24. Owner: stream 7 (campus, buses and exit).
+// What the campus scene shows on each station: which lot and bus line light up, the walking
+// paths and pins to draw, whether the exit crowd plays, and the places the camera visits in
+// turn. Features 16, 18, 21 to 24. Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
-import type { JourneyData, Profile } from "@/contracts/domain";
+import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { findYourPlan, type YourPlan } from "@/components/exit/your-plan";
+import { centerOf } from "./ground-geometry";
+
+export interface CampusPin {
+  at: GroundPoint;
+  name: string;
+}
 
 export interface CampusView {
   yourLotId: string | null;
   yourLineId: string | null;
+  walkPaths: GroundPoint[][];
+  pins: CampusPin[];
+  showsExitCrowd: boolean;
+  /** The route walk mode follows, from the gathering building through the gate. */
+  walkRoute: GroundPoint[];
   /** Groups of places the camera frames one after another; it rests on the last group. */
   cameraStops: GroundPoint[][];
 }
+
+type StationLayers = Pick<
+  CampusView,
+  "walkPaths" | "pins" | "showsExitCrowd" | "walkRoute" | "cameraStops"
+>;
 
 function stadiumOutline(data: JourneyData): GroundPoint[] {
   const { length, width } = data.seating.field;
@@ -20,23 +36,76 @@ function stadiumOutline(data: JourneyData): GroundPoint[] {
   ];
 }
 
-/** For each station id in stations.json that shows the campus, the places to visit. */
-const placesByStationId: Record<
+function gateLayers(data: JourneyData, { arrival }: YourPlan): Partial<StationLayers> {
+  if (!arrival) return {};
+  const building = data.campus.buildings.find((each) => each.id === arrival.gatheringBuildingId);
+  const gate = data.seating.gates.find((each) => each.id === arrival.gateId);
+  const gateName = data.meta.gates.find((each) => each.id === arrival.gateId)?.name;
+  const pins: CampusPin[] = [];
+  if (building) pins.push({ at: centerOf(building.footprint), name: building.name });
+  if (gate && gateName) pins.push({ at: gate.position, name: gateName });
+  const throughGate = [
+    ...arrival.walkPath,
+    ...(gate ? [gate.position, [0, 0] as GroundPoint] : []),
+  ];
+  return {
+    walkPaths: [arrival.walkPath],
+    walkRoute: throughGate,
+    pins,
+    cameraStops: [
+      building?.footprint ?? [],
+      [...arrival.walkPath, ...(gate ? [gate.position] : [])],
+    ],
+  };
+}
+
+function afterLayers(data: JourneyData, { exit }: YourPlan): Partial<StationLayers> {
+  const allPlans = data.campus.exitPlans;
+  return {
+    walkPaths: allPlans.map((plan) => plan.walkPath),
+    pins: exit ? [{ at: exit.meetingPoint.position, name: exit.meetingPoint.name }] : [],
+    showsExitCrowd: true,
+    cameraStops: [
+      exit ? [exit.exitPosition, exit.meetingPoint.position] : [],
+      [
+        ...stadiumOutline(data),
+        ...allPlans.flatMap((plan) => [plan.exitPosition, ...plan.walkPath]),
+      ],
+    ],
+  };
+}
+
+/** For each station id in stations.json that shows the campus, what it draws and visits. */
+const layersByStationId: Record<
   string,
-  (plan: YourPlan, stadium: GroundPoint[]) => GroundPoint[][]
+  (data: JourneyData, plan: YourPlan) => Partial<StationLayers>
 > = {
-  parking: ({ lot }, stadium) => [lot?.polygon ?? [], [...(lot?.polygon ?? []), ...stadium]],
-  buses: ({ bus }) => [bus ? [bus.pickup.position] : [], bus?.line.path ?? []],
+  parking: (data, { lot }) => ({
+    cameraStops: [lot?.polygon ?? [], [...(lot?.polygon ?? []), ...stadiumOutline(data)]],
+  }),
+  buses: (_data, { bus }) => ({
+    cameraStops: [bus ? [bus.pickup.position] : [], bus?.line.path ?? []],
+  }),
+  gate: gateLayers,
+  after: afterLayers,
 };
 
-export function getCampusView(data: JourneyData, profile: Profile, stationId: string): CampusView {
-  const plan = findYourPlan(data, profile.gender);
-  const stadium = stadiumOutline(data);
-  const places = placesByStationId[stationId]?.(plan, stadium) ?? [];
-  const cameraStops = places.filter((group) => group.length > 0);
+export function getCampusView(
+  data: JourneyData,
+  profile: Profile,
+  graduate: Graduate | null,
+  stationId: string,
+): CampusView {
+  const plan = findYourPlan(data, profile, graduate);
+  const layers = layersByStationId[stationId]?.(data, plan) ?? {};
+  const cameraStops = (layers.cameraStops ?? []).filter((group) => group.length > 0);
   return {
     yourLotId: plan.lot?.id ?? null,
     yourLineId: plan.bus?.line.id ?? null,
-    cameraStops: cameraStops.length > 0 ? cameraStops : [stadium],
+    walkPaths: (layers.walkPaths ?? []).filter((path) => path.length >= 2),
+    pins: layers.pins ?? [],
+    showsExitCrowd: layers.showsExitCrowd ?? false,
+    walkRoute: layers.walkRoute ?? [],
+    cameraStops: cameraStops.length > 0 ? cameraStops : [stadiumOutline(data)],
   };
 }

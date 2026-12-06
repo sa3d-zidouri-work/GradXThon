@@ -48,6 +48,8 @@ describe("your bus", () => {
 
   it("finds nothing while the lines have no stops yet", () => {
     const empty = { ...data, busLines: { ...data.busLines, lines: [] } };
-    expect(findYourPlan(empty, "male").bus).toBeNull();
+    expect(
+      findYourPlan(empty, { gender: "male", collegeCode: "CCM", degree: "bachelor" }).bus,
+    ).toBeNull();
   });
 });
