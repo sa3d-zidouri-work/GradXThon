@@ -88,8 +88,9 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
         </motion.div>
       </AnimatePresence>
 
-      {/* The end margin leaves the helper's floating button its corner until the page is wide. */}
-      <div className="sticky bottom-3 z-10 me-[4.5rem] grid grid-cols-2 gap-2 rounded-2xl xl:me-0 border border-line bg-night-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md">
+      {/* Both corners stay clear until the page is wide: the judge tour button sits at the
+          start, the helper's button at the end. */}
+      <div className="sticky bottom-3 z-10 mx-[4.5rem] grid grid-cols-2 gap-2 rounded-2xl xl:mx-0 border border-line bg-night-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md">
         <button
           type="button"
           disabled={!previous}
