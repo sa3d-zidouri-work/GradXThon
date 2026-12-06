@@ -1,0 +1,33 @@
+// "Send to my family": a link to the family page with the guest gate, the timing, where the
+// graduate sits and their moment on stage. Uses the share sheet, or copies the link.
+// Feature 25 (family share link). Owner: stream 4 (moments, sharing and offline).
+"use client";
+
+import { useState } from "react";
+import type { Profile } from "@/contracts/domain";
+import { journeyLinkQuery } from "./share-link";
+
+export function FamilyShareButton({ profile }: { profile: Profile }) {
+  const [copied, setCopied] = useState(false);
+
+  const shareWithFamily = async () => {
+    const url = `${window.location.origin}/family?${journeyLinkQuery({ profile })}`;
+    const text = "حفل تخرجي: بوابتكم وموعدكم ومكان جلوسي، كلها في هذا الرابط.";
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "حفل تخرجي", text, url });
+        return;
+      } catch (error) {
+        if ((error as DOMException).name === "AbortError") return;
+      }
+    }
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    setCopied(true);
+  };
+
+  return (
+    <button className="rounded border border-gold px-4 py-2 text-gold" onClick={shareWithFamily}>
+      {copied ? "نسخنا الرابط، أرسله لعائلتك" : "أرسل دليل الحفل لعائلتك"}
+    </button>
+  );
+}
