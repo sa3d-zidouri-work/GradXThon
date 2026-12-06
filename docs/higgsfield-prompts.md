@@ -16,6 +16,8 @@ sheet.
 - Clips never autoplay when the phone asks for reduced motion or data saver: the poster shows with
   a play button instead.
 - A tiny "AI-generated" label sits on every clip while it plays.
+- On a portrait phone the opening shows as a 16:9 band with its words underneath, so the clip
+  never needs a second, vertical version.
 - Keep the subject in the middle 60% of the frame: wide screens crop a little from the top and
   bottom.
 - Hold the last half second steady (no fast motion at the end), so the fade into the card is soft.
@@ -67,13 +69,13 @@ If a clip is over 600 KB, run the first command again with `-crf 32` or `-crf 34
 
 ## The opening (H1): from the real night to the live 3D
 
-| Setting     | Value                                                                                                                                                                                                    |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Files       | `public/media/chapters/opening.mp4`, `opening.webp`                                                                                                                                                      |
-| Length      | 6 s, Kling 3.0, start and end frame                                                                                                                                                                      |
-| Start frame | Soul Cinema or Nano Banana Pro with the Class 55 night photo as the reference image: "this stadium at night, restyled as the miniature diorama, seen from high above the campus to the east"             |
-| End frame   | `public/media/chapters/opening-end-frame.png`: a capture of our live 3D stadium at its first camera position (stream 8 captures it from the app; capture again whenever the stadium model changes)       |
-| Motion      | Slow drone push-in and descent from high above the campus toward the glowing stadium; floodlights brighten; the violet beams over the stage settle; the camera eases to a stop exactly on the end frame. |
+| Setting     | Value                                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Files       | `public/media/chapters/opening.mp4`, `opening.webp`                                                                                                                                                                                                                                                                                                                                            |
+| Length      | 6 s, Kling 3.0, start and end frame                                                                                                                                                                                                                                                                                                                                                            |
+| Start frame | Soul Cinema or Nano Banana Pro with the Class 55 night photo as the reference image: "this stadium at night, restyled as the miniature diorama, seen from high above the campus to the east"                                                                                                                                                                                                   |
+| End frame   | `public/media/chapters/opening-end-frame.png`: a capture of our live 3D stadium from the `overview` shot in `data/camera-shots.json` (stream 8 captures it from the app on the full 3D tier, with the time machine set to ceremony night about 45 minutes after the start, so the sky, stands, stage beams and screens are lit; capture again whenever the stadium model or that shot changes) |
+| Motion      | Slow drone push-in and descent from high above the campus toward the glowing stadium; floodlights brighten; the violet beams over the stage settle; the camera eases to a stop exactly on the end frame.                                                                                                                                                                                       |
 
 The app plays this clip over the live 3D scene, framed the same way. When the clip ends it fades
 out and the real stadium is underneath, ready to drag and turn. Make this clip last, once the
