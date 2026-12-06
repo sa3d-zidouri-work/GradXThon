@@ -3,7 +3,7 @@
 // it, so the glowing figure crosses the stage at the time the card shows.
 // Owner: stream 2 (journey engine).
 import type { SeatingLayoutFile } from "@/contracts/data-files";
-import type { EpochMs, Graduate, JourneyData } from "@/contracts/domain";
+import type { EpochMs, Graduate, JourneyData, Profile } from "@/contracts/domain";
 
 export interface LineUpPlace {
   /** 0 for the first graduate to cross the stage. */
@@ -118,6 +118,26 @@ export function getProcessionLineUp(data: JourneyData): LineUpPlace[] {
 
 export function findPlaceInLine(data: JourneyData, graduate: Graduate): LineUpPlace | null {
   return lineUpFor(data).placeByGraduateId.get(graduate.id) ?? null;
+}
+
+/**
+ * The first place of the profile's college, in the group that graduates of the same gender
+ * and degree walk with. Typed profiles, with no graduate record, find their part of the line.
+ */
+export function findCollegeStart(data: JourneyData, profile: Profile): LineUpPlace | null {
+  const sameGroup = data.graduates.find(
+    (graduate) => graduate.gender === profile.gender && graduate.degree === profile.degree,
+  );
+  const group = data.procession.groups.find(
+    (candidate) => candidate.name === sameGroup?.marchGroup,
+  );
+  if (!group) return null;
+  const places = getProcessionLineUp(data);
+  return (
+    places.find(
+      (place) => place.groupId === group.id && place.collegeCode === profile.collegeCode,
+    ) ?? null
+  );
 }
 
 /** When the place at this position crosses the stage. */
