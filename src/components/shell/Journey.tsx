@@ -47,7 +47,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
     <div style={collegeColor} className="min-h-dvh">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-10 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
         <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
           <JourneyHeader
             profile={profile}
