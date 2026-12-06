@@ -1,0 +1,143 @@
+// The flat campus map for devices without WebGL: the same lots, bus lines and buildings as
+// the 3D campus, north up, zoomed to the station's place. Features 16, 21, 24 (28 tiers).
+// Owner: stream 7 (campus, buses and exit).
+import type { GroundPoint } from "@/contracts/data-files";
+import type { JourneyData } from "@/contracts/domain";
+import type { CampusView } from "@/three/campus/campus-view";
+import { fillColor } from "./fill-color";
+import { boxAround, northUpProjection, toSvgPoints } from "./map-projection";
+
+const smallestMapSide = 280;
+
+interface CampusMapProps {
+  data: JourneyData;
+  view: CampusView;
+  fills: Map<string, number | null>;
+}
+
+export function CampusMap({ data, view, fills }: CampusMapProps) {
+  const project = northUpProjection(data.campus.frameBearingDeg);
+  const points = (path: GroundPoint[]) => toSvgPoints(path, project);
+  const focus = view.cameraStops.at(-1) ?? [[0, 0]];
+  const box = boxAround(focus.map(project), smallestMapSide);
+  const textSize = box.width / 26;
+  const { length, width } = data.seating.field;
+  const field: GroundPoint[] = [
+    [-length / 2, -width / 2],
+    [length / 2, -width / 2],
+    [length / 2, width / 2],
+    [-length / 2, width / 2],
+  ];
+  const label = (at: GroundPoint, text: string, isYours = false) => {
+    const [x, y] = project(at);
+    return (
+      <text
+        x={x}
+        y={y}
+        fontSize={textSize}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fill={isYours ? "#f5c542" : "#f3f1ea"}
+        stroke="#0b1020"
+        strokeWidth={textSize / 5}
+        paintOrder="stroke"
+        fontWeight="bold"
+      >
+        {text}
+      </text>
+    );
+  };
+
+  return (
+    <svg
+      role="img"
+      aria-label="خريطة الحرم الجامعي: المواقف وخطوط الحافلات"
+      viewBox={`${box.minX} ${box.minY} ${box.width} ${box.height}`}
+      className="h-full w-full bg-[#1d2333]"
+    >
+      {data.campus.roads.map((road) => (
+        <polyline
+          key={road.id}
+          points={points(road.path)}
+          fill="none"
+          stroke="#3b404c"
+          strokeWidth={road.width}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+      {data.campus.buildings.map((building) => (
+        <polygon
+          key={building.id}
+          points={points(building.footprint)}
+          fill="#efe9dc"
+          opacity={0.85}
+        />
+      ))}
+      <polygon points={points(field)} fill="#2f7d3b" />
+      {data.parking.lots
+        .filter((lot) => lot.polygon.length >= 3)
+        .map((lot) => (
+          <polygon
+            key={lot.id}
+            points={points(lot.polygon)}
+            fill={fillColor(fills.get(lot.id))}
+            stroke={lot.id === view.yourLotId ? "#f5c542" : "#e8e4da"}
+            strokeWidth={lot.id === view.yourLotId ? 4 : 1}
+          />
+        ))}
+      {data.busLines.lines.map((line) => (
+        <g key={line.id} opacity={view.yourLineId && line.id !== view.yourLineId ? 0.35 : 1}>
+          <polyline
+            points={points(line.path)}
+            fill="none"
+            stroke={line.color}
+            strokeWidth={line.id === view.yourLineId ? 7 : 4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {line.stops.map((stop) => {
+            const [x, y] = project(stop.position);
+            return (
+              <circle
+                key={stop.id}
+                cx={x}
+                cy={y}
+                r={5}
+                fill={line.color}
+                stroke="#f3f1ea"
+                strokeWidth={1.5}
+              />
+            );
+          })}
+        </g>
+      ))}
+      {data.parking.lots
+        .filter((lot) => lot.polygon.length >= 3)
+        .map((lot) => (
+          <g key={lot.id}>
+            {label(centerOfOutline(lot.polygon), lot.id, lot.id === view.yourLotId)}
+          </g>
+        ))}
+      {data.busLines.lines
+        .filter((line) => line.id === view.yourLineId)
+        .flatMap((line) => line.stops)
+        .map((stop) => (
+          <g key={stop.id}>{label([stop.position[0], stop.position[1] - 14], stop.name, true)}</g>
+        ))}
+      <text
+        x={box.minX + textSize}
+        y={box.minY + textSize * 1.5}
+        fontSize={textSize}
+        fill="#aab1c8"
+      >
+        ↑ الشمال
+      </text>
+    </svg>
+  );
+}
+
+function centerOfOutline(outline: GroundPoint[]): GroundPoint {
+  const sum = outline.reduce((total, [x, z]) => [total[0] + x, total[1] + z], [0, 0]);
+  return [sum[0] / outline.length, sum[1] / outline.length];
+}
