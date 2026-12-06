@@ -230,6 +230,8 @@ export const campusFileSchema = z.object({
 });
 
 export const prayerFileSchema = z.object({
+  estimate: estimateFlag,
+  note: z.string().optional(),
   location: z.object({ latitude: z.number(), longitude: z.number() }),
   method: z.string(),
   spots: z.array(
