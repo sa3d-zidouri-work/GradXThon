@@ -1,0 +1,136 @@
+// The helper's chat sheet: the conversation, suggested questions, and a box to type or speak
+// a question. Every answer can jump to its station. Feature 31.
+// Owner: stream 9 (helper, live mode and prayer).
+"use client";
+
+import { motion } from "motion/react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import type { Profile } from "@/contracts/domain";
+import { useJourneyStore } from "@/state/journey-store";
+import { HelperMessage } from "./HelperMessage";
+import { SuggestedQuestions } from "./SuggestedQuestions";
+import { useHelperConversation } from "./use-helper-conversation";
+import { VoiceQuestionButton } from "./VoiceQuestionButton";
+
+interface HelperPanelProps {
+  profile: Profile;
+  now: number;
+  onClose: () => void;
+}
+
+export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
+  const { messages, suggestions, isWaiting, ask } = useHelperConversation(profile, now);
+  const selectStation = useJourneyStore((state) => state.selectStation);
+  const easyRead = useJourneyStore((state) => state.easyRead);
+  const [draft, setDraft] = useState("");
+  const dialog = useRef<HTMLDivElement>(null);
+  const conversationEnd = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    dialog.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [onClose]);
+
+  useEffect(() => {
+    conversationEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages.length, isWaiting]);
+
+  function sendDraft(event: FormEvent) {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text || isWaiting) return;
+    setDraft("");
+    void ask({ text });
+  }
+
+  function openStation(stationId: string) {
+    selectStation(stationId);
+    onClose();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  return (
+    <>
+      <motion.div
+        aria-hidden
+        className="fixed inset-0 z-40 bg-black/50"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+      />
+      <motion.div
+        ref={dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="helper-title"
+        tabIndex={-1}
+        initial={{ y: 48, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 48, opacity: 0 }}
+        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col gap-3 rounded-t-2xl border border-line bg-night-raised p-4 shadow-2xl outline-none sm:inset-x-auto sm:end-4 sm:bottom-4 sm:w-[26rem] sm:rounded-2xl ${
+          easyRead ? "text-lg" : ""
+        }`}
+      >
+        <header className="flex shrink-0 items-start justify-between gap-2">
+          <div>
+            <h2 id="helper-title" className="text-lg font-bold">
+              مساعد الخريج
+            </h2>
+            <p className="text-xs text-text-quiet">إجابات من دليل الحفل وبياناتك</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق المساعد"
+            className="rounded-full px-2 text-xl text-text-quiet hover:text-text"
+          >
+            ×
+          </button>
+        </header>
+
+        <ol aria-live="polite" className="flex min-h-24 flex-1 flex-col gap-2 overflow-y-auto">
+          {messages.map((message) => (
+            <HelperMessage key={message.id} message={message} onOpenStation={openStation} />
+          ))}
+          {isWaiting && (
+            <li className="self-start animate-pulse text-text-quiet" aria-label="يكتب الإجابة">
+              …
+            </li>
+          )}
+          <li ref={conversationEnd} aria-hidden />
+        </ol>
+
+        <SuggestedQuestions
+          suggestions={suggestions}
+          disabled={isWaiting}
+          onPick={(suggestion) =>
+            void ask({ text: suggestion.question, questionId: suggestion.id })
+          }
+        />
+
+        <form onSubmit={sendDraft} className="flex shrink-0 gap-2">
+          <input
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            aria-label="اكتب سؤالك"
+            placeholder="مثال: وين أوقف سيارتي؟"
+            maxLength={300}
+            className="min-w-0 flex-1 rounded-full border border-line bg-night px-4 py-2"
+          />
+          <VoiceQuestionButton disabled={isWaiting} onHeard={(text) => void ask({ text })} />
+          <button
+            type="submit"
+            disabled={isWaiting || draft.trim() === ""}
+            className="shrink-0 rounded-full bg-gold px-4 py-2 font-bold text-night disabled:opacity-50"
+          >
+            اسأل
+          </button>
+        </form>
+      </motion.div>
+    </>
+  );
+}
