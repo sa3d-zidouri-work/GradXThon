@@ -1,27 +1,54 @@
-// Seating station scene: the stadium at ceremony night with the graduate's college glowing
-// and their gate lit. Features 11, 12, 13 (and 9 as the flat fallback).
+// Seating station scene: the stadium at ceremony night with the graduate's college glowing,
+// their light pillar, tap-any-seat views and a full-screen mode. Your name reaches the
+// screens at your moment. Features 11, 12, 13 and 45 (and 9 as the flat fallback).
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { useState } from "react";
+import { createPortal } from "react-dom";
 import type { StationSceneProps } from "@/contracts/scene";
+import { SeatViewControls } from "@/components/stadium/SeatViewControls";
 import { getJourneyData } from "@/data";
-import { getCameraShot } from "@/three/world/camera-shots";
-import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { gateIdFor } from "./gate-lookup";
-import { Stadium } from "./Stadium";
-import { Surroundings } from "./Surroundings";
+import { seatForProfile } from "./seat-layout";
+import { SeatingWorld } from "./SeatingWorld";
+import { useStadiumView } from "./stadium-view-store";
+import { isYourMomentNow, yourMomentMessage } from "./your-moment-screens";
 
-export function SeatingScene({ profile, graduate, tier }: StationSceneProps) {
+export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps) {
   const data = getJourneyData();
+  const [expanded, setExpanded] = useState(false);
+  const namePreview = useStadiumView((state) => state.namePreview);
+  const name = profile.name ?? graduate?.name;
+  const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
+  const showName = Boolean(name) && (namePreview || isYourMomentNow(data, graduate, now));
+  const screenMessage = showName && name ? yourMomentMessage(name, collegeName) : undefined;
+
   if (tier === "flat") return <p>خريطة الجلوس ثنائية الأبعاد قيد الإعداد.</p>;
-  return (
-    <WorldCanvas shot={getCameraShot(data, "seating")} tier={tier}>
-      <Surroundings />
-      <Stadium
+
+  const mySeat = seatForProfile(data.seating.blocks, profile, graduate);
+  const scene = (
+    <div
+      className={expanded ? "fixed inset-0 z-50 bg-night" : "relative h-full w-full"}
+      role="region"
+      aria-label="الاستاد ثلاثي الأبعاد"
+    >
+      <SeatingWorld
         data={data}
-        highlightCollegeCode={profile.collegeCode}
-        highlightGateId={gateIdFor(data.meta.gates, graduate?.stadiumGate)}
+        tier={tier}
+        collegeCode={profile.collegeCode}
+        gateId={gateIdFor(data.meta.gates, graduate?.stadiumGate)}
+        mySeat={mySeat}
+        screenMessage={screenMessage}
       />
-    </WorldCanvas>
+      <SeatViewControls
+        data={data}
+        mySeat={mySeat}
+        expanded={expanded}
+        onToggleExpanded={() => setExpanded(!expanded)}
+      />
+    </div>
   );
+  // Full screen leaves the card, so the view is never clipped by the card's layout.
+  return expanded ? createPortal(scene, document.body) : scene;
 }

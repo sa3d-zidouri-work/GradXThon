@@ -1,0 +1,70 @@
+// Everything inside the seating station's 3D canvas: the stadium on its own ground, the
+// graduate's light pillar, and taps on chairs or stands that open a seat view.
+// Features 12 and 13. Owner: stream 5 (3D stadium and world).
+"use client";
+
+import type { Vector3 } from "three";
+import type { JourneyData } from "@/contracts/domain";
+import type { DeviceTier } from "@/contracts/scene";
+import { getCameraShot } from "@/three/world/camera-shots";
+import { WorldCanvas } from "@/three/world/WorldCanvas";
+import { LightPillar } from "./LightPillar";
+import type { ScreenMessage } from "./screen-feed";
+import type { SeatSpot } from "./seat-layout";
+import { chairViewShot, standViewShot } from "./seat-view";
+import { Stadium } from "./Stadium";
+import { useStadiumView } from "./stadium-view-store";
+import { Surroundings } from "./Surroundings";
+
+interface SeatingWorldProps {
+  data: JourneyData;
+  tier: DeviceTier;
+  collegeCode: string;
+  gateId?: number;
+  mySeat: SeatSpot | null;
+  screenMessage?: ScreenMessage;
+}
+
+export function SeatingWorld({
+  data,
+  tier,
+  collegeCode,
+  gateId,
+  mySeat,
+  screenMessage,
+}: SeatingWorldProps) {
+  const view = useStadiumView((state) => state.view);
+  const place = useStadiumView((state) => state.place);
+  const showView = useStadiumView((state) => state.showView);
+  const { stage } = data.seating;
+  const sittingInMySeat = place?.kind === "chair" && place.isYours;
+
+  const openChair = (seat: SeatSpot) => {
+    const isYours =
+      mySeat !== null &&
+      seat.blockId === mySeat.blockId &&
+      seat.row === mySeat.row &&
+      seat.number === mySeat.number;
+    const { blockId, row, number } = seat;
+    showView(chairViewShot(seat, stage), { kind: "chair", blockId, row, number, isYours });
+  };
+
+  const openStand = (point: Vector3) => {
+    showView(standViewShot([point.x, point.y, point.z], stage), { kind: "stand" });
+  };
+
+  return (
+    <WorldCanvas shot={getCameraShot(data, "seating")} tier={tier} view={view}>
+      <Surroundings />
+      <Stadium
+        data={data}
+        highlightCollegeCode={collegeCode}
+        highlightGateId={gateId}
+        screenMessage={screenMessage}
+        onSeatTap={openChair}
+        onStandTap={openStand}
+      />
+      {mySeat && !sittingInMySeat && <LightPillar position={[mySeat.x, mySeat.z]} />}
+    </WorldCanvas>
+  );
+}

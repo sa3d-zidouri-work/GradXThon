@@ -14,11 +14,13 @@ const framesPerSecond = 8;
 export function useScreenFeed(message: ScreenMessage, animate: boolean): CanvasTexture {
   const feed = useMemo(() => new ScreenFeedTexture(), []);
 
+  const { title, name, subtitle } = message;
   useEffect(() => {
-    feed.paint(message);
+    const current = { title, name, subtitle };
+    feed.paint(current);
     // The Arabic web font may still be loading on the first paint.
-    document.fonts?.ready.then(() => feed.paint(message));
-  }, [feed, message]);
+    document.fonts?.ready.then(() => feed.paint(current));
+  }, [feed, title, name, subtitle]);
 
   useEffect(() => () => feed.dispose(), [feed]);
 

@@ -1,0 +1,79 @@
+// The buttons over the stadium view: what the view shows, jump to your seat or to your
+// family's view, back to the overview, and full screen. Features 12 and 13.
+// Owner: stream 5 (3D stadium and world).
+"use client";
+
+import type { JourneyData } from "@/contracts/domain";
+import type { SeatSpot } from "@/three/stadium/seat-layout";
+import { chairViewShot, familyViewShot } from "@/three/stadium/seat-view";
+import { useStadiumView } from "@/three/stadium/stadium-view-store";
+import { placeCaption } from "./seat-labels";
+
+interface SeatViewControlsProps {
+  data: JourneyData;
+  mySeat: SeatSpot | null;
+  expanded: boolean;
+  onToggleExpanded: () => void;
+}
+
+const buttonClass =
+  "rounded-full bg-night/80 px-3 py-1.5 text-sm font-bold text-text backdrop-blur " +
+  "border border-line hover:border-gold focus-visible:outline-2 focus-visible:outline-gold";
+
+export function SeatViewControls({
+  data,
+  mySeat,
+  expanded,
+  onToggleExpanded,
+}: SeatViewControlsProps) {
+  const place = useStadiumView((state) => state.place);
+  const showView = useStadiumView((state) => state.showView);
+  const showOverview = useStadiumView((state) => state.showOverview);
+  const { blocks, stage } = data.seating;
+
+  const openMySeat = () => {
+    if (!mySeat) return;
+    const { blockId, row, number } = mySeat;
+    showView(chairViewShot(mySeat, stage), { kind: "chair", blockId, row, number, isYours: true });
+  };
+
+  return (
+    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-2">
+      <p
+        className="pointer-events-auto self-start rounded-lg bg-night/75 px-3 py-1 text-sm backdrop-blur"
+        aria-live="polite"
+      >
+        {placeCaption(place, blocks, data.colleges)}
+      </p>
+      <div className="pointer-events-auto flex flex-wrap gap-2">
+        {mySeat && (
+          <button type="button" className={buttonClass} onClick={openMySeat}>
+            المنظر من مقعدي
+          </button>
+        )}
+        {mySeat && (
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={() => showView(familyViewShot(mySeat), { kind: "family" })}
+          >
+            كيف تراني عائلتي
+          </button>
+        )}
+        {place && (
+          <button type="button" className={buttonClass} onClick={showOverview}>
+            المنظر العام
+          </button>
+        )}
+        <button
+          type="button"
+          className={`${buttonClass} ms-auto`}
+          onClick={onToggleExpanded}
+          aria-pressed={expanded}
+        >
+          {expanded ? "تصغير" : "ملء الشاشة"}
+        </button>
+      </div>
+    </div>
+  );
+}

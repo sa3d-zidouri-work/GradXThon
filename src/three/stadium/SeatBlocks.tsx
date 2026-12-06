@@ -93,7 +93,6 @@ function ChairInstances({ seats, geometry, colorOf, onSeatTap, children }: Chair
       ref={mesh}
       args={[geometry, undefined, seats.length]}
       castShadow
-      receiveShadow
       onClick={handleTap}
     >
       {children}
