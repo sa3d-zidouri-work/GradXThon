@@ -1,69 +1,103 @@
-// The journey screen: who you are, the countdown, the station track, the open station card
-// and the time machine. Features 2 to 7. Owner: stream 3 (app shell and cards).
+// The journey screen. Phones get one column: who you are, the running track with the
+// countdown, then the station card. Desktops keep the track beside the card. Opens on today's
+// station. Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
 "use client";
 
+import { useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
 import { StationCard } from "@/components/cards/StationCard";
+import { useStationChanges } from "@/components/cards/use-station-changes";
 import { ChapterPlayer } from "@/components/chapters/ChapterPlayer";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
 import { Celebration } from "@/components/moments/Celebration";
 import { ShareMenu } from "@/components/share/ShareMenu";
 import { getJourneyData } from "@/data";
-import { findCollege, findGraduate, getCountdown, getStationViews } from "@/engine";
+import { findCollege, findGraduate, getStationViews } from "@/engine";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
-import { StationTrack } from "./StationTrack";
+import { CeremonyCountdown } from "./CeremonyCountdown";
+import { JourneyHeader } from "./JourneyHeader";
+import { RunningTrack } from "./RunningTrack";
+import { displayName } from "./shell-text";
+import { StationCarousel } from "./StationCarousel";
 import { TimeMachine } from "./TimeMachine";
+import { TimeMachineBanner } from "./TimeMachineBanner";
+import { TodayCaption } from "./TodayCaption";
 
 export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const data = getJourneyData();
+  const { meta } = data;
   const selectedStationId = useJourneyStore((state) => state.selectedStationId);
-  const setProfile = useJourneyStore((state) => state.setProfile);
+  const selectStation = useJourneyStore((state) => state.selectStation);
+  const [timeMachineOpen, setTimeMachineOpen] = useState(false);
+  const { changesByStation, markSeen } = useStationChanges(data.stations);
+
   const stations = getStationViews(data, profile, now);
-  const station =
-    stations.find((candidate) => candidate.id === selectedStationId) ??
-    stations.find((candidate) => candidate.isToday) ??
-    stations[0];
+  const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
+  const station = stations.find((candidate) => candidate.id === selectedStationId) ?? today;
   const college = findCollege(data, profile.collegeCode);
-  const countdown = getCountdown(data.meta.ceremonyStartsAt, now);
-  const dayOf = (moment: number) =>
-    formatInZone(moment, data.meta.timeZone, { dateStyle: "short" });
-  const isCeremonyDay = dayOf(now) === dayOf(data.meta.ceremonyStartsAt);
+  const graduate = findGraduate(data, profile);
+  const personName = displayName(profile, meta.batch);
+  const dayOf = (moment: number) => formatInZone(moment, meta.timeZone, { dateStyle: "short" });
+  const isCeremonyDay = dayOf(now) === dayOf(meta.ceremonyStartsAt);
+  const collegeColor = { "--college": college?.color } as CSSProperties;
 
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4">
+    <div style={collegeColor} className="min-h-dvh">
+      <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <p className="text-lg font-bold">{profile.name ?? "خريج الدفعة " + data.meta.batch}</p>
-          <p className="text-text-quiet">{college?.name}</p>
-        </div>
-        <p aria-label="العد التنازلي للحفل">
-          {countdown.isOver
-            ? "بدأ الحفل"
-            : `${countdown.days} يوم ${countdown.hours} ساعة ${countdown.minutes} دقيقة على الحفل`}
-        </p>
-      </header>
-      <StationTrack stations={stations} selectedId={station.id} />
-      <ChapterPlayer stationId={station.id} />
-      <StationCard
-        station={station}
-        profile={profile}
-        graduate={findGraduate(data, profile)}
-        now={now}
-        timeZone={data.meta.timeZone}
-      />
-      <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
-      <TimeMachine now={now} />
-      <ShareMenu />
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
+        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
+          <JourneyHeader
+            profile={profile}
+            personName={personName}
+            college={college}
+            timeMachineOpen={timeMachineOpen}
+            onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
+          />
+          {timeMachineOpen && <TimeMachine now={now} />}
+          <RunningTrack
+            stations={stations}
+            selectedId={station.id}
+            updatedIds={new Set(changesByStation.keys())}
+            onSelect={selectStation}
+          >
+            <CeremonyCountdown
+              startsAt={meta.ceremonyStartsAt}
+              now={now}
+              gender={profile.gender}
+              batch={meta.batch}
+            />
+          </RunningTrack>
+          <TodayCaption
+            today={today}
+            selectedId={station.id}
+            onBackToToday={() => selectStation(null)}
+          />
+        </aside>
+
+        <main className="flex min-w-0 flex-col gap-4">
+          <ChapterPlayer stationId={station.id} />
+          <StationCarousel stations={stations} station={station} onSelect={selectStation}>
+            <StationCard
+              station={station}
+              stationCount={stations.length}
+              profile={profile}
+              graduate={graduate}
+              college={college}
+              personName={personName}
+              now={now}
+              timeZone={meta.timeZone}
+              changes={changesByStation.get(station.id) ?? []}
+              onChangesSeen={() => markSeen(station.id)}
+            />
+          </StationCarousel>
+          <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
+          <ShareMenu />
+        </main>
+      </div>
       <HelperButton />
-      <button
-        className="self-start text-sm text-text-quiet underline"
-        onClick={() => setProfile(null)}
-      >
-        تغيير بياناتي
-      </button>
-    </main>
+    </div>
   );
 }
