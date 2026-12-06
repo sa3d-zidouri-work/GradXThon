@@ -1,16 +1,41 @@
-// The app shell: asks for the profile once, then shows the journey.
-// Requirement: ask gender, college and degree once. Owner: stream 3 (app shell and cards).
+// The app shell: a splash while the phone's saved answers load, then the start screen once, then
+// the journey. Applies easy-read to the whole page and calms every animation when it is on.
+// Requirement: ask gender, college and degree once. Features 1 and 43.
+// Owner: stream 3 (app shell and cards).
 "use client";
 
-import { useNow } from "@/state/use-now";
+import { MotionConfig } from "motion/react";
+import { useEffect } from "react";
 import { useJourneyStore } from "@/state/journey-store";
+import { useNow } from "@/state/use-now";
+import { CapIcon } from "./icons";
 import { Journey } from "./Journey";
 import { Onboarding } from "./Onboarding";
+
+function Splash() {
+  return (
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4" aria-busy="true">
+      <span className="flex size-16 animate-float items-center justify-center rounded-full bg-gold text-night">
+        <CapIcon className="size-9" />
+      </span>
+      <p className="text-lg font-bold">رحلة الخريج</p>
+    </main>
+  );
+}
 
 export function JourneyApp() {
   const now = useNow();
   const profile = useJourneyStore((state) => state.profile);
-  if (now === null) return null; // wait for the browser, so the saved profile is known
-  if (!profile) return <Onboarding />;
-  return <Journey profile={profile} now={now} />;
+  const easyRead = useJourneyStore((state) => state.easyRead);
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-easy-read", easyRead);
+  }, [easyRead]);
+
+  if (now === null) return <Splash />; // wait for the browser, so the saved profile is known
+  return (
+    <MotionConfig reducedMotion={easyRead ? "always" : "user"}>
+      {profile ? <Journey profile={profile} now={now} /> : <Onboarding />}
+    </MotionConfig>
+  );
 }
