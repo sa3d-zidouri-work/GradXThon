@@ -3,23 +3,9 @@
 // so live mode (feature 42), exit windows (feature 23) and the arrival advisor (feature 49)
 // always agree. Owner: stream 2 (journey engine).
 import type { EpochMs, JourneyData } from "@/contracts/domain";
+import type { CeremonyNight } from "@/contracts/engine";
 import { formatInZone, zonedLocalToEpoch } from "@/lib/time-zone";
 import { getProcessionLineUp, getStageCrossingAt } from "./line-up";
-
-export interface CeremonyNight {
-  /** The first visitor arrival slot in crowd.json. */
-  gatesOpenAt: EpochMs;
-  /** The last arrival slot: the final arrivals take their seats. */
-  lastArrivalsAt: EpochMs;
-  startsAt: EpochMs;
-  processionStartsAt: EpochMs;
-  /** When the last place in the line has crossed the stage. */
-  processionEndsAt: EpochMs;
-  /** The ceremony station's closing time, or the end of the procession if that is later. */
-  endsAt: EpochMs;
-  /** When the transfer from campus is over (crowd.json exit.transferMinutes). */
-  transferEndsAt: EpochMs;
-}
 
 /** A local time such as "16:00" on the ceremony day, as an exact moment. */
 export function onCeremonyDay(data: JourneyData, localTime: string): EpochMs {

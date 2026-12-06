@@ -4,20 +4,7 @@
 // Owner: stream 2 (journey engine).
 import type { SeatingLayoutFile } from "@/contracts/data-files";
 import type { EpochMs, Gender, Graduate, JourneyData, Profile } from "@/contracts/domain";
-
-export interface LineUpPlace {
-  /** 0 for the first graduate to cross the stage. */
-  position: number;
-  /** The procession.json group this place walks with. */
-  groupId: string;
-  collegeCode: string;
-  /** The seating block, the same id as a graduate's seat zone. */
-  blockId: string;
-  row: number;
-  number: number;
-  /** The graduate in this seat, or null for a seat we have no record for. */
-  graduateId: string | null;
-}
+import type { LineUpPlace } from "@/contracts/engine";
 
 interface LineUp {
   places: LineUpPlace[];
