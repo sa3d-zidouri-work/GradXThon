@@ -29,10 +29,13 @@ describe("your moment for every mock graduate", () => {
     expect(getYourMoment(data, null)).toBeNull();
   });
 
-  it("follows procession.json: a faster pace brings every moment earlier", () => {
+  it("follows procession.json: half the seconds per graduate brings the moment earlier", () => {
     const faster: JourneyData = {
       ...data,
-      procession: { ...data.procession, paceSecondsPerGraduate: 2 },
+      procession: {
+        ...data.procession,
+        paceSecondsPerGraduate: data.procession.paceSecondsPerGraduate / 2,
+      },
     };
     const graduate = data.graduates.find((candidate) => candidate.gender === "female")!;
     const usual = getYourMoment(data, graduate)!;
