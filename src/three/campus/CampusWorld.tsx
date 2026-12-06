@@ -12,7 +12,6 @@ import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { BusLines } from "./BusLines";
 import { Campus } from "./Campus";
-import { CameraFlight } from "./CameraFlight";
 import { cameraShotFor } from "./camera-frame";
 import type { CampusView } from "./campus-view";
 import { ExitCrowd } from "./ExitCrowd";
@@ -41,11 +40,7 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
     [view, overview.fov, stationId],
   );
   const walk = useMemo(() => walkStops(view.walkRoute), [view.walkRoute]);
-  const { currentStop, isTouring, isWalking, stopTour, startWalk } = useCampusTour(
-    stops,
-    walk,
-    stationId,
-  );
+  const { currentStop, isWalking, stopTour, startWalk } = useCampusTour(stops, walk, stationId);
   const exit = useExitSimulation(data, tier, view.showsExitCrowd);
   const colorOf = useCallback(
     (code: string) => data.colleges.find((college) => college.code === code)?.color ?? "#ffffff",
@@ -53,8 +48,8 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
   );
 
   return (
-    <div className="relative h-full">
-      <WorldCanvas shot={overview} tier={tier}>
+    <div className="relative h-full" onPointerDown={stopTour} onWheel={stopTour}>
+      <WorldCanvas shot={overview} view={currentStop} tier={tier}>
         <Campus data={data} />
         <ParkingLots data={data} yourLotId={view.yourLotId} fills={fills} />
         <BusLines data={data} yourLineId={view.yourLineId} />
@@ -68,15 +63,15 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
             yourCollegeCode={collegeCode}
           />
         )}
-        {isTouring && <CameraFlight stop={currentStop} onGrab={stopTour} />}
       </WorldCanvas>
       {walk.length > 0 && (
         <button
           type="button"
+          onPointerDown={(event) => event.stopPropagation()}
           onClick={isWalking ? stopTour : startWalk}
           className="absolute start-2 top-2 z-20 rounded-full bg-night/85 px-3 py-1 text-sm text-gold"
         >
-          {isWalking ? "أوقف المشي" : "🚶 امشِ معي إلى الاستاد"}
+          {isWalking ? "أوقف المشي" : "🚶 امشِ معي إلى مقعدي"}
         </button>
       )}
       {exit.simulations && exit.simulation && (

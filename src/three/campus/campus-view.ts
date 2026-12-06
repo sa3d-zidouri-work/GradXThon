@@ -4,6 +4,7 @@
 import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { findYourPlan, type YourPlan } from "@/components/exit/your-plan";
+import { seatForProfile } from "@/three/stadium/seat-layout";
 import { centerOf, pathPieces } from "./ground-geometry";
 
 export interface CampusPin {
@@ -17,7 +18,7 @@ export interface CampusView {
   walkPaths: GroundPoint[][];
   pins: CampusPin[];
   showsExitCrowd: boolean;
-  /** The route walk mode follows, from the gathering building through the gate. */
+  /** The route walk mode follows: gathering building, gate, then your seat. */
   walkRoute: GroundPoint[];
   /** Groups of places the camera frames one after another; it rests on the last group. */
   cameraStops: GroundPoint[][];
@@ -41,7 +42,16 @@ function stadiumOutline(data: JourneyData): GroundPoint[] {
   ];
 }
 
-function gateLayers(data: JourneyData, { arrival }: YourPlan): Partial<StationLayers> {
+interface Visitor {
+  profile: Profile;
+  graduate: Graduate | null;
+}
+
+function gateLayers(
+  data: JourneyData,
+  { arrival }: YourPlan,
+  { profile, graduate }: Visitor,
+): Partial<StationLayers> {
   if (!arrival) return {};
   const building = data.campus.buildings.find((each) => each.id === arrival.gatheringBuildingId);
   const gate = data.seating.gates.find((each) => each.id === arrival.gateId);
@@ -49,13 +59,14 @@ function gateLayers(data: JourneyData, { arrival }: YourPlan): Partial<StationLa
   const pins: CampusPin[] = [];
   if (building) pins.push({ at: centerOf(building.footprint), name: building.name });
   if (gate && gateName) pins.push({ at: gate.position, name: gateName });
-  const throughGate = [
-    ...arrival.walkPath,
-    ...(gate ? [gate.position, [0, 0] as GroundPoint] : []),
+  const seat = seatForProfile(data.seating.blocks, profile, graduate);
+  const toSeat: GroundPoint[] = [
+    ...(gate ? [gate.position] : []),
+    ...(seat ? [[seat.x, seat.z] as GroundPoint] : []),
   ];
   return {
     walkPaths: [arrival.walkPath],
-    walkRoute: throughGate,
+    walkRoute: [...arrival.walkPath, ...toSeat],
     pins,
     cameraStops: [
       building?.footprint ?? [],
@@ -83,7 +94,7 @@ function afterLayers(data: JourneyData, { exit }: YourPlan): Partial<StationLaye
 /** For each station id in stations.json that shows the campus, what it draws and visits. */
 const layersByStationId: Record<
   string,
-  (data: JourneyData, plan: YourPlan) => Partial<StationLayers>
+  (data: JourneyData, plan: YourPlan, visitor: Visitor) => Partial<StationLayers>
 > = {
   parking: (_data, { lot, bus }) => ({
     cameraStops: [
@@ -111,7 +122,7 @@ export function getCampusView(
   stationId: string,
 ): CampusView {
   const plan = findYourPlan(data, profile, graduate);
-  const layers = layersByStationId[stationId]?.(data, plan) ?? {};
+  const layers = layersByStationId[stationId]?.(data, plan, { profile, graduate }) ?? {};
   const cameraStops = (layers.cameraStops ?? []).filter((group) => group.length > 0);
   return {
     yourLotId: plan.lot?.id ?? null,
