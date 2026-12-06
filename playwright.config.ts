@@ -8,7 +8,9 @@ const launchOptions = executablePath ? { executablePath } : {};
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 60_000,
-  use: { baseURL: "http://localhost:3000", trace: "off", launchOptions },
+  // Reduced motion skips the opening film and chapter autoplay, so each test starts at once;
+  // opening.spec.ts turns motion back on to check the opening itself.
+  use: { baseURL: "http://localhost:3000", trace: "off", reducedMotion: "reduce", launchOptions },
   webServer: {
     command: "npm run start",
     url: "http://localhost:3000",
