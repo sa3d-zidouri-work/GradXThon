@@ -1,0 +1,134 @@
+// Everything the procession views need, built once from the data: the walkers in the
+// engine's line-up order with their seats and colors, the flag bearers' sections, your
+// place in line, the route, the timeline and the time window of the whole procession.
+// Plain TypeScript, shared by the 3D scene, the 2D map and the controls.
+// Features 10 and 14 (view). Owner: stream 6 (procession and figures).
+import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
+import { getCollegeMoment, getProcessionLineUp, getStageCrossingAt, getYourMoment } from "@/engine";
+import { figureLook } from "@/three/figures/figure-look";
+import type { FigureVariant } from "@/three/figures/figure-pose";
+import { processionLook } from "./procession-look";
+import {
+  createProcessionTimeline,
+  type ProcessionTimeline,
+  type Walker,
+} from "./procession-timeline";
+import { createRoutePath, type RoutePath } from "./route-path";
+import { seatGroundPoint, type SeatBlock } from "./seat-position";
+import { createStageDeck } from "./stage-deck";
+
+export interface ProcessionWalker extends Walker {
+  color: string;
+  variant: FigureVariant;
+}
+
+/** A stretch of the line led by one flag bearer. */
+export interface FlagSection {
+  firstPosition: number;
+  color: string;
+  variant: FigureVariant;
+}
+
+export interface YourPlace {
+  position: number;
+  /** false when the profile is not a known graduate: the first place of your college. */
+  exact: boolean;
+}
+
+export interface ProcessionPlan {
+  walkers: ProcessionWalker[];
+  sections: FlagSection[];
+  yourPlace: YourPlace | null;
+  route: RoutePath;
+  timeline: ProcessionTimeline;
+  /** When a place in line crosses the stage, epoch ms (the engine's estimate). */
+  crossingAt: (position: number) => number;
+  /** From the first graduate leaving a seat to the last one back, epoch ms. */
+  window: { from: number; to: number };
+  isEstimate: boolean;
+}
+
+const windowMarginMs = 30_000;
+
+function findYourPlace(data: JourneyData, profile: Profile, graduate: Graduate | null) {
+  const exact = getYourMoment(data, graduate);
+  if (exact) return { position: exact.positionInLine, exact: true };
+  const college = getCollegeMoment(data, profile);
+  return college ? { position: college.positionInLine, exact: false } : null;
+}
+
+let lastPlan: { key: unknown[]; plan: ProcessionPlan } | null = null;
+
+/** The plan for this graduate, built once and shared by the scene, the map and the panel. */
+export function getProcessionPlan(
+  data: JourneyData,
+  profile: Profile,
+  graduate: Graduate | null,
+): ProcessionPlan {
+  const key = [data, profile.gender, profile.collegeCode, profile.degree, graduate?.id];
+  if (!lastPlan || key.some((part, index) => part !== lastPlan!.key[index])) {
+    lastPlan = { key, plan: buildProcessionPlan(data, profile, graduate) };
+  }
+  return lastPlan.plan;
+}
+
+export function buildProcessionPlan(
+  data: JourneyData,
+  profile: Profile,
+  graduate: Graduate | null,
+): ProcessionPlan {
+  const blocks = new Map<string, SeatBlock>(data.seating.blocks.map((block) => [block.id, block]));
+  const colorOf = new Map(data.colleges.map((college) => [college.code, college.color]));
+  const walkers: ProcessionWalker[] = [];
+  const sections: FlagSection[] = [];
+
+  let previous: { groupId: string; section: string } | null = null;
+
+  for (const place of getProcessionLineUp(data)) {
+    const block = blocks.get(place.blockId);
+    if (!block) continue;
+    const variant: FigureVariant = block.group === "women" ? "female" : "male";
+    const color = colorOf.get(place.collegeCode) ?? figureLook.highlight;
+    const seat = seatGroundPoint(block, place.row, place.number);
+    walkers.push({ position: place.position, seat, color, variant });
+
+    // Line-up charts: the men of each college walk behind two flags, one for bachelor and
+    // one for graduate studies; each women's group walks behind a single flag.
+    const section = block.group === "men" ? `${place.collegeCode}/${block.degreeGroup}` : "";
+    if (!previous || previous.groupId !== place.groupId || previous.section !== section) {
+      sections.push({
+        firstPosition: place.position,
+        color: block.group === "men" ? color : figureLook.groupFlag,
+        variant,
+      });
+    }
+    previous = { groupId: place.groupId, section };
+  }
+
+  const { procession, seating } = data;
+  const route = createRoutePath(procession.route, procession.stageCrossing);
+  const crossingAt = (position: number) => getStageCrossingAt(data, position);
+  const timeline = createProcessionTimeline({
+    route,
+    crossingAt,
+    speed: processionLook.walkerSpacing / procession.paceSecondsPerGraduate,
+    facing: seating.stage.center,
+    groundHeight: createStageDeck(seating.stage),
+  });
+
+  const leaves = walkers.map((walker) => timeline.leavesSeatAt(walker));
+  const returns = walkers.map((walker) => timeline.backInSeatAt(walker));
+  return {
+    walkers,
+    sections,
+    yourPlace: findYourPlace(data, profile, graduate),
+    route,
+    timeline,
+    crossingAt,
+    window: {
+      from: Math.min(...leaves) - windowMarginMs,
+      to: Math.max(...returns) + windowMarginMs,
+    },
+    isEstimate: procession.estimate,
+  };
+}
