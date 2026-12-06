@@ -12,22 +12,37 @@ describe("campus view", () => {
   const data = dataWithKnownPlans();
 
   it("parking flies to your lot, then shows it beside the stadium", () => {
-    const view = getCampusView(data, man, "parking");
+    const view = getCampusView(data, man, null, "parking");
     expect(view.yourLotId).toBe("P71");
     expect(view.cameraStops).toHaveLength(2);
     expect(view.cameraStops[0]).toEqual(data.parking.lots[2].polygon);
   });
 
-  it("buses flies to your stop, then along your line", () => {
-    const view = getCampusView(data, man, "buses");
+  it("buses flies to your stop, follows your line in pieces and ends at the drop-off", () => {
+    const view = getCampusView(data, man, null, "buses");
+    const line = data.busLines.lines[0];
     expect(view.yourLineId).toBe("green");
-    expect(view.cameraStops).toEqual([[[10, 95]], data.busLines.lines[0].path]);
+    expect(view.cameraStops[0]).toEqual([line.stops[0].position]);
+    expect(view.cameraStops.at(-1)).toEqual([line.stops[1].position]);
+    expect(view.mapFocus).toEqual(expect.arrayContaining([line.path[0], line.path[1]]));
+  });
+
+  it("gate draws your walk from the gathering building and pins the gate", () => {
+    const view = getCampusView(data, man, null, "gate");
+    expect(view.walkPaths).toEqual([data.campus.arrivalPlans[0].walkPath]);
+    expect(view.pins.map((pin) => pin.name)).toContain(data.meta.gates[2].name);
+  });
+
+  it("after plays the exit crowd and pins your family meeting point", () => {
+    const view = getCampusView(data, man, null, "after");
+    expect(view.showsExitCrowd).toBe(true);
+    expect(view.pins[0].name).toBe("ساحة العيادة");
   });
 
   it("shows the stadium when nothing is traced yet", () => {
     const real = getJourneyData();
     const empty = { ...real, busLines: { ...real.busLines, lines: [] } };
-    const view = getCampusView(empty, man, "buses");
+    const view = getCampusView(empty, man, null, "buses");
     expect(view.cameraStops).toHaveLength(1);
   });
 });

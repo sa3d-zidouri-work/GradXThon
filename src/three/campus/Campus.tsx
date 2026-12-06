@@ -1,5 +1,5 @@
-// The miniature campus around the stadium: the ground, the roads and the buildings from
-// data/campus.json. The stadium's own building is left to the Stadium model.
+// The miniature campus around the stadium: the ground, the roads with their street lamps and
+// the buildings from data/campus.json. The stadium's own building is left to the Stadium model.
 // Feature 16. Owner: stream 7 (campus, buses and exit).
 "use client";
 
@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import type { CampusFile } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { groundShape, isInside, ribbonGeometry } from "./ground-geometry";
+import { StreetLamps } from "./StreetLamps";
 
 type Building = CampusFile["buildings"][number];
 type Road = CampusFile["roads"][number];
@@ -47,6 +48,7 @@ export function Campus({ data }: { data: JourneyData }) {
       {roads.map((road) => (
         <RoadStrip key={road.id} road={road} />
       ))}
+      <StreetLamps roads={roads} />
       {buildings.map((building) => (
         <BuildingBlock key={building.id} building={building} />
       ))}

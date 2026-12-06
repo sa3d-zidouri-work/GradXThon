@@ -11,9 +11,12 @@ import { getJourneyData } from "@/data";
 import { getCampusView } from "./campus-view";
 import { CampusWorld } from "./CampusWorld";
 
-export function CampusScene({ station, profile, tier, now }: StationSceneProps) {
+export function CampusScene({ station, profile, graduate, tier, now }: StationSceneProps) {
   const data = getJourneyData();
-  const view = useMemo(() => getCampusView(data, profile, station.id), [data, profile, station.id]);
+  const view = useMemo(
+    () => getCampusView(data, profile, graduate, station.id),
+    [data, profile, graduate, station.id],
+  );
   const fills = estimateAllLotFills(data, now);
 
   if (tier === "flat") return <CampusMap data={data} view={view} fills={fills} />;

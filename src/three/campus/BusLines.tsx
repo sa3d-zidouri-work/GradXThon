@@ -15,14 +15,13 @@ const mostBusesShownPerLine = 4;
 
 interface RouteProps {
   line: BusLine;
-  yourLotId: string | null;
   layer: number;
   isYours: boolean;
   isDimmed: boolean;
   busCount: number;
 }
 
-function BusRoute({ line, yourLotId, layer, isYours, isDimmed, busCount }: RouteProps) {
+function BusRoute({ line, layer, isYours, isDimmed, busCount }: RouteProps) {
   const geometry = useMemo(() => ribbonGeometry(line.path, isYours ? 6 : 3.5), [line, isYours]);
   return (
     <group>
@@ -52,12 +51,9 @@ function BusRoute({ line, yourLotId, layer, isYours, isDimmed, busCount }: Route
         </group>
       ))}
       {isYours &&
-        line.stops
-          // The lot's own label already marks a stop that serves your lot.
-          .filter((stop) => !yourLotId || !stop.lotIds.includes(yourLotId))
-          .map((stop) => (
-            <MapLabel key={stop.id} at={stop.position} text={stop.name} height={12} isYours />
-          ))}
+        line.stops.map((stop) => (
+          <MapLabel key={stop.id} at={stop.position} text={stop.name} height={12} isYours />
+        ))}
       {line.path.length >= 2 &&
         Array.from({ length: busCount }, (_, index) => (
           <MovingBus key={index} path={line.path} color={line.color} phase={index / busCount} />
@@ -69,10 +65,9 @@ function BusRoute({ line, yourLotId, layer, isYours, isDimmed, busCount }: Route
 interface BusLinesProps {
   data: JourneyData;
   yourLineId: string | null;
-  yourLotId: string | null;
 }
 
-export function BusLines({ data, yourLineId, yourLotId }: BusLinesProps) {
+export function BusLines({ data, yourLineId }: BusLinesProps) {
   const lines = data.busLines.lines.filter((line) => line.path.length >= 2 || line.stops.length);
   const busCount = Math.min(
     mostBusesShownPerLine,
@@ -84,7 +79,6 @@ export function BusLines({ data, yourLineId, yourLotId }: BusLinesProps) {
         <BusRoute
           key={line.id}
           line={line}
-          yourLotId={yourLotId}
           layer={layer}
           isYours={line.id === yourLineId}
           isDimmed={yourLineId !== null && line.id !== yourLineId}

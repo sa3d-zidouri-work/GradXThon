@@ -1,5 +1,6 @@
-// The flat campus map for devices without WebGL: the same lots, bus lines and buildings as
-// the 3D campus, north up, zoomed to the station's place. Features 16, 21, 24 (28 tiers).
+// The flat campus map for devices without WebGL: the same lots, bus lines, buildings, safe
+// walking paths and pins as the 3D campus, north up, zoomed to the station's place.
+// Features 16, 18, 21, 22, 24 (and 28 tiers).
 // Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
@@ -18,8 +19,7 @@ interface CampusMapProps {
 export function CampusMap({ data, view, fills }: CampusMapProps) {
   const project = northUpProjection(data.campus.frameBearingDeg);
   const points = (path: GroundPoint[]) => toSvgPoints(path, project);
-  const focus = view.cameraStops.at(-1) ?? [[0, 0]];
-  const box = boxAround(focus.map(project), smallestMapSide);
+  const box = boxAround(view.mapFocus.map(project), smallestMapSide);
   const textSize = box.width / 26;
   const { length, width } = data.seating.field;
   const field: GroundPoint[] = [
@@ -112,6 +112,26 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
           })}
         </g>
       ))}
+      {view.walkPaths.map((path, index) => (
+        <polyline
+          key={index}
+          points={points(path)}
+          fill="none"
+          stroke="#7cf29a"
+          strokeWidth={4}
+          strokeDasharray="10 6"
+          strokeLinecap="round"
+        />
+      ))}
+      {view.pins.map((pin) => {
+        const [x, y] = project(pin.at);
+        return (
+          <g key={pin.name}>
+            <circle cx={x} cy={y} r={7} fill="#f5c542" stroke="#0b1020" strokeWidth={2} />
+            {label([pin.at[0], pin.at[1] - 16], pin.name, true)}
+          </g>
+        );
+      })}
       {data.parking.lots
         .filter((lot) => lot.polygon.length >= 3)
         .map((lot) => (
@@ -126,8 +146,10 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
           <g key={stop.id}>{label([stop.position[0], stop.position[1] - 14], stop.name, true)}</g>
         ))}
       <text
-        x={box.minX + textSize}
+        x={box.minX + box.width - textSize}
         y={box.minY + textSize * 1.5}
+        direction="ltr"
+        textAnchor="end"
         fontSize={textSize}
         fill="#aab1c8"
       >
