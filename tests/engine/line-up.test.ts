@@ -1,6 +1,7 @@
 // The procession line-up follows the organizers' line-up rules and holds every seat once,
 // and each place crosses the stage at its own time. Feature 14 (shared with stream 6).
 import { describe, expect, it } from "vitest";
+import type { JourneyData } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import {
   findPlaceInLine,
@@ -73,6 +74,31 @@ describe("procession line-up", () => {
         expect(order).not.toEqual(["graduate", "bachelor"]);
       }
     }
+  });
+
+  it("walks a block with nobody on record with its college, in seating file order", () => {
+    const ccmMen = (degreeGroup: string) =>
+      data.seating.blocks
+        .filter(
+          (b) => b.collegeCode === "CCM" && b.group === "men" && b.degreeGroup === degreeGroup,
+        )
+        .map((block) => block.id);
+    const primary = data.seating.blocks.find((block) => block.id === "CCM-MB")!;
+    const withExtraBlock: JourneyData = {
+      ...data,
+      seating: {
+        ...data.seating,
+        blocks: [...data.seating.blocks, { ...primary, id: "CCM-MB-extra" }],
+      },
+    };
+    const blockOrder = [
+      ...new Set(getProcessionLineUp(withExtraBlock).map((place) => place.blockId)),
+    ];
+    expect(blockOrder.filter((blockId) => blockId.startsWith("CCM-M"))).toEqual([
+      ...ccmMen("bachelor"),
+      "CCM-MB-extra",
+      ...ccmMen("graduate"),
+    ]);
   });
 
   it("goes row by row, then seat by seat, inside a block", () => {

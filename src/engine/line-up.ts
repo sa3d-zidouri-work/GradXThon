@@ -3,7 +3,7 @@
 // it, so the glowing figure crosses the stage at the time the card shows.
 // Owner: stream 2 (journey engine).
 import type { SeatingLayoutFile } from "@/contracts/data-files";
-import type { EpochMs, Graduate, JourneyData, Profile } from "@/contracts/domain";
+import type { EpochMs, Gender, Graduate, JourneyData, Profile } from "@/contracts/domain";
 
 export interface LineUpPlace {
   /** 0 for the first graduate to cross the stage. */
@@ -38,18 +38,35 @@ interface BlockInLine {
   collegeOrder: number;
 }
 
-/** Each block walks with the group and college order of the graduates who sit in it. */
+/** Seating blocks say men or women; graduate records say male or female. */
+const genderOfBlock: Record<SeatingBlock["group"], Gender> = { men: "male", women: "female" };
+
+/** A graduate who belongs in this block: same college, gender and degree group. */
+function graduateLike(block: SeatingBlock, graduates: Graduate[]): Graduate | undefined {
+  const wantsBachelor = block.degreeGroup === "bachelor";
+  return graduates.find(
+    (graduate) =>
+      graduate.collegeCode === block.collegeCode &&
+      graduate.gender === genderOfBlock[block.group] &&
+      (graduate.degree === "bachelor") === wantsBachelor,
+  );
+}
+
+/**
+ * Each block walks with the march group and college order of the graduates who belong in
+ * it. A college's section can span several blocks; those keep the seating file's order.
+ */
 function blocksInWalkingOrder(data: JourneyData): BlockInLine[] {
   const blocks: BlockInLine[] = [];
   for (const block of data.seating.blocks) {
-    const sitter = data.graduates.find((graduate) => graduate.seat.zone === block.id);
-    const group = data.procession.groups.find((candidate) => candidate.name === sitter?.marchGroup);
-    if (!sitter || !group) continue;
+    const member = graduateLike(block, data.graduates);
+    const group = data.procession.groups.find((candidate) => candidate.name === member?.marchGroup);
+    if (!member || !group) continue;
     blocks.push({
       block,
       groupId: group.id,
       groupOrder: group.order,
-      collegeOrder: sitter.collegeOrderInMarch,
+      collegeOrder: member.collegeOrderInMarch,
     });
   }
   return blocks.sort(
