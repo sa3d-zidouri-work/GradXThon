@@ -1,8 +1,23 @@
-// Opens the journey a desktop handed over by QR code: reads the link and loads that profile
-// on the phone (feature 47). Mounted on the main page. Owner: stream 4 (moments, sharing and
-// offline). Stub: renders nothing yet.
+// Opens the journey a desktop handed over by QR code: reads the link, loads that profile, the
+// same day of the time machine and the same station on this phone, then tidies the address.
+// Mounted on the main page. Feature 47 (scan to continue on your phone).
+// Owner: stream 4 (moments, sharing and offline).
 "use client";
 
+import { useEffect } from "react";
+import { getJourneyData } from "@/data";
+import { useJourneyStore } from "@/state/journey-store";
+import { readJourneyLink } from "./share-link";
+
 export function StartFromLink() {
+  useEffect(() => {
+    const link = readJourneyLink(new URLSearchParams(window.location.search), getJourneyData());
+    if (!link) return;
+    const journey = useJourneyStore.getState();
+    journey.setProfile(link.profile);
+    journey.setSimulatedNow(link.simulatedNow ?? null);
+    if (link.stationId) journey.selectStation(link.stationId);
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
   return null;
 }
