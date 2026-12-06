@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 test("a graduate starts the journey and keeps it after reload", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /رحلة الخريج/ })).toBeVisible();
-  await page.getByLabel("أنا").selectOption("female");
+  await page.getByRole("radio", { name: "خريجة" }).check();
   await page.getByRole("button", { name: "ابدأ رحلتي" }).click();
 
   const track = page.getByRole("navigation", { name: "محطات الرحلة" });
