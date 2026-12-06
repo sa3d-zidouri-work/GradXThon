@@ -1,7 +1,7 @@
 // Certificate station scene: the whole class as gowned figures, rising from their seats in
 // the official order, walking the track and over the stage and back, with your figure
-// glowing; play, pause, scrub, live on ceremony night, and the walk-with-me ride. Phones
-// without 3D get the same procession as a 2D map.
+// glowing and your name on the stadium screens at your moment; play, pause, scrub, live on
+// ceremony night, and the walk-with-me ride. Phones without 3D get it as a 2D map.
 // Features 10, 14 (view) and 15. Owner: stream 6 (procession and figures).
 "use client";
 
@@ -11,10 +11,12 @@ import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
 import { getJourneyData } from "@/data";
 import { Stadium } from "@/three/stadium/Stadium";
+import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { FlagBearers } from "./FlagBearers";
-import { openProcessionClock, stopWalkWithMe } from "./procession-actions";
+import { isYourMomentOnStage, openProcessionClock, stopWalkWithMe } from "./procession-actions";
+import { useProcessionClock } from "./procession-clock";
 import { processionLook } from "./procession-look";
 import { getProcessionPlan } from "./procession-plan";
 import { ProcessionCrowd } from "./ProcessionCrowd";
@@ -30,6 +32,11 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
   const plan = getProcessionPlan(data, profile, graduate);
   const shot = getCameraShot(data, "certificate");
 
+  const onStage = useProcessionClock((clock) => isYourMomentOnStage(plan, clock.time, clock.speed));
+  const name = profile.name ?? graduate?.name;
+  const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
+  const screenMessage = onStage && name ? yourMomentMessage(name, collegeName) : undefined;
+
   useClockTicker();
   useEffect(() => openProcessionClock(plan, now, prefersReducedMotion()), [plan, now]);
   useEffect(() => stopWalkWithMe, []);
@@ -40,7 +47,11 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
         <ProcessionMap2D plan={plan} seating={data.seating} />
       ) : (
         <WorldCanvas shot={shot} tier={tier}>
-          <Stadium data={data} highlightCollegeCode={profile.collegeCode} />
+          <Stadium
+            data={data}
+            highlightCollegeCode={profile.collegeCode}
+            screenMessage={screenMessage}
+          />
           <ProcessionCrowd plan={plan} stride={tier === "lite" ? processionLook.liteStride : 1} />
           <FlagBearers plan={plan} />
           <YouInProcession plan={plan} />

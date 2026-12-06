@@ -9,6 +9,7 @@ import { formatInZone } from "@/lib/time-zone";
 import {
   followRealTime,
   isDuringProcession,
+  isYourMomentOnStage,
   jumpToYourMoment,
   startWalkWithMe,
   stopWalkWithMe,
@@ -42,7 +43,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
   const clockTime = (moment: number) =>
     formatInZone(moment, timeZone, { hour: "numeric", minute: "2-digit" });
   const crossing = yourCrossingAt(plan);
-  const onStage = Math.abs(time - crossing) <= Math.max(8_000, speed * 2_000);
+  const onStage = isYourMomentOnStage(plan, time, speed);
   const duringProcession = isDuringProcession(plan, now);
   const live = duringProcession && speed === 1 && Math.abs(time - now) < 5_000;
   const data = getJourneyData();
@@ -68,7 +69,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         {plan.isEstimate && <span className={`${chip} text-text-quiet`}>{texts.estimate}</span>}
       </div>
 
-      {onStage && plan.yourPlace && (
+      {onStage && (
         <p
           role="status"
           className="self-center rounded-full bg-gold px-4 py-1 font-bold text-night"
