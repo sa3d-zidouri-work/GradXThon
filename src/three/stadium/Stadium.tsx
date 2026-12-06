@@ -1,58 +1,77 @@
-// The stadium model. PLACEHOLDER: true-size boxes for the field, track, stage, stands and
-// college seat blocks, read from data/seating-layout.json, so other streams can place
-// things now. Owner: stream 5 (3D stadium and world) replaces it with the real model.
+// The KFUPM stadium (Building 36) as a miniature model: track and field, the oval bowl with
+// "KFUPM" in its seats and guests filling it, the covered main stand, floodlights, the stage
+// with its screens and beams, the twelve field screens, the gates and every graduate chair.
+// Field, stage, screens, gates and seat blocks come from data/seating-layout.json; how bright
+// and full it is comes from the WorldCanvas settings (the living clock).
+// Features 11, 17 and 44. Owner: stream 5 (3D stadium and world).
 "use client";
 
+import type { Vector3 } from "three";
 import type { JourneyData } from "@/contracts/domain";
+import { useWorldSettings } from "@/three/world/world-settings";
+import { FieldAndTrack } from "./FieldAndTrack";
+import { FieldScreens } from "./FieldScreens";
+import { Floodlights } from "./Floodlights";
+import { Gates } from "./Gates";
+import { MainStand } from "./MainStand";
+import type { ScreenMessage } from "./screen-feed";
+import { SeatBlocks } from "./SeatBlocks";
+import type { SeatSpot } from "./seat-layout";
+import { Stage } from "./Stage";
+import { StageBeams } from "./StageBeams";
+import { StandCrowd } from "./StandCrowd";
+import { StandsBowl } from "./StandsBowl";
+import { useScreenFeed } from "./use-screen-feed";
 
 interface StadiumProps {
   data: JourneyData;
-  /** College whose blocks glow (the graduate's own). */
+  /** College whose chairs glow (the graduate's own). */
   highlightCollegeCode?: string;
+  /** Gate whose arch glows gold (the one on the graduate's card). */
+  highlightGateId?: number;
+  /** What the screens show; the class title by default. */
+  screenMessage?: ScreenMessage;
+  onSeatTap?: (seat: SeatSpot) => void;
+  onStandTap?: (point: Vector3) => void;
 }
 
-export function Stadium({ data, highlightCollegeCode }: StadiumProps) {
-  const { field, stage, blocks } = data.seating;
-  const colorOf = (code: string) =>
-    data.colleges.find((college) => college.code === code)?.color ?? "#888888";
+export function Stadium({
+  data,
+  highlightCollegeCode,
+  highlightGateId,
+  screenMessage,
+  onSeatTap,
+  onStandTap,
+}: StadiumProps) {
+  const { tier, lighting } = useWorldSettings();
+  const isFull = tier === "full";
+  const { field, stage, screens, gates, blocks } = data.seating;
+  const classTitle = { title: `حفل تخرج الدفعة ${data.meta.batch}` };
+  const screenTexture = useScreenFeed(screenMessage ?? classTitle, isFull);
+  const trussX = stage.center[0] - stage.depth / 2 + 1.5;
+
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow>
-        <planeGeometry args={[field.length + 80, field.width + 50]} />
-        <meshStandardMaterial color="#a3483a" />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[field.length, field.width]} />
-        <meshStandardMaterial color="#2f7d3b" />
-      </mesh>
-      <mesh position={[stage.center[0], 0.75, stage.center[1]]} castShadow>
-        <boxGeometry args={[stage.depth, 1.5, stage.width]} />
-        <meshStandardMaterial color="#e8e2d0" />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[0, 6, side * (field.width / 2 + 34)]} castShadow>
-          <boxGeometry args={[field.length + 60, 12, 14]} />
-          <meshStandardMaterial color="#9aa3b5" />
-        </mesh>
-      ))}
-      {blocks.map((block) => {
-        const width = block.seatsPerRow * block.seatSpacing;
-        const depth = block.rows * block.rowSpacing;
-        const glow = block.collegeCode === highlightCollegeCode;
-        return (
-          <mesh
-            key={block.id}
-            position={[block.origin[0] + width / 2, 0.4, block.origin[1] + depth / 2]}
-          >
-            <boxGeometry args={[width, 0.8, depth]} />
-            <meshStandardMaterial
-              color={colorOf(block.collegeCode)}
-              emissive={glow ? colorOf(block.collegeCode) : "#000000"}
-              emissiveIntensity={glow ? 0.8 : 0}
-            />
-          </mesh>
-        );
-      })}
+      <FieldAndTrack field={field} />
+      <StandsBowl onStandTap={onStandTap} />
+      <StandCrowd level={lighting.crowd} spacing={isFull ? 0.6 : 1.2} />
+      <MainStand nightGlow={lighting.night} />
+      <Floodlights brightness={lighting.night} castLight={isFull} />
+      <Stage stage={stage} screenTexture={screenTexture} showLevel={lighting.show} />
+      <StageBeams
+        origin={[trussX, 13, stage.center[1]]}
+        spread={stage.width}
+        beamCount={isFull ? 8 : 4}
+        level={lighting.show * lighting.night}
+      />
+      <FieldScreens screens={screens} texture={screenTexture} />
+      <Gates gates={gates} highlightGateId={highlightGateId} nightGlow={lighting.night} />
+      <SeatBlocks
+        blocks={blocks}
+        colleges={data.colleges}
+        highlightCollegeCode={highlightCollegeCode}
+        onSeatTap={onSeatTap}
+      />
     </group>
   );
 }
