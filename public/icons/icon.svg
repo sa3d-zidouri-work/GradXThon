@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: a gold graduation cap and the class number on the night sky.
+       Source for the PNG icons in this folder. Owner: stream 4 (moments, sharing and offline). -->
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#1d2750" />
+      <stop offset="1" stop-color="#0b1020" />
+    </radialGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a" />
+      <stop offset="1" stop-color="#f5c542" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)" />
+  <circle cx="118" cy="110" r="3" fill="#f3f1ea" opacity="0.7" />
+  <circle cx="400" cy="92" r="2.5" fill="#f3f1ea" opacity="0.6" />
+  <circle cx="430" cy="300" r="2" fill="#f3f1ea" opacity="0.5" />
+  <circle cx="86" cy="320" r="2" fill="#f3f1ea" opacity="0.5" />
+  <path d="M166 222 L166 286 Q256 330 346 286 L346 222 Q256 262 166 222 Z" fill="#c99a25" />
+  <path d="M256 104 L432 180 L256 256 L80 180 Z" fill="url(#board)" />
+  <path d="M256 256 L432 180 L432 188 L256 264 L80 188 L80 180 Z" fill="#d9a92e" />
+  <path d="M256 180 L388 204 L388 286" stroke="#f3f1ea" stroke-width="7" fill="none"
+    stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="377" y="282" width="22" height="44" rx="8" fill="#f3f1ea" />
+  <circle cx="256" cy="180" r="11" fill="#c99a25" />
+  <text x="256" y="420" text-anchor="middle" font-family="Readex Pro Variable, sans-serif"
+    font-weight="700" font-size="104" fill="#f5c542">57</text>
+</svg>

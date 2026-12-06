@@ -43,9 +43,10 @@ the feature menu in the plan doc.
 
 Each stream also owns a folder under `tests/` for unit tests of its own logic: 1
 `tests/content/`, 2 `tests/engine/`, 3 `tests/shell/`, 4 `tests/moments/` and `tests/share/`,
-5 `tests/stadium/`, 6 `tests/procession/`, 7 `tests/campus/`, 8 `tests/chapters/`, 9
-`tests/helper/`. Vitest runs every `tests/**/*.test.ts`. Browser tests in `tests/e2e/` stay
-with stream 10; ask there for a new screen check.
+5 `tests/stadium/`, 6 `tests/procession/`, 7 `tests/campus/` and `tests/exit/`, 8
+`tests/chapters/`, 9 `tests/helper/`. Vitest runs every `tests/**/*.test.ts`. Browser tests in
+`tests/e2e/` stay with stream 10; ask there for a new screen check. Send contract, library and
+ownership requests to the integration thread directly.
 
 ## Where each stream starts
 

@@ -7,4 +7,9 @@ export { getExitWindow } from "./exit";
 export { getLivePhase } from "./live";
 export { getYourMoment } from "./moment";
 export { findCollege, findGraduate, profileFromGraduate } from "./profile";
-export { getStationStatus, getStationViews, pickTodayStation } from "./stations";
+export {
+  getStationStatus,
+  getStationViews,
+  getTodayStartTimes,
+  pickTodayStation,
+} from "./stations";
