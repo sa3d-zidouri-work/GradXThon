@@ -5,7 +5,14 @@ export { diffStations } from "./changes";
 export { getCountdown } from "./countdown";
 export { getExitWindow } from "./exit";
 export { getLivePhase } from "./live";
-export { getYourMoment } from "./moment";
+export {
+  findPlaceInLine,
+  getPlaceOnStage,
+  getProcessionLineUp,
+  getStageCrossingAt,
+  type LineUpPlace,
+} from "./line-up";
+export { getCollegeMoment, getYourMoment } from "./moment";
 export { findCollege, findGraduate, profileFromGraduate } from "./profile";
 export {
   getStationStatus,
