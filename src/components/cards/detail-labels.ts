@@ -1,5 +1,5 @@
-// Arabic labels for the men/women detail fields in data/stations.json.
-// Owner: stream 3 (app shell and cards).
+// Arabic labels for the men/women detail fields and the guest fields in data/stations.json.
+// Feature 4. Owner: stream 3 (app shell and cards).
 export const detailLabels: Record<string, string> = {
   window: "الموعد",
   location: "المكان",
@@ -9,4 +9,10 @@ export const detailLabels: Record<string, string> = {
   pickup: "نقطة الركوب",
   stadium_gate: "بوابة الاستاد",
   exit: "المخرج",
+};
+
+export const guestLabels: Record<string, string> = {
+  arrival: "الاستقبال",
+  stadium_gates: "بوابات الضيوف",
+  activities: "الفعاليات",
 };

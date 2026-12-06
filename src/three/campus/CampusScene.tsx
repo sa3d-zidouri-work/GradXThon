@@ -1,21 +1,30 @@
-// Campus scene for the parking, buses, gate and after stations: lots, bus lines and exit.
-// Features 16, 18, 20 to 24. Owner: stream 7 (campus, buses and exit).
+// Campus scene for the parking, buses, gate and after stations: the live 3D campus, or a
+// flat map on devices without WebGL. Features 16, 21, 24 (and 28 tiers).
+// Owner: stream 7 (campus, buses and exit).
 "use client";
 
+import { useMemo } from "react";
 import type { StationSceneProps } from "@/contracts/scene";
+import { CampusMap } from "@/components/exit/CampusMap";
+import { estimateAllLotFills } from "@/components/exit/lot-fill";
 import { getJourneyData } from "@/data";
-import { Stadium } from "@/three/stadium/Stadium";
-import { getCameraShot } from "@/three/world/camera-shots";
-import { WorldCanvas } from "@/three/world/WorldCanvas";
-import { Campus } from "./Campus";
+import { getCampusView } from "./campus-view";
+import { CampusWorld } from "./CampusWorld";
 
-export function CampusScene({ profile, tier }: StationSceneProps) {
+export function CampusScene({ station, profile, tier, now }: StationSceneProps) {
   const data = getJourneyData();
-  if (tier === "flat") return <p>خريطة الحرم الجامعي ثنائية الأبعاد قيد الإعداد.</p>;
+  const view = useMemo(() => getCampusView(data, profile, station.id), [data, profile, station.id]);
+  const fills = estimateAllLotFills(data, now);
+
+  if (tier === "flat") return <CampusMap data={data} view={view} fills={fills} />;
   return (
-    <WorldCanvas shot={getCameraShot(data, "campus")} tier={tier}>
-      <Campus data={data} />
-      <Stadium data={data} highlightCollegeCode={profile.collegeCode} />
-    </WorldCanvas>
+    <CampusWorld
+      data={data}
+      view={view}
+      stationId={station.id}
+      fills={fills}
+      collegeCode={profile.collegeCode}
+      tier={tier}
+    />
   );
 }

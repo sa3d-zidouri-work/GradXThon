@@ -1,17 +1,22 @@
 {
   "estimate": true,
-  "note": "Pace and start offset are guesses until the organizers confirm them. Order of the two women's groups is unconfirmed.",
+  "note": "Route traced from the organizers' CAD plan (the students' path ring around the seats: east x = 65.3, north z = -41.3, west x = -46.8, south z = 41.1) and their procession photo: it starts where the tunnel from gate 3 meets the east side, runs counter-clockwise, climbs the stage by its north steps, crosses it and comes down the south steps, then returns along the south side. Men march college by college (college_order_in_march), then the women close it. Estimates: pace, start offset and the order of the two women's groups.",
   "startOffsetMinutes": 40,
-  "paceSecondsPerGraduate": 4,
+  "paceSecondsPerGraduate": 2,
   "route": [
-    [55, 38],
-    [55, -38],
-    [-55, -38],
-    [-55, 0],
-    [-55, 38],
-    [55, 38]
+    [65.3, 20],
+    [65.3, -41.3],
+    [-46.8, -41.3],
+    [-46.8, -7],
+    [-53.5, -6.4],
+    [-58, 0],
+    [-53.5, 6],
+    [-46.8, 7],
+    [-46.8, 41.1],
+    [65.3, 41.1],
+    [65.3, 20]
   ],
-  "stageCrossing": [-55, 0],
+  "stageCrossing": [-58, 0],
   "groups": [
     {
       "id": "men",
