@@ -1,6 +1,7 @@
-// The ceremony stage set, assembled from its parts like the Class 55 stage: the deck with
-// stairs, lectern and guest chairs (stage-deck-shape), the LED wall with three framed screens,
-// mosaic columns and lit end towers (led-wall-shape), and the bulb-lined lighting truss
+// The ceremony stage set, shaped like the stage on the organizers' CAD seating plan and dressed
+// like the Class 55 stage: the deck with its steps, lectern and guest chairs
+// (stage-deck-shape), the bent LED wall with three framed screens, mosaic columns and lit end
+// towers (led-wall-shape), and the bulb-lined lighting truss
 // (stage-truss-shape). The center screen shows the live screen feed, the side screens and
 // towers the KFUPM logo files (brand-textures). Faces +x. On the first visit
 // the four sub-assemblies glide into place one after another (AssembleIn).
@@ -30,11 +31,12 @@ export const trussHeight = 12.6;
 
 export function StageSet({ depth, width, screenTexture, showLevel, titleLines }: StageSetProps) {
   const parts = useMemo(() => {
-    const wall = ledWallShape(depth, width);
+    const wall = ledWallShape();
     return {
-      deck: stageDeckShape(depth, width),
+      deck: stageDeckShape(),
       wall,
-      truss: stageTrussShape(-depth / 2 + 1.2, trussHeight, width + 4),
+      // The bulb truss spans the straight center part of the wall.
+      truss: stageTrussShape(-depth / 2 + 1.2, trussHeight, width / 2),
     };
   }, [depth, width]);
   const textures = useMemo(
@@ -66,16 +68,13 @@ export function StageSet({ depth, width, screenTexture, showLevel, titleLines }:
   const { deck, wall, truss } = parts;
   const glow = 0.25 + showLevel * 2;
   const tint = screenTint(showLevel);
-  const [lecternX, deckTop] = lecternSpot(depth);
+  const [lecternX, deckTop] = lecternSpot();
 
   return (
     <group>
       <AssembleIn partKey="stage-deck" from={[0, -6, 0]} delay={0.2}>
         <mesh geometry={deck.deck} castShadow receiveShadow>
           <meshStandardMaterial color="#1b2238" roughness={0.45} />
-        </mesh>
-        <mesh geometry={deck.skirt}>
-          <meshStandardMaterial color="#0c0f1a" roughness={0.8} />
         </mesh>
         <Glow geometry={deck.lip} color="#3fa0ff" intensity={glow} />
         <mesh geometry={deck.carpet} receiveShadow>
@@ -160,10 +159,10 @@ function Glow({ geometry, color, intensity }: GlowProps) {
   );
 }
 
-/** A flat lit panel facing +x (screens, mosaic columns, tower faces). */
+/** A flat lit panel facing +x, then turned with its wall (screens, columns, tower faces). */
 function Panel({ panel, map, tint }: { panel: WallPanel; map: Texture; tint: string }) {
   return (
-    <mesh position={panel.center} rotation={[0, Math.PI / 2, 0]}>
+    <mesh position={panel.center} rotation={[0, Math.PI / 2 + panel.turn, 0]}>
       <planeGeometry args={[panel.width, panel.height]} />
       <meshBasicMaterial map={map} toneMapped={false} color={tint} />
     </mesh>

@@ -1,74 +1,102 @@
-// The stage deck as a part: the raised platform with its dark skirt, LED lips along the front,
-// three front stairs, a carpet runner to the lectern, the lectern itself and a row of guest
-// chairs at the back. Stage frame: origin at the stage center on the ground, +x toward the
-// graduates, z across the stage. Sizes come from data/seating-layout.json's stage.
-// Detailed 3D landmark parts (features 11, 17). Owner: landmark parts (src/three/parts).
+// The stage deck as a part, shaped exactly like the stage on the organizers' CAD seating plan
+// (stage-plan): the platform with its angled back sides and angled front, three steps down on
+// every front edge, LED lips along every stair edge, the 13 guest chairs along each
+// angled side, the three center chairs, the lectern in front of them and a runner from the
+// lectern down the front steps. Stage frame: origin at the stage center on the ground, +x
+// toward the graduates, z across. Detailed 3D landmark parts (features 11, 17).
+// Owner: landmark parts (src/three/parts).
 import type { BufferGeometry } from "three";
-import { box, type Triple, weldByMaterial } from "../part-kit";
+import { box, placed, slab, strut, type Triple, weld, weldByMaterial } from "../part-kit";
+import {
+  acrossBothSides,
+  centerChairs,
+  lecternPlan,
+  outlineToStair,
+  type PlanPoint,
+  sideChairs,
+  sideTurn,
+  stairEdges,
+} from "./stage-plan";
 
+/** Deck height (estimate: the plan is a top view; matches the Class 55 photo). */
 export const deckHeight = 1.5;
 
+const stepCount = stairEdges.length - 1;
+
 /** Where the lectern stands, for the crest and anything that faces it. */
-export function lecternSpot(depth: number): Triple {
-  return [depth / 2 - 3, deckHeight, 0];
+export function lecternSpot(): Triple {
+  return [lecternPlan[0], deckHeight, lecternPlan[1]];
 }
 
-/** Five steps down from the deck's front edge; `cover` > 0 draws a runner over them. */
-function stairs(frontX: number, centerZ: number, width: number, cover = 0): BufferGeometry[] {
-  const steps = 5;
-  const rise = deckHeight / steps;
-  return Array.from({ length: steps }, (_, step) => {
-    const height = rise * (steps - step) + cover;
-    const tread = 0.45 + cover;
-    return box([tread, height, width], [frontX + 0.45 * step + tread / 2, height / 2, centerZ]);
+/** One chair facing +x, turned by `turn` about +y and set on the deck at `spot`. */
+function chairAt([x, z]: PlanPoint, turn: number): BufferGeometry {
+  const chair = weld([
+    box([0.5, 0.45, 0.5], [0, 0.22, 0]),
+    box([0.6, 0.12, 0.6], [0, 0.5, 0]),
+    box([0.12, 0.8, 0.6], [-0.3, 0.9, 0]),
+  ]);
+  return placed(chair, [x, deckHeight, z], [0, turn, 0]);
+}
+
+function guestChairs(): BufferGeometry[] {
+  const { first, last, count } = sideChairs;
+  const north = Array.from({ length: count }, (_, index): PlanPoint => {
+    const along = index / (count - 1);
+    return [first[0] + (last[0] - first[0]) * along, first[1] + (last[1] - first[1]) * along];
+  });
+  return [
+    ...north.map((spot) => chairAt(spot, sideTurn)),
+    ...north.map(([x, z]) => chairAt([x, -z], -sideTurn)),
+    ...centerChairs.map((spot) => chairAt(spot, 0)),
+  ];
+}
+
+/** Thin glowing strips along one stair edge, across both sides, at one height. */
+function lipAlong(edge: PlanPoint[], y: number): BufferGeometry[] {
+  const line = acrossBothSides(edge);
+  return line.slice(0, -1).map((point, index) => {
+    const next = line[index + 1];
+    return strut([point[0], y, point[1]], [next[0], y, next[1]], 0.05);
   });
 }
 
-function guestChairs(depth: number, width: number) {
-  const seats: BufferGeometry[] = [];
-  const count = 14;
-  const x = -depth / 2 + 3.2;
-  for (let index = 0; index < count; index++) {
-    const z = ((index - (count - 1) / 2) * (width * 0.6)) / count;
-    seats.push(box([0.6, 0.12, 0.6], [x, deckHeight + 0.5, z]));
-    seats.push(box([0.12, 0.8, 0.6], [x - 0.3, deckHeight + 0.9, z]));
-    seats.push(box([0.5, 0.45, 0.5], [x, deckHeight + 0.22, z]));
-  }
-  return seats;
+/** The runner from the lectern to the front edge, then over each front step. */
+function runner(): BufferGeometry[] {
+  const width = 2.4;
+  const deckFront = stairEdges[0][3][0];
+  const steps = Array.from({ length: stepCount }, (_, index) => {
+    const from = stairEdges[index][3][0];
+    const to = stairEdges[index + 1][3][0];
+    const top = (deckHeight * (stepCount - index)) / (stepCount + 1);
+    return box([to - from, 0.03, width], [(from + to) / 2, top + 0.015, 0]);
+  });
+  return [
+    box(
+      [deckFront - lecternPlan[0], 0.03, width],
+      [(deckFront + lecternPlan[0]) / 2, deckHeight + 0.015, 0],
+    ),
+    ...steps,
+  ];
 }
 
-export function stageDeckShape(depth: number, width: number) {
-  const deckWidth = width * 0.9;
-  const frontX = depth / 2;
-  const [lecternX] = lecternSpot(depth);
+export function stageDeckShape() {
+  const [lecternX] = lecternSpot();
   return weldByMaterial({
     deck: [
-      box([depth, 0.12, deckWidth], [0, deckHeight - 0.06, 0]),
-      ...stairs(frontX, 0, 7),
-      ...stairs(frontX, deckWidth / 2 - 3, 4),
-      ...stairs(frontX, -deckWidth / 2 + 3, 4),
-    ],
-    skirt: [
-      box([depth - 0.1, deckHeight - 0.12, deckWidth - 0.1], [0, (deckHeight - 0.12) / 2, 0]),
-    ],
-    lip: [
-      box([0.06, 0.1, deckWidth], [frontX + 0.03, deckHeight - 0.05, 0]),
-      box([0.06, 0.08, deckWidth], [frontX + 0.03, 0.08, 0]),
-      ...[-1, 1].map((side) =>
-        box([depth, 0.1, 0.06], [0, deckHeight - 0.05, side * (deckWidth / 2 + 0.03)]),
+      slab(outlineToStair(0), 0, deckHeight),
+      ...Array.from({ length: stepCount }, (_, index) =>
+        slab(outlineToStair(index + 1), 0, (deckHeight * (stepCount - index)) / (stepCount + 1)),
       ),
     ],
-    carpet: [
-      box(
-        [frontX - lecternX + 2.6, 0.03, 2.4],
-        [(frontX + lecternX) / 2 + 1.3, deckHeight + 0.015, 0],
-      ),
-      ...stairs(frontX, 0, 2.4, 0.02),
-    ],
+    // Every stair edge on the plan glows along its top, so the steps read at night.
+    lip: stairEdges.flatMap((edge, index) =>
+      lipAlong(edge, (deckHeight * (stepCount + 1 - index)) / (stepCount + 1)),
+    ),
+    carpet: runner(),
     lectern: [
       box([0.8, 1.15, 1.3], [lecternX, deckHeight + 0.58, 0]),
       box([1.0, 0.08, 1.5], [lecternX, deckHeight + 1.19, 0]),
     ],
-    chairs: guestChairs(depth, width),
+    chairs: guestChairs(),
   });
 }

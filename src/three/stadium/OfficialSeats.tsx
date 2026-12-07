@@ -18,7 +18,12 @@ export function OfficialSeats() {
   return (
     <group>
       {officialSeatGroups.map((group, index) => (
-        <AssembleIn key={group.id} partKey={`seats-${group.id}`} from={[0, 14, 0]} delay={0.6 + index * 0.4}>
+        <AssembleIn
+          key={group.id}
+          partKey={`seats-${group.id}`}
+          from={[0, 14, 0]}
+          delay={0.6 + index * 0.4}
+        >
           <ChairGroup group={group} geometry={group.id === "vip" ? armchairShape() : chair} />
         </AssembleIn>
       ))}

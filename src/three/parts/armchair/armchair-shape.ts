@@ -14,7 +14,10 @@ export const armchairShape = buildOnce(() => {
   return weld([
     box([depth - 0.04, seatHeight - 0.16, width - 0.04], [0, (seatHeight - 0.16) / 2, 0]),
     box([depth - backThickness - 0.06, 0.16, width - 2 * armWidth], [-0.05, seatHeight - 0.08, 0]),
-    box([backThickness, backHeight - 0.1, width], [depth / 2 - backThickness / 2, (backHeight + 0.1) / 2, 0]),
+    box(
+      [backThickness, backHeight - 0.1, width],
+      [depth / 2 - backThickness / 2, (backHeight + 0.1) / 2, 0],
+    ),
     box([depth - 0.06, 0.26, armWidth], [0, seatHeight + 0.05, -(width - armWidth) / 2]),
     box([depth - 0.06, 0.26, armWidth], [0, seatHeight + 0.05, (width - armWidth) / 2]),
   ]);
