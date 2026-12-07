@@ -6,7 +6,6 @@
 
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
-import { DoneStamp } from "@/components/moments/DoneStamp";
 import type { StationView } from "@/contracts/engine";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
 import { useReveal } from "./use-reveal";
@@ -99,10 +98,9 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           dragSnapToOrigin
           dragElastic={0.2}
           onDragEnd={handleDragEnd}
-          className="relative touch-pan-y"
+          className="touch-pan-y"
         >
           <RevealPage>{children}</RevealPage>
-          <DoneStamp station={station} />
         </motion.div>
       </AnimatePresence>
 

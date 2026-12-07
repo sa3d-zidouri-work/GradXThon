@@ -45,7 +45,7 @@ export function GraduationPass({ content, tilt }: GraduationPassProps) {
         rotateX,
         rotateY,
         transformPerspective: 1000,
-        background: `linear-gradient(165deg, ${content.collegeColor} 0%, #17203f 38%, #0b1020 100%)`,
+        background: `linear-gradient(165deg, ${content.collegeColor} 0%, var(--brand-deep) 40%, #0c2023 100%)`,
       }}
     >
       <div className="relative flex h-full flex-col p-5 sm:p-6">
