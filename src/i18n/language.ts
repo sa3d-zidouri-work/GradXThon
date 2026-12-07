@@ -11,9 +11,9 @@ export function directionOf(language: Language): "rtl" | "ltr" {
 }
 
 /** The locale for dates and numbers in each language. Arabic keeps the Western digits
- *  (0 to 9) the site has always shown. */
+ *  (0 to 9) the site has always shown; English shows 12-hour times ("8:00 pm"). */
 export function localeOf(language: Language): string {
-  return language === "ar" ? "ar-SA-u-nu-latn" : "en-GB";
+  return language === "ar" ? "ar-SA-u-nu-latn" : "en-GB-u-hc-h12";
 }
 
 export function isLanguage(value: unknown): value is Language {
