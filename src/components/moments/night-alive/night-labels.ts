@@ -4,7 +4,6 @@
 // Part of "the whole night, alive" (features 16, 18, 22). Owner: stream 4 (moments).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
-import { nightAliveText as text } from "./night-alive-text";
 import { isInsideOutline, middleOf } from "./path-track";
 
 export interface NightLabel {
@@ -23,7 +22,7 @@ const lotTagFrom = 0.02;
 const floating = ([x, z]: GroundPoint, height: number): [number, number, number] => [x, height, z];
 
 /**
- * `fills` gives each lot's fill share: the lot tags show it. Tagged lots are the graduate's
+ * `fills` gives each lot's fill share; a lot gets its name tag once cars arrive. Tagged lots are the graduate's
  * own, always, and the first lot of each parking category's fill order once cars arrive.
  */
 export function nightLabels(

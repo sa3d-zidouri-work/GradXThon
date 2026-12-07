@@ -16,7 +16,7 @@ const night = buildNightAlive(data, profileFromGraduate(graduate), graduate, 32)
 const yourMoment = night.window.marks.find((mark) => mark.id === "your-moment")!.at;
 
 describe("the night's playback clock", () => {
-  it("plays the whole night in about two minutes and slows down for your moment", () => {
+  it("plays the whole night in under three minutes and slows to a human pace for your moment", () => {
     const clock = new NightClock(night.window, yourMoment);
     let realMs = 0;
     while (clock.isPlaying && realMs < 600_000) {
@@ -25,8 +25,8 @@ describe("the night's playback clock", () => {
     }
     expect(clock.moment).toBe(night.window.to);
     expect(realMs).toBeGreaterThan(60_000);
-    expect(realMs).toBeLessThan(130_000);
-    expect(clock.speedAt(yourMoment)).toBeLessThan(clock.speedAt(night.window.from) / 50);
+    expect(realMs).toBeLessThan(180_000);
+    expect(clock.speedAt(yourMoment)).toBeLessThanOrEqual(2);
     clock.play();
     expect(clock.moment).toBe(night.window.from);
   });
@@ -73,7 +73,7 @@ describe("name tags", () => {
     }
     const yourLot = labels.find((label) => label.id === "lot-P1");
     expect(yourLot?.isYours).toBe(true);
-    expect(yourLot?.text).toContain("50");
+    expect(yourLot?.text).toBe(data.parking.lots.find((lot) => lot.id === "P1")?.name);
   });
 
   it("tags a category's first lot only once cars arrive, the graduate's own always", () => {
@@ -81,6 +81,6 @@ describe("name tags", () => {
     expect(empty.some((label) => label.id === "lot-P1")).toBe(true);
     expect(empty.some((label) => label.id === "lot-59")).toBe(false);
     const filling = nightLabels(data, "P1", 3, new Map([["59", 0.8]]));
-    expect(filling.find((label) => label.id === "lot-59")?.text).toContain("80");
+    expect(filling.find((label) => label.id === "lot-59")?.text).not.toMatch(/[0-9٠-٩]+٪/);
   });
 });

@@ -1,6 +1,6 @@
-// The journey screen. Phones get one column: who you are, the two shows, the running track
-// with the countdown, then the station card. Desktops keep the track beside the card. Opens on today's
-// station. Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
+// The journey screen. Phones get one column: who you are, the whole night alive and the two
+// shows, the running track with the countdown, then the station card. Desktops keep the
+// track beside the card. Opens on today's station. Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useState, type CSSProperties } from "react";
@@ -11,6 +11,7 @@ import { ChapterPlayer } from "@/components/chapters/ChapterPlayer";
 import { OpeningShowButton } from "@/components/chapters/OpeningShowButton";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
+import { NightAliveButton } from "@/components/moments/night-alive/NightAliveButton";
 import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton";
 import { Celebration } from "@/components/moments/Celebration";
 import { ShakeToToss } from "@/components/moments/ShakeToToss";
@@ -68,6 +69,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             timeMachineOpen={timeMachineOpen}
             onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
           />
+          <NightAliveButton />
           <div className="flex gap-2 *:flex-1 *:basis-0">
             <OpeningShowButton />
             <NightFilmButton />

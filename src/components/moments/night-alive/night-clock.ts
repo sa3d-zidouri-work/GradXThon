@@ -1,5 +1,5 @@
 // The living night's playback clock: a moment on ceremony night that moves on with real
-// time, fast enough to play the whole night in about two minutes, slowing down to a human
+// time, fast enough to play the whole night in under three minutes, slowing down to a human
 // pace (at most twice real time) around the graduate's own moment at the stage so they can
 // watch themselves walk past it. People are only drawn walking at a human pace. The
 // scrubber sets it; the 3D world and the clock face read it every frame.
@@ -15,7 +15,7 @@ const humanPaceSpeed = 2;
 const yourMomentSpeed = humanPaceSpeed;
 /** ...for this long either side of it (simulated), easing back over the ramp. */
 const holdMs = 25_000;
-const rampMs = 12 * 60_000;
+const rampMs = 8 * 60_000;
 
 export class NightClock {
   moment: number;

@@ -4,7 +4,7 @@
 
 import { motion } from "motion/react";
 import type { CelebrationSize } from "./celebration-plan";
-import type { CelebrationWords } from "./celebration-message";
+import { type CelebrationWords, fireworksNote } from "./celebration-message";
 
 const headlineSizes: Record<CelebrationSize, string> = {
   small: "text-2xl",
@@ -29,6 +29,7 @@ export function CelebrationMessage({
     >
       <p className={`font-bold text-brand ${headlineSizes[size]}`}>{words.headline}</p>
       <p className="mt-1 text-ink">{words.detail}</p>
+      {size === "finale" && <p className="mt-2 text-xs text-ink-quiet">{fireworksNote}</p>}
     </motion.div>
   );
 }

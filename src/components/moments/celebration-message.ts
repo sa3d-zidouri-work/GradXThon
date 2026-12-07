@@ -3,6 +3,9 @@
 // Owner: stream 4 (moments, sharing and offline).
 import type { CelebrationSize } from "./celebration-plan";
 
+/** Under the finale, whose fireworks no organizer file shows (kept by Reval, Dec 7). */
+export const fireworksNote = "الألعاب النارية إضافة من التطبيق، وليست من برنامج الحفل";
+
 export interface CelebrationWords {
   headline: string;
   detail: string;
