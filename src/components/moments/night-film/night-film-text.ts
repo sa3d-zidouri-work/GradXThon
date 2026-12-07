@@ -1,32 +1,47 @@
-// The night film's words: the line under each shot, filled with the graduate's own places
-// from the data, and the titles of the opening and closing frames. Screen text is Arabic.
+// The night film's words in Arabic or English: the line under each shot, filled with the
+// graduate's own places from the data, and the titles of the opening and closing frames. The
+// texts live in the moments message file; this fills in their values and numbers.
 // Part of "your night in a minute". Owner: stream 4 (moments, sharing and offline).
+import { localeOf, type Language } from "@/i18n/language";
+import type { MessageKey } from "@/i18n/messages";
+import { translate, type MessageValues } from "@/i18n/translate";
 
-export const nightFilmText = {
-  name: "ليلتك في دقيقة",
-  launchDetail: (seconds: number) => `على الخريطة · ${seconds} ثانية`,
-  introTitle: (firstName: string | null) => (firstName ? `ليلة تخرّج ${firstName}` : "ليلة تخرّجك"),
-  introLine: (date: string) => `${date} · من موقفك إلى المنصة`,
-  park: (lot: string, pickup: string | null) =>
-    pickup ? `أوقف سيارتك في ${lot}، ثم اركب الحافلة من ${pickup}` : `أوقف سيارتك في ${lot}`,
-  ride: (line: string, from: string, to: string) => `${line} يأخذك من ${from} إلى ${to}`,
-  gather: (building: string | null, gate: string) =>
-    building ? `تجمّع عند ${building}، ثم ادخل من ${gate}` : `ادخل من ${gate}`,
-  seat: (row: number, number: number) => `صف ${row} · مقعد ${number}`,
-  collegeArea: "منطقة كليتك",
-  sit: (seat: string) => `${seat}. يبدأ الحفل وأنت في مكانك`,
-  cross: (position: number) =>
-    `تصطف مع كليتك وتمشي في المسيرة مرورًا بالمنصة. أنت رقم ${position} في المسيرة`,
-  leave: (exit: string, meeting: string) => `تخرج من ${exit} وتلتقي بأهلك في ${meeting}`,
-  clockLabel: "ساعة الحفل",
-  /** "Shot 2 of 6", in words so the numbers keep their order right to left. */
-  shotCount: (shot: number, total: number) => `${shot} من ${total}`,
-  endTitle: (firstName: string | null) => (firstName ? `هذه ليلتك يا ${firstName}` : "هذه ليلتك"),
-  you: "أنت",
-  walked: (meters: number) => `${meters.toLocaleString("ar-SA-u-nu-latn")} متر مشيًا`,
-  rode: (meters: number) => `${(meters / 1000).toFixed(1)} كم بالحافلة`,
-  stations: (count: number) => `${count} محطات في ليلة واحدة`,
-  again: "شاهد مجددًا",
-  liveTheNight: "عِش ليلة الحفل الآن",
-  close: "إغلاق",
-};
+export function nightFilmWords(language: Language) {
+  const say = (key: MessageKey, values?: MessageValues) => translate(language, key, values);
+  return {
+    name: say("moments.nightName"),
+    launchDetail: (seconds: number) => say("moments.nightLaunchDetail", { seconds }),
+    introTitle: (firstName: string | null) =>
+      firstName
+        ? say("moments.nightIntroTitleNamed", { name: firstName })
+        : say("moments.nightIntroTitle"),
+    introLine: (date: string) => say("moments.nightIntroLine", { date }),
+    park: (lot: string, pickup: string | null) =>
+      pickup ? say("moments.nightParkThenBus", { lot, pickup }) : say("moments.nightPark", { lot }),
+    ride: (line: string, from: string, to: string) => say("moments.nightRide", { line, from, to }),
+    gather: (building: string | null, gate: string) =>
+      building
+        ? say("moments.nightGatherThenEnter", { building, gate })
+        : say("moments.nightEnter", { gate }),
+    seat: (row: number, number: number) => say("moments.nightSeat", { row, number }),
+    collegeArea: say("moments.nightCollegeArea"),
+    sit: (seat: string) => say("moments.nightSit", { seat }),
+    cross: (position: number) => say("moments.nightCross", { position }),
+    leave: (exit: string, meeting: string) => say("moments.nightLeave", { exit, meeting }),
+    clockLabel: say("moments.nightClock"),
+    /** "Shot 2 of 6", in words so the numbers keep their order right to left. */
+    shotCount: (shot: number, total: number) => say("moments.nightShotCount", { shot, total }),
+    endTitle: (firstName: string | null) =>
+      firstName ? say("moments.nightEndNamed", { name: firstName }) : say("moments.nightEnd"),
+    you: say("moments.nightYou"),
+    walked: (meters: number) =>
+      say("moments.nightWalked", { meters: meters.toLocaleString(localeOf(language)) }),
+    rode: (meters: number) => say("moments.nightRode", { km: (meters / 1000).toFixed(1) }),
+    stations: (count: number) => say("moments.nightStations", { count }),
+    again: say("moments.nightAgain"),
+    liveTheNight: say("moments.nightLive"),
+    close: say("moments.close"),
+  };
+}
+
+export type NightFilmWords = ReturnType<typeof nightFilmWords>;

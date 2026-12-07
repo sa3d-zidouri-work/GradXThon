@@ -4,8 +4,9 @@
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
-import { getJourneyData } from "@/data";
 import { findCollege } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
 import { celebrationWords } from "./celebration-message";
@@ -22,7 +23,8 @@ export function Celebration({
 }) {
   const now = useNow();
   const profile = useJourneyStore((state) => state.profile);
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
   const station = data.stations.find((candidate) => candidate.id === stationId);
   const size =
     station && now !== null
@@ -38,6 +40,7 @@ export function Celebration({
     stationTitle: station.title,
     batch: data.meta.batch,
     name: profile?.name,
+    language,
   });
   return (
     <CelebrationBurst

@@ -7,7 +7,8 @@
 import type { RefObject } from "react";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { CameraShot, DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { getProcessionPlan } from "@/three/procession/procession-plan";
 import { Stadium } from "@/three/stadium/Stadium";
 import { Surroundings } from "@/three/stadium/Surroundings";
@@ -27,7 +28,8 @@ interface SeatLookStadiumProps {
 }
 
 export function SeatLookStadium({ profile, graduate, tier, shot, gaze }: SeatLookStadiumProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
   const name = profile.name ?? graduate?.name;
   const college = data.colleges.find((each) => each.code === profile.collegeCode);
   const plan = getProcessionPlan(data, profile, graduate);
@@ -37,7 +39,7 @@ export function SeatLookStadium({ profile, graduate, tier, shot, gaze }: SeatLoo
       <Stadium
         data={data}
         highlightCollegeCode={profile.collegeCode}
-        screenMessage={name ? yourMomentMessage(name, college?.name) : undefined}
+        screenMessage={name ? yourMomentMessage(name, college?.name, language) : undefined}
       />
       <SeatedClass plan={plan} stride={tier === "full" ? 1 : 3} eye={shot.position} />
       <SeatGazeCamera eye={shot.position} gaze={gaze} />

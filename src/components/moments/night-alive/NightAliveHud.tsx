@@ -2,15 +2,17 @@
 // playback loop through a ref) with the live phase under it, a close button, the live count
 // of graduates seated or marching (hidden while it is zero), the graduate's own gold line
 // saying where they are now, and the scrubber. Its two panels carry data-hud-edge so the
-// world's name tags keep clear of them.
+// world's name tags keep clear of them. In Arabic and English.
 // Part of "the whole night, alive". Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { livePhaseLabels } from "@/components/helper/live-phase-labels";
 import { CloseIcon } from "@/components/shell/icons";
+import type { LivePhase } from "@/contracts/engine";
+import type { MessageKey } from "@/i18n/messages";
+import { useLanguage, useT } from "@/i18n/use-t";
 import type { NightCounts } from "./night-alive-sim";
-import { nightAliveText as text } from "./night-alive-text";
+import { nightAliveWords } from "./night-alive-text";
 import type { NightWindow } from "./night-window";
 import { NightScrubber } from "./NightScrubber";
 import { ShowClock } from "./ShowClock";
@@ -32,6 +34,17 @@ interface NightAliveHudProps {
   onClose: () => void;
 }
 
+/** The night's phases, named as the helper's live banner names them (feature 42). */
+const phaseKeys: Record<LivePhase, MessageKey> = {
+  before: "helper.phaseBefore",
+  "gates-open": "helper.phaseGatesOpen",
+  seated: "helper.phaseSeated",
+  speeches: "helper.phaseSpeeches",
+  procession: "helper.phaseProcession",
+  exit: "helper.phaseExit",
+  after: "helper.phaseAfter",
+};
+
 function Chip({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "live" }) {
   return (
     <li
@@ -49,6 +62,8 @@ export function NightAliveHud(props: NightAliveHudProps) {
   const { window, onSeek, onPlayPause, onFilm, onClose } = props;
   const isMarching = counts.graduatesMarching > 0;
   const isSeating = !isMarching && counts.graduatesSeated > 0;
+  const t = useT();
+  const text = nightAliveWords(useLanguage());
   return (
     <>
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-[#030716] via-[#030716]/70 to-transparent px-4 pt-[max(0.9rem,env(safe-area-inset-top))] pb-12 text-white sm:px-8">
@@ -62,7 +77,7 @@ export function NightAliveHud(props: NightAliveHudProps) {
               className="drop-shadow-[0_2px_14px_rgb(0_0_0/0.6)]"
             />
             <span className="text-xs font-semibold text-white/85 sm:text-sm">
-              {livePhaseLabels[counts.phase]}
+              {t(phaseKeys[counts.phase])}
             </span>
           </div>
           <div className="flex justify-end">

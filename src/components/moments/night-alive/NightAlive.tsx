@@ -3,6 +3,7 @@
 // the last bus home while lots fill, buses run, families stream to the gates, the stands and
 // chairs fill, the class marches over the stage and everyone flows out to the meeting
 // plazas. The graduate's own route and figure glow gold. Close with the button or Escape.
+// In Arabic and English.
 // Built on features 10, 14, 16, 18 to 24, 42 and 49. Owner: stream 4 (moments).
 "use client";
 
@@ -10,13 +11,14 @@ import { motion, useReducedMotionConfig } from "motion/react";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { findYourPlan } from "@/components/exit/your-plan";
 import type { Graduate, Profile } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { LabelBoard } from "@/three/campus/label-board";
 import { isYourMomentNow, yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { showLevel } from "@/three/world/living-clock";
 import { buildNightAlive, countNight } from "./night-alive-sim";
-import { nightAliveText as text } from "./night-alive-text";
+import { nightAliveWords } from "./night-alive-text";
 import { NightClock } from "./night-clock";
 import { nightLabels } from "./night-labels";
 import { nightRates } from "./night-rates";
@@ -41,7 +43,9 @@ const levelSteps = 40;
 const stepped = (level: number) => Math.round(level * levelSteps) / levelSteps;
 
 export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const text = nightAliveWords(language);
   const tier = useDeviceTier();
   const calm = useReducedMotionConfig() ?? false;
   const [dotTier] = useState<"full" | "lite">(tier === "full" ? "full" : "lite");
@@ -78,7 +82,7 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
     const minute = Math.floor(moment / 60_000);
     if (clockFace.current && minute !== shownMinute.current) {
       shownMinute.current = minute;
-      writeShowClock(clockFace.current, moment, timeZone);
+      writeShowClock(clockFace.current, moment, timeZone, language);
     }
   });
 
@@ -91,11 +95,11 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
   );
   const yourLine = useMemo(() => {
     if (!night.you) return null;
-    return text.activity(
+    return nightAliveWords(language).activity(
       placeYou(night.you, night.procession, shown.moment, newYourSpot()),
       night.you,
     );
-  }, [night, shown.moment]);
+  }, [night, shown.moment, language]);
   const name = profile.name ?? graduate?.name ?? null;
   const firstName = name?.trim().split(/\s+/)[0] ?? null;
   const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
@@ -151,7 +155,9 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
               show: stepped(showLevel(shown.moment, data.meta)),
               crowd: stepped(counts.standsShare),
             }}
-            screenMessage={onStage && name ? yourMomentMessage(name, collegeName) : undefined}
+            screenMessage={
+              onStage && name ? yourMomentMessage(name, collegeName, language) : undefined
+            }
             isFilming={isFilming}
             places={{
               lotId: plan.lot?.id ?? null,

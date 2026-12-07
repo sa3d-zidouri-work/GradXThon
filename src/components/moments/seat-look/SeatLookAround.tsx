@@ -1,7 +1,8 @@
 // "Look around from your seat": the whole screen becomes the graduate's own chair on ceremony
 // night. On a phone they hold it up and turn to look around (the class seated beside them,
 // the guests in the stands, their name on the big screens); anywhere else they drag.
-// Built on features 12 and 13 (the view from your seat). Owner: stream 4 (moments).
+// In Arabic and English. Built on features 12 and 13 (the view from your seat).
+// Owner: stream 4 (moments).
 "use client";
 
 import { motion } from "motion/react";
@@ -11,9 +12,10 @@ import { CloseIcon } from "@/components/shell/icons";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
+import { useLanguage } from "@/i18n/use-t";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { chairViewShot } from "@/three/stadium/seat-view";
-import { seatLookText as text } from "./seat-look-text";
+import { seatLookWords } from "./seat-look-text";
 import { useSeatGaze } from "./use-seat-gaze";
 
 const SeatLookStadium = dynamic(
@@ -33,6 +35,7 @@ export function SeatLookAround(props: SeatLookAroundProps) {
   const { profile, graduate, seat, tier, onClose } = props;
   const shot = chairViewShot(seat, getJourneyData().seating.stage);
   const { gaze, followsPhone, lookAtStage, dragHandlers } = useSeatGaze(shot.position, shot.target);
+  const text = seatLookWords(useLanguage());
 
   const closeOnEscape = useEffectEvent((event: KeyboardEvent) => {
     if (event.key === "Escape") onClose();

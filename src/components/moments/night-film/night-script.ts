@@ -2,7 +2,8 @@
 // lot, their bus, the walk to the gate, their seat, the march across the stage, the way out
 // to their family), each with the path they walk or ride, its moment on the night's clock and
 // a line naming their own places. Everything comes from the data and the engine, so each of
-// the 151 graduates gets a different film. Plain TypeScript, unit tested.
+// the 151 graduates gets a different film, in the language of the words it is given (Arabic
+// by default). Plain TypeScript, unit tested.
 // Part of "your night in a minute" (features 10, 14, 18 to 24 and 49). Owner: stream 4.
 import type { GroundPoint } from "@/contracts/data-files";
 import type { EpochMs, Graduate, JourneyData, Profile } from "@/contracts/domain";
@@ -17,7 +18,7 @@ import {
 } from "@/engine";
 import { centerOf } from "@/three/campus/ground-points";
 import { seatForProfile } from "@/three/stadium/seat-layout";
-import { nightFilmText as text } from "./night-film-text";
+import { nightFilmWords, type NightFilmWords } from "./night-film-text";
 import { pathBetween, pathLength, tidyPath } from "./night-path";
 
 export interface NightShot {
@@ -57,7 +58,12 @@ function placeInLine(data: JourneyData, profile: Profile, graduate: Graduate | n
   return getYourMoment(data, graduate) ?? getCollegeMoment(data, profile);
 }
 
-function arrivalShots(data: JourneyData, plan: YourPlan, [parkAt, gateBy]: EpochMs[]) {
+function arrivalShots(
+  data: JourneyData,
+  plan: YourPlan,
+  [parkAt, gateBy]: EpochMs[],
+  text: NightFilmWords,
+) {
   const { lot, bus, arrival } = plan;
   const title = (stationId: string) => stationTitle(data, stationId);
   const shots: NightShot[] = [];
@@ -102,10 +108,11 @@ export function buildNightScript(
   data: JourneyData,
   profile: Profile,
   graduate: Graduate | null,
+  text: NightFilmWords = nightFilmWords("ar"),
 ): NightScript {
   const plan = findYourPlan(data, profile, graduate);
   const title = (stationId: string) => stationTitle(data, stationId);
-  const shots = arrivalShots(data, plan, arrivalWindow(data, profile));
+  const shots = arrivalShots(data, plan, arrivalWindow(data, profile), text);
   const seat = seatForProfile(data.seating.blocks, profile, graduate);
   const place = placeInLine(data, profile, graduate);
   const { route, stageCrossing } = data.procession;

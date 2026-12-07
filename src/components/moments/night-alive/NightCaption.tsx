@@ -1,12 +1,13 @@
 // The living night's chapter captions: as the clock passes each of the engine's marks
 // (gates open, the start, the procession, the graduate's own moment, the exit, the last
 // bus), a line rises over the world for a few real seconds, the graduate's own in gold.
-// Derived from the moment alone, so scrubbing back shows it again.
+// Derived from the moment alone, so scrubbing back shows it again. In Arabic and English.
 // Part of "the whole night, alive". Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { nightAliveText as text } from "./night-alive-text";
+import { useLanguage } from "@/i18n/use-t";
+import { nightAliveWords } from "./night-alive-text";
 import type { NightClock } from "./night-clock";
 import type { NightWindow } from "./night-window";
 
@@ -24,6 +25,7 @@ export function NightCaption({ window, clock, moment, firstName }: NightCaptionP
   const mark = window.marks.findLast((each) => each.at <= moment);
   const isUp = mark && moment - mark.at < clock.speedAt(mark.at) * captionSeconds * 1000;
   const isYours = mark?.id === "your-moment";
+  const text = nightAliveWords(useLanguage());
   return (
     <div className="pointer-events-none absolute inset-x-0 top-[22%] flex justify-center px-6">
       <AnimatePresence mode="wait">
@@ -38,7 +40,7 @@ export function NightCaption({ window, clock, moment, firstName }: NightCaptionP
               isYours ? "text-gold" : "text-white"
             }`}
           >
-            {text.captions[mark.id](firstName)}
+            {text.caption(mark.id, firstName)}
           </motion.p>
         )}
       </AnimatePresence>

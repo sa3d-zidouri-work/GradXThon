@@ -9,6 +9,7 @@
 
 import type { Vector3 } from "three";
 import type { JourneyData } from "@/contracts/domain";
+import { useT } from "@/i18n/use-t";
 import { MainStand } from "@/three/parts/main-stand/MainStand";
 import { useWorldSettings } from "@/three/world/world-settings";
 import { FieldAndTrack } from "./FieldAndTrack";
@@ -48,7 +49,8 @@ export function Stadium({
   const { tier, lighting } = useWorldSettings();
   const isFull = tier === "full";
   const { field, stage, screens, gates, blocks } = data.seating;
-  const classTitle = { title: `حفل تخرج الدفعة ${data.meta.batch}` };
+  const t = useT();
+  const classTitle = { title: t("three.classCeremony", { batch: data.meta.batch }) };
   const screenTexture = useScreenFeed(screenMessage ?? classTitle, isFull);
   const trussX = stage.center[0] - stage.depth / 2 + 1.5;
 

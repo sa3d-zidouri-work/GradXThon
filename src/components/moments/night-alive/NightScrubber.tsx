@@ -2,13 +2,15 @@
 // engine's moments marked on it (the graduate's own moment in gold), their names taking turns
 // below and above the track so neighbors never run into each other, a play and pause
 // button, and a range input on top so a finger, a mouse or the keyboard can move through
-// the night. The fill is moved by the playback loop through a ref. Right to left, like the
-// rest of the Arabic page. Part of "the whole night, alive". Owner: stream 4 (moments).
+// the night. The fill is moved by the playback loop through a ref. It runs the way the page
+// reads: right to left in Arabic, left to right in English. Part of "the whole night, alive".
+// Owner: stream 4 (moments).
 "use client";
 
 import type { Ref } from "react";
 import { PlayIcon } from "@/components/shell/icons";
-import { nightAliveText as text } from "./night-alive-text";
+import { useLanguage } from "@/i18n/use-t";
+import { nightAliveWords } from "./night-alive-text";
 import { type NightWindow, shareOfNight } from "./night-window";
 
 interface NightScrubberProps {
@@ -35,6 +37,7 @@ function PauseIcon() {
 
 export function NightScrubber(props: NightScrubberProps) {
   const { window, isPlaying, fillRef, inputRef, onSeek, onPlayPause } = props;
+  const text = nightAliveWords(useLanguage());
   return (
     <div className="flex items-center gap-3">
       <button
@@ -49,7 +52,7 @@ export function NightScrubber(props: NightScrubberProps) {
         <div className="relative h-2 rounded-full bg-white/15">
           <div
             ref={fillRef}
-            className="absolute inset-y-0 start-0 rounded-full bg-linear-to-l from-gold to-[#ff9f6b]"
+            className="absolute inset-y-0 start-0 rounded-full bg-linear-to-l from-gold to-[#ff9f6b] ltr:bg-linear-to-r"
             style={{ width: "0%" }}
           />
           {window.marks.map((mark, index) => {
@@ -59,7 +62,7 @@ export function NightScrubber(props: NightScrubberProps) {
             return (
               <div
                 key={mark.id}
-                className="absolute top-1/2 flex -translate-y-1/2 translate-x-1/2 flex-col items-center"
+                className="absolute top-1/2 flex -translate-y-1/2 translate-x-1/2 flex-col ltr:-translate-x-1/2 items-center"
                 style={{ insetInlineStart: `${share * 100}%` }}
               >
                 <span
@@ -76,7 +79,7 @@ export function NightScrubber(props: NightScrubberProps) {
                     namedOnPhones.has(mark.id) ? "" : "hidden sm:block"
                   }`}
                 >
-                  {text.marks[mark.id]}
+                  {text.mark(mark.id)}
                 </span>
               </div>
             );

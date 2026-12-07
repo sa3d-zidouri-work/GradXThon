@@ -1,6 +1,6 @@
 // A passport-style stamp on each station the graduate has finished: it slams onto the card
 // with a thump the first time they see it this visit, then simply stays. Features 6 and 8
-// (progress and a small celebration per station), 35 (sound and haptics).
+// (progress and a small celebration per station), 35 (sound and haptics). In Arabic and English.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -8,7 +8,8 @@ import { motion, useReducedMotionConfig } from "motion/react";
 import { useEffect } from "react";
 import type { StationView } from "@/contracts/engine";
 import { CheckIcon } from "@/components/shell/icons";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import { playStamp } from "./stride-sound";
 import { useFirstTime } from "./use-first-time";
 
@@ -20,7 +21,8 @@ export function DoneStamp({ station }: { station: StationView }) {
   const isFirst = useFirstTime(`stamp:${station.id}`);
   const reduceMotion = useReducedMotionConfig();
   const slams = isDone && isFirst && !reduceMotion;
-  const { batch } = getJourneyData().meta;
+  const { batch } = useJourneyData().meta;
+  const t = useT();
 
   useEffect(() => {
     if (!slams) return;
@@ -38,12 +40,16 @@ export function DoneStamp({ station }: { station: StationView }) {
       transition={{ type: "spring", stiffness: 520, damping: 20, delay: landsAfterSeconds }}
     >
       <div className="flex size-20 flex-col items-center justify-center rounded-full border-[3px] border-double border-green bg-page/70 text-green shadow-lg shadow-black/30 backdrop-blur-sm sm:size-24">
-        <span className="text-[0.6rem] leading-none font-medium">الدفعة {batch}</span>
+        <span className="text-[0.6rem] leading-none font-medium">
+          {t("moments.stampClass", { batch })}
+        </span>
         <span className="flex items-center gap-0.5 text-lg leading-tight font-bold sm:text-xl">
           <CheckIcon className="size-4" />
-          تمّت
+          {t("moments.stampDone")}
         </span>
-        <span className="text-[0.6rem] leading-none font-medium">المحطة {station.order}</span>
+        <span className="text-[0.6rem] leading-none font-medium">
+          {t("moments.stampStation", { order: station.order })}
+        </span>
       </div>
     </motion.div>
   );
