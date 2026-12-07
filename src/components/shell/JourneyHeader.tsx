@@ -1,5 +1,6 @@
-// Who this journey belongs to (name, college, degree) and the tools: time machine, easy-read
-// and "edit my details". Features 3, 7 and 43. Owner: stream 3 (app shell and cards).
+// Who this journey belongs to (name, college, degree) and the tools: time machine, light or
+// dark look, easy-read and "edit my details". Features 3, 7 and 43.
+// Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { College, Profile } from "@/contracts/domain";
@@ -8,6 +9,7 @@ import { EasyReadToggle } from "./EasyReadToggle";
 import { IconButton } from "./IconButton";
 import { ClockIcon, PencilIcon } from "./icons";
 import { degreeLabels, initialOf } from "./shell-text";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface JourneyHeaderProps {
   profile: Profile;
@@ -22,7 +24,8 @@ export function JourneyHeader(props: JourneyHeaderProps) {
   const setProfile = useJourneyStore((state) => state.setProfile);
 
   return (
-    <header className="flex items-center gap-3">
+    // On narrow phones the tools move to a row of their own, so the name keeps its room.
+    <header className="flex flex-wrap items-center gap-3">
       <span
         aria-hidden="true"
         className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg ring-2 ring-white/30 shadow-black/30 [text-shadow:0_1px_2px_rgb(0_0_0/0.4)]"
@@ -30,7 +33,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
       >
         {initialOf(personName)}
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-32 flex-1">
         <h1 className="truncate text-lg leading-tight font-bold">
           <span className="sr-only">رحلة تخرج </span>
           {personName}
@@ -39,7 +42,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
           {college?.name} · {degreeLabels[profile.degree]}
         </p>
       </div>
-      <div className="flex shrink-0 gap-1.5">
+      <div className="ms-auto flex shrink-0 gap-1.5">
         <IconButton
           label="آلة الزمن"
           aria-expanded={timeMachineOpen}
@@ -48,6 +51,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
         >
           <ClockIcon className="size-5" />
         </IconButton>
+        <ThemeToggle />
         <EasyReadToggle />
         <IconButton label="تعديل بياناتي" onClick={() => setProfile(null)}>
           <PencilIcon className="size-5" />

@@ -13,7 +13,7 @@ import { UpdatedBadge } from "./UpdatedBadge";
 
 const statusStyles: Record<StationView["status"], string> = {
   done: "bg-green/15 text-green",
-  open: "bg-gold text-page",
+  open: "bg-gold text-on-gold",
   upcoming: "bg-subtle text-ink-quiet",
 };
 
@@ -44,7 +44,7 @@ export function CardHeader(props: CardHeaderProps) {
           {statusLabels[station.status]}
         </span>
         {station.isToday && (
-          <span className="rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold">
+          <span className="rounded-full border border-gold/60 bg-gold/10 px-2.5 py-0.5 text-xs font-bold text-gold-ink">
             محطة اليوم
           </span>
         )}

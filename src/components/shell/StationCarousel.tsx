@@ -140,7 +140,7 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           disabled={!next}
           onClick={() => goTo(next)}
           aria-label={`التالية: ${next?.title ?? "نهاية الرحلة"}`}
-          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-page transition hover:brightness-105 disabled:bg-subtle disabled:text-ink-quiet sm:gap-2 sm:px-3"
+          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-on-gold transition hover:brightness-105 disabled:bg-subtle disabled:text-ink-quiet sm:gap-2 sm:px-3"
         >
           <span className="flex min-w-0 flex-1 flex-col text-end">
             <span className="hidden text-xs opacity-75 sm:block">التالية</span>

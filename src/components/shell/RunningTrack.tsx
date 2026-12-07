@@ -61,7 +61,7 @@ export function RunningTrack(props: RunningTrackProps) {
         />
       </TrackShape>
 
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-white">
         {children}
       </div>
 

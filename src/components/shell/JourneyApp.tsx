@@ -1,11 +1,13 @@
 // The app shell: a splash while the phone's saved answers load, then the start screen once, then
-// the journey. Applies easy-read to the whole page and calms every animation when it is on.
+// the journey. Applies easy-read and the light or dark look to the whole page, and calms every
+// animation when easy-read is on.
 // Requirement: ask gender, college and degree once. Features 1 and 43.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
+import { applyTheme } from "@/lib/theme";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
 import { CapIcon } from "./icons";
@@ -27,10 +29,13 @@ export function JourneyApp() {
   const now = useNow();
   const profile = useJourneyStore((state) => state.profile);
   const easyRead = useJourneyStore((state) => state.easyRead);
+  const theme = useJourneyStore((state) => state.theme);
 
   useEffect(() => {
     document.documentElement.toggleAttribute("data-easy-read", easyRead);
   }, [easyRead]);
+
+  useEffect(() => applyTheme(theme), [theme]);
 
   if (now === null) return <Splash />; // wait for the browser, so the saved profile is known
   return (

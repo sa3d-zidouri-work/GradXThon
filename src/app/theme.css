@@ -1,0 +1,103 @@
+/* The two looks of the site as design tokens: light, the default, in the KFUPM website colors,
+   and dark, ceremony night; each with its easy-read variant. <html data-theme> picks the look
+   (see src/lib/theme.ts). Light and dark mode, feature 43 (easy-read).
+   Owner: stream 3 (app shell and cards). */
+/* Light, the default: the KFUPM website look, a beige page with white cards, KFUPM turquoise
+   for actions and KFUPM yellow for "you are here" (KFUPM Website Style Guide colors and their
+   tints and shades). */
+:root {
+  --page: #f9f5ec;
+  --page-deep: #f2eada;
+  --card: #ffffff;
+  --subtle: #f5efe3;
+  --line: #ece0c7;
+  --line-strong: #c5bba6;
+  --ink: #062022;
+  --ink-quiet: #4b5a5c;
+  /* KFUPM turquoise: buttons, links and the current choice. */
+  --brand: #115f66;
+  --brand-deep: #0b3f44;
+  --brand-soft: color-mix(in srgb, #115f66 9%, #ffffff);
+  --on-brand: #ffffff;
+  /* KFUPM green, its darker shade so it reads as text on white. */
+  --green: #006545;
+  --green-soft: color-mix(in srgb, #009767 10%, #ffffff);
+  /* "You are here": your lot, your seat, the current station. KFUPM yellow as a fill; its
+     darker shade (gold-ink) when the gold is text on the page. */
+  --gold: #f0ba4f;
+  --gold-ink: #785d28;
+  --on-gold: #062022;
+  /* KFUPM error red, a shade darker so it reads as text on white. */
+  --red: #c43d3d;
+  --turquoise: #115f66;
+  --track: #b4513a;
+  --grass: #1c5537;
+  --grass-light: #226440;
+  /* The graduate's college color; the journey sets it from data/colleges.json. */
+  --college: var(--brand);
+  color-scheme: light;
+}
+
+/* Dark: ceremony night in the KFUPM identity, the night sky over the stadium, KFUPM yellow for
+   the accent and the brand's success and error colors (KFUPM Brand Guidelines, colors and web). */
+[data-theme="dark"] {
+  --page: #0b1020;
+  --page-deep: #060914;
+  --card: #131a30;
+  --subtle: #1c2544;
+  --line: #2a3354;
+  --line-strong: #46527e;
+  --ink: #f3f1ea;
+  --ink-quiet: #aab1c8;
+  /* KFUPM yellow. */
+  --brand: #f0ba4f;
+  /* Deep KFUPM turquoise: dark text on yellow, and deep panels. */
+  --brand-deep: #0b3d42;
+  --brand-soft: color-mix(in srgb, #f0ba4f 14%, #131a30);
+  --on-brand: #0b1020;
+  /* KFUPM success green, bright enough for AA text on the night cards. */
+  --green: #2aa880;
+  --green-soft: color-mix(in srgb, #2aa880 16%, #131a30);
+  --gold: #f0ba4f;
+  --gold-ink: #f0ba4f;
+  --on-gold: #0b1020;
+  /* KFUPM error red. */
+  --red: #de5e5e;
+  /* KFUPM turquoise, for the floodlight glow and quiet highlights. */
+  --turquoise: #115f66;
+  --track: #b4513a;
+  --grass: #1c5537;
+  --grass-light: #226440;
+  color-scheme: dark;
+}
+
+/* Easy-read: bigger text, high contrast and no decoration (feature 43). Light: white page,
+   black text. */
+[data-easy-read] {
+  --page: #ffffff;
+  --page-deep: #ffffff;
+  --card: #ffffff;
+  --subtle: #f0f0f0;
+  --line: #5c5c5c;
+  --line-strong: #1f1f1f;
+  --ink: #000000;
+  --ink-quiet: #1f1f1f;
+  --brand: #0b3f44;
+  --gold-ink: #503e1a;
+  font-size: 118%;
+}
+
+/* Easy-read in dark: black page, white text, strong lines. */
+[data-theme="dark"][data-easy-read] {
+  --page: #000000;
+  --page-deep: #000000;
+  --card: #0d0d0d;
+  --subtle: #1f1f1f;
+  --line: #9a9a9a;
+  --line-strong: #d0d0d0;
+  --ink: #ffffff;
+  --ink-quiet: #ececec;
+  --brand: #ffd84d;
+  --gold: #ffd84d;
+  --gold-ink: #ffd84d;
+}

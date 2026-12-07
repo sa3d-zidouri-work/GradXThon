@@ -1,5 +1,6 @@
-// The little night stage every miniature stands on: a round plinth with a gold ring, a warm
-// key light and a cool rim light, framed for a card or, larger, for a chapter.
+// The little stage every miniature stands on: a round plinth with a gold ring, a warm key light
+// and a cool rim light, framed for a card or, larger, for a chapter. On a card in the light look
+// the plinth is KFUPM beige stone; at night, and behind a chapter, it is night blue.
 // Features 33 and 40. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -7,6 +8,7 @@ import { Sparkles } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
+import { useJourneyStore } from "@/state/journey-store";
 import { ClayMaterial, GlowMaterial } from "./materials";
 import { objectPalette } from "./palette";
 import { CameraAim, CameraPushIn, Sway } from "./stage-motion";
@@ -39,6 +41,8 @@ export function ObjectStage({
   children,
 }: ObjectStageProps) {
   const isHero = variant === "hero";
+  const isLight = useJourneyStore((state) => state.theme) === "light" && !isHero;
+  const base = isLight ? objectPalette.stone : objectPalette.nightRaised;
   const pushesIn = isHero && isAnimated;
   const cameraStart = isHero ? (pushesIn ? heroCameraFrom : heroCameraTo) : cardCamera;
 
@@ -49,8 +53,8 @@ export function ObjectStage({
       gl={{ alpha: true, antialias: tier === "full", powerPreference: "low-power" }}
       camera={{ position: cameraStart, fov: isHero ? 34 : 30 }}
     >
-      <NightLights />
-      <Plinth />
+      <StageLights ground={isLight ? objectPalette.paperShade : objectPalette.night} />
+      <Plinth color={base} />
       {isAnimated ? <Sway>{children}</Sway> : children}
       {pushesIn ? (
         <CameraPushIn
@@ -76,22 +80,23 @@ export function ObjectStage({
   );
 }
 
-function NightLights() {
+/** Sky fill from above, light bounced from the ground the plinth stands on, key and rim. */
+function StageLights({ ground }: { ground: string }) {
   return (
     <>
-      <hemisphereLight args={[objectPalette.skyFill, objectPalette.night, 1.5]} />
+      <hemisphereLight args={[objectPalette.skyFill, ground, 1.5]} />
       <directionalLight position={[2.5, 4, 3]} intensity={2.2} color={objectPalette.keyLight} />
       <directionalLight position={[-3, 2.5, -3]} intensity={2} color={objectPalette.coolRim} />
     </>
   );
 }
 
-function Plinth() {
+function Plinth({ color }: { color: string }) {
   return (
     <group>
       <mesh position={[0, -0.08, 0]}>
         <cylinderGeometry args={[1.05, 1.12, 0.16, 48]} />
-        <ClayMaterial color={objectPalette.nightRaised} />
+        <ClayMaterial color={color} />
       </mesh>
       <mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.99, 1.02, 64]} />

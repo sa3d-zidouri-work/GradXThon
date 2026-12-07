@@ -101,6 +101,8 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
   return (
     <motion.div
       role="dialog"
+      // Always ceremony night, whatever the page look: its tokens switch to the dark values.
+      data-theme="dark"
       aria-modal
       aria-label={opening.caption}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black text-white"

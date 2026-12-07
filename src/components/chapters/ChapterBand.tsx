@@ -47,7 +47,9 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
   return (
     <motion.section
       aria-label={`مشهد المحطة: ${chapter.caption}`}
-      className="relative aspect-video overflow-hidden rounded-lg border border-line bg-[radial-gradient(ellipse_at_center,var(--card)_0%,var(--page)_75%)]"
+      // A film is always shown on a night screen, whatever the page look.
+      data-theme="dark"
+      className="relative aspect-video overflow-hidden rounded-lg border border-line bg-[radial-gradient(ellipse_at_center,var(--card)_0%,var(--page)_75%)] text-ink"
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4 }}

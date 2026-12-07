@@ -21,7 +21,7 @@ export function GraduationWishes({ profile, graduate }: StationPanelProps) {
         aria-hidden="true"
         className="pointer-events-none absolute -end-6 -top-8 size-44 text-white/10"
       />
-      <p className="flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-on-brand">
+      <p className="flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-on-gold">
         <CapIcon className="size-4" />
         الدفعة {data.meta.batch}
       </p>

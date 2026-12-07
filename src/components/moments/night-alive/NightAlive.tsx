@@ -125,6 +125,8 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
   return (
     <motion.div
       role="dialog"
+      // Always ceremony night, whatever the page look: its tokens switch to the dark values.
+      data-theme="dark"
       aria-modal
       aria-label={text.name}
       className="fixed inset-0 z-50 overflow-hidden bg-[#030716] text-white"

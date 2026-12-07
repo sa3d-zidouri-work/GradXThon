@@ -59,7 +59,7 @@ function SeatFact({ label, value, isMain }: { label: string; value: string; isMa
     <div
       className={`flex flex-col gap-0.5 rounded-2xl px-4 py-3 ${isMain ? "bg-brand text-on-brand" : "bg-page"}`}
     >
-      <dt className={`text-xs ${isMain ? "text-white/85" : "text-ink-quiet"}`}>{label}</dt>
+      <dt className={`text-xs ${isMain ? "opacity-85" : "text-ink-quiet"}`}>{label}</dt>
       <dd className={`font-bold tabular-nums ${isMain ? "text-4xl leading-none" : "text-lg"}`}>
         {value}
       </dd>
