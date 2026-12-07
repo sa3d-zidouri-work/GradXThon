@@ -1,6 +1,7 @@
-// Share and save, under each station: add every date to the calendar, send the family guide,
-// share a story card, continue on the phone by QR code, install the app for offline use, and
-// turn celebration sounds on or off. Features 25, 26, 27, 30, 35 and 47.
+// Share and save, under each station: open the graduation pass, add every date to the
+// calendar, send the family guide, share a story card, continue on the phone by QR code,
+// install the app for offline use, and turn celebration sounds on or off.
+// Features 25, 26, 27, 30, 35 and 47.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -13,6 +14,7 @@ import { useNow } from "@/state/use-now";
 import { AddToCalendar } from "./AddToCalendar";
 import { ContinueOnPhone } from "./ContinueOnPhone";
 import { FamilyShareButton } from "./FamilyShareButton";
+import { GraduationPassButton } from "./GraduationPassButton";
 import { StoryCardButton } from "./StoryCardButton";
 
 export function ShareMenu() {
@@ -31,6 +33,7 @@ export function ShareMenu() {
       <h2 id="share-menu-title" className="text-lg font-bold">
         شارك واحفظ
       </h2>
+      <GraduationPassButton profile={profile} graduate={graduate} />
       <AddToCalendar graduate={graduate} />
       <div className="grid gap-2 sm:grid-cols-2">
         <FamilyShareButton profile={profile} />
