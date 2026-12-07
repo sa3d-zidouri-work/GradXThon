@@ -1,11 +1,12 @@
 // The ground around the stadium when it is shown on its own (the campus scene draws its own
 // ground instead): the paved plaza out to the perimeter fence, the fence itself and a ring of
-// palm trees like the Google Earth views. Feature 11 (miniature look, 17).
-// Owner: stream 5 (3D stadium and world).
+// palm trees like the Google Earth views, and the KFUPM water tower on the skyline behind the
+// stage. Feature 11 (miniature look, 17). Owner: stream 5 (3D stadium and world).
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { type InstancedMesh, Object3D } from "three";
+import { WaterTower } from "@/three/parts/water-tower/WaterTower";
 import { pointsAlongOval } from "./oval-path";
 import { layFlat, ovalLine, ovalShape } from "./oval-shapes";
 import { halfStraight, perimeterRadius } from "./stadium-shape";
@@ -60,6 +61,7 @@ export function Surroundings() {
       <lineLoop geometry={parts.fence} position={[0, 1.2, 0]}>
         <lineBasicMaterial color="#c9ccd6" />
       </lineLoop>
+      <WaterTower />
       <instancedMesh ref={trunks} args={[undefined, undefined, parts.palms.length]} castShadow>
         <cylinderGeometry args={[0.18, 0.28, 1, 6]} />
         <meshStandardMaterial color="#7a5a3a" roughness={1} />

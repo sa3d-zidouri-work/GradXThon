@@ -1,11 +1,14 @@
-// One small bus that drives along its line and back, sped up like a time-lapse so the whole
-// route plays in a few seconds. Feature 24. Owner: stream 7 (campus, buses and exit).
+// One shuttle (the detailed bus part, in its line's color) that drives along its line and back,
+// sped up like a time-lapse so the whole route plays in a few seconds. Feature 24.
+// Owner: stream 7 (campus, buses and exit); the bus part: src/three/parts.
 "use client";
 
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import type { Group } from "three";
 import type { GroundPoint } from "@/contracts/data-files";
+import { ShuttleBus } from "@/three/parts/bus/ShuttleBus";
+import { useWorldSettings } from "@/three/world/world-settings";
 import { pathLength, pointAlongPath } from "./ground-geometry";
 
 /** Seconds for one trip from the first stop to the last. */
@@ -20,6 +23,7 @@ interface MovingBusProps {
 
 export function MovingBus({ path, color, phase }: MovingBusProps) {
   const bus = useRef<Group>(null);
+  const { lighting } = useWorldSettings();
   const length = useMemo(() => pathLength(path), [path]);
   useFrame(({ clock }) => {
     if (!bus.current || length === 0) return;
@@ -32,14 +36,7 @@ export function MovingBus({ path, color, phase }: MovingBusProps) {
   });
   return (
     <group ref={bus}>
-      <mesh position={[0, 1.8, 0]} castShadow>
-        <boxGeometry args={[11, 3.2, 3]} />
-        <meshStandardMaterial color={color} />
-      </mesh>
-      <mesh position={[5.6, 1.4, 0]}>
-        <boxGeometry args={[0.2, 0.8, 2.4]} />
-        <meshStandardMaterial color="#fff6d5" emissive="#fff6d5" emissiveIntensity={2} />
-      </mesh>
+      <ShuttleBus lineColor={color} nightGlow={lighting.night} />
     </group>
   );
 }

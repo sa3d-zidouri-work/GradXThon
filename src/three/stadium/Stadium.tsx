@@ -57,7 +57,12 @@ export function Stadium({
       <StandCrowd level={lighting.crowd} spacing={isFull ? 0.6 : 1.2} />
       <MainStand nightGlow={lighting.night} />
       <Floodlights brightness={lighting.night} castLight={isFull} />
-      <Stage stage={stage} screenTexture={screenTexture} showLevel={lighting.show} />
+      <Stage
+        stage={stage}
+        screenTexture={screenTexture}
+        showLevel={lighting.show}
+        batch={data.meta.batch}
+      />
       <StageBeams
         origin={[trussX, 13, stage.center[1]]}
         spread={stage.width}
