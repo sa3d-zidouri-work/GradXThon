@@ -1,0 +1,15 @@
+{
+  "stations": [
+    { "id": "graduation-status", "title": "Graduation status" },
+    { "id": "gown-schedule", "title": "Gown schedule" },
+    { "id": "gown-pickup", "title": "Gown pickup" },
+    { "id": "invitations", "title": "Invitations" },
+    { "id": "rehearsal", "title": "Rehearsal" },
+    { "id": "parking", "title": "Parking" },
+    { "id": "buses", "title": "Buses" },
+    { "id": "gate", "title": "The way to the gate" },
+    { "id": "seating", "title": "Seating" },
+    { "id": "procession", "title": "The procession" },
+    { "id": "after", "title": "After the ceremony" }
+  ]
+}

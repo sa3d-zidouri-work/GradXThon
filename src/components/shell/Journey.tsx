@@ -17,6 +17,7 @@ import { ShakeToToss } from "@/components/moments/ShakeToToss";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { FamilySheet } from "@/components/share/FamilySheet";
 import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
 import { useJourneyStore } from "@/state/journey-store";
 import { AppNav } from "./AppNav";
@@ -34,7 +35,7 @@ import { TimeMachineBanner } from "./TimeMachineBanner";
 import { TodayCard } from "./TodayCard";
 
 export function Journey({ profile, now }: { profile: Profile; now: number }) {
-  const data = getJourneyData();
+  const data = useJourneyData();
   const { meta } = data;
   const journey = useJourneyStore();
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
@@ -43,7 +44,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   useEffect(() => {
     useJourneyStore.setState({ selectedStationId: null, stationOpen: true });
   }, []);
-  const { changesByStation, markSeen } = useStationChanges(data.stations);
+  // "Updated" badges compare the Arabic source, so switching language never counts as a change.
+  const { changesByStation, markSeen } = useStationChanges(getJourneyData().stations);
 
   const stations = getStationViews(data, profile, now);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];

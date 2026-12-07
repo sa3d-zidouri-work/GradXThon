@@ -1,7 +1,7 @@
 // The top of the journey: the university and the class, a greeting with the graduate's name,
 // college and degree, the progress bar and the countdown, the shows that play on a tap, and
-// three labeled tools (time machine, easy-read, edit my details) plus the judge tour.
-// Features 3, 6, 7, 34, 43 and 46.
+// three labeled tools (time machine, easy-read, edit my details) plus the judge tour, and the
+// language and light/dark switches. Features 3, 6, 7, 34, 43 and 46.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -10,6 +10,8 @@ import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton
 import type { College, Profile } from "@/contracts/domain";
 import type { StationView } from "@/contracts/engine";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
+import { SettingsToggles } from "@/components/settings/SettingsToggles";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
 import { ClockIcon, PencilIcon, PlayIcon, TextSizeIcon } from "./icons";
@@ -31,7 +33,7 @@ interface HomeHeaderProps {
 }
 
 const tool =
-  "flex h-9 items-center gap-1.5 rounded-full border border-white/25 pointer-coarse:h-10 px-3 text-xs font-medium text-on-brand transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-brand aria-expanded:bg-white aria-expanded:text-brand";
+  "flex h-9 items-center gap-1.5 rounded-full border border-on-brand/25 pointer-coarse:h-10 px-3 text-xs font-medium text-on-brand transition-colors hover:bg-on-brand/10 aria-pressed:bg-on-brand aria-pressed:text-brand aria-expanded:bg-on-brand aria-expanded:text-brand";
 
 export function HomeHeader(props: HomeHeaderProps) {
   const { profile, personName, college } = props;
@@ -39,15 +41,19 @@ export function HomeHeader(props: HomeHeaderProps) {
   const setEasyRead = useJourneyStore((state) => state.setEasyRead);
   const setProfile = useJourneyStore((state) => state.setProfile);
   const openSheet = useJourneyStore((state) => state.openSheet);
+  const t = useT();
 
   return (
     <header className="flex flex-col gap-4 rounded-3xl bg-brand p-5 text-on-brand sm:p-6">
-      <p className="text-xs text-white/75">
-        جامعة الملك فهد للبترول والمعادن · حفل تخرج الدفعة {props.batch}
-      </p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-xs text-on-brand/75">
+          {t("shell.universityAndClass", { batch: props.batch })}
+        </p>
+        <SettingsToggles surface="brand" />
+      </div>
       <div>
-        <p className="text-2xl font-bold">أهلًا {personName}</p>
-        <p className="mt-0.5 text-sm text-white/85">
+        <p className="text-2xl font-bold">{t("shell.greeting", { name: personName })}</p>
+        <p className="mt-0.5 text-sm text-on-brand/85">
           {college?.name} · {degreeLabels[profile.degree]}
         </p>
       </div>
@@ -65,7 +71,7 @@ export function HomeHeader(props: HomeHeaderProps) {
         />
       </div>
 
-      <div className="rounded-2xl bg-white/10 px-4 py-3">
+      <div className="rounded-2xl bg-on-brand/10 px-4 py-3">
         <CeremonyCountdown
           startsAt={props.ceremonyStartsAt}
           now={props.now}
@@ -87,7 +93,7 @@ export function HomeHeader(props: HomeHeaderProps) {
           aria-controls="time-machine"
           onClick={props.onToggleTimeMachine}
         >
-          <ClockIcon className="size-4" /> آلة الزمن
+          <ClockIcon className="size-4" /> {t("shell.timeMachine")}
         </button>
         <button
           type="button"
@@ -95,13 +101,13 @@ export function HomeHeader(props: HomeHeaderProps) {
           aria-pressed={easyRead}
           onClick={() => setEasyRead(!easyRead)}
         >
-          <TextSizeIcon className="size-4" /> قراءة أسهل
+          <TextSizeIcon className="size-4" /> {t("shell.easyRead")}
         </button>
         <button type="button" className={tool} onClick={() => setProfile(null)}>
-          <PencilIcon className="size-4" /> تعديل بياناتي
+          <PencilIcon className="size-4" /> {t("shell.editDetails")}
         </button>
         <button type="button" className={tool} onClick={() => openSheet("tour")}>
-          <PlayIcon className="size-4" /> جولة للمحكّمين
+          <PlayIcon className="size-4" /> {t("shell.judgeTour")}
         </button>
       </div>
     </header>

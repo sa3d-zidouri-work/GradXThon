@@ -1,5 +1,6 @@
-/* Design tokens and base styles: the KFUPM palette, motion timing, easy-read mode and
-   the right-to-left page base. Features 28 (layout) and 43 (easy-read).
+/* Design tokens and base styles: the KFUPM palette in light and dark, motion timing,
+   easy-read mode and the page base for right-to-left Arabic and left-to-right English.
+   Features 28 (layout) and 43 (easy-read); light and dark mode.
    Owner: stream 3 (app shell and cards). */
 @import "tailwindcss";
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
@@ -10,6 +11,10 @@
 
 /* easy-read: applies when the page has data-easy-read (set by the app shell). */
 @custom-variant easy-read (&:where([data-easy-read], [data-easy-read] *));
+
+/* dark: applies when <html> has data-theme="dark" (set before paint, see page-settings-script.ts).
+   Use it only for colors that are not tokens, such as text-white on a brand surface. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* The KFUPM identity, as on kfupm.edu.sa: deep teal, university green and a warm cream page. */
 :root {
@@ -36,6 +41,32 @@
   --grass-light: #4b8b61;
   /* The graduate's college color; the journey sets it from data/colleges.json. */
   --college: var(--brand);
+  color-scheme: light;
+}
+
+/* Dark: the same teal and green identity on a deep teal-black page. Brand turns lighter so it
+   still reads as text on dark cards, and text on brand surfaces turns dark to match. */
+[data-theme="dark"] {
+  --page: #0e1517;
+  --page-deep: #091012;
+  --card: #152023;
+  --subtle: #1b292c;
+  --line: #27383c;
+  --line-strong: #3a5054;
+  --ink: #e9eeec;
+  --ink-quiet: #a5b3b4;
+  --brand: #6fb0b8;
+  --brand-deep: #8cc4cb;
+  --brand-soft: #1a3236;
+  --on-brand: #0b1c1f;
+  --green: #6cc193;
+  --green-soft: #17302a;
+  --gold: #e7b14a;
+  --red: #e2735f;
+  --track: #c9654c;
+  --grass: #3f7d55;
+  --grass-light: #4b8b61;
+  color-scheme: dark;
 }
 
 /* Easy-read: bigger text, stronger contrast and no decoration (feature 43). */
@@ -50,6 +81,20 @@
   --brand: #123b40;
   --brand-deep: #0a272b;
   font-size: 118%;
+}
+
+/* Easy-read in dark: black page, white text, strong lines. */
+[data-theme="dark"][data-easy-read] {
+  --page: #000000;
+  --page-deep: #000000;
+  --card: #0b0b0b;
+  --subtle: #1a1a1a;
+  --line: #9a9a9a;
+  --line-strong: #d0d0d0;
+  --ink: #ffffff;
+  --ink-quiet: #e0e0e0;
+  --brand: #9fd6dd;
+  --brand-deep: #c4e8ec;
 }
 
 @theme inline {

@@ -6,6 +6,7 @@
 
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
 import { CapIcon } from "./icons";
@@ -13,12 +14,13 @@ import { Journey } from "./Journey";
 import { Onboarding } from "./Onboarding";
 
 function Splash() {
+  const t = useT();
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4" aria-busy="true">
       <span className="flex size-16 animate-float items-center justify-center rounded-full bg-brand text-on-brand">
         <CapIcon className="size-9" />
       </span>
-      <p className="text-lg font-bold">رحلة الخريج</p>
+      <p className="text-lg font-bold">{t("shell.appName")}</p>
     </main>
   );
 }

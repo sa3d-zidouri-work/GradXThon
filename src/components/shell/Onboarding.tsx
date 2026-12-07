@@ -4,7 +4,9 @@
 
 import { useState, type FormEvent } from "react";
 import type { Degree, Gender, Graduate } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
+import { SettingsToggles } from "@/components/settings/SettingsToggles";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { ChoiceGroup, type Choice } from "./ChoiceGroup";
 import { EasyReadToggle } from "./EasyReadToggle";
@@ -24,7 +26,8 @@ const degreeChoices = Object.entries(degreeLabels).map(([value, label]) => ({
 }));
 
 export function Onboarding() {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const t = useT();
   const setProfile = useJourneyStore((state) => state.setProfile);
   const [gender, setGender] = useState<Gender>("male");
   const [collegeCode, setCollegeCode] = useState(data.colleges[0].code);
@@ -63,7 +66,8 @@ export function Onboarding() {
   return (
     <main className="mx-auto grid min-h-dvh max-w-6xl content-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
       <div className="flex flex-col gap-6">
-        <div className="flex justify-end lg:hidden">
+        <div className="flex justify-end gap-2 lg:hidden">
+          <SettingsToggles />
           <EasyReadToggle />
         </div>
         <OnboardingHero data={data} />
@@ -75,10 +79,11 @@ export function Onboarding() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold">ثلاثة أسئلة، مرة واحدة فقط</h2>
-            <p className="mt-1 text-sm text-ink-quiet">نحفظ إجاباتك على جهازك، ولا نسألك مجددًا.</p>
+            <h2 className="text-xl font-bold">{t("shell.askOnce")}</h2>
+            <p className="mt-1 text-sm text-ink-quiet">{t("shell.savedOnPhone")}</p>
           </div>
-          <div className="hidden lg:block">
+          <div className="hidden gap-2 lg:flex">
+            <SettingsToggles />
             <EasyReadToggle />
           </div>
         </div>
