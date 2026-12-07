@@ -13,7 +13,10 @@ const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
 /** Numbers and {placeholders} in a text, with Arabic-Indic digits read as Latin ones. */
 function factsIn(text: string): string[] {
   const latin = text.replace(/[٠-٩]/g, (digit) => String(arabicDigits.indexOf(digit)));
-  return [...(latin.match(/\d+(?:[.:]\d+)*/g) ?? []), ...(latin.match(/\{[^}]+\}/g) ?? [])].sort();
+  // A placeholder is compared by its key only: the words after "|" are the fallback shown
+  // when the graduate's own value is missing, and that text is translated like any other.
+  const placeholders = (latin.match(/\{[^}|]+/g) ?? []).map((key) => `${key}}`);
+  return [...(latin.match(/\d+(?:[.:]\d+)*/g) ?? []), ...placeholders].sort();
 }
 
 /** Every string leaf of a value with its path. */
@@ -35,9 +38,15 @@ function factsOf(value: unknown, reference: unknown): unknown {
     return value.map((item, index) => factsOf(item, reference[index]));
   }
   if (value && typeof value === "object" && reference && typeof reference === "object") {
-    const fields = Object.entries(value);
+    // A key that is an Arabic label may be renamed by the overlay: pair it by position.
+    const referenceFields = Object.entries(reference);
     return Object.fromEntries(
-      fields.map(([key, item]) => [key, factsOf(item, (reference as never)[key])]),
+      Object.entries(value).map(([key, item], index) => {
+        const [referenceKey, referenceItem] =
+          key in reference ? [key, (reference as never)[key]] : (referenceFields[index] ?? [key]);
+        const factKey = arabicLetters.test(referenceKey) ? `<label ${index}>` : key;
+        return [factKey, factsOf(item, referenceItem)];
+      }),
     );
   }
   return value;
@@ -73,6 +82,18 @@ describe("overlayText", () => {
     });
   });
 
+  it("renames Arabic label keys through $keys and keeps their order and values", () => {
+    const gates = { "الضيوف العوائل": "البوابة (1)", "الضيوف الأفراد": "البوابة (2)" };
+    const worded = overlayText(gates, {
+      $keys: { "الضيوف العوائل": "Family guests" },
+      "الضيوف العوائل": "Gate (1)",
+    });
+    expect(Object.entries(worded)).toEqual([
+      ["Family guests", "Gate (1)"],
+      ["الضيوف الأفراد", "البوابة (2)"],
+    ]);
+  });
+
   it("ignores empty texts and overlays that do not fit the shape", () => {
     expect(overlayText(source, { title: "  ", items: "nope" })).toEqual(source);
   });
@@ -91,13 +112,17 @@ describe("the English overlays in data/en", () => {
   });
 
   it("keep every number and placeholder of the Arabic text they replace", () => {
-    const arabicTexts = new Map(textsOf(arabic));
-    for (const [path, text] of textsOf(english)) {
-      const original = arabicTexts.get(path);
-      if (original === undefined || original === text) continue;
+    // Overlays keep the shape and key order, so texts pair up by position even where a
+    // label key was renamed.
+    const arabicTexts = textsOf(arabic);
+    const englishTexts = textsOf(english);
+    expect(englishTexts).toHaveLength(arabicTexts.length);
+    englishTexts.forEach(([path, text], index) => {
+      const original = arabicTexts[index][1];
+      if (original === text) return;
       expect(arabicLetters.test(original), `${path} rewords a non-Arabic value`).toBe(true);
       expect(factsIn(text), path).toEqual(factsIn(original));
-    }
+    });
   });
 
   it("cover every data file", () => {

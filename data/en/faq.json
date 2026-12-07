@@ -37,7 +37,7 @@
         "when do i get my gown",
         "gown schedule"
       ],
-      "answer": "Your collection day: {gownDay|يظهر في بياناتك}. Collection hours: {details.window}."
+      "answer": "Your collection day: {gownDay|shown in your details}. Collection hours: {details.window}."
     },
     {
       "id": "gown-outside-region",
@@ -363,7 +363,7 @@
         "sitting",
         "where do i sit"
       ],
-      "answer": "Your seat: {seat|في منطقة كليتك على أرض الملعب أمام المنصة}. {summary} Open the station to see the view from your seat."
+      "answer": "Your seat: {seat|in your college's area on the field in front of the stage}. {summary} Open the station to see the view from your seat."
     },
     {
       "id": "seat-choose",
@@ -420,7 +420,7 @@
       "id": "my-turn",
       "question": "When is my turn in the procession?",
       "keywords": ["my turn", "procession", "march", "when do i walk", "line up"],
-      "answer": "Your group in the procession: {marchGroup|مجموعة كليتك}, and your college's place in it: {marchOrder|حسب مخطط الاصطفاف}. Open the station to see your place in the procession."
+      "answer": "Your group in the procession: {marchGroup|your college's group}, and your college's place in it: {marchOrder|as set in the line-up plan}. Open the station to see your place in the procession."
     },
     {
       "id": "no-certificate",
@@ -433,7 +433,7 @@
         "collect my certificate",
         "diploma"
       ],
-      "answer": "Certificates are not handed out at the ceremony, so the procession is your moment: you line up with your college in its turn ({marchOrder|حسب مخطط الاصطفاف}) and walk the route past the stage to the exit gate. Open the station to see when your turn comes."
+      "answer": "Certificates are not handed out at the ceremony, so the procession is your moment: you line up with your college in its turn ({marchOrder|as set in the line-up plan}) and walk the route past the stage to the exit gate. Open the station to see when your turn comes."
     },
     {
       "id": "march-route",

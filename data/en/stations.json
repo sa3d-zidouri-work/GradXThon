@@ -5,10 +5,22 @@
       "venue": "KFUPM Sports Stadium (Building 36)"
     },
     "stadium_gates": [
-      { "id": 1, "name": "West Gate" },
-      { "id": 2, "name": "North Gate" },
-      { "id": 3, "name": "East Gate" },
-      { "id": 4, "name": "South Gate" }
+      {
+        "id": 1,
+        "name": "West Gate"
+      },
+      {
+        "id": 2,
+        "name": "North Gate"
+      },
+      {
+        "id": 3,
+        "name": "East Gate"
+      },
+      {
+        "id": 4,
+        "name": "South Gate"
+      }
     ],
     "stadium_exits": ["Men graduates' exit", "Women graduates' exit"]
   },
@@ -25,8 +37,17 @@
         "Fill in the gown size and guest count survey."
       ],
       "location": "Online",
-      "next_deadline": { "label": "Last day to confirm attendance" },
-      "links": [{ "label": "Confirm attendance" }, { "label": "Size and guests survey" }],
+      "next_deadline": {
+        "label": "Last day to confirm attendance"
+      },
+      "links": [
+        {
+          "label": "Confirm attendance"
+        },
+        {
+          "label": "Size and guests survey"
+        }
+      ],
       "source": "Class 56 ceremony information (attendance and survey links)"
     },
     {
@@ -45,7 +66,9 @@
       "female": {
         "window": "Sunday 4 April to Thursday 8 April 2027, from 9:00 am to 4:00 pm"
       },
-      "next_deadline": { "label": "Last day to collect your gown" },
+      "next_deadline": {
+        "label": "Last day to collect your gown"
+      },
       "source": "Class 55 ceremony information (collection times) and Class 56 (handing out in batches)"
     },
     {
@@ -75,7 +98,9 @@
         ]
       },
       "bring": ["Your university ID card"],
-      "next_deadline": { "label": "Last day to collect your gown" },
+      "next_deadline": {
+        "label": "Last day to collect your gown"
+      },
       "note": "Wearing the approved dress is required to take part in the ceremony.",
       "source": "Class 55 and 56 ceremony information and instructions"
     },
@@ -95,7 +120,9 @@
         "Children under eight, including babies, may not enter.",
         "University students who are not graduating may not attend without an invitation."
       ],
-      "next_deadline": { "label": "Rehearsal" },
+      "next_deadline": {
+        "label": "Rehearsal"
+      },
       "source": "Class 56 ceremony information and instructions, and the organizers' note on tickets (two free guests)"
     },
     {
@@ -108,7 +135,9 @@
         "Attend the rehearsal on time.",
         "Follow the organizers' directions to learn your place in the procession."
       ],
-      "next_deadline": { "label": "Ceremony day" },
+      "next_deadline": {
+        "label": "Ceremony day"
+      },
       "source": "Class 56 ceremony information and instructions"
     },
     {
@@ -122,9 +151,15 @@
         "Accessible parking is available when you show supporting documents.",
         "Carts take elderly guests from the guest lots to the stadium."
       ],
-      "male": { "parking": "P71 for students who live off campus" },
-      "female": { "parking": "P1 for female students who live off campus" },
-      "next_deadline": { "label": "Last time to gather" },
+      "male": {
+        "parking": "P71 for students who live off campus"
+      },
+      "female": {
+        "parking": "P1 for female students who live off campus"
+      },
+      "next_deadline": {
+        "label": "Last time to gather"
+      },
       "source": "The approved Class 57 parking and bus map"
     },
     {
@@ -138,9 +173,15 @@
         "Get off at the stadium point your line serves (1 or 2).",
         "Make sure you arrive before 5:00 pm."
       ],
-      "male": { "pickup": "Station 303" },
-      "female": { "pickup": "University Schools Parking" },
-      "next_deadline": { "label": "Last time to gather" },
+      "male": {
+        "pickup": "Station 303"
+      },
+      "female": {
+        "pickup": "University Schools Parking"
+      },
+      "next_deadline": {
+        "label": "Last time to gather"
+      },
       "source": "The approved Class 57 parking and bus map"
     },
     {
@@ -154,11 +195,20 @@
         "Follow the organizers' instructions.",
         "Enter the stadium through the East Gate (3) with your group, and sit in your assigned seat."
       ],
-      "male": { "stadium_gate": "East Gate (3)" },
-      "female": { "stadium_gate": "East Gate (3)" },
+      "male": {
+        "stadium_gate": "East Gate (3)"
+      },
+      "female": {
+        "stadium_gate": "East Gate (3)"
+      },
       "guests": {
         "arrival": "The guest welcome and activities start at 5:00 pm.",
         "stadium_gates": {
+          "$keys": {
+            "الضيوف العوائل": "Family guests",
+            "الضيوف الأفراد": "Individual guests",
+            "الضيوف من ذوي الإعاقة": "Guests with disabilities"
+          },
           "الضيوف العوائل": "West Gate (1)",
           "الضيوف الأفراد": "North Gate (2)",
           "الضيوف من ذوي الإعاقة": "South Gate (4)"
@@ -166,7 +216,9 @@
         "activities": "From 5:00 pm behind the stadium: a photo exhibition, a cultural exhibition, shops, food, a photo area, competitions and prize draws."
       },
       "bring": ["Your full graduation dress"],
-      "next_deadline": { "label": "Ceremony starts" },
+      "next_deadline": {
+        "label": "Ceremony starts"
+      },
       "note": "Which group uses which gate is a sample for the hackathon, based on the stadium gate map.",
       "source": "Class 56 ceremony information and instructions, and the stadium gate map"
     },
@@ -182,7 +234,9 @@
         "Stay in your seat during the program until your college's turn in the procession."
       ],
       "location": "The field, Sports Stadium",
-      "next_deadline": { "label": "Ceremony starts" },
+      "next_deadline": {
+        "label": "Ceremony starts"
+      },
       "source": "Seating plan V5"
     },
     {
@@ -197,7 +251,9 @@
         "Keep walking along the route to the exit gate."
       ],
       "location": "The procession route on the field, up to the exit gate",
-      "next_deadline": { "label": "Ceremony ends" },
+      "next_deadline": {
+        "label": "Ceremony ends"
+      },
       "source": "The procession route photo, the college line-up plan, and the organizers' note: no certificates are handed out, and the procession takes their place"
     },
     {
@@ -211,8 +267,12 @@
         "Head to the meeting point and meet your family.",
         "Ride the bus back from the stadium point your line serves."
       ],
-      "male": { "exit": "Men graduates' exit" },
-      "female": { "exit": "Women graduates' exit" },
+      "male": {
+        "exit": "Men graduates' exit"
+      },
+      "female": {
+        "exit": "Women graduates' exit"
+      },
       "source": "The procession route photo (exit gate), and the approved parking and bus map"
     }
   ]

@@ -36,8 +36,15 @@ export function overlayText<Value>(source: Value, overlay: unknown): Value {
     return (Array.isArray(overlay) ? overlayList(source, overlay) : source) as Value;
   }
   if (isRecord(source) && isRecord(overlay)) {
-    const merged: Record<string, Json> = { ...source };
-    for (const key of Object.keys(source)) merged[key] = overlayText(source[key], overlay[key]);
+    // Keys that are themselves Arabic labels are renamed through the overlay's "$keys" map;
+    // their order, and the value each one holds, stay the same.
+    const keyNames = isRecord(overlay.$keys) ? overlay.$keys : {};
+    const merged: Record<string, Json> = {};
+    for (const key of Object.keys(source)) {
+      const newName = keyNames[key];
+      const name = typeof newName === "string" && newName.trim() !== "" ? newName : key;
+      merged[name] = overlayText(source[key], overlay[key]);
+    }
     return merged as Value;
   }
   return source;
