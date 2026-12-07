@@ -1,6 +1,7 @@
 // The digital bus card: the line's color and name, where to board, where it drops you, your
 // lot and a code to show the driver, like the color-coded paper cards used today.
 // Feature 20. Owner: stream 7 (campus, buses and exit).
+import { readableTextColor } from "@/components/shell/readable-text-color";
 import { Barcode } from "./Barcode";
 import type { ParkingLot } from "./plan-types";
 import type { YourBus } from "./your-bus";
@@ -33,8 +34,8 @@ export function BusCard({ bus, lot, holderName, code, boardWords = "اركب م�
       style={{ borderColor: line.color }}
     >
       <header
-        className="flex items-center justify-between px-4 py-2 font-bold text-white"
-        style={{ background: line.color }}
+        className="flex items-center justify-between px-4 py-2 font-bold"
+        style={{ background: line.color, color: readableTextColor(line.color) }}
       >
         <span>بطاقة الحافلة</span>
         <span>{line.name}</span>

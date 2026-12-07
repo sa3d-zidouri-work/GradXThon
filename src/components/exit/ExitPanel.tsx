@@ -1,6 +1,6 @@
-// After station: the graduate's way out in three steps (leave by your exit at your wave's
-// time, meet your family and take photos, walk the safe path to the bus) and the bus card
-// for the ride home. Features 22 (and 20 for the ride home). Owner: stream 7.
+// After station: the graduate's way out in three steps (the march ends at the exit gate at
+// your college's time, then your exit path to your family for photos, then the safe path to
+// the bus) and the bus card for the ride home. Features 22 (and 20 for the ride home). Owner: stream 7.
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
@@ -10,7 +10,6 @@ import { formatInZone } from "@/lib/time-zone";
 import { arabicMinutes } from "./arabic-minutes";
 import { BusCard } from "./BusCard";
 import { busCardCode, cardHolderName } from "./bus-card-code";
-import { EstimateNote } from "./EstimateNote";
 import { getPhotoWindow } from "./exit-waves";
 import { PlaceCompass } from "./PlaceCompass";
 import { findRideHome, findYourExitName } from "./your-exit";
@@ -43,11 +42,11 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
         <li className="flex gap-3">
           <span className="font-bold text-brand">١</span>
           <span>
-            اخرج من <b>{exitName}</b>
+            تخرج من <b>{exitName}</b>
             {yourWave && (
               <>
                 {" "}
-                مع كليتك الساعة <b>{time(yourWave.leaveAt)}</b>
+                مع كليتك نحو الساعة <b>{time(yourWave.leaveAt)}</b>
                 {leavesIn && <> (بعد {arabicMinutes(leavesIn)})</>}
               </>
             )}
@@ -72,7 +71,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
           <li className="flex gap-3">
             <span className="font-bold text-brand">٣</span>
             <span>
-              امشوا معًا عبر المسار الآمن المضاء على الخريطة إلى محطة الحافلة، ولا تمشوا على الطريق.
+              امشوا معًا على المسار المرسوم في الخريطة إلى محطة الحافلة.
             </span>
           </li>
         )}
@@ -86,9 +85,6 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
           code={busCardCode(data.meta.batch, profile, rideHome)}
           boardWords="ارجع بالحافلة من"
         />
-      )}
-      {(yourWave?.isEstimate || data.campus.estimate) && (
-        <EstimateNote>مواعيد الخروج ونقاط اللقاء تقديرية حتى يعتمدها المنظمون.</EstimateNote>
       )}
     </section>
   );

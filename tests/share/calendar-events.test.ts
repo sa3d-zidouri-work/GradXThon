@@ -2,7 +2,8 @@
 // Feature 27 (add to calendar). Owner: stream 4 (moments, sharing and offline).
 import { describe, expect, it } from "vitest";
 import { journeyCalendarEvents } from "@/components/share/calendar-events";
-import { calendarFile, googleCalendarLink } from "@/components/share/calendar-file";
+import { calendarFile } from "@/components/share/calendar-file";
+import { googleCalendarLink } from "@/components/share/google-calendar-link";
 import { getJourneyData } from "@/data";
 
 const data = getJourneyData();

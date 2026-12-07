@@ -37,6 +37,9 @@ describe("findBestItem", () => {
     ["وين أقعد؟", "seat-where"],
     ["هل في مواقف لذوي الإعاقة؟", "accessibility"],
     ["نسيت وين وقفت سيارتي", "bus-card"],
+    ["متى أستلم الشهادة؟", "no-certificate"],
+    ["وين أستلم شهادتي", "no-certificate"],
+    ["متى دوري في المسيرة", "my-turn"],
   ])("understands %s", (question, expectedId) => {
     expect(findBestItem(items, question, asMan)?.id).toBe(expectedId);
   });

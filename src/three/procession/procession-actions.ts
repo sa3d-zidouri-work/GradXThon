@@ -5,8 +5,6 @@ import { useProcessionClock } from "./procession-clock";
 import { processionLook } from "./procession-look";
 import type { ProcessionPlan } from "./procession-plan";
 
-const previewSpeed = 10;
-
 /** Your place's walker, or null when the line-up has no place for this profile. */
 export function yourWalker(plan: ProcessionPlan) {
   if (!plan.yourPlace) return null;
@@ -34,7 +32,7 @@ export function isYourMomentOnStage(plan: ProcessionPlan, time: number, speed: n
 
 /**
  * Sets the clock up the first time a plan is shown: live during the procession, otherwise
- * a minute before your moment, playing unless the phone asks for reduced motion.
+ * a little before your moment, in real time, playing unless the phone asks for reduced motion.
  */
 export function openProcessionClock(plan: ProcessionPlan, now: number, reducedMotion: boolean) {
   const clock = useProcessionClock.getState();
@@ -42,7 +40,7 @@ export function openProcessionClock(plan: ProcessionPlan, now: number, reducedMo
   const live = isDuringProcession(plan, now);
   clock.setUp(plan, plan.window, {
     time: live ? now : yourCrossingAt(plan) - processionLook.previewLeadSeconds * 1000,
-    speed: live ? 1 : previewSpeed,
+    speed: 1,
     playing: !reducedMotion,
   });
 }
@@ -50,7 +48,7 @@ export function openProcessionClock(plan: ProcessionPlan, now: number, reducedMo
 export function jumpToYourMoment(plan: ProcessionPlan) {
   const clock = useProcessionClock.getState();
   clock.seek(yourCrossingAt(plan) - processionLook.previewLeadSeconds * 1000);
-  clock.setSpeed(previewSpeed);
+  clock.setSpeed(1);
   clock.setPlaying(true);
 }
 
@@ -61,15 +59,14 @@ export function followRealTime(now: number) {
   clock.setPlaying(true);
 }
 
-/** Rides along with your figure from your seat, past the stage and back, in rideSeconds. */
+/** Rides along with your figure from just before the stage, past it and out of the exit gate. */
 export function startWalkWithMe(plan: ProcessionPlan) {
   const walker = yourWalker(plan);
   if (!walker) return;
-  const leaves = plan.timeline.leavesSeatAt(walker);
-  const back = plan.timeline.backInSeatAt(walker);
+  const joinAt = yourCrossingAt(plan) - processionLook.rideLeadSeconds * 1000;
   const clock = useProcessionClock.getState();
-  clock.seek(leaves);
-  clock.setSpeed((back - leaves) / 1000 / processionLook.rideSeconds);
+  clock.seek(Math.max(plan.timeline.leavesSeatAt(walker), joinAt));
+  clock.setSpeed(processionLook.rideSpeed);
   clock.setPlaying(true);
   clock.setRiding(true);
 }
@@ -77,5 +74,5 @@ export function startWalkWithMe(plan: ProcessionPlan) {
 export function stopWalkWithMe() {
   const clock = useProcessionClock.getState();
   clock.setRiding(false);
-  clock.setSpeed(previewSpeed);
+  clock.setSpeed(1);
 }

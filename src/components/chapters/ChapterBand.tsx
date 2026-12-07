@@ -33,7 +33,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
   if (mode === "resting") {
     return (
       <button
-        className="flex items-center gap-2 self-start rounded-full border border-line px-4 py-1.5 text-sm text-ink-quiet hover:border-brand hover:text-ink"
+        className="flex items-center gap-2 self-start rounded-full border border-line px-4 py-1.5 text-sm pointer-coarse:min-h-11 text-ink-quiet hover:border-brand hover:text-ink"
         onClick={() => setMode("playing")}
       >
         <span aria-hidden className="text-brand">
@@ -60,7 +60,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
       />
       {chapter.video && <AiMadeLabel />}
       <button
-        className="absolute end-3 top-3 rounded-full bg-black/50 px-3 py-1 text-sm hover:bg-black/70"
+        className="absolute end-3 top-3 rounded-full bg-black/50 px-3 py-1 text-sm pointer-coarse:min-h-10 hover:bg-black/70"
         onClick={finish}
       >
         تخطي

@@ -23,7 +23,7 @@ export function placeCaption(
   blocks: SeatBlock[],
   colleges: College[],
 ): string {
-  if (!place) return "اضغط على أي كرسي أو أي مكان في المدرجات لترى المنصة من هناك";
+  if (!place) return "اضغط على أي مقعد أو أي مكان في المدرجات لترى المنصة من هناك";
   if (place.kind === "family") return "هكذا ترى عائلتك مقعدك من المدرجات";
   if (place.kind === "stand") return "المنظر من المدرجات، حيث يجلس الضيوف";
   const block = blocks.find((candidate) => candidate.id === place.blockId);

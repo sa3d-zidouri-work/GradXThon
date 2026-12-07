@@ -7,15 +7,17 @@ import type { Graduate } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import { formatInZone } from "@/lib/time-zone";
 import { journeyCalendarEvents } from "./calendar-events";
-import { calendarFile, googleCalendarLink } from "./calendar-file";
 import { downloadFile } from "./download-file";
+import { googleCalendarLink } from "./google-calendar-link";
 
 export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
   const data = getJourneyData();
   const { timeZone, batch } = data.meta;
   const events = journeyCalendarEvents(data, graduate);
 
-  const saveAllDates = () => {
+  const saveAllDates = async () => {
+    // The ics library loads on this tap, not with the page.
+    const { calendarFile } = await import("./calendar-file");
     const text = calendarFile(events, timeZone, window.location.origin);
     downloadFile(new File([text], `class-${batch}-dates.ics`, { type: "text/calendar" }));
   };
@@ -33,7 +35,7 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
           {events.map((event) => (
             <li key={event.id}>
               <a
-                className="underline"
+                className="inline-block py-1.5 underline"
                 href={googleCalendarLink(event, timeZone)}
                 target="_blank"
                 rel="noreferrer"

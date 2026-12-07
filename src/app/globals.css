@@ -1,5 +1,5 @@
-/* Design tokens and base styles: the KFUPM palette, motion timing, easy-read mode and
-   the right-to-left page base. Features 28 (layout) and 43 (easy-read).
+/* Design tokens and base styles: the ceremony-night palette in KFUPM colors, motion timing,
+   easy-read mode and the right-to-left page base. Features 28 (layout) and 43 (easy-read).
    Owner: stream 3 (app shell and cards). */
 @import "tailwindcss";
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
@@ -8,46 +8,77 @@
 @import "@fontsource/ibm-plex-sans-arabic/700.css";
 @import "../components/blueprint/blueprint.css";
 
+/* KFUPM Display, the university's own Arabic-Latin headline typeface (brand guide, 7.1):
+   headlines only; body text stays IBM Plex Sans Arabic. */
+@font-face {
+  font-family: "KFUPM Display";
+  src: url("/fonts/kfupm-display/KFUPM-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFUPM Display";
+  src: url("/fonts/kfupm-display/KFUPM-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFUPM Display";
+  src: url("/fonts/kfupm-display/KFUPM-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
 /* easy-read: applies when the page has data-easy-read (set by the app shell). */
 @custom-variant easy-read (&:where([data-easy-read], [data-easy-read] *));
 
-/* The KFUPM identity, as on kfupm.edu.sa: deep teal, university green and a warm cream page. */
+/* Ceremony night in the KFUPM identity: the night sky over the stadium, KFUPM yellow for the
+   accent and the brand's success and error colors (KFUPM Brand Guidelines, colors and web). */
 :root {
-  --page: #f6f2e9;
-  --page-deep: #ede5d3;
-  --card: #ffffff;
-  --subtle: #efe9dc;
-  --line: #e3dccb;
-  --line-strong: #c9bfa8;
-  --ink: #21272a;
-  --ink-quiet: #5b666a;
-  --brand: #2c5e65;
-  --brand-deep: #1f454a;
-  --brand-soft: #e3eef0;
-  --on-brand: #ffffff;
-  --green: #49906d;
-  --green-soft: #e4f1ea;
+  --page: #0b1020;
+  --page-deep: #060914;
+  --card: #131a30;
+  --subtle: #1c2544;
+  --line: #2a3354;
+  --line-strong: #46527e;
+  --ink: #f3f1ea;
+  --ink-quiet: #aab1c8;
+  /* KFUPM yellow. */
+  --brand: #f0ba4f;
+  /* Deep KFUPM turquoise: dark text on yellow, and deep panels. */
+  --brand-deep: #0b3d42;
+  --brand-soft: color-mix(in srgb, #f0ba4f 14%, #131a30);
+  --on-brand: #0b1020;
+  /* KFUPM success green, bright enough for AA text on the night cards. */
+  --green: #2aa880;
+  --green-soft: color-mix(in srgb, #2aa880 16%, #131a30);
   /* "You are here": your lot, your seat, the current station. */
-  --gold: #d49a2a;
-  --red: #b3412f;
+  --gold: #f0ba4f;
+  /* KFUPM error red. */
+  --red: #de5e5e;
+  /* KFUPM turquoise, for the floodlight glow and quiet highlights. */
+  --turquoise: #115f66;
   --track: #b4513a;
-  --grass: #3f7d55;
-  --grass-light: #4b8b61;
+  --grass: #1c5537;
+  --grass-light: #226440;
   /* The graduate's college color; the journey sets it from data/colleges.json. */
   --college: var(--brand);
 }
 
-/* Easy-read: bigger text, stronger contrast and no decoration (feature 43). */
+/* Easy-read: bigger text, high contrast and no decoration (feature 43). */
 [data-easy-read] {
-  --page: #ffffff;
-  --page-deep: #ffffff;
-  --subtle: #f2f2f2;
-  --line: #6b6b6b;
-  --line-strong: #3d3d3d;
-  --ink: #000000;
-  --ink-quiet: #262626;
-  --brand: #123b40;
-  --brand-deep: #0a272b;
+  --page: #000000;
+  --page-deep: #000000;
+  --card: #0d0d0d;
+  --subtle: #1f1f1f;
+  --line: #9a9a9a;
+  --line-strong: #d0d0d0;
+  --ink: #ffffff;
+  --ink-quiet: #ececec;
+  --brand: #ffd84d;
+  --gold: #ffd84d;
   font-size: 118%;
 }
 
@@ -68,11 +99,13 @@
   --color-green-soft: var(--green-soft);
   --color-gold: var(--gold);
   --color-red: var(--red);
+  --color-turquoise: var(--turquoise);
   --color-track: var(--track);
   --color-grass: var(--grass);
   --color-grass-light: var(--grass-light);
   --color-college: var(--college);
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "KFUPM Display", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-glide: cubic-bezier(0.2, 0.7, 0.1, 1);
   --animate-rise: rise 0.5s var(--ease-out-soft) both;
@@ -89,10 +122,10 @@
 
 @keyframes beacon {
   from {
-    box-shadow: 0 0 0 0 rgb(73 144 109 / 0.55);
+    box-shadow: 0 0 0 0 rgb(240 186 79 / 0.6);
   }
   to {
-    box-shadow: 0 0 0 12px rgb(73 144 109 / 0);
+    box-shadow: 0 0 0 12px rgb(240 186 79 / 0);
   }
 }
 
@@ -130,11 +163,26 @@ body {
   overflow-x: clip;
   color: var(--ink);
   font-family: var(--font-sans);
-  background: var(--page);
+  /* Night sky over the stadium: a KFUPM yellow floodlight and a turquoise glow on deep blue,
+     with the KFUPM Fast Matrix pattern (brand guide) dimmed behind them. */
+  background:
+    radial-gradient(48rem 26rem at 88% -8%, rgb(240 186 79 / 0.11), transparent 62%),
+    radial-gradient(44rem 26rem at 8% -6%, rgb(17 95 102 / 0.32), transparent 60%),
+    linear-gradient(rgb(11 16 32 / 0.72), rgb(11 16 32 / 0.72)),
+    url("/media/brand/fast-matrix.svg") left -6rem top -4rem / min(64rem, 110vw) auto no-repeat,
+    var(--page);
+  background-attachment: fixed;
 }
 
 [data-easy-read] body {
+  background: var(--page);
   line-height: 1.8;
+}
+
+/* Headlines in KFUPM Display, as the brand guide asks. */
+h1,
+h2 {
+  font-family: var(--font-display);
 }
 
 ::selection {

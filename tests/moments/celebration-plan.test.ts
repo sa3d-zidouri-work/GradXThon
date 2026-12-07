@@ -34,7 +34,7 @@ describe("celebration size", () => {
   });
 
   it("throws the finale for the stations that start with the ceremony", () => {
-    expect(sizeOf("certificate", "2027-04-15T21:00", true)).toBe("finale");
+    expect(sizeOf("procession", "2027-04-15T21:00", true)).toBe("finale");
     expect(sizeOf("after", "2027-04-15T22:30", true)).toBe("finale");
   });
 
@@ -55,6 +55,15 @@ describe("effect budget", () => {
     const full = effectBudget("finale", "full");
     expect(lite.caps).toBeLessThan(full.caps);
     expect(lite.durationMs).toBe(full.durationMs);
+  });
+
+  it("throws caps only for women, who wear the mortarboard; men get more confetti", () => {
+    const man = effectBudget("finale", "full", false);
+    const woman = effectBudget("finale", "full", true);
+    expect(man.caps).toBe(0);
+    expect(woman.caps).toBeGreaterThan(0);
+    expect(man.confetti).toBeGreaterThan(woman.confetti);
+    expect(man.fireworks).toBe(woman.fireworks);
   });
 
   it("ends every firework before the celebration fades", () => {

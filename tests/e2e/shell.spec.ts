@@ -1,4 +1,4 @@
-// Screen checks for the app shell and station pages on phone, tablet and desktop: student ID
+// Screen checks for the app shell and station cards on phone, tablet and desktop: student ID
 // lookup, keyboard moves, the time machine, the saved bring checklist and easy-read mode
 // (features 1, 3, 4, 5, 6, 7 and 43, built by stream 3).
 import { expect, test, type Page } from "@playwright/test";
@@ -18,17 +18,6 @@ async function startAsKnownGraduate(page: Page) {
 const cardTitle = (page: Page) =>
   page.locator('h2[id^="station-"]').filter({ visible: true }).first();
 
-/** Phones and tablets start on the journey list; wide screens already show today's station. */
-async function openTodayStation(page: Page) {
-  const open = page.getByRole("button", { name: "افتح المحطة" });
-  if (await open.isVisible()) await open.click();
-  await expect(cardTitle(page)).toBeVisible();
-}
-
-/** Today's station: its card on the list, or the station shown beside the list. */
-const todayTitle = (page: Page) =>
-  page.locator('#today-title, h2[id^="station-"]').filter({ visible: true }).first();
-
 test("a student ID fills the profile and the header greets the graduate", async ({ page }) => {
   await startAsKnownGraduate(page);
   await expect(page.locator("header").getByText(knownName).first()).toBeVisible();
@@ -36,7 +25,6 @@ test("a student ID fills the profile and the header greets the graduate", async 
 
 test("arrow keys move between stations", async ({ page }) => {
   await startAsKnownGraduate(page);
-  await openTodayStation(page);
   const first = await cardTitle(page).textContent();
   await page.keyboard.press("ArrowLeft");
   await expect(cardTitle(page)).not.toHaveText(first ?? "");
@@ -46,7 +34,7 @@ test("arrow keys move between stations", async ({ page }) => {
 
 test("the time machine jumps to a station's day and back to now", async ({ page }) => {
   await startAsKnownGraduate(page);
-  const today = await todayTitle(page).textContent();
+  const today = await cardTitle(page).textContent();
   await page.getByRole("button", { name: /آلة الزمن/ }).click();
   await page.getByRole("button", { name: /يوم المحطة 8:/ }).click();
   await expect(cardTitle(page)).toHaveText("الطريق إلى البوابة");
@@ -61,7 +49,6 @@ test("the bring checklist stays ticked after reload", async ({ page }) => {
   const gown = page.getByRole("checkbox", { name: /زي التخرج كاملًا/ });
   await gown.check();
   await page.reload();
-  await openTodayStation(page);
   await expect(page.getByRole("checkbox", { name: /زي التخرج كاملًا/ })).toBeChecked();
 });
 

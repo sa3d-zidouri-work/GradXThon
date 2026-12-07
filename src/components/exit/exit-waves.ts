@@ -1,6 +1,6 @@
-// The exit waves: each college group leaves the stadium at its own time (the engine's exit
-// windows), so the exit panel can show your photo window and the simulation can stagger the
-// crowd. Features 22, 23. Owner: stream 7 (campus, buses and exit).
+// The exit waves: each college leaves the stadium by the procession's exit gate as its march
+// ends (the engine's exit windows), so the exit panel can show your photo window and the
+// simulation can stagger the crowd. Features 22, 23. Owner: stream 7 (campus, buses and exit).
 import type { JourneyData, Profile } from "@/contracts/domain";
 import { getExitWindow } from "@/engine";
 
@@ -39,6 +39,9 @@ export function getExitWaves(data: JourneyData): Map<string, ExitWave[]> {
   return wavesByExit;
 }
 
+/** Model estimate, not organizer data: the shortest photo stop at the meeting point. */
+export const photoMinutes = 10;
+
 export interface PhotoWindow {
   from: number;
   to: number;
@@ -46,8 +49,8 @@ export interface PhotoWindow {
 
 /**
  * Your photo window: from your wave's leaving time until the next wave reaches the same exit,
- * so each college has the meeting point to itself. The last wave gets the same length as the
- * one before it.
+ * so each college has the meeting point to itself, and never shorter than the photo stop. The
+ * last wave gets the same length as the one before it.
  */
 export function getPhotoWindow(data: JourneyData, profile: Profile): PhotoWindow | null {
   const yours = getExitWindow(data, profile);
@@ -62,5 +65,5 @@ export function getPhotoWindow(data: JourneyData, profile: Profile): PhotoWindow
       : previous !== undefined
         ? yours.leaveAt - previous
         : data.crowd.exit.transferMinutes * 60_000;
-  return { from: yours.leaveAt, to: yours.leaveAt + length };
+  return { from: yours.leaveAt, to: yours.leaveAt + Math.max(length, photoMinutes * 60_000) };
 }

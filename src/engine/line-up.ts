@@ -5,6 +5,8 @@
 import type { SeatingLayoutFile } from "@/contracts/data-files";
 import type { EpochMs, Gender, Graduate, JourneyData, Profile } from "@/contracts/domain";
 import type { LineUpPlace } from "@/contracts/engine";
+import { getGroupExitPosition } from "./exit-plan";
+import { stageToExitMs } from "./procession-route";
 
 interface LineUp {
   places: LineUpPlace[];
@@ -152,6 +154,13 @@ export function getStageCrossingAt(data: JourneyData, position: number): EpochMs
     startOffsetMinutes * 60_000 +
     position * paceSecondsPerGraduate * 1000
   );
+}
+
+/** When the place at this position walks out of its group's exit gate. */
+export function getExitGateAt(data: JourneyData, position: number): EpochMs {
+  const place = getProcessionLineUp(data)[position];
+  const exitPosition = place ? getGroupExitPosition(data, place.groupId) : undefined;
+  return getStageCrossingAt(data, position) + stageToExitMs(data.procession, exitPosition);
 }
 
 /** The place crossing the stage at this moment, or null before or after the procession. */

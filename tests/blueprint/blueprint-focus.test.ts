@@ -1,9 +1,9 @@
-// Each station's blueprint view rests on what the station is about: the whole campus for the
-// online steps, your seat close up, the stage with the march, your lot and your bus line.
-// Owner: stream 3 (app shell and cards).
+// Each station's blueprint view rests on what the station is about: every parking lot around
+// the stadium, your seat close up, the stage with the march, your walk to the gate. Only the
+// stations about a place open with the picture; the night film reads the rest. Owner: stream 3 (app shell and cards).
 import { describe, expect, it } from "vitest";
 import { stationFocus } from "@/components/blueprint/blueprint-focus";
-import { buildShapes, metersLabel } from "@/components/blueprint/blueprint-shapes";
+import { buildShapes } from "@/components/blueprint/blueprint-shapes";
 import { getJourneyData } from "@/data";
 import { findGraduate } from "@/engine";
 
@@ -11,26 +11,43 @@ describe("blueprint focus", () => {
   const data = getJourneyData();
   const profile = { gender: "female", collegeCode: "CCM", degree: "bachelor" } as const;
   const graduate = findGraduate(data, profile);
-  const focus = (id: string) => stationFocus(data, profile, graduate, id);
 
-  it("comes closest on your seat and stays wide for the online steps", () => {
-    expect(focus("seating").camera.span).toBeLessThan(60);
-    expect(focus("seating").seat).not.toBeNull();
-    expect(focus("graduation-status").camera.span).toBeGreaterThan(300);
+  it("comes close on your seat and pins it", () => {
+    const focus = stationFocus(data, profile, graduate, "seating");
+    expect(focus.camera.span).toBeLessThan(60);
+    expect(focus.blockId).not.toBeNull();
+    expect(focus.pins).toHaveLength(1);
   });
 
-  it("shows the stage and the march on the certificate station", () => {
-    expect(focus("certificate")).toMatchObject({ showsStage: true, showsMarch: true });
+  it("shows the stage and the march at the rehearsal", () => {
+    const focus = stationFocus(data, profile, graduate, "rehearsal");
+    expect(focus).toMatchObject({ showsStage: true, showsMarch: true });
   });
 
-  it("lights up your lot when parking and your bus line on the buses station", () => {
-    expect(focus("parking").lotId).not.toBeNull();
-    expect(focus("buses").lineId).not.toBeNull();
+  it("frames every parking lot and lights up yours", () => {
+    const focus = stationFocus(data, profile, graduate, "parking");
+    expect(focus.lotId).not.toBeNull();
+    expect(focus.camera.span).toBeGreaterThan(1500);
+    expect(focus.pins[0].name).toContain(focus.lotId);
   });
 
-  it("draws the stage and field with the CAD plan's measurements", () => {
-    const labels = buildShapes(data).dimensions.map((dimension) => dimension.label);
-    expect(labels).toContain(metersLabel(data.seating.stage.width));
-    expect(labels).toContain(metersLabel(data.seating.field.length));
+  it("lights up your bus line and the march for the night film", () => {
+    expect(stationFocus(data, profile, graduate, "buses").lineId).not.toBeNull();
+    expect(stationFocus(data, profile, graduate, "procession")).toMatchObject({
+      showsStage: true,
+      showsMarch: true,
+    });
+  });
+
+  it("draws the walk to your gate", () => {
+    const focus = stationFocus(data, profile, graduate, "gate");
+    expect(focus.paths.length).toBeGreaterThan(0);
+    expect(focus.pins.length).toBeGreaterThan(0);
+  });
+
+  it("labels every lot and marks one building as the stadium", () => {
+    const shapes = buildShapes(data);
+    expect(shapes.lots.every((lot) => lot.label.length > 0)).toBe(true);
+    expect(shapes.buildings.filter((building) => building.isStadium)).toHaveLength(1);
   });
 });

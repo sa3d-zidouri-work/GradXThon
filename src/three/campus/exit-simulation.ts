@@ -4,16 +4,15 @@
 // Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
-import { getExitWaves, type ExitWave } from "@/components/exit/exit-waves";
+import { getExitWaves, photoMinutes, type ExitWave } from "@/components/exit/exit-waves";
 import type { ExitPlan } from "@/components/exit/plan-types";
-import { pathLength } from "./ground-geometry";
+import { pathLength } from "./ground-points";
 
 export type ExitMode = "waves" | "all-at-once";
 
-/** Model estimates, not organizer data: walking pace, photo stop, and how long a crowd takes
- *  to squeeze through one exit when everybody leaves together. */
+/** Model estimates, not organizer data: walking pace, and how long a crowd takes to squeeze
+ *  through one exit when everybody leaves together (the photo stop is in exit-waves). */
 export const walkingMetersPerSecond = 1.2;
-export const photoMinutes = 10;
 const squeezeMinutes = 12;
 export const minute = 60_000;
 

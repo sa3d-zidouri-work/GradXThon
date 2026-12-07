@@ -10,7 +10,7 @@ export type CelebrationSize = "small" | "big" | "finale";
 
 /**
  * A station celebrates once it has opened. On ceremony day every station celebrates big,
- * and the stations that start with the ceremony itself (the certificate and after) get the
+ * and the stations that start with the ceremony itself (the procession and after) get the
  * finale. Upcoming stations do not celebrate: null.
  */
 export function pickCelebrationSize(
@@ -38,9 +38,20 @@ const fullBudgets: Record<CelebrationSize, EffectBudget> = {
   finale: { confetti: 360, caps: 1000, fireworks: 10, durationMs: 8500 },
 };
 
-/** Lite phones get about a third of the pieces; the timing stays the same. */
-export function effectBudget(size: CelebrationSize, tier: DeviceTier): EffectBudget {
-  const full = fullBudgets[size];
+/**
+ * Lite phones get about a third of the pieces; the timing stays the same. Only women wear
+ * the mortarboard at KFUPM (men wear the ghutra), so a man's celebration throws no caps and
+ * half as much confetti again instead.
+ */
+export function effectBudget(
+  size: CelebrationSize,
+  tier: DeviceTier,
+  throwsCaps = true,
+): EffectBudget {
+  const sized = fullBudgets[size];
+  const full = throwsCaps
+    ? sized
+    : { ...sized, caps: 0, confetti: Math.round(sized.confetti * 1.5) };
   if (tier === "full") return full;
   return {
     confetti: Math.round(full.confetti / 3),

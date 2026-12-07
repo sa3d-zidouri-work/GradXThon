@@ -99,7 +99,7 @@ describe("companionWords", () => {
 
   it("tells the family to get the camera ready, then congratulates", () => {
     expect(wordsAt(turn.startsAt - minute).headline).toBe("جهّزوا الكاميرا!");
-    expect(wordsAt(turn.startsAt).headline).toContain("على المنصة الآن");
+    expect(wordsAt(turn.startsAt).headline).toContain("بالمنصة الآن");
     expect(wordsAt(turn.endsAt).headline).toContain("مبروك");
   });
 

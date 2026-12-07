@@ -4,7 +4,15 @@
 // Plain TypeScript, shared by the 3D scene, the 2D map and the controls.
 // Features 10 and 14 (view). Owner: stream 6 (procession and figures).
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
-import { getCollegeMoment, getProcessionLineUp, getStageCrossingAt, getYourMoment } from "@/engine";
+import {
+  type ExitWalk,
+  getCollegeMoment,
+  getExitWalk,
+  getGroupExitPosition,
+  getProcessionLineUp,
+  getStageCrossingAt,
+  getYourMoment,
+} from "@/engine";
 import { figureLook } from "@/three/figures/figure-look";
 import type { FigureVariant } from "@/three/figures/figure-pose";
 import { processionLook } from "./procession-look";
@@ -15,7 +23,6 @@ import {
 } from "./procession-timeline";
 import { createRoutePath, type RoutePath } from "./route-path";
 import { seatGroundPoint, type SeatBlock } from "./seat-position";
-import { createStageDeck } from "./stage-deck";
 
 export interface ProcessionWalker extends Walker {
   color: string;
@@ -43,9 +50,8 @@ export interface ProcessionPlan {
   timeline: ProcessionTimeline;
   /** When a place in line crosses the stage, epoch ms (the engine's estimate). */
   crossingAt: (position: number) => number;
-  /** From the first graduate leaving a seat to the last one back, epoch ms. */
+  /** From the first graduate leaving a seat to the last one out of the exit gate, epoch ms. */
   window: { from: number; to: number };
-  isEstimate: boolean;
 }
 
 const windowMarginMs = 30_000;
@@ -83,6 +89,13 @@ export function buildProcessionPlan(
   const sections: FlagSection[] = [];
 
   let previous: { groupId: string; section: string } | null = null;
+  const exitWalks = new Map<string, ExitWalk>();
+  const exitWalkOf = (groupId: string) => {
+    if (!exitWalks.has(groupId)) {
+      exitWalks.set(groupId, getExitWalk(data.procession, getGroupExitPosition(data, groupId)));
+    }
+    return exitWalks.get(groupId)!;
+  };
 
   for (const place of getProcessionLineUp(data)) {
     const block = blocks.get(place.blockId);
@@ -90,7 +103,7 @@ export function buildProcessionPlan(
     const variant: FigureVariant = block.group === "women" ? "female" : "male";
     const color = colorOf.get(place.collegeCode) ?? figureLook.highlight;
     const seat = seatGroundPoint(block, place.row, place.number);
-    walkers.push({ position: place.position, seat, color, variant });
+    walkers.push({ position: place.position, seat, color, variant, exit: exitWalkOf(place.groupId) });
 
     // Line-up charts: the men of each college walk behind two flags, one for bachelor and
     // one for graduate studies; each women's group walks behind a single flag.
@@ -113,11 +126,10 @@ export function buildProcessionPlan(
     crossingAt,
     speed: processionLook.walkerSpacing / procession.paceSecondsPerGraduate,
     facing: seating.stage.center,
-    groundHeight: createStageDeck(seating.stage),
   });
 
   const leaves = walkers.map((walker) => timeline.leavesSeatAt(walker));
-  const returns = walkers.map((walker) => timeline.backInSeatAt(walker));
+  const exits = walkers.map((walker) => timeline.throughExitGateAt(walker));
   return {
     walkers,
     sections,
@@ -127,8 +139,7 @@ export function buildProcessionPlan(
     crossingAt,
     window: {
       from: Math.min(...leaves) - windowMarginMs,
-      to: Math.max(...returns) + windowMarginMs,
+      to: Math.max(...exits) + windowMarginMs,
     },
-    isEstimate: procession.estimate,
   };
 }

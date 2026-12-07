@@ -86,7 +86,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             type="button"
             onClick={onClose}
             aria-label="إغلاق المساعد"
-            className="rounded-full px-2 text-xl text-ink-quiet hover:text-ink"
+            className="flex size-10 items-center justify-center rounded-full text-xl text-ink-quiet hover:bg-subtle hover:text-ink"
           >
             ×
           </button>
@@ -117,7 +117,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             aria-label="اكتب سؤالك"
-            placeholder="مثال: وين أوقف سيارتي؟"
+            placeholder="مثال: أين أوقف سيارتي؟"
             maxLength={300}
             className="min-w-0 flex-1 rounded-full border border-line bg-page px-4 py-2"
           />

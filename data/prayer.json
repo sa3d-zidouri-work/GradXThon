@@ -1,6 +1,6 @@
 {
   "estimate": true,
-  "note": "Prayer spots are estimates until the organizers confirm them: the guide says graduates wait inside their gathering buildings (men 54, women 60) until about 7 PM, so each building has a prayer room; guests pray by the families' west gate. Positions are the building centers in the stadium frame (meters), from data/campus.json.",
+  "note": "Prayer spots are estimates until the organizers confirm them: the guide says graduates wait inside their gathering buildings (men 54, women 60) until about 7 PM, so each building has a prayer room. No guests' prayer spot is listed because no organizer file names one (Reval, Dec 7). Positions are the building centers in the stadium frame (meters), from data/campus.json.",
   "location": {
     "latitude": 26.3077,
     "longitude": 50.1517
@@ -18,12 +18,6 @@
       "name": "مصلى الخريجات في مبنى 60",
       "position": [126.8, 148.1],
       "forGender": "female"
-    },
-    {
-      "id": "guests-west-gate",
-      "name": "مصلى الضيوف بجانب البوابة الغربية للاستاد",
-      "position": [-72.0, -92.0],
-      "forGender": "all"
     }
   ]
 }
