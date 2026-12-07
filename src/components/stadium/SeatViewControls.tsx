@@ -1,8 +1,10 @@
 // The buttons over the stadium view: what the view shows, jump to your seat or to your
-// family's view, back to the overview, full screen and the 3D level. Features 12, 13, 28.
+// family's view, sit in your seat on ceremony night (stream 4's "look around from your
+// seat"), back to the overview, full screen and the 3D level. Features 12, 13, 28.
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { SeatLookButton } from "@/components/moments/seat-look/SeatLookButton";
 import type { JourneyData } from "@/contracts/domain";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { chairViewShot, familyViewShot } from "@/three/stadium/seat-view";
@@ -55,6 +57,7 @@ export function SeatViewControls({
         </div>
       </div>
       <div className="pointer-events-auto flex flex-wrap gap-2">
+        {mySeat && <SeatLookButton seat={mySeat} />}
         {mySeat && (
           <button type="button" className={buttonClass} onClick={openMySeat}>
             المنظر من مقعدي
