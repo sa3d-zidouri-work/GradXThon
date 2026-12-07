@@ -53,7 +53,7 @@ export function ChoiceGroup<Value extends string>({
             {choice.color && (
               <span
                 aria-hidden="true"
-                className="size-3 shrink-0 rounded-full ring-2 ring-white/10"
+                className="size-3 shrink-0 rounded-full ring-1 ring-white/60"
                 style={{ background: choice.color }}
               />
             )}

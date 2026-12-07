@@ -1,5 +1,5 @@
 {
-  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are KFUPM's official college colors (brand files: LOGOS - Colleges & Departments, the CollegeColor logos), which are also the satin of each college's graduation gown and the organizers' line-up flags. Computing and Mathematics stays silver-gray, the satin its graduates wear in the line-up charts and photos (its brand color is teal #4EABB1).",
+  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are KFUPM's official college colors from the brand files Reval shared (LOGOS - Colleges & Departments, the CollegeColor logos); the organizers' line-up charts (3 المسيرة/اصطفاف الخريجين.jpg and اصطفاف الخريجات.jpg) show the same hues as the college flags, and graduates wear them as the satin of the gown. Computing and Mathematics stays silver-gray, the satin seen in graduates' photos and the grey of the line-up charts (its brand color is teal #4EABB1); names follow the tech guide's Arabic table.",
   "colleges": [
     {
       "code": "CPG",

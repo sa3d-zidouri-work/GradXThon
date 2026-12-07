@@ -1,5 +1,5 @@
 // The procession data agrees with the seating and the station times: the route circles every
-// seat, crosses the stage, ends at the exit gate, and every graduate has walked before the
+// seat, passes in front of the stage without climbing it, ends at the exit gate, and every graduate has walked before the
 // procession station closes.
 // Features 10, 14 and 15 (data). Owner: stream 1 (data and content).
 import { describe, expect, it } from "vitest";
@@ -24,12 +24,16 @@ describe("procession data", () => {
     }
   });
 
-  it("crosses the stage on the route", () => {
+  it("passes in front of the stage on the route without climbing it", () => {
     const { center, depth, width } = seating.stage;
+    const onStage = ([x, z]: [number, number]) =>
+      Math.abs(x - center[0]) < depth / 2 && Math.abs(z - center[1]) < width / 2;
     const [x, z] = procession.stageCrossing;
-    expect(Math.abs(x - center[0])).toBeLessThan(depth / 2);
+    expect(Math.abs(x - center[0]) - depth / 2).toBeGreaterThan(0);
+    expect(Math.abs(x - center[0]) - depth / 2).toBeLessThan(6);
     expect(Math.abs(z - center[1])).toBeLessThan(width / 2);
     expect(procession.route).toContainEqual(procession.stageCrossing);
+    expect(procession.route.filter(onStage)).toEqual([]);
   });
 
   it("lets every seated graduate walk before the procession station closes", () => {
