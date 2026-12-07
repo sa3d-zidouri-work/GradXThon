@@ -1,5 +1,6 @@
-// The family page's content: the countdown, the date and place, the guest gates, where the
-// graduate sits (with the live 3D stadium), their moment on stage, and where to meet after.
+// The family page's content: the live companion for ceremony night, the countdown, the date
+// and place, the guest gates, where the graduate sits (with the live 3D stadium), their
+// moment on stage, and where to meet after.
 // Feature 25 (family share link). Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -10,7 +11,10 @@ import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getCountdown, getStationViews, getYourMoment } from "@/engine";
 import { formatInZone } from "@/lib/time-zone";
 import { useDeviceTier } from "@/three/world/device-tier";
+import { FamilyCompanion } from "./FamilyCompanion";
+import { getFamilyTurn } from "./family-companion";
 import { GuestGuide } from "./GuestGuide";
+import { useNightPreview } from "./use-night-preview";
 
 const SeatingScene = dynamic(
   () => import("@/three/stadium/SeatingScene").then((module) => module.SeatingScene),
@@ -26,10 +30,13 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
   const tier = useDeviceTier();
   const graduate = findGraduate(data, profile);
   const college = findCollege(data, profile.collegeCode);
-  const views = getStationViews(data, profile, now);
+  const preview = useNightPreview(now, getFamilyTurn(data, profile, graduate)?.startsAt ?? null);
+  /** The moment the whole page shows: the previewed night while the preview plays. */
+  const time = preview.time;
+  const views = getStationViews(data, profile, time);
   const seating = views.find((station) => station.id === SEATING_STATION_ID);
   const lastStation = views[views.length - 1];
-  const countdown = getCountdown(meta.ceremonyStartsAt, now);
+  const countdown = getCountdown(meta.ceremonyStartsAt, time);
   const moment = getYourMoment(data, graduate);
   const isFemale = profile.gender === "female";
   const who = profile.name?.split(/\s+/)[0] ?? (isFemale ? "خريجتكم" : "خريجكم");
@@ -47,6 +54,15 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
           </p>
         )}
       </header>
+
+      <FamilyCompanion
+        profile={profile}
+        graduate={graduate}
+        who={who}
+        time={time}
+        preview={preview}
+        collegeColor={college?.color}
+      />
 
       <section className="rounded-lg border border-line bg-card p-4" aria-label="الموعد">
         <p className="text-lg font-bold">
@@ -80,7 +96,7 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
               profile={profile}
               graduate={graduate}
               tier={tier}
-              now={now}
+              now={time}
             />
           </div>
         )}
