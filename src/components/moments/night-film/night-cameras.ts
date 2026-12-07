@@ -34,7 +34,7 @@ export function nightViews(
       padding: 0.55,
     }),
   );
-  const [parking, buses, seating, certificate] = ["parking", "buses", "seating", "certificate"].map(
+  const [parking, buses, seating, procession] = ["parking", "buses", "seating", "procession"].map(
     focusOf,
   );
   const wholeNight: BlueprintFocus = {
@@ -44,7 +44,7 @@ export function nightViews(
     lineId: buses.lineId,
     showsMarch: true,
     showsStage: true,
-    pins: certificate.pins,
+    pins: procession.pins,
   };
   return {
     cameras: [establishing, ...shotCameras, whole],

@@ -16,7 +16,7 @@ export const nightFilmText = {
   collegeArea: "منطقة كليتك",
   sit: (seat: string) => `${seat}. يبدأ الحفل وأنت في مكانك`,
   cross: (position: number) =>
-    `تمشي في المسيرة ويُنادى اسمك على المنصة. أنت رقم ${position} في المسيرة`,
+    `تصطف مع كليتك وتمشي في المسيرة مرورًا بالمنصة. أنت رقم ${position} في المسيرة`,
   leave: (exit: string, meeting: string) => `تخرج من ${exit} وتلقى أهلك في ${meeting}`,
   clockLabel: "ساعة الحفل",
   estimate: "تقديري",

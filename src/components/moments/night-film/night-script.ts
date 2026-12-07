@@ -125,8 +125,8 @@ export function buildNightScript(
   }
   if (place && route.length >= 2) {
     shots.push({
-      stationId: "certificate",
-      title: title("certificate"),
+      stationId: "procession",
+      title: title("procession"),
       line: text.cross(place.positionInLine + 1),
       path: [...(seatPoint ? [seatPoint] : []), ...pathBetween(route, route[0], stageCrossing)],
       clock: place.startsAt,

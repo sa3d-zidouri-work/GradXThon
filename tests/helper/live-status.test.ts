@@ -27,14 +27,14 @@ describe("getLiveStatus", () => {
     expect(moment).not.toBeNull();
     const startsAt = moment!.startsAt;
     if (startsAt - 20 * minute > night.processionStartsAt) {
-      expect(statusAt(startsAt - 20 * minute)?.personalLine).toContain("دورك على المنصة");
+      expect(statusAt(startsAt - 20 * minute)?.personalLine).toContain("تمر بالمنصة في المسيرة");
     }
-    expect(statusAt(startsAt + 30_000)?.personalLine).toBe("دورك الآن على المنصة!");
+    expect(statusAt(startsAt + 30_000)?.personalLine).toBe("دورك الآن: أنت تمر بالمنصة!");
     expect(statusAt(startsAt + 5 * minute)?.personalLine).toContain("مبروك");
   });
 
   it("names who is on stage during the procession", () => {
-    expect(statusAt(night.processionStartsAt + 30_000)?.onStageNow).toContain("على المنصة الآن");
+    expect(statusAt(night.processionStartsAt + 30_000)?.onStageNow).toContain("يمر بالمنصة الآن");
     expect(statusAt(night.startsAt + minute)?.onStageNow).toBeNull();
   });
 

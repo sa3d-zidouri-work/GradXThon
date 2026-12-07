@@ -18,7 +18,7 @@ describe("buildNightScript", () => {
         graduate,
       );
       expect(shots.map((shot) => shot.stationId)).toEqual(
-        expect.arrayContaining(["parking", "gate", "seating", "certificate", "after"]),
+        expect.arrayContaining(["parking", "gate", "seating", "procession", "after"]),
       );
       shots.forEach((shot, index) => {
         expect(shot.path.length).toBeGreaterThanOrEqual(2);
@@ -35,7 +35,7 @@ describe("buildNightScript", () => {
     const { shots } = buildNightScript(data, profileFromGraduate(graduate), graduate);
     const line = (id: string) => shots.find((shot) => shot.stationId === id)?.line ?? "";
     expect(line("seating")).toContain(`صف ${graduate.seat.row}`);
-    expect(line("certificate")).toMatch(/رقم \d+/);
+    expect(line("procession")).toMatch(/رقم \d+/);
   });
 });
 

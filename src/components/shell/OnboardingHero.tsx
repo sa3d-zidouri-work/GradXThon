@@ -29,7 +29,7 @@ export function OnboardingHero({ data }: { data: JourneyData }) {
         رحلة الخريج
       </h1>
       <p className="max-w-md animate-rise text-lg leading-relaxed text-ink-quiet [animation-delay:120ms]">
-        من تأكيد تخرجك حتى لحظة استلام شهادتك: {stations.length} محطة، نريك منها ما يخصك فقط، وفي
+        من تأكيد تخرجك حتى مسيرتك مع دفعتك: {stations.length} محطة، نريك منها ما يخصك فقط، وفي
         وقته.
       </p>
       <div className="relative w-full max-w-md animate-rise [animation-delay:180ms]">

@@ -1,7 +1,8 @@
-// Certificate station panel: your place in the procession and your moment on the stage,
-// with the times you leave your seat to line up, cross the stage and walk out of the exit
-// gate (the organizers' rule), so your family knows when to film. Times come from the engine's line-up, the walking from the procession
-// timeline. Features 10 and 14 (view). Owner: stream 6 (procession and figures).
+// Procession station panel: your place in the line and the times you leave your seat to line
+// up, pass the stage and walk out of the exit gate. The organizers hand out no certificates at
+// the ceremony; the procession is the graduate's moment, so the family knows when to film.
+// Times come from the engine's line-up, the walking from the procession timeline.
+// Features 10 and 14 (view). Owner: stream 6 (procession and figures).
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
@@ -14,7 +15,7 @@ import { processionTexts as texts } from "./procession-texts";
 
 const count = (value: number) => value.toLocaleString("ar-SA-u-nu-latn");
 
-export function CertificatePanel({ profile, graduate }: StationPanelProps) {
+export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
   const data = getJourneyData();
   const exactMoment = getYourMoment(data, graduate);
   const moment = exactMoment ?? getCollegeMoment(data, profile);
@@ -32,7 +33,7 @@ export function CertificatePanel({ profile, graduate }: StationPanelProps) {
     formatInZone(moment, data.meta.timeZone, { hour: "numeric", minute: "2-digit" });
   const steps = [
     { label: texts.leaveSeat, at: walker && plan.timeline.leavesSeatAt(walker) },
-    { label: texts.crossStage, at: moment.startsAt },
+    { label: texts.passStage, at: moment.startsAt },
     { label: texts.throughExitGate, at: walker && plan.timeline.throughExitGateAt(walker) },
   ];
 

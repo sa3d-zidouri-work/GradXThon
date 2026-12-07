@@ -26,7 +26,7 @@ describe("journey link", () => {
         name: "سارة",
       },
       simulatedNow: data.meta.ceremonyStartsAt,
-      stationId: "certificate",
+      stationId: "procession",
     };
     expect(read(journeyLinkQuery(link))).toEqual(link);
   });

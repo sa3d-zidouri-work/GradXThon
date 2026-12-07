@@ -19,8 +19,8 @@ describe("blueprint focus", () => {
     expect(focus("graduation-status").camera.span).toBeGreaterThan(300);
   });
 
-  it("shows the stage and the march on the certificate station", () => {
-    expect(focus("certificate")).toMatchObject({ showsStage: true, showsMarch: true });
+  it("shows the stage and the march on the procession station", () => {
+    expect(focus("procession")).toMatchObject({ showsStage: true, showsMarch: true });
   });
 
   it("lights up your lot when parking and your bus line on the buses station", () => {

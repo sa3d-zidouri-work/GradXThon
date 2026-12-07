@@ -73,7 +73,7 @@ const angles: Record<string, { tilt: number; spin: number }> = {
   buses: { tilt: 30, spin: 4 },
   gate: { tilt: 40, spin: -16 },
   seating: { tilt: 50, spin: -8 },
-  certificate: { tilt: 48, spin: 18 },
+  procession: { tilt: 48, spin: 18 },
   after: { tilt: 36, spin: -6 },
 };
 
@@ -96,7 +96,7 @@ export function stationFocus(
       pins: [{ at: seatPoint, name: "مقعدك" }],
     };
   }
-  if (stationId === "certificate") {
+  if (stationId === "procession") {
     const points = [...stageCorners(data), data.procession.stageCrossing];
     return {
       ...none,
@@ -104,7 +104,7 @@ export function stationFocus(
       seat: seatPoint,
       showsMarch: true,
       showsStage: true,
-      pins: [{ at: data.procession.stageCrossing, name: "لحظتك على المنصة" }],
+      pins: [{ at: data.procession.stageCrossing, name: "مرورك بالمنصة" }],
     };
   }
   if (stationId === "rehearsal") {

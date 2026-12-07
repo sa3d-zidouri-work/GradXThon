@@ -8,10 +8,6 @@ export const figureLook = {
   headscarf: "#262b44",
   /** The graduate's own figure (matches the app's gold). */
   highlight: "#f5c542",
-  /** The presenter who hands out certificates on stage. */
-  presenterGown: "#0f3d2b",
-  /** Certificate scroll paper. */
-  certificate: "#f4ecd6",
   /** Flag carried in front of a women's group (the line-up charts show a green flag). */
   groupFlag: "#1f7a4d",
 };
