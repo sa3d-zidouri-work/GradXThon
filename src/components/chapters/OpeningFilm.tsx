@@ -3,7 +3,7 @@
 // steps aside for the journey. Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useIsPresent } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
@@ -28,6 +28,8 @@ interface OpeningFilmProps {
 export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) {
   const [phase, setPhase] = useState<"film" | "live">("film");
   const [isExploring, setIsExploring] = useState(false);
+  // While the opening fades out, the stadium holds its last frame instead of drawing new ones.
+  const isClosing = !useIsPresent();
   const endFilm = () => (plan === "film-then-live" ? setPhase("live") : onClose());
   const endFilmLater = useEffectEvent(endFilm);
   const closeLater = useEffectEvent(onClose);
@@ -70,6 +72,7 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
             <OpeningStadium
               tier={tier}
               flyInSeconds={opening.video ? null : opening.durationSeconds}
+              isPaused={isClosing}
             />
           </div>
         )}

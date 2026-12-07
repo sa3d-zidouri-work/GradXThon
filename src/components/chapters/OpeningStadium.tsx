@@ -18,6 +18,8 @@ interface OpeningStadiumProps {
   tier: Exclude<DeviceTier, "flat">;
   /** Seconds of fly-in when there is no clip; null when a clip plays on top. */
   flyInSeconds: number | null;
+  /** Holds the last frame while the opening fades out, so the fade stays smooth. */
+  isPaused: boolean;
 }
 
 /** Where the fly-in starts: further out and higher than the shot, on the same line of sight. */
@@ -25,13 +27,13 @@ function farAbove([x, y, z]: Vec3): Vec3 {
   return [x * 2.2, y * 2.8, z * 2.2];
 }
 
-export function OpeningStadium({ tier, flyInSeconds }: OpeningStadiumProps) {
+export function OpeningStadium({ tier, flyInSeconds, isPaused }: OpeningStadiumProps) {
   const data = getJourneyData();
   const shot = getCameraShot(data, openingShotId);
   const collegeCode = useJourneyStore((state) => state.profile?.collegeCode);
 
   return (
-    <WorldCanvas shot={shot} tier={tier}>
+    <WorldCanvas shot={shot} tier={tier} isPaused={isPaused}>
       <Stadium data={data} highlightCollegeCode={collegeCode} />
       {flyInSeconds !== null && (
         <CameraPushIn
