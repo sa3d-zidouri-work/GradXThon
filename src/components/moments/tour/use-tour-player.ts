@@ -1,12 +1,32 @@
-// Plays the judge tour: moves the time machine and the open station step by step, with
-// pause, next, previous and stop. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
-// and offline).
+// Plays the judge tour: moves the time machine and the open station step by step, glides down
+// to a station's 3D or map step, and offers pause, next, previous and stop. Feature 46 (judge
+// tour). Owner: stream 4 (moments, sharing and offline).
 import { useEffect, useState } from "react";
+import { sectionAnchor } from "@/components/cards/station-sections";
 import { bringStationIntoView, isOneColumn } from "@/components/shell/station-view";
 import { useJourneyStore } from "@/state/journey-store";
-import type { TourStep } from "./tour-steps";
+import { SEE_DELAY_SECONDS, type TourStep } from "./tour-steps";
 
 export type TourStatus = "idle" | "playing" | "paused" | "finished";
+
+/** Room left above the target for the time machine banner at the top of the screen. */
+const TOP_GAP_PX = 72;
+
+/**
+ * Scrolls down to the station's "see it" step. Wide screens show the whole step (panels and
+ * scene); phones, which show one thing at a time, go straight to the 3D scene once it has
+ * drawn, so the tour bar does not cover it.
+ */
+function glideToScene(stationId: string): void {
+  const section = document.getElementById(sectionAnchor(stationId, "see"));
+  if (!section) return;
+  const target = (isOneColumn() && section.querySelector("canvas")) || section;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({
+    top: target.getBoundingClientRect().top + window.scrollY - TOP_GAP_PX,
+    behavior: calm ? "auto" : "smooth",
+  });
+}
 
 export function useTourPlayer(steps: TourStep[]) {
   const [status, setStatus] = useState<TourStatus>("idle");
@@ -26,6 +46,9 @@ export function useTourPlayer(steps: TourStep[]) {
     // the track and the card side by side from the top.
     if (isOneColumn()) bringStationIntoView();
     else window.scrollTo({ top: 0, behavior: "smooth" });
+    if (step.focus !== "see") return;
+    const glide = setTimeout(() => glideToScene(step.stationId), SEE_DELAY_SECONDS * 1000);
+    return () => clearTimeout(glide);
   }, [isRunning, stepIndex, steps]);
 
   // Move on when the step's time is up.
