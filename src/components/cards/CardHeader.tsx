@@ -1,8 +1,9 @@
 // The top of a station card: where it sits in the journey, its status, the station's question,
-// the graduate's name and college, the 3D object and the read-aloud button.
-// Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
+// the graduate's name and college, the 3D object (floating in depth as the page scrolls) and
+// the read-aloud button. Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
 "use client";
 
+import { motion, type MotionValue } from "motion/react";
 import type { College } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { CardObject } from "@/three/objects/CardObject";
@@ -25,6 +26,8 @@ interface CardHeaderProps {
   timeZone: string;
   changes: DataChange[];
   onChangesSeen: () => void;
+  /** How far the 3D object floats and turns with the page's scroll (use-card-parallax.ts). */
+  objectDepth: { objectY: MotionValue<number>; objectTurn: MotionValue<number> };
 }
 
 export function CardHeader(props: CardHeaderProps) {
@@ -55,9 +58,12 @@ export function CardHeader(props: CardHeaderProps) {
           </h2>
           <p className="text-lg text-ink-quiet">{station.question}</p>
         </div>
-        <div className="size-28 shrink-0 empty:hidden sm:size-36">
+        <motion.div
+          style={{ y: props.objectDepth.objectY, rotate: props.objectDepth.objectTurn }}
+          className="size-28 shrink-0 empty:hidden sm:size-36"
+        >
           <CardObject stationId={station.id} />
-        </div>
+        </motion.div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">

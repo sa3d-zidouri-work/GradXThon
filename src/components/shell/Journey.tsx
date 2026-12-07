@@ -1,6 +1,7 @@
 // The journey screen. Phones get one column: who you are, the whole night alive and the two
 // shows, the running track with the countdown, then the station card. Desktops keep the
-// track beside the card. Opens on today's station. Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
+// track beside the card; the column rises in on arrival. Opens on today's station.
+// Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useState, type CSSProperties } from "react";
@@ -61,7 +62,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
       <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
-        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
+        <aside className="flex min-w-0 stagger-rise flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
           <JourneyHeader
             profile={profile}
             personName={personName}
