@@ -1,7 +1,8 @@
 // The class in the stadium as gowned figures, drawn only while the camera is near enough to
 // see them: each graduate appears in their own chair when their group has walked in, rises
-// in the engine's line-up order, marches over the stage in college colors and leaves by the
-// exit gate, all on the procession timeline (stream 6). The graduate's own figure is drawn
+// in the engine's line-up order, marches past the stage in college colors and leaves by the
+// exit gate, all on the procession timeline (stream 6). Walking figures are drawn only while
+// the clock runs at a human pace, so nobody is ever seen rushing. The graduate's own figure is drawn
 // apart in gold. Part of "the whole night, alive" (features 10, 14). Owner: stream 4.
 "use client";
 
@@ -49,12 +50,12 @@ function YourFigure({ night, clock }: Omit<NightGraduatesProps, "stride">) {
     if (!figure.current || !route) return;
     placeYou(route, night.procession, clock.moment, you);
     const { lift, rock } = stepMotion(you.walked, you.seated);
-    figure.current.visible = you.activity !== null;
+    figure.current.visible = you.activity !== null && (you.seated || clock.showsWalkers());
     figure.current.position.set(you.x, you.y + lift - (you.seated ? seatedDrop : 0), you.z);
     figure.current.rotation.set(0, you.heading, rock);
   });
   if (!walker) return null;
-  return <GownedFigure ref={figure} highlighted variant={walker.variant} />;
+  return <GownedFigure ref={figure} highlighted color={walker.color} variant={walker.variant} />;
 }
 
 export function NightGraduates({ night, clock, stride }: NightGraduatesProps) {
@@ -72,7 +73,8 @@ export function NightGraduates({ night, clock, stride }: NightGraduatesProps) {
     const walker = drawn[index];
     procession.timeline.poseAt(walker, clock.moment, pose);
     const hasArrived = clock.moment >= (seatedAt.get(walker.position) ?? -Infinity);
-    if (!hasArrived || walker.position === yourPosition) pose.visible = false;
+    const walksTooFast = !pose.seated && !clock.showsWalkers();
+    if (!hasArrived || walker.position === yourPosition || walksTooFast) pose.visible = false;
   };
 
   return (

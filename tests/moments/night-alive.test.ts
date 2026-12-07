@@ -51,9 +51,7 @@ describe("lots, stands and chairs", () => {
     const atStart = fullAt(ceremony.startsAt);
     expect(atStart.every((share) => share >= 0 && share <= 1)).toBe(true);
     expect(Math.max(...atStart)).toBeGreaterThan(0.5);
-    expect(night.lots.carsAt(night.window.to)).toBeLessThan(
-      night.lots.carsAt(ceremony.startsAt) * 0.05,
-    );
+    expect(Math.max(...fullAt(night.window.to))).toBeLessThan(0.05);
   });
 
   it("fills the stands before the start and seats every graduate in time", () => {

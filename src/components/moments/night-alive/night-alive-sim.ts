@@ -123,13 +123,10 @@ export function buildNightAlive(
 
 export interface NightCounts {
   phase: LivePhase;
-  carsParked: number;
   /** Share of the families and guests in the stands (0 to 1). */
   standsShare: number;
   graduatesSeated: number;
   graduatesMarching: number;
-  /** Share of the families who have driven home. */
-  homeShare: number;
 }
 
 export function countNight(night: NightAlive, data: JourneyData, moment: number): NightCounts {
@@ -139,10 +136,8 @@ export function countNight(night: NightAlive, data: JourneyData, moment: number)
   const leftSeats = countBy(moments.leaveSeat, moment);
   return {
     phase: phaseAt(data, moment),
-    carsParked: night.lots.carsAt(moment),
     standsShare: Math.max(inStands, 0) / guests,
     graduatesSeated: Math.max(countBy(moments.seated, moment) - leftSeats, 0),
     graduatesMarching: leftSeats - countBy(moments.outOfGate, moment),
-    homeShare: moments.home.length ? countBy(moments.home, moment) / moments.home.length : 0,
   };
 }

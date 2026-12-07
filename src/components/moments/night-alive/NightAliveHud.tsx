@@ -94,14 +94,11 @@ export function NightAliveHud(props: NightAliveHudProps) {
             </p>
           )}
           <ul className="flex flex-wrap gap-1.5">
-            <Chip>{text.counts.cars(counts.carsParked)}</Chip>
-            <Chip>{text.counts.stands(counts.standsShare)}</Chip>
             {isMarching ? (
               <Chip tone="live">{text.counts.marching(counts.graduatesMarching)}</Chip>
             ) : (
               <Chip>{text.counts.seated(counts.graduatesSeated)}</Chip>
             )}
-            {counts.homeShare > 0 && <Chip>{text.counts.home(counts.homeShare)}</Chip>}
           </ul>
           <NightScrubber
             window={window}

@@ -1,6 +1,7 @@
 // The living night's playback clock: a moment on ceremony night that moves on with real
-// time, fast enough to play the whole night in about two minutes, slowing down
-// around the graduate's own moment on stage so they can watch themselves cross it. The
+// time, fast enough to play the whole night in about two minutes, slowing down to a human
+// pace (at most twice real time) around the graduate's own moment at the stage so they can
+// watch themselves walk past it. People are only drawn walking at a human pace. The
 // scrubber sets it; the 3D world and the clock face read it every frame.
 // Plain TypeScript, no React and no 3D code. Part of "the whole night, alive".
 // Owner: stream 4 (moments, sharing and offline).
@@ -8,10 +9,12 @@ import type { NightWindow } from "./night-window";
 
 /** Real seconds the whole night takes at full speed. */
 const nightSeconds = 80;
-/** Around your moment the night slows to this many seconds per real second... */
-const yourMomentSpeed = 6;
+/** The fastest people may be seen walking: twice real time (Reval's rule, Dec 7). */
+const humanPaceSpeed = 2;
+/** Around your moment the night slows to a human pace... */
+const yourMomentSpeed = humanPaceSpeed;
 /** ...for this long either side of it (simulated), easing back over the ramp. */
-const holdMs = 40_000;
+const holdMs = 25_000;
 const rampMs = 12 * 60_000;
 
 export class NightClock {
@@ -35,6 +38,11 @@ export class NightClock {
     const ease = Math.min(away / rampMs, 1);
     const smooth = ease * ease * (3 - 2 * ease);
     return yourMomentSpeed + (this.fullSpeed - yourMomentSpeed) * smooth;
+  }
+
+  /** Whether walking people move slowly enough to be drawn as people right now. */
+  showsWalkers(): boolean {
+    return !this.isPlaying || this.speedAt(this.moment) <= humanPaceSpeed;
   }
 
   /** Moves on by a frame's worth of real time; stops at the end of the night. */

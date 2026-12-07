@@ -38,14 +38,9 @@ export const nightAliveText = {
     exit: () => "الخروج واللقاء في الساحات",
     "last-bus": () => "آخر حافلة تغادر الحرم",
   } satisfies Record<NightMarkId, (firstName: string | null) => string>,
-  lotFill: (lot: string, share: number) =>
-    share < 0.02 ? lot : `${lot} · ${number(Math.round(share * 100))}٪`,
   counts: {
-    cars: (cars: number) => `${number(cars)} سيارة في المواقف`,
-    stands: (share: number) => `المدرجات ${number(Math.round(share * 100))}٪`,
     seated: (count: number) => `${number(count)} خريج في مقعده`,
     marching: (count: number) => `${number(count)} في المسيرة`,
-    home: (share: number) => `${number(Math.round(share * 100))}٪ عادوا إلى بيوتهم`,
   },
   /** What the graduate is doing now, in their own places. */
   activity(spot: YourSpot, route: YourRoute): string {

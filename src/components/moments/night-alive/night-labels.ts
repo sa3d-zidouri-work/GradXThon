@@ -52,7 +52,7 @@ export function nightLabels(
     const isFilling = firstLots.includes(lot.id) && fill >= lotTagFrom;
     if (lot.polygon.length < 3 || !(isYours || isFilling)) continue;
     const at = floating(middleOf(lot.polygon), 25);
-    labels.push({ id: `lot-${lot.id}`, text: text.lotFill(lot.name, fill), at, isYours, range: "far" });
+    labels.push({ id: `lot-${lot.id}`, text: lot.name, at, isYours, range: "far" });
   }
   const dropOffs = new Map(
     data.busLines.lines

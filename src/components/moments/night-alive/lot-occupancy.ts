@@ -54,8 +54,6 @@ export function parkingSpaces(lot: Lot): TrackSpot[] {
 export interface LotOccupancy {
   /** Share of each lot's spaces taken (0 to 1), by lot id. */
   fillsAt(moment: number): Map<string, number>;
-  /** Cars on all the lots together. */
-  carsAt(moment: number): number;
 }
 
 /**
@@ -88,9 +86,6 @@ export function createLotOccupancy(
         fills.set(lotId, (share ?? arrived(moment)) * staying);
       }
       return fills;
-    },
-    carsAt(moment) {
-      return Math.round(data.crowd.cars * arrived(moment) * (1 - homeShare(moment)));
     },
   };
 }
