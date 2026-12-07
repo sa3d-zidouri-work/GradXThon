@@ -1,8 +1,12 @@
-// "ابدأ من هنا": today's station on the journey home, with its question, the first thing to do,
+// "Start here": today's station on the journey home, with its question, the first thing to do,
 // its timing and one button that opens it. Requirement: open on today's station; feature 2.
 // Owner: stream 3 (app shell and cards).
+"use client";
+
 import type { StationView } from "@/contracts/engine";
 import { relativeTime } from "@/components/cards/relative-time";
+import type { Language } from "@/i18n/language";
+import { useLanguage, useT, type Translator } from "@/i18n/use-t";
 import { ArrowEndIcon } from "./icons";
 
 interface TodayCardProps {
@@ -11,18 +15,21 @@ interface TodayCardProps {
   onOpen: () => void;
 }
 
-function timingLine(station: StationView, now: number): string {
+function timingLine(station: StationView, now: number, t: Translator, language: Language) {
+  const when = (moment: number) => relativeTime(moment, now, language);
   if (station.status === "open") {
     const deadline = station.nextDeadline;
     return deadline
-      ? `${deadline.label} ${relativeTime(deadline.at, now)}`
-      : `تُغلق ${relativeTime(station.closesAt, now)}`;
+      ? `${deadline.label} ${when(deadline.at)}`
+      : t("cards.closesIn", { when: when(station.closesAt) });
   }
-  if (station.status === "upcoming") return `تفتح ${relativeTime(station.opensAt, now)}`;
-  return `انتهت ${relativeTime(station.closesAt, now)}`;
+  if (station.status === "upcoming") return t("cards.opensIn", { when: when(station.opensAt) });
+  return t("cards.endedAgo", { when: when(station.closesAt) });
 }
 
 export function TodayCard({ station, now, onOpen }: TodayCardProps) {
+  const t = useT();
+  const language = useLanguage();
   const firstStep = station.steps[0];
   return (
     <section
@@ -31,7 +38,7 @@ export function TodayCard({ station, now, onOpen }: TodayCardProps) {
     >
       <p className="flex items-center gap-2 text-sm font-semibold text-green">
         <span aria-hidden="true" className="size-2 animate-beacon rounded-full bg-green" />
-        ابدأ من هنا · المحطة {station.order}
+        {t("shell.startHere", { order: station.order })}
       </p>
       <div>
         <h2 id="today-title" className="text-2xl font-bold text-brand">
@@ -41,18 +48,18 @@ export function TodayCard({ station, now, onOpen }: TodayCardProps) {
       </div>
       {firstStep && (
         <p className="rounded-2xl bg-green-soft px-4 py-3 leading-relaxed">
-          <span className="font-semibold">أول خطوة: </span>
+          <span className="font-semibold">{t("shell.firstStep")}</span>
           {firstStep}
         </p>
       )}
-      <p className="text-sm text-ink-quiet">{timingLine(station, now)}</p>
+      <p className="text-sm text-ink-quiet">{timingLine(station, now, t, language)}</p>
       <button
         type="button"
         onClick={onOpen}
         className="group flex h-13 items-center justify-center gap-2 rounded-2xl bg-brand text-lg font-bold text-on-brand transition hover:bg-brand-deep active:scale-[0.98]"
       >
-        افتح المحطة
-        <ArrowEndIcon className="size-5 transition-transform group-hover:-translate-x-1" />
+        {t("shell.openStation")}
+        <ArrowEndIcon className="size-5 transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
       </button>
     </section>
   );

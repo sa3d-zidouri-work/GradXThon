@@ -55,6 +55,13 @@
     linear-gradient(to top, rgb(246 242 233 / 0.55), transparent 28%);
 }
 
+/* The night plan on the dark theme: the edges fade into the dark paper instead of cream. */
+[data-theme="dark"] .bp-vignette {
+  background:
+    radial-gradient(120% 95% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.35)),
+    linear-gradient(to top, rgb(15 29 32 / 0.6), transparent 28%);
+}
+
 @keyframes bp-pulse {
   50% {
     fill-opacity: 0.25;

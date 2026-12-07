@@ -6,28 +6,29 @@ import { useState, type FormEvent } from "react";
 import type { Degree, Gender, Graduate } from "@/contracts/domain";
 import { SettingsToggles } from "@/components/settings/SettingsToggles";
 import { useJourneyData } from "@/i18n/use-journey-data";
-import { useT } from "@/i18n/use-t";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { ChoiceGroup, type Choice } from "./ChoiceGroup";
 import { EasyReadToggle } from "./EasyReadToggle";
 import { GraduateLookup } from "./GraduateLookup";
 import { ArrowEndIcon } from "./icons";
 import { OnboardingHero } from "./OnboardingHero";
-import { degreeLabels, genderLabels } from "./shell-text";
+import { degreeLabel, degrees, genderLabel } from "./shell-text";
 
-const genderChoices: Choice<Gender>[] = [
-  { value: "male", label: genderLabels.male },
-  { value: "female", label: genderLabels.female },
-];
-
-const degreeChoices = Object.entries(degreeLabels).map(([value, label]) => ({
-  value: value as Degree,
-  label,
-}));
+const genders: Gender[] = ["male", "female"];
 
 export function Onboarding() {
   const data = useJourneyData();
   const t = useT();
+  const language = useLanguage();
+  const genderChoices: Choice<Gender>[] = genders.map((value) => ({
+    value,
+    label: genderLabel(value, language),
+  }));
+  const degreeChoices: Choice<Degree>[] = degrees.map((value) => ({
+    value,
+    label: degreeLabel(value, language),
+  }));
   const setProfile = useJourneyStore((state) => state.setProfile);
   const [gender, setGender] = useState<Gender>("male");
   const [collegeCode, setCollegeCode] = useState(data.colleges[0].code);
@@ -91,7 +92,7 @@ export function Onboarding() {
         <GraduateLookup graduates={data.graduates} onFound={fillFromGraduate} />
 
         <ChoiceGroup
-          legend="أنا"
+          legend={t("shell.iAm")}
           name="gender"
           choices={genderChoices}
           value={gender}
@@ -99,7 +100,7 @@ export function Onboarding() {
           columns="grid-cols-2"
         />
         <ChoiceGroup
-          legend="كليتي"
+          legend={t("shell.myCollege")}
           name="college"
           choices={collegeChoices}
           value={collegeCode}
@@ -107,7 +108,7 @@ export function Onboarding() {
           columns="grid-cols-1 sm:grid-cols-2"
         />
         <ChoiceGroup
-          legend="درجتي"
+          legend={t("shell.myDegree")}
           name="degree"
           choices={degreeChoices}
           value={degree}
@@ -117,11 +118,11 @@ export function Onboarding() {
         />
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-ink-quiet">
-          اسمي <span className="sr-only">(اختياري)</span>
+          {t("shell.myName")} <span className="sr-only">{t("shell.optional")}</span>
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="اختياري، ليظهر على كل محطة"
+            placeholder={t("shell.namePlaceholder")}
             className="h-12 rounded-2xl border border-line bg-page px-4 text-base text-ink placeholder:text-ink-quiet/50 focus:border-brand focus:outline-none"
           />
         </label>
@@ -130,8 +131,8 @@ export function Onboarding() {
           type="submit"
           className="group flex h-14 items-center justify-center gap-2 rounded-2xl bg-brand text-lg font-bold text-on-brand shadow-lg shadow-brand/20 transition hover:brightness-105 active:scale-[0.98]"
         >
-          ابدأ رحلتي
-          <ArrowEndIcon className="size-5 transition-transform group-hover:-translate-x-1" />
+          {t("shell.startJourney")}
+          <ArrowEndIcon className="size-5 transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
         </button>
       </form>
     </main>

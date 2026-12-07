@@ -11,11 +11,11 @@ import type { College, Profile } from "@/contracts/domain";
 import type { StationView } from "@/contracts/engine";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { SettingsToggles } from "@/components/settings/SettingsToggles";
-import { useT } from "@/i18n/use-t";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
 import { ClockIcon, PencilIcon, PlayIcon, TextSizeIcon } from "./icons";
-import { degreeLabels } from "./shell-text";
+import { degreeLabel } from "./shell-text";
 
 interface HomeHeaderProps {
   profile: Profile;
@@ -42,6 +42,7 @@ export function HomeHeader(props: HomeHeaderProps) {
   const setProfile = useJourneyStore((state) => state.setProfile);
   const openSheet = useJourneyStore((state) => state.openSheet);
   const t = useT();
+  const language = useLanguage();
 
   return (
     <header className="flex flex-col gap-4 rounded-3xl bg-brand p-5 text-on-brand sm:p-6">
@@ -54,7 +55,7 @@ export function HomeHeader(props: HomeHeaderProps) {
       <div>
         <p className="text-2xl font-bold">{t("shell.greeting", { name: personName })}</p>
         <p className="mt-0.5 text-sm text-on-brand/85">
-          {college?.name} · {degreeLabels[profile.degree]}
+          {college?.name} · {degreeLabel(profile.degree, language)}
         </p>
       </div>
 

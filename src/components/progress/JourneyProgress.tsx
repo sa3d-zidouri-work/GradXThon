@@ -9,6 +9,7 @@ import { useRef } from "react";
 import { StrideTrail, strideSegmentProps } from "@/components/moments/StrideTrail";
 import type { StationView } from "@/contracts/engine";
 import type { StationTone } from "@/components/shell/station-status";
+import { useT } from "@/i18n/use-t";
 import { progressPhases, todayAlongJourney } from "./journey-progress";
 
 type Surface = "brand" | "page";
@@ -25,11 +26,11 @@ interface JourneyProgressProps {
 
 const toneColors: Record<Surface, Record<StationTone, string>> = {
   brand: {
-    done: "bg-white",
-    now: "bg-[#9fd3b5]",
-    open: "bg-[#9fd3b5]/60",
-    later: "bg-white/25",
-    over: "bg-white/15",
+    done: "bg-on-brand",
+    now: "bg-[#9fd3b5] dark:bg-[#1d5a3c]",
+    open: "bg-[#9fd3b5]/60 dark:bg-[#1d5a3c]/60",
+    later: "bg-on-brand/25",
+    over: "bg-on-brand/15",
   },
   page: {
     done: "bg-brand",
@@ -40,8 +41,8 @@ const toneColors: Record<Surface, Record<StationTone, string>> = {
   },
 };
 
-const quiet: Record<Surface, string> = { brand: "text-white/70", page: "text-ink-quiet" };
-const loud: Record<Surface, string> = { brand: "text-white", page: "text-ink" };
+const quiet: Record<Surface, string> = { brand: "text-on-brand/70", page: "text-ink-quiet" };
+const loud: Record<Surface, string> = { brand: "text-on-brand", page: "text-ink" };
 
 export function JourneyProgress(props: JourneyProgressProps) {
   const { stations, completedIds, currentId, now, timeZone, surface, onSelect } = props;
@@ -53,13 +54,15 @@ export function JourneyProgress(props: JourneyProgressProps) {
   const todayIndex = Math.min(total - 1, Math.floor(today));
   const currentIndex = stations.findIndex((station) => station.id === currentId);
   const segmentRow = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   return (
-    <nav aria-label="تقدمك في الرحلة" className="flex flex-col gap-2.5">
+    <nav aria-label={t("progress.label")} className="flex flex-col gap-2.5">
       <div className={`flex items-baseline justify-between text-xs ${quiet[surface]}`}>
         <span>
-          أنجزت <b className={`font-mono text-sm tabular-nums ${loud[surface]}`}>{done}</b> من{" "}
-          {total}
+          {t("progress.doneLead")}{" "}
+          <b className={`font-mono text-sm tabular-nums ${loud[surface]}`}>{done}</b>{" "}
+          {t("progress.ofTotal", { total })}
         </span>
         <span dir="ltr" className="font-mono tabular-nums">
           {percent}%
@@ -78,7 +81,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
                   key={segment.id}
                   type="button"
                   onClick={() => onSelect(segment.id)}
-                  aria-label={`المحطة ${segment.order}: ${segment.title}`}
+                  aria-label={t("progress.segment", { order: segment.order, title: segment.title })}
                   aria-current={segment.isCurrent ? "step" : undefined}
                   title={segment.title}
                   {...strideSegmentProps}
@@ -94,13 +97,13 @@ export function JourneyProgress(props: JourneyProgressProps) {
                   {segment.order - 1 === todayIndex && (
                     <span
                       aria-hidden="true"
-                      className={`absolute top-0 bottom-0 w-0.5 rounded-full ${surface === "brand" ? "bg-white" : "bg-ink"}`}
+                      className={`absolute top-0 bottom-0 w-0.5 rounded-full ${surface === "brand" ? "bg-on-brand" : "bg-ink"}`}
                       style={{ insetInlineStart: `${(today - todayIndex) * 100}%` }}
                     >
                       <span
                         className={`absolute -top-2.5 left-1/2 -translate-x-1/2 text-[11px] leading-none font-semibold whitespace-nowrap ${loud[surface]}`}
                       >
-                        اليوم
+                        {t("progress.today")}
                       </span>
                     </span>
                   )}

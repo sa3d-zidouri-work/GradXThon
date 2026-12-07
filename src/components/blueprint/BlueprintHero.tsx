@@ -7,7 +7,8 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import type { Graduate, Profile, Station } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { cameraBetween, flightMs, type BlueprintCamera } from "./blueprint-camera";
 import { stationFocus } from "./blueprint-focus";
 import { buildShapes } from "./blueprint-shapes";
@@ -27,11 +28,12 @@ function establishing(target: BlueprintCamera): BlueprintCamera {
 }
 
 export function BlueprintHero({ station, stationCount, profile, graduate }: BlueprintHeroProps) {
-  const data = getJourneyData();
-  const shapes = useMemo(() => buildShapes(data), [data]);
+  const data = useJourneyData();
+  const language = useLanguage();
+  const shapes = useMemo(() => buildShapes(data, language), [data, language]);
   const focus = useMemo(
-    () => stationFocus(data, profile, graduate, station.id),
-    [data, profile, graduate, station.id],
+    () => stationFocus(data, profile, graduate, station.id, language),
+    [data, profile, graduate, station.id, language],
   );
   const viewRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -55,7 +57,7 @@ export function BlueprintHero({ station, stationCount, profile, graduate }: Blue
       svg.style.setProperty("--u", String(1 / scale));
       svg.style.setProperty("--span", String(camera.span));
       tiltRef.current.style.transform = `perspective(1100px) rotateX(${camera.tilt}deg) rotateZ(${camera.spin}deg)`;
-      if (hudRef.current) updateHud(hudRef.current, camera, scale, data.campus);
+      if (hudRef.current) updateHud(hudRef.current, camera, scale, data.campus, language);
       cameraRef.current = camera;
     };
 
@@ -77,12 +79,12 @@ export function BlueprintHero({ station, stationCount, profile, graduate }: Blue
       cancelAnimationFrame(frame);
       resize.disconnect();
     };
-  }, [focus, data.campus]);
+  }, [focus, data.campus, language]);
 
   return (
     <div
       ref={viewRef}
-      className="bp-hero relative h-[min(44vh,330px)] overflow-hidden rounded-3xl border border-line bg-[#f3efe4] lg:h-[380px]"
+      className="bp-hero relative h-[min(44vh,330px)] overflow-hidden rounded-3xl border border-line bg-[#f3efe4] lg:h-[380px] dark:bg-[#0f1d20]"
     >
       <div ref={tiltRef} className="absolute -inset-[35%] origin-center will-change-transform">
         <svg ref={svgRef} className="size-full" aria-hidden="true">

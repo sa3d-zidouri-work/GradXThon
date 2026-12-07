@@ -15,7 +15,7 @@ export function CardActions({ links }: { links: Station["links"] }) {
         className="group flex h-13 items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-lg font-bold text-on-brand shadow-lg shadow-brand/20 transition active:scale-[0.98]"
       >
         {primary.label}
-        <ArrowEndIcon className="size-5 transition-transform group-hover:-translate-x-1" />
+        <ArrowEndIcon className="size-5 transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
       </a>
       {others.map((link) => (
         <a

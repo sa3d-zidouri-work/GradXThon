@@ -31,7 +31,7 @@ const CampusScene = dynamic(
 );
 
 export interface StationExtras {
-  /** The heading of the station's map step, such as "شاهد مقعدك". */
+  /** The message key of the station's map step heading, such as "registry.seeSeat". */
   title: string;
   panels: ComponentType<StationPanelProps>[];
   scene: ComponentType<StationSceneProps> | null;
@@ -40,13 +40,17 @@ export interface StationExtras {
 const noExtras: StationExtras = { title: "", panels: [], scene: null };
 
 const extrasByStationId: Record<string, StationExtras> = {
-  invitations: { title: "ادعُ ضيوفك", panels: [GuestTicketsPanel], scene: null },
-  parking: { title: "موقفك على الخريطة", panels: [ParkingPanel], scene: CampusScene },
-  buses: { title: "حافلتك وخطها", panels: [BusPanel], scene: CampusScene },
-  gate: { title: "طريقك إلى البوابة", panels: [GatePanel, PrayerTimesCard], scene: CampusScene },
-  seating: { title: "شاهد مقعدك", panels: [SeatingPanel], scene: SeatingScene },
-  procession: { title: "عِش لحظة المسيرة", panels: [ProcessionPanel], scene: ProcessionScene },
-  after: { title: "خطة خروجك", panels: [ExitPanel], scene: CampusScene },
+  invitations: { title: "registry.inviteGuests", panels: [GuestTicketsPanel], scene: null },
+  parking: { title: "registry.parkingOnMap", panels: [ParkingPanel], scene: CampusScene },
+  buses: { title: "registry.busAndLine", panels: [BusPanel], scene: CampusScene },
+  gate: { title: "registry.wayToGate", panels: [GatePanel, PrayerTimesCard], scene: CampusScene },
+  seating: { title: "registry.seeSeat", panels: [SeatingPanel], scene: SeatingScene },
+  procession: {
+    title: "registry.liveProcession",
+    panels: [ProcessionPanel],
+    scene: ProcessionScene,
+  },
+  after: { title: "registry.exitPlan", panels: [ExitPanel], scene: CampusScene },
 };
 
 export function getStationExtras(stationId: string): StationExtras {

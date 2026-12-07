@@ -1,5 +1,5 @@
 // The station's steps as a numbered path, one clear thing at a time. The heading comes from
-// the station page's "المطلوب منك" step. Requirement: what to do now. Feature 4.
+// the station page's "What to do" step. Requirement: what to do now. Feature 4.
 // Owner: stream 3 (app shell and cards).
 export function StepsList({ steps }: { steps: string[] }) {
   if (steps.length === 0) return null;

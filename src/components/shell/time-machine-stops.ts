@@ -3,6 +3,8 @@
 // land on the rehearsal and the ceremony. Feature 3. Owner: stream 3 (app shell and cards).
 import type { JourneyMeta, Station } from "@/contracts/domain";
 import { getTodayStartTimes } from "@/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 
 const DAY = 86_400_000;
 
@@ -38,9 +40,9 @@ export function stationStops(stations: Station[]): (TimeStop & { order: number }
 }
 
 /** The two big evenings: the rehearsal and the ceremony. */
-export function eveningStops(meta: JourneyMeta): TimeStop[] {
+export function eveningStops(meta: JourneyMeta, language: Language = defaultLanguage): TimeStop[] {
   return [
-    { label: "البروفة", at: meta.rehearsal.startsAt },
-    { label: "بداية الحفل", at: meta.ceremonyStartsAt },
+    { label: translate(language, "shell.rehearsal"), at: meta.rehearsal.startsAt },
+    { label: translate(language, "shell.ceremonyStart"), at: meta.ceremonyStartsAt },
   ];
 }

@@ -2,12 +2,15 @@
 // answers and where it stands (done, needed now, opens on a day). Tap a row to open it.
 // Requirements: tap to jump to any station; clear progress. Features 4 and 5.
 // Owner: stream 3 (app shell and cards).
+"use client";
+
 import type { StationView } from "@/contracts/engine";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { CheckIcon } from "./icons";
 import { describeStation, groupByPhase, type StationTone } from "./station-status";
 
 const dotStyles: Record<StationTone, string> = {
-  done: "bg-green text-white",
+  done: "bg-green text-on-brand",
   now: "bg-brand text-on-brand ring-4 ring-brand/15",
   open: "border-2 border-brand text-brand",
   later: "border border-line-strong text-ink-quiet",
@@ -37,14 +40,21 @@ export function StationList({
   timeZone,
   onSelect,
 }: StationListProps) {
+  const t = useT();
+  const language = useLanguage();
   return (
-    <nav aria-label="محطات الرحلة" className="flex flex-col gap-5">
+    <nav aria-label={t("shell.journeyStations")} className="flex flex-col gap-5">
       {groupByPhase(stations).map((group) => (
         <section key={group.phase} className="flex flex-col gap-1">
           <h2 className="px-1 text-sm font-semibold text-ink-quiet">{group.phase}</h2>
           <ol className="overflow-hidden rounded-2xl border border-line bg-card">
             {group.stations.map((station) => {
-              const status = describeStation(station, completedIds.includes(station.id), timeZone);
+              const status = describeStation(
+                station,
+                completedIds.includes(station.id),
+                timeZone,
+                language,
+              );
               const isSelected = station.id === selectedId;
               return (
                 <li key={station.id} className="border-b border-line last:border-b-0">

@@ -5,6 +5,8 @@
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { blockCorners } from "@/three/stadium/seat-layout";
 
 export interface Dimension {
@@ -48,46 +50,60 @@ export function centerOf(points: GroundPoint[]): GroundPoint {
   return [total[0] / points.length, total[1] / points.length];
 }
 
-/** "مبنى 54 (تجمع الخريجين)" → "مبنى 54": the map label drops the bracketed detail. */
+/** "Building 54 (graduates' gathering)" → "Building 54": the map label drops the bracketed detail. */
 export function shortName(name: string): string {
   return name.replace(/\s*\(.*\)\s*$/, "");
 }
 
-/** Meters written the way the CAD plan writes them, in Arabic: "36.30 م". */
-export function metersLabel(meters: number): string {
-  return `${meters.toFixed(2)} م`;
+/** Meters written the way the CAD plan writes them: "36.30 m", with the unit in the language. */
+export function metersLabel(meters: number, language: Language = defaultLanguage): string {
+  return translate(language, "blueprint.meters", { value: meters.toFixed(2) });
 }
 
-function stageDimensions(data: JourneyData): Dimension[] {
+function stageDimensions(data: JourneyData, language: Language): Dimension[] {
   const { center, width, depth } = data.seating.stage;
   const [x, y] = center;
   const west = x - depth / 2;
   const north = y - width / 2;
   return [
-    { from: [west, north], to: [west, north + width], offset: 6, label: metersLabel(width) },
-    { from: [west, north], to: [west + depth, north], offset: -5, label: metersLabel(depth) },
+    {
+      from: [west, north],
+      to: [west, north + width],
+      offset: 6,
+      label: metersLabel(width, language),
+    },
+    {
+      from: [west, north],
+      to: [west + depth, north],
+      offset: -5,
+      label: metersLabel(depth, language),
+    },
   ];
 }
 
-function fieldDimensions(data: JourneyData): Dimension[] {
+function fieldDimensions(data: JourneyData, language: Language): Dimension[] {
   const { length, width } = data.seating.field;
   return [
     {
       from: [-length / 2, -width / 2],
       to: [length / 2, -width / 2],
       offset: -5,
-      label: metersLabel(length),
+      label: metersLabel(length, language),
     },
     {
       from: [length / 2, -width / 2],
       to: [length / 2, width / 2],
       offset: -5,
-      label: metersLabel(width),
+      label: metersLabel(width, language),
     },
   ];
 }
 
-export function buildShapes(data: JourneyData): BlueprintShapes {
+/** The drawing in the language of its labels (gate names, units); the data carries the rest. */
+export function buildShapes(
+  data: JourneyData,
+  language: Language = defaultLanguage,
+): BlueprintShapes {
   const colorOf = new Map(data.colleges.map((college) => [college.code, college.color]));
   const gateName = new Map(data.meta.gates.map((gate) => [gate.id, gate.name]));
   const { field, stage } = data.seating;
@@ -119,7 +135,7 @@ export function buildShapes(data: JourneyData): BlueprintShapes {
     gates: data.seating.gates.map((gate) => ({
       id: gate.id,
       at: gate.position,
-      name: gateName.get(gate.id) ?? `بوابة ${gate.id}`,
+      name: gateName.get(gate.id) ?? translate(language, "blueprint.gateNumber", { id: gate.id }),
     })),
     field,
     track: {
@@ -134,6 +150,6 @@ export function buildShapes(data: JourneyData): BlueprintShapes {
       height: stage.width,
     },
     march: toPath(data.procession.route),
-    dimensions: [...stageDimensions(data), ...fieldDimensions(data)],
+    dimensions: [...stageDimensions(data, language), ...fieldDimensions(data, language)],
   };
 }
