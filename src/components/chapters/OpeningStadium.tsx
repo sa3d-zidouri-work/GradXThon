@@ -1,48 +1,70 @@
-// The live 3D stadium under the opening clip, framed by the same camera shot the clip ends
-// on, so the film can fade straight into the real scene. With no clip yet, the camera flies
-// in from high above as the stand-in. Feature 34. Owner: stream 8 (chapters and card objects).
+// The live 3D stadium of the opening, "the stadium finds you": dark at first, the floodlights
+// switch on mast by mast, the show starts, a follow spot sweeps the chairs and stops on the
+// graduate's own, a light pillar rises from it and the screens show their name. When an
+// opening clip exists it plays first and ends on the wide shot, where this picks up.
+// Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
+import { useMemo } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
-import { useJourneyStore } from "@/state/journey-store";
-import { CameraPushIn } from "@/three/objects/stage-motion";
 import { Stadium } from "@/three/stadium/Stadium";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
+import { DarkStart } from "./opening/DarkStart";
+import { MastFlares } from "./opening/MastFlares";
+import { lightingAt, openingCues, spotPath } from "./opening/opening-script";
+import { RisingPillar } from "./opening/RisingPillar";
+import { SeatSpotlight } from "./opening/SeatSpotlight";
+import { ShowCamera } from "./opening/ShowCamera";
+import type { OpeningGuest } from "./opening/use-opening-guest";
 
 /** The camera shot in data/camera-shots.json that the opening clip must end on. */
 const openingShotId = "overview";
 
+/** How high above the stage the follow spot hangs, in meters. */
+const spotHeight = 26;
+
 interface OpeningStadiumProps {
   tier: Exclude<DeviceTier, "flat">;
-  /** Seconds of fly-in when there is no clip; null when a clip plays on top. */
-  flyInSeconds: number | null;
+  guest: OpeningGuest;
+  /** The last cue passed (see use-show-moment). */
+  moment: number;
+  secondsNow: () => number;
+  onFirstFrame: () => void;
   /** Holds the last frame while the opening fades out, so the fade stays smooth. */
   isPaused: boolean;
 }
 
-/** Where the fly-in starts: further out and higher than the shot, on the same line of sight. */
-function farAbove([x, y, z]: Vec3): Vec3 {
-  return [x * 2.2, y * 2.8, z * 2.2];
-}
-
-export function OpeningStadium({ tier, flyInSeconds, isPaused }: OpeningStadiumProps) {
+export function OpeningStadium(props: OpeningStadiumProps) {
+  const { tier, guest, moment, secondsNow, onFirstFrame, isPaused } = props;
   const data = getJourneyData();
   const shot = getCameraShot(data, openingShotId);
-  const collegeCode = useJourneyStore((state) => state.profile?.collegeCode);
+  const { stage } = data.seating;
+  const isFound = moment >= openingCues.seatFound;
+  const { x, z } = guest.seat;
+  const seat = useMemo((): [number, number] => [x, z], [x, z]);
+  const stageFront = stage.center[0] + stage.depth / 2;
+  const path = useMemo(() => spotPath(seat, stageFront), [seat, stageFront]);
+  const spotSource: Vec3 = [stage.center[0] + 4, spotHeight, stage.center[1]];
 
   return (
-    <WorldCanvas shot={shot} tier={tier} isPaused={isPaused}>
-      <Stadium data={data} highlightCollegeCode={collegeCode} />
-      {flyInSeconds !== null && (
-        <CameraPushIn
-          from={farAbove(shot.position)}
-          to={shot.position}
-          target={shot.target}
-          seconds={flyInSeconds}
-        />
-      )}
+    <WorldCanvas shot={shot} tier={tier} isPaused={isPaused} lighting={lightingAt(moment)}>
+      <Stadium
+        data={data}
+        highlightCollegeCode={isFound ? guest.collegeCode : undefined}
+        screenMessage={isFound ? guest.words.screen : undefined}
+      />
+      <DarkStart secondsNow={secondsNow} />
+      <MastFlares secondsNow={secondsNow} />
+      <SeatSpotlight
+        path={path}
+        source={spotSource}
+        secondsNow={secondsNow}
+        castLight={tier === "full"}
+      />
+      {isFound && <RisingPillar seat={seat} secondsNow={secondsNow} />}
+      <ShowCamera seat={seat} secondsNow={secondsNow} onFirstFrame={onFirstFrame} />
     </WorldCanvas>
   );
 }
