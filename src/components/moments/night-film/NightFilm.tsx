@@ -66,7 +66,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
     const flightSeconds = (film.timeline.parts[shotIndex + 1]?.flight ?? 0) / 1000;
     if (shotIndex === shots.length) playFinale(flightSeconds);
     else if (shotIndex >= 0) {
-      playShotCue(shotIndex, flightSeconds, shots[shotIndex].stationId === "certificate");
+      playShotCue(shotIndex, flightSeconds, shots[shotIndex].stationId === "procession");
     }
   }, [shotIndex, shots, film.timeline]);
 

@@ -22,8 +22,9 @@ Node 22 or newer. `npm run build && npm run start` serves the production build, 
 1. Type the sample student ID `s202077581`, or pick gender, college and degree.
 2. The journey opens on today's station. Swipe, use the arrow keys, or tap the running track.
 3. Tap the clock (آلة الزمن) to jump to any station's day, for example ceremony night.
-4. On ceremony night: station 9 (tap a seat to see its view), 10 (the procession and your
-   moment on stage) and 11 (the exit simulation and your bus).
+4. On ceremony night: station 9 (tap a seat to see its view), 10 (the procession: no
+   certificates are handed out, so the march past the stage is your moment) and 11 (the exit
+   simulation and your bus).
 5. "جولة المحكّمين" plays a guided tour through all of it.
 
 ## How it is built

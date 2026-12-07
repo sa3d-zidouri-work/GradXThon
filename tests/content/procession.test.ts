@@ -1,6 +1,6 @@
 // The procession data agrees with the seating and the station times: the route circles every
 // seat, crosses the stage, ends at the exit gate, and every graduate has walked before the
-// certificate station closes.
+// procession station closes.
 // Features 10, 14 and 15 (data). Owner: stream 1 (data and content).
 import { describe, expect, it } from "vitest";
 import { getJourneyData } from "@/data";
@@ -32,13 +32,13 @@ describe("procession data", () => {
     expect(procession.route).toContainEqual(procession.stageCrossing);
   });
 
-  it("lets every seated graduate walk before the certificate station closes", () => {
+  it("lets every seated graduate walk before the procession station closes", () => {
     const seats = seating.blocks.reduce((total, b) => total + b.rows * b.seatsPerRow, 0);
     const lastWalkAt =
       meta.ceremonyStartsAt +
       procession.startOffsetMinutes * 60_000 +
       seats * procession.paceSecondsPerGraduate * 1000;
-    const certificate = stations.find((station) => station.id === "certificate");
-    expect(lastWalkAt).toBeLessThan(certificate?.closesAt ?? 0);
+    const processionStation = stations.find((station) => station.id === "procession");
+    expect(lastWalkAt).toBeLessThan(processionStation?.closesAt ?? 0);
   });
 });

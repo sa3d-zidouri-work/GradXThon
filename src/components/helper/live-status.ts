@@ -54,16 +54,16 @@ export function getLiveStatus(
       return `يبدأ الحفل ${timeUntil(night.startsAt, now)}، الساعة ${time(night.startsAt)}.`;
     }
     if (phase === "speeches") {
-      const yourTurn = moment ? `، ودورك على المنصة نحو ${time(moment.startsAt)}${estimate}` : "";
+      const yourTurn = moment ? `، وتمر بالمنصة نحو ${time(moment.startsAt)}${estimate}` : "";
       return `تبدأ المسيرة ${timeUntil(night.processionStartsAt, now)}${yourTurn}.`;
     }
     if (phase === "procession") {
       if (!moment) return "المسيرة جارية، والمنظمون ينادون كل كلية حين يحين دورها.";
       if (now < moment.startsAt - getReadyMinutes * minute) {
-        return `دورك على المنصة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
+        return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
       }
-      if (now < moment.startsAt) return `اقترب دورك! المنصة ${timeUntil(moment.startsAt, now)}.`;
-      if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن على المنصة!";
+      if (now < moment.startsAt) return `اقترب دورك! تمر بالمنصة ${timeUntil(moment.startsAt, now)}.`;
+      if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن: أنت تمر بالمنصة!";
       return "مبروك التخرج! واصل السير على المسار حتى بوابة الخروج، ثم إلى نقطة اللقاء بأهلك.";
     }
     const exit = getExitWindow(data, profile);
@@ -79,7 +79,7 @@ export function getLiveStatus(
     if (!place) return null;
     const college = findCollege(data, place.collegeCode)?.name ?? place.collegeCode;
     const group = data.procession.groups.find((candidate) => candidate.id === place.groupId);
-    return `على المنصة الآن: ${college}${group ? `، ${group.name}` : ""}`;
+    return `يمر بالمنصة الآن: ${college}${group ? `، ${group.name}` : ""}`;
   }
 
   const steps: [LivePhase, number][] = [

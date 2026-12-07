@@ -21,7 +21,7 @@ describe("celebration words", () => {
   });
 
   it("congratulates the whole batch at the finale", () => {
-    const words = celebrationWords({ size: "finale", stationTitle: "الشهادة", batch: 57 });
+    const words = celebrationWords({ size: "finale", stationTitle: "المسيرة", batch: 57 });
     expect(words.headline).toBe("مبروك التخرج!");
     expect(words.detail).toContain("57");
   });
