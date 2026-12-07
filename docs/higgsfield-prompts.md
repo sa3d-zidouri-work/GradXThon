@@ -6,9 +6,11 @@ the live 3D stadium, and the short chapter that opens each of the 11 stations (f
 clip arrives, its chapter plays the station's own 3D object instead, so nothing waits on this
 sheet.
 
-Dec 7: the team makes the clips in Artlist AI instead of Higgsfield. The prompts below work there
-unchanged: Nano Banana Pro for stills (with the gown reference sheet as an image reference) and
-Kling 3.0 for video. The Higgsfield plan section is kept for the record.
+Dec 7: the team makes the clips in Artlist AI instead of Higgsfield: Nano Banana Pro for stills
+(with the graduate reference sheets as image references), Kling 3.0 for video and Tripo for the 3D
+graduates. The prompts below are the starting point; the garment and march wording in the next
+section wins wherever an older prompt differs. The Higgsfield plan section is kept for the record.
+Every Artlist generation is approved by the team lead first, with its credit cost.
 
 ## How the clips show in the app
 
@@ -45,14 +47,17 @@ Paste this block at the end of each video prompt (the model reads it as constrai
 Real-world details to keep (from the organizers' Class 55 photo in the organizer pack, folder 2):
 the stage is at the west end of the stadium with three large LED screens, violet and blue light
 beams fan up from the stage, and the campus buildings on the hill behind it glow green.
-The real KFUPM gown (from the team's photos, Dec 7): men wear a sheer black bisht with wide satin
-panels over the shoulders and down the outer sleeves and thin gold trim, over a white thobe with a
-white ghutra and black agal (some wear a suit), and no cap. Women wear a black gown with a satin V
-collar, a black hijab and a black cap with a gold tassel. The satin color follows the college's
+The real KFUPM gown (from the team's photos, Dec 7): men wear one solid black bisht, open at the
+front, over a white thobe with a white ghutra and black agal (some wear a suit), and no cap. The
+college satin is part of the bisht itself, sewn over the top of each shoulder and down the outer
+sleeve to the cuff, with gold trim; a gold crest sits on the wearer's right chest. Never describe
+the bisht as sheer or the satin as a separate panel or stole. Women wear a black gown with a
+separate scarf-like satin collar meeting in a V, a black hijab and a black cap with a gold tassel. The satin color follows the college's
 flag color on the organizers' line-up chart: Engineering and Physics orange, Computing and
 Mathematics gray-silver, Business blue, Design and Built Environment brown, Chemicals and
 Materials amber, Petroleum dark red. No certificates are handed out on the night: station 10 is
-the march, which ends at the exit gate.
+the march, a single file on the magenta carpet that passes in front of the stage and ends at the
+exit gate, with green Saudi flags along the way.
 
 ## The plan we can afford (Dec 7)
 
@@ -122,7 +127,7 @@ Each is 5 s, Seedance 2.0 Fast, 16:9, 720p, sound off. File names use the statio
 
 | #   | Station id          | Still prompt (after the look lock)                                                                                                                                             | Motion prompt (after the look lock, before the locks)                                                                                                                |
 | --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `graduation-status` | A long paper scroll unrolled on a stone plinth, covered in rows of tiny unreadable lines; behind it on the hill, a tall concrete water tower with a wide saucer-shaped top.    | Slow push-in toward the scroll; one line on the list lights up gold and the glow spreads; behind it the water tower lights up from the bottom to the top.            |
+| 1   | `graduation-status` | A long paper scroll unrolled on a stone plinth, covered in rows of tiny unreadable lines; behind it, campus buildings on the hill glow green.                                  | Slow push-in toward the scroll; one line on the list lights up gold and the glow spreads to the buildings behind it.                                                 |
 | 2   | `gown-schedule`     | A small desk calendar on a dark wooden table, a warm desk lamp beside it, a dark graduation gown on a wooden hanger behind it.                                                 | The calendar pages flip quickly as if in a breeze; the camera racks focus to the gown behind it as a soft gold light sweeps across.                                  |
 | 3   | `gown-pickup`       | The glass double doors of a modern campus building at night, warm light behind them; inside, black bishts and gowns with satin shoulders in six college colors hang on a rack. | The doors swing open slowly and warm light floods the path; the camera glides through the doorway toward one gown, which lifts and unfolds gently as if in a breeze. |
 | 4   | `invitations`       | A cream envelope with a gold wax seal on a dark table, a few small sparkles in the air.                                                                                        | The flap opens; an invitation card rises out and tilts toward the camera; a small square pattern on the card glows gold; sparkles drift up.                          |
@@ -131,7 +136,7 @@ Each is 5 s, Seedance 2.0 Fast, 16:9, 720p, sound off. File names use the statio
 | 7   | `buses`             | Six small shuttle buses lined up at a night bus stop, each with a colored stripe: brown, blue, green, orange, pink, purple. Headlights on.                                     | The buses pull in one by one, headlights flare softly; the camera dollies along the line and stops on the nearest bus as its colored stripe glows.                   |
 | 8   | `gate`              | A lamp-lined walkway at night leading to a stadium gate; the stadium glows ahead; tiny figures in dark gowns walk away from the camera toward it.                              | Slow walking-pace dolly forward behind the figures; the lamps along the path light up one by one ahead of them; the light in the gate grows warmer.                  |
 | 9   | `seating`           | High view of the stadium field at night filled with neat blocks of white chairs in six soft color zones; the stage with three large screens at the west end.                   | Drone sweep from high above, diving gently over the field toward the chair blocks; ends low over one block that glows gold.                                          |
-| 10  | `procession`        | A long line of tiny graduates marching on the red running track under floodlights, college by college, each group led by a flag bearer in its satin color.                     | Tracking shot alongside the march; the camera rises to show the bands of college colors curving around the track toward the glowing exit gate.                       |
+| 10  | `procession`        | A single file of tiny graduates walking on the magenta carpet in front of the stands under floodlights, green Saudi flags along the way.                                       | Tracking shot alongside the line at a calm walking pace until its head passes through the lit exit gate.                                                             |
 | 11  | `after`             | Fireworks over the stadium at night; tiny figures of families gathering in a plaza with lanterns; a line of shuttle buses waiting at the side.                                 | Fireworks bloom in gold and green; the camera pulls back slowly to reveal the plaza and the bus line; confetti drifts down.                                          |
 
 Make them in this order, so the demo's ceremony-night stations are ready first: 10, 9, 8, 11,
@@ -148,7 +153,7 @@ to video, 720p, 16:9, sound off.
 Start frame: `opening-end-frame.jpg` (no still to make). Video prompt:
 
 ```text
-The camera holds still on the glowing miniature stadium for the first second, then slowly pulls back and rises into the deep navy night sky in one smooth, steady drone move. As the stadium shrinks to a small glowing oval, a tiny night-time campus appears around it in the dark: palm-lined roads with warm car headlights, low buildings washed in emerald-green light on a hill, and a tall saucer-topped water tower glowing on the hilltop. The floodlights stay bright and the violet and blue beams above the stage keep sweeping slowly. Keep the miniature diorama look and colors of the image. One continuous shot, no cuts, no text, no logos, no people close up.
+The camera holds still on the glowing miniature stadium for the first second, then slowly pulls back and rises into the deep navy night sky in one smooth, steady drone move. As the stadium shrinks to a small glowing oval, a tiny night-time campus appears around it in the dark: palm-lined roads with warm car headlights, and low buildings washed in emerald-green light on a hill. The floodlights stay bright and the violet and blue beams above the stage keep sweeping slowly. Keep the miniature diorama look and colors of the image. One continuous shot, no cuts, no text, no logos, no people close up.
 ```
 
 ### 2. The march (`procession`, 5 s)
@@ -156,13 +161,13 @@ The camera holds still on the glowing miniature stadium for the first second, th
 Still:
 
 ```text
-Night-time tilt-shift miniature diorama, seen from above and behind: a long line of tiny graduates marches along a red running track around a floodlit stadium field, college by college. Each college group is led by a flag bearer carrying a flag in its color (orange, gray-silver, blue, brown, amber, dark red), and the satin shoulders of the graduates match their flag, so the line forms bands of color. The men wear sheer black bishts with gold trim over white thobes and white ghutras, no caps; the women wear black gowns, black hijabs and black caps with gold tassels. The march curves toward a glowing exit gate. Handcrafted scale-model look, soft clay and painted-wood textures, shallow depth of field, creamy bokeh. Deep navy night sky, warm golden floodlight glow. 16:9, light film grain. No text, no logos, no faces.
+Night-time tilt-shift miniature diorama, seen from above and behind: a single file of tiny male graduates walks on a magenta carpet in front of the stands of a floodlit stadium, passing in front of the stage, with green Saudi flags along the way. Each wears one solid black bisht over a white thobe and white ghutra, no cap, with the college satin color sewn over the shoulders and down the outer sleeves with gold trim. The line heads toward a glowing exit gate at the stadium corner. Handcrafted scale-model look, soft clay and painted-wood textures, shallow depth of field, creamy bokeh. Deep navy night sky, warm golden floodlight glow. 16:9, light film grain. No text, no logos, no faces.
 ```
 
 Video:
 
 ```text
-The camera tracks slowly alongside the marching line at the height of the graduates' shoulders, then rises smoothly to show the bands of college colors curving around the red track toward the glowing exit gate. The flags sway gently and the floodlights stay steady. The camera holds still for the last second. Keep the miniature diorama look and colors of the image. One continuous shot, no cuts, no text, no faces.
+The camera tracks slowly alongside the walking line at the height of the graduates' shoulders, at a calm real walking pace, until the head of the line passes through the glowing exit gate. The flags sway gently and the floodlights stay steady. The camera holds still for the last second. Keep the miniature diorama look and colors of the image. One continuous shot, no cuts, no text, no faces.
 ```
 
 ### 3. Finding your seat (`seating`, 5 s)
@@ -212,7 +217,7 @@ Gold and green fireworks bloom softly above the stadium. Tiny families walk acro
 Still:
 
 ```text
-Night-time tilt-shift miniature diorama of a small modern university building with tall glass double doors, warm golden light glowing inside, and a rack of black graduation bishts and gowns with satin shoulders in six college colors visible through the glass. A short paved path with tiny lamp posts and a few small palm trees leads to the doors. Handcrafted scale-model look, soft clay and painted-wood textures, shallow depth of field, creamy bokeh. Deep navy night sky, emerald-green light on distant buildings behind. Doors centered in a 16:9 frame, light film grain. No text, no signs, no logos, no people.
+Night-time tilt-shift miniature diorama of a small modern university building with tall glass double doors, warm golden light glowing inside, and a rack of black graduation bishts with satin sewn over the shoulders and down the sleeves, and black gowns with satin V collars, in six college colors visible through the glass. A short paved path with tiny lamp posts and a few small palm trees leads to the doors. Handcrafted scale-model look, soft clay and painted-wood textures, shallow depth of field, creamy bokeh. Deep navy night sky, emerald-green light on distant buildings behind. Doors centered in a 16:9 frame, light film grain. No text, no signs, no logos, no people.
 ```
 
 Video:
@@ -226,7 +231,7 @@ The glass double doors slowly swing open and warm golden light spills out across
 | #   | Clip                                         | Owner who places it    | File                                      | Prompt idea                                                                                                        |
 | --- | -------------------------------------------- | ---------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | H3  | Screen loop, 6 s, seamless                   | Stream 5 (stadium)     | `public/media/screens/class-57-loop.mp4`  | Abstract slow waves of green and gold light on navy, soft particles, no text (the app writes names on the screens) |
-| H4  | Procession teaser, 10 to 15 s                | Stream 6 and the pitch | `public/media/procession/teaser.mp4`      | 3 shots: gowns from behind on the red track; flag bearers; the stage under the light beams                         |
+| H4  | Procession teaser, 10 to 15 s                | Stream 6 and the pitch | `public/media/procession/teaser.mp4`      | 3 shots: bishts from behind on the magenta carpet; green Saudi flags; the stage under the light beams              |
 | H5  | Story background, 9:16, 5 s, one per college | Stream 4 (sharing)     | `public/media/stories/<college code>.mp4` | Gold confetti and soft light rays in the college's color from `data/colleges.json`; empty middle for the name      |
 
 ## Budget and rules
