@@ -1,6 +1,6 @@
 // Where each graduate of the line is at any moment of ceremony night, by the organizers' rule:
-// seated through the program, then lining up at the start of the route, walking it over the
-// stage, and gone once through the exit gate at its end.
+// seated through the program, then lining up at the start of the route, walking it past the
+// stage without stopping, and gone once through the exit gate at its end.
 // The line moves at the stage pace: place p crosses the stage at the engine's time for p,
 // and everyone walks at the engine's line spacing / pace, so the line never bunches or breaks.
 // Feature 10. Owner: stream 6 (procession and figures).
@@ -22,8 +22,6 @@ export interface TimelineInput {
   speed: number;
   /** Seated figures face this point: the stage. */
   facing: GroundPoint;
-  /** Height of the ground at (x, z), e.g. the stage deck. */
-  groundHeight: (x: number, z: number) => number;
 }
 
 export interface ProcessionTimeline {
@@ -39,7 +37,7 @@ export interface ProcessionTimeline {
 const gap = (a: GroundPoint, b: GroundPoint) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
 export function createProcessionTimeline(input: TimelineInput): ProcessionTimeline {
-  const { route, crossingAt, speed, facing, groundHeight } = input;
+  const { route, crossingAt, speed, facing } = input;
   const toStart = (walker: Walker) => gap(walker.seat, route.start);
   const seconds = (meters: number) => (meters / speed) * 1000;
 
@@ -69,7 +67,7 @@ export function createProcessionTimeline(input: TimelineInput): ProcessionTimeli
       const point = route.pointAt(trip - beforeRoute);
       [pose.x, pose.z, pose.heading] = [point.x, point.z, point.heading];
     }
-    pose.y = seated ? 0 : groundHeight(pose.x, pose.z);
+    pose.y = 0;
   };
 
   return {

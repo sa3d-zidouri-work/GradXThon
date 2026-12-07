@@ -30,7 +30,7 @@ interface ProcessionControlsProps {
 
 const chip = "rounded bg-page/85 px-2 py-1";
 
-/** The next playback speed in the cycle ×1, ×10, ×60, ×300, ×1... */
+/** The next playback speed in the cycle ×1, ×2, ×1... */
 function nextSpeed(speed: number): number {
   return playbackSpeeds.find((option) => option > speed) ?? playbackSpeeds[0];
 }

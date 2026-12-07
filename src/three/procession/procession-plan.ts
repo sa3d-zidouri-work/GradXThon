@@ -15,7 +15,6 @@ import {
 } from "./procession-timeline";
 import { createRoutePath, type RoutePath } from "./route-path";
 import { seatGroundPoint, type SeatBlock } from "./seat-position";
-import { createStageDeck } from "./stage-deck";
 
 export interface ProcessionWalker extends Walker {
   color: string;
@@ -113,7 +112,6 @@ export function buildProcessionPlan(
     crossingAt,
     speed: processionLook.walkerSpacing / procession.paceSecondsPerGraduate,
     facing: seating.stage.center,
-    groundHeight: createStageDeck(seating.stage),
   });
 
   const leaves = walkers.map((walker) => timeline.leavesSeatAt(walker));

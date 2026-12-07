@@ -1,4 +1,4 @@
-// Each graduate sits, walks to the route, crosses the stage at the engine's time and leaves
+// Each graduate sits, walks to the route, passes the stage at the engine's time and leaves
 // by the exit gate at the route's end, and the moving line keeps an even spacing.
 // Feature 10. Owner: stream 6.
 import { describe, expect, it } from "vitest";
@@ -19,7 +19,6 @@ const timeline = createProcessionTimeline({
   crossingAt: (position) => 100_000 + position * paceMs,
   speed: 1,
   facing: [-20, 0],
-  groundHeight: (x) => (x < -5 ? 1.5 : 0),
 });
 const walker: Walker = { position: 0, seat: [10, 6] };
 const pose = createFigurePose();
@@ -36,8 +35,11 @@ describe("procession timeline", () => {
     expect(atCrossing.seated).toBe(false);
   });
 
-  it("climbs onto the stage deck", () => {
-    expect(poseAt(walker, 100_000).y).toBe(1.5);
+  it("walks past the stage on the ground without stopping", () => {
+    const [before, at, after] = [99_000, 100_000, 101_000].map((time) => poseAt(walker, time));
+    expect(at.y).toBe(0);
+    expect(at.walked - before.walked).toBeCloseTo(1);
+    expect(after.walked - at.walked).toBeCloseTo(1);
   });
 
   it("sits facing the stage before leaving and is gone after the exit gate", () => {

@@ -6,24 +6,20 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { AdditiveBlending, type MeshBasicMaterial } from "three";
-import type { SeatingLayoutFile } from "@/contracts/data-files";
 import { figureLook } from "@/three/figures/figure-look";
 import { yourCrossingAt } from "./procession-actions";
 import { useProcessionClock } from "./procession-clock";
 import type { ProcessionPlan } from "./procession-plan";
-import { createStageDeck } from "./stage-deck";
 
 interface StageMomentProps {
   plan: ProcessionPlan;
-  stage: SeatingLayoutFile["stage"];
   /** Seconds of stage pace; the light flares for a few graduates around yours. */
   paceSeconds: number;
 }
 
-export function StageMoment({ plan, stage, paceSeconds }: StageMomentProps) {
+export function StageMoment({ plan, paceSeconds }: StageMomentProps) {
   const glow = useRef<MeshBasicMaterial>(null);
   const crossing = plan.route.pointAt(plan.route.stageDistance);
-  const deckHeight = createStageDeck(stage)(crossing.x, crossing.z);
 
   useFrame(() => {
     if (!glow.current) return;
@@ -33,7 +29,7 @@ export function StageMoment({ plan, stage, paceSeconds }: StageMomentProps) {
   });
 
   return (
-    <mesh position={[crossing.x, deckHeight + 6, crossing.z]}>
+    <mesh position={[crossing.x, 6, crossing.z]}>
       <cylinderGeometry args={[0.4, 1.4, 12, 24, 1, true]} />
       <meshBasicMaterial
         ref={glow}
