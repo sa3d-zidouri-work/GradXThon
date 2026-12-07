@@ -6,6 +6,7 @@
 "use client";
 
 import { OpeningShowButton } from "@/components/chapters/OpeningShowButton";
+import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton";
 import type { College, Profile } from "@/contracts/domain";
 import type { StationView } from "@/contracts/engine";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
@@ -75,6 +76,7 @@ export function HomeHeader(props: HomeHeaderProps) {
 
       <div className="flex gap-2 *:flex-1 *:basis-0">
         <OpeningShowButton />
+        <NightFilmButton />
       </div>
 
       <div className="flex flex-wrap gap-2">
