@@ -7,7 +7,7 @@
 
 import { useMemo } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { Stadium } from "@/three/stadium/Stadium";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
@@ -38,7 +38,7 @@ interface OpeningStadiumProps {
 
 export function OpeningStadium(props: OpeningStadiumProps) {
   const { tier, guest, moment, secondsNow, onFirstFrame, isPaused } = props;
-  const data = getJourneyData();
+  const data = useJourneyData();
   const shot = getCameraShot(data, openingShotId);
   const { stage } = data.seating;
   const isFound = moment >= openingCues.seatFound;

@@ -5,9 +5,10 @@
 "use client";
 
 import { motion } from "motion/react";
-import { nightFilmText as text } from "./night-film-text";
+import type { NightFilmWords } from "./night-film-text";
 
 interface NightFilmEndProps {
+  words: NightFilmWords;
   firstName: string | null;
   walkedMeters: number;
   rodeMeters: number;
@@ -18,6 +19,7 @@ interface NightFilmEndProps {
 }
 
 export function NightFilmEnd(props: NightFilmEndProps) {
+  const text = props.words;
   const facts = [
     text.walked(Math.round(props.walkedMeters / 10) * 10),
     ...(props.rodeMeters > 0 ? [text.rode(props.rodeMeters)] : []),

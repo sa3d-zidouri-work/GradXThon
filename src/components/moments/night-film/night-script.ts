@@ -2,7 +2,8 @@
 // lot, their bus, the walk to the gate, their seat, the march across the stage, the way out
 // to their family), each with the path they walk or ride, its moment on the night's clock and
 // a line naming their own places. Everything comes from the data and the engine, so each of
-// the 151 graduates gets a different film. Plain TypeScript, unit tested.
+// the 151 graduates gets a different film, in the language of the words it is given (Arabic
+// by default). Plain TypeScript, unit tested.
 // Part of "your night in a minute" (features 10, 14, 18 to 24 and 49). Owner: stream 4.
 import type { GroundPoint } from "@/contracts/data-files";
 import type { EpochMs, Graduate, JourneyData, Profile } from "@/contracts/domain";
@@ -57,7 +58,12 @@ function placeInLine(data: JourneyData, profile: Profile, graduate: Graduate | n
   return getYourMoment(data, graduate) ?? getCollegeMoment(data, profile);
 }
 
-function arrivalShots(data: JourneyData, plan: YourPlan, [parkAt, gateBy]: EpochMs[]) {
+function arrivalShots(
+  data: JourneyData,
+  plan: YourPlan,
+  [parkAt, gateBy]: EpochMs[],
+  words: typeof text,
+) {
   const { lot, bus, arrival } = plan;
   const title = (stationId: string) => stationTitle(data, stationId);
   const shots: NightShot[] = [];
@@ -67,7 +73,7 @@ function arrivalShots(data: JourneyData, plan: YourPlan, [parkAt, gateBy]: Epoch
     shots.push({
       stationId: "parking",
       title: title("parking"),
-      line: text.park(lot.name, bus?.pickup.name ?? null),
+      line: words.park(lot.name, bus?.pickup.name ?? null),
       path: [centerOf(lot.polygon), ...(next ? [next] : [])],
       clock: parkAt,
       rides: false,
@@ -77,7 +83,7 @@ function arrivalShots(data: JourneyData, plan: YourPlan, [parkAt, gateBy]: Epoch
     shots.push({
       stationId: "buses",
       title: title("buses"),
-      line: text.ride(bus.line.name, bus.pickup.name, bus.dropOff.name),
+      line: words.ride(bus.line.name, bus.pickup.name, bus.dropOff.name),
       path: pathBetween(bus.line.path, bus.pickup.position, bus.dropOff.position),
       clock: parkAt,
       rides: true,
@@ -89,7 +95,7 @@ function arrivalShots(data: JourneyData, plan: YourPlan, [parkAt, gateBy]: Epoch
     shots.push({
       stationId: "gate",
       title: title("gate"),
-      line: text.gather(building?.name ?? null, gateName),
+      line: words.gather(building?.name ?? null, gateName),
       path: [...(bus ? [bus.dropOff.position] : []), ...arrival.walkPath],
       clock: gateBy,
       rides: false,
@@ -102,10 +108,11 @@ export function buildNightScript(
   data: JourneyData,
   profile: Profile,
   graduate: Graduate | null,
+  words: typeof text = text,
 ): NightScript {
   const plan = findYourPlan(data, profile, graduate);
   const title = (stationId: string) => stationTitle(data, stationId);
-  const shots = arrivalShots(data, plan, arrivalWindow(data, profile));
+  const shots = arrivalShots(data, plan, arrivalWindow(data, profile), words);
   const seat = seatForProfile(data.seating.blocks, profile, graduate);
   const place = placeInLine(data, profile, graduate);
   const { route, stageCrossing } = data.procession;
@@ -113,11 +120,11 @@ export function buildNightScript(
   const gatePoint = plan.arrival?.walkPath.at(-1) ?? null;
 
   if (seat && seatPoint) {
-    const seatName = graduate ? text.seat(seat.row, seat.number) : text.collegeArea;
+    const seatName = graduate ? words.seat(seat.row, seat.number) : words.collegeArea;
     shots.push({
       stationId: "seating",
       title: title("seating"),
-      line: text.sit(seatName),
+      line: words.sit(seatName),
       path: [...(gatePoint ? [gatePoint] : []), seatPoint],
       clock: data.meta.ceremonyStartsAt,
       rides: false,
@@ -127,7 +134,7 @@ export function buildNightScript(
     shots.push({
       stationId: "procession",
       title: title("procession"),
-      line: text.cross(place.positionInLine + 1),
+      line: words.cross(place.positionInLine + 1),
       path: [...(seatPoint ? [seatPoint] : []), ...pathBetween(route, route[0], stageCrossing)],
       clock: place.startsAt,
       rides: false,
@@ -138,7 +145,7 @@ export function buildNightScript(
     shots.push({
       stationId: "after",
       title: title("after"),
-      line: text.leave(exit.exitName, exit.meetingPoint.name),
+      line: words.leave(exit.exitName, exit.meetingPoint.name),
       path: [
         ...pathBetween(route, stageCrossing, route[route.length - 1]),
         ...exit.walkPath,

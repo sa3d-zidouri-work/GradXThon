@@ -7,10 +7,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import type { Ref } from "react";
 import { CloseIcon } from "@/components/shell/icons";
-import { nightFilmText as text } from "./night-film-text";
+import type { NightFilmWords } from "./night-film-text";
 import type { NightShot } from "./night-script";
 
 interface NightFilmHudProps {
+  words: NightFilmWords;
   shots: NightShot[];
   shotIndex: number;
   hasEnded: boolean;
@@ -30,7 +31,7 @@ const fade = {
 };
 
 export function NightFilmHud(props: NightFilmHudProps) {
-  const { shots, shotIndex, clockRef, barRef, onJump, onClose } = props;
+  const { words: text, shots, shotIndex, clockRef, barRef, onJump, onClose } = props;
   const shot = shots[shotIndex];
   return (
     <>
@@ -62,7 +63,9 @@ export function NightFilmHud(props: NightFilmHudProps) {
             <AnimatePresence mode="wait">
               {shotIndex < 0 && (
                 <motion.div key="intro" {...fade} className="flex flex-col gap-1">
-                  <p className="text-3xl font-bold text-gold sm:text-4xl lg:text-5xl">{props.introTitle}</p>
+                  <p className="text-3xl font-bold text-gold sm:text-4xl lg:text-5xl">
+                    {props.introTitle}
+                  </p>
                   <p className="text-base text-white/85">{props.introLine}</p>
                 </motion.div>
               )}
@@ -72,7 +75,9 @@ export function NightFilmHud(props: NightFilmHudProps) {
                     {shotIndex + 1} / {shots.length}
                   </p>
                   <p className="text-3xl font-bold sm:text-4xl lg:text-5xl">{shot.title}</p>
-                  <p className="text-base leading-relaxed text-white/90 sm:text-lg lg:text-xl">{shot.line}</p>
+                  <p className="text-base leading-relaxed text-white/90 sm:text-lg lg:text-xl">
+                    {shot.line}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -89,7 +94,7 @@ export function NightFilmHud(props: NightFilmHudProps) {
                   <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-white/25">
                     <span
                       data-fill
-                      className="absolute inset-0 origin-right rounded-full bg-gold"
+                      className="absolute inset-0 origin-right rounded-full bg-gold ltr:origin-left"
                       style={{ transform: "scaleX(0)" }}
                     />
                   </span>

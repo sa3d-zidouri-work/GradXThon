@@ -4,13 +4,16 @@
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { seatForProfile } from "@/three/stadium/seat-layout";
 import { useStadiumView } from "@/three/stadium/stadium-view-store";
 import { blockLabel } from "./seat-labels";
 
 export function SeatingPanel({ profile, graduate }: StationPanelProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const namePreview = useStadiumView((state) => state.namePreview);
   const setNamePreview = useStadiumView((state) => state.setNamePreview);
   const { blocks, estimate } = data.seating;
@@ -20,24 +23,23 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
 
   if (!seat || !block) return null;
   return (
-    <section className="grid gap-2 rounded-lg border border-line p-3" aria-label="مقعدك">
-      <h3 className="font-bold">مقعدك في الحفل</h3>
-      <p>{blockLabel(block, data.colleges)}</p>
+    <section
+      className="grid gap-2 rounded-lg border border-line p-3"
+      aria-label={t("stadium.yourSeat")}
+    >
+      <h3 className="font-bold">{t("stadium.yourSeatTitle")}</h3>
+      <p>{blockLabel(block, data.colleges, language)}</p>
       {graduate ? (
         <dl className="flex flex-wrap gap-x-6 gap-y-1">
-          <SeatFact label="المنطقة" value={graduate.seat.zone} />
-          <SeatFact label="الصف" value={String(seat.row)} />
-          <SeatFact label="المقعد" value={String(seat.number)} />
-          <SeatFact label="البوابة" value={graduate.stadiumGate} />
+          <SeatFact label={t("stadium.zone")} value={graduate.seat.zone} />
+          <SeatFact label={t("stadium.row")} value={String(seat.row)} />
+          <SeatFact label={t("stadium.seat")} value={String(seat.number)} />
+          <SeatFact label={t("stadium.gate")} value={graduate.stadiumGate} />
         </dl>
       ) : (
-        <p className="text-sm text-ink-quiet">
-          نعرض منتصف منطقة كليتك؛ يظهر صفك ومقعدك بالتحديد عند ربط بياناتك.
-        </p>
+        <p className="text-sm text-ink-quiet">{t("stadium.seatNotLinked")}</p>
       )}
-      <p className="text-sm text-ink-quiet">
-        العمود الذهبي في الاستاد يحدد مقعدك، وتراه عائلتك من المدرجات.
-      </p>
+      <p className="text-sm text-ink-quiet">{t("stadium.goldPillar")}</p>
       {hasName && (
         <label className="flex items-center gap-2">
           <input
@@ -45,12 +47,10 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
             checked={namePreview}
             onChange={(event) => setNamePreview(event.target.checked)}
           />
-          اعرض اسمي على شاشات الاستاد كما سيظهر لحظة مروري بالمنصة
+          {t("stadium.namePreview")}
         </label>
       )}
-      {estimate && (
-        <p className="text-xs text-ink-quiet">مواقع المقاعد تقديرية حتى يعتمدها المنظمون.</p>
-      )}
+      {estimate && <p className="text-xs text-ink-quiet">{t("stadium.seatsEstimate")}</p>}
     </section>
   );
 }

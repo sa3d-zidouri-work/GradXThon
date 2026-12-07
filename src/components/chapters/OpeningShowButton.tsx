@@ -1,6 +1,6 @@
 // Plays the opening show on a tap from the journey home: the stadium lights up, a follow spot
-// finds the graduate's own chair and their name appears with a cheer, ending on "عِش ليلة
-// الحفل الآن". It never starts on its own. Feature 34. Owner: stream 8 (chapters and card
+// finds the graduate's own chair and their name appears with a cheer, ending on "live
+// ceremony night now". It never starts on its own. Feature 34. Owner: stream 8 (chapters and card
 // objects); the button comes from stream 4.
 "use client";
 
@@ -8,7 +8,8 @@ import { AnimatePresence } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ShowLaunchButton } from "@/components/moments/ShowLaunchButton";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { openingCues } from "./opening/opening-script";
 import { OpeningFilm } from "./OpeningFilm";
@@ -22,7 +23,8 @@ function showSeconds(clipSeconds: number | null): number {
 }
 
 export function OpeningShowButton() {
-  const { opening } = getJourneyData().chapters;
+  const { opening } = useJourneyData().chapters;
+  const t = useT();
   const tier = useDeviceTier();
   const [isOpen, setIsOpen] = useState(false);
   // The show opens over the whole page, which only exists in the browser.
@@ -38,8 +40,11 @@ export function OpeningShowButton() {
   return (
     <>
       <ShowLaunchButton
-        title="الملعب يناديك"
-        detail={`${plan === "film-only" ? "فيلم قصير" : "عرض حيّ"} · ${seconds} ثانية`}
+        title={t("chapters.openingTitle")}
+        detail={t("chapters.showDetail", {
+          kind: t(plan === "film-only" ? "chapters.shortFilm" : "chapters.liveShow"),
+          seconds,
+        })}
         onClick={() => setIsOpen(true)}
       />
       {isInBrowser &&

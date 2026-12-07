@@ -5,7 +5,7 @@
 
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { useMayAutoplay } from "@/three/objects/motion-preferences";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { hasSeenChapter, useChapterMemory } from "./chapter-memory";
@@ -14,7 +14,7 @@ import { ChapterBand } from "./ChapterBand";
 import { OpeningFilm } from "./OpeningFilm";
 
 export function ChapterPlayer({ stationId }: { stationId: string }) {
-  const { chapters, stations } = getJourneyData();
+  const { chapters, stations } = useJourneyData();
   const tier = useDeviceTier();
   const mayAutoplay = useMayAutoplay();
   const markSeen = useChapterMemory((memory) => memory.markSeen);

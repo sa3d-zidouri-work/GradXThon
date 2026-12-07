@@ -10,10 +10,10 @@ import { useEffect, useEffectEvent } from "react";
 import { CloseIcon } from "@/components/shell/icons";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { chairViewShot } from "@/three/stadium/seat-view";
-import { seatLookText as text } from "./seat-look-text";
 import { useSeatGaze } from "./use-seat-gaze";
 
 const SeatLookStadium = dynamic(
@@ -31,7 +31,8 @@ interface SeatLookAroundProps {
 
 export function SeatLookAround(props: SeatLookAroundProps) {
   const { profile, graduate, seat, tier, onClose } = props;
-  const shot = chairViewShot(seat, getJourneyData().seating.stage);
+  const t = useT();
+  const shot = chairViewShot(seat, useJourneyData().seating.stage);
   const { gaze, followsPhone, lookAtStage, dragHandlers } = useSeatGaze(shot.position, shot.target);
 
   const closeOnEscape = useEffectEvent((event: KeyboardEvent) => {
@@ -42,12 +43,14 @@ export function SeatLookAround(props: SeatLookAroundProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
 
-  const place = graduate ? text.seat(seat.row, seat.number) : text.collegeArea;
+  const place = graduate
+    ? t("moments.seatLookSeat", { row: seat.row, number: seat.number })
+    : t("moments.seatLookCollegeArea");
   return (
     <motion.div
       role="dialog"
       aria-modal
-      aria-label={text.name}
+      aria-label={t("moments.seatLookName")}
       className="fixed inset-0 z-50 bg-black text-white"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -65,14 +68,14 @@ export function SeatLookAround(props: SeatLookAroundProps) {
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-linear-to-b from-black/70 to-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-12">
         <div>
-          <p className="text-xl font-bold text-gold">{text.name}</p>
+          <p className="text-xl font-bold text-gold">{t("moments.seatLookName")}</p>
           <p className="text-sm text-white/85">{place}</p>
         </div>
         <button
           type="button"
           autoFocus
           onClick={onClose}
-          aria-label={text.close}
+          aria-label={t("moments.close")}
           className="pointer-events-auto flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25"
         >
           <CloseIcon className="size-5" />
@@ -80,14 +83,14 @@ export function SeatLookAround(props: SeatLookAroundProps) {
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-linear-to-t from-black/75 to-transparent px-4 pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <p className="text-center text-sm text-white/90">
-          {followsPhone ? text.turnThePhone : text.drag}
+          {followsPhone ? t("moments.seatLookTurn") : t("moments.seatLookDrag")}
         </p>
         <button
           type="button"
           onClick={lookAtStage}
-          className="pointer-events-auto h-11 rounded-full bg-gold px-5 text-sm font-bold text-brand-deep"
+          className="pointer-events-auto h-11 rounded-full bg-gold px-5 text-sm font-bold text-brand-deep dark:text-on-brand"
         >
-          {text.lookAtStage}
+          {t("moments.seatLookStage")}
         </button>
       </div>
     </motion.div>
