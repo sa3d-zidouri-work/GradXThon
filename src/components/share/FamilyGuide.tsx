@@ -116,7 +116,6 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
             قرابة {formatInZone(moment.startsAt, meta.timeZone, { timeStyle: "short" })}، و
             {isFemale ? "ترتيبها" : "ترتيبه"} في المسيرة {moment.positionInLine + 1}.
           </p>
-          {moment.isEstimate && <p className="text-sm text-ink-quiet">وقت تقديري.</p>}
         </section>
       )}
 

@@ -83,7 +83,6 @@ export function GraduationPass({ content, tilt }: GraduationPassProps) {
           )}
           <p className="text-xs leading-relaxed text-white/80">
             لعائلتك: يمسحون الرمز فيعرفون بوابتهم وموعدهم ومكان جلوسك.
-            {content.isEstimate && " المقاعد تقديرية."}
           </p>
         </footer>
       </div>

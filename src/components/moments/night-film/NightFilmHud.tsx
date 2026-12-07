@@ -41,9 +41,7 @@ export function NightFilmHud(props: NightFilmHudProps) {
             ref={clockRef}
             className="font-mono text-4xl font-bold tabular-nums drop-shadow-[0_2px_10px_rgb(0_0_0/0.35)] sm:text-5xl"
           />
-          <span className="text-xs text-gold">
-            {text.clockLabel} · {text.estimate}
-          </span>
+          <span className="text-xs text-gold">{text.clockLabel}</span>
         </div>
         <button
           type="button"

@@ -25,8 +25,6 @@ export interface PassContent {
   fields: PassField[];
   /** The query of the family page link, for the QR code. */
   familyQuery: string;
-  /** True when the seat is a placeholder the organizers have not confirmed. */
-  isEstimate: boolean;
 }
 
 export function passContent(
@@ -60,6 +58,5 @@ export function passContent(
     degree: degreeLabels[profile.degree],
     fields,
     familyQuery: journeyLinkQuery({ profile }),
-    isEstimate: data.seating.estimate,
   };
 }

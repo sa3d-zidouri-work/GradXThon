@@ -46,9 +46,8 @@ export function companionWords(
   const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
   const night = getCeremonyNight(data);
   const { turn, exit } = companion;
-  const estimate = turn?.isEstimate ? " (تقديري)" : "";
   const turnName = turn?.isOwn ? say("دوره", "دورها") : say("دور كليته", "دور كليتها");
-  const turnLine = turn ? `${turnName} للمرور بالمنصة نحو ${time(turn.startsAt)}${estimate}.` : "";
+  const turnLine = turn ? `${turnName} للمرور بالمنصة نحو ${time(turn.startsAt)}.` : "";
   const seat = graduate ? `، الصف ${graduate.seat.row}، المقعد ${graduate.seat.number}` : "";
 
   const words: Record<CompanionStage, CompanionWords> = {
@@ -87,7 +86,7 @@ export function companionWords(
     exit: {
       headline: "انتهى الحفل، مبروك التخرج",
       detail: exit
-        ? `${say("يخرج", "تخرج")} ${who} من ${exit.exitName} نحو ${time(exit.leaveAt)} (تقديري).`
+        ? `${say("يخرج", "تخرج")} ${who} من ${exit.exitName} نحو ${time(exit.leaveAt)}.`
         : `${say("يخرج", "تخرج")} ${who} من ${say("مخرجه المخصص", "مخرجها المخصص")}، ثم اللقاء بكم.`,
     },
   };

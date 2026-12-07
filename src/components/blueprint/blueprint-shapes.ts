@@ -1,27 +1,17 @@
 // The blueprint's drawing, built from the data files: roads, buildings, parking lots, bus
-// lines, the stadium with its track, field, stage and seat blocks, the gates, the march route
-// and the dimension lines read from the organizers' CAD plan. Ground points are [x, z] in
-// meters, which map straight to SVG x and y. Plain TypeScript, unit tested.
+// lines, the stadium with its track, field, stage and seat blocks, the gates and the march
+// route. Ground points are [x, z] in meters, which map straight to SVG x and y. Plain
+// TypeScript, unit tested.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
+import { lotLabel } from "@/components/exit/lot-label";
 import { blockCorners } from "@/three/stadium/seat-layout";
-
-export interface Dimension {
-  from: GroundPoint;
-  to: GroundPoint;
-  /**
-   * Meters the dimension line sits away from the measured edge. Positive is to the right of
-   * the from→to direction on the drawing (x right, y down), negative to the left.
-   */
-  offset: number;
-  label: string;
-}
 
 export interface BlueprintShapes {
   roads: { id: string; d: string; width: number }[];
-  buildings: { id: string; name: string; d: string; center: GroundPoint }[];
-  lots: { id: string; d: string; center: GroundPoint }[];
+  buildings: { id: string; name: string; d: string; center: GroundPoint; isStadium: boolean }[];
+  lots: { id: string; label: string; categoryId: string; d: string; center: GroundPoint }[];
   lines: { id: string; d: string; color: string }[];
   blocks: { id: string; d: string; color: string }[];
   gates: { id: number; at: GroundPoint; name: string }[];
@@ -29,7 +19,6 @@ export interface BlueprintShapes {
   track: { width: number; height: number; radius: number };
   stage: { x: number; y: number; width: number; height: number };
   march: string;
-  dimensions: Dimension[];
 }
 
 /** The running track's lanes reach this far beyond the field on every side, in meters. */
@@ -53,40 +42,6 @@ export function shortName(name: string): string {
   return name.replace(/\s*\(.*\)\s*$/, "");
 }
 
-/** Meters written the way the CAD plan writes them, in Arabic: "36.30 م". */
-export function metersLabel(meters: number): string {
-  return `${meters.toFixed(2)} م`;
-}
-
-function stageDimensions(data: JourneyData): Dimension[] {
-  const { center, width, depth } = data.seating.stage;
-  const [x, y] = center;
-  const west = x - depth / 2;
-  const north = y - width / 2;
-  return [
-    { from: [west, north], to: [west, north + width], offset: 6, label: metersLabel(width) },
-    { from: [west, north], to: [west + depth, north], offset: -5, label: metersLabel(depth) },
-  ];
-}
-
-function fieldDimensions(data: JourneyData): Dimension[] {
-  const { length, width } = data.seating.field;
-  return [
-    {
-      from: [-length / 2, -width / 2],
-      to: [length / 2, -width / 2],
-      offset: -5,
-      label: metersLabel(length),
-    },
-    {
-      from: [length / 2, -width / 2],
-      to: [length / 2, width / 2],
-      offset: -5,
-      label: metersLabel(width),
-    },
-  ];
-}
-
 export function buildShapes(data: JourneyData): BlueprintShapes {
   const colorOf = new Map(data.colleges.map((college) => [college.code, college.color]));
   const gateName = new Map(data.meta.gates.map((gate) => [gate.id, gate.name]));
@@ -97,15 +52,26 @@ export function buildShapes(data: JourneyData): BlueprintShapes {
       d: toPath(road.path),
       width: road.width,
     })),
-    buildings: data.campus.buildings.map((building) => ({
-      id: building.id,
-      name: shortName(building.name),
-      d: toPath(building.footprint, true),
-      center: centerOf(building.footprint),
-    })),
+    buildings: data.campus.buildings.map((building) => {
+      const center = centerOf(building.footprint);
+      return {
+        id: building.id,
+        name: shortName(building.name),
+        d: toPath(building.footprint, true),
+        center,
+        // The field is the origin of the ground frame, so the building around it is the stadium.
+        isStadium: Math.hypot(center[0], center[1]) < field.width / 2,
+      };
+    }),
     lots: data.parking.lots
       .filter((lot) => lot.polygon.length >= 3)
-      .map((lot) => ({ id: lot.id, d: toPath(lot.polygon, true), center: centerOf(lot.polygon) })),
+      .map((lot) => ({
+        id: lot.id,
+        label: lotLabel(data, lot.id),
+        categoryId: lot.categoryId,
+        d: toPath(lot.polygon, true),
+        center: centerOf(lot.polygon),
+      })),
     lines: data.busLines.lines.map((line) => ({
       id: line.id,
       d: toPath(line.path),
@@ -134,6 +100,5 @@ export function buildShapes(data: JourneyData): BlueprintShapes {
       height: stage.width,
     },
     march: toPath(data.procession.route),
-    dimensions: [...stageDimensions(data), ...fieldDimensions(data)],
   };
 }

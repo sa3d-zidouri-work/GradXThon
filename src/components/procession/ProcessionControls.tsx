@@ -1,4 +1,4 @@
-// The procession's controls over the scene: the clock, live and estimate tags, your moment,
+// The procession's controls over the scene: the clock, the live tag, your moment,
 // play and pause, a scrubber across the whole procession, playback speed, and the
 // walk-with-me ride. On a phone-wide scene (the controls are a @container) the chips and the
 // bar shrink to one slim row each, so the walker the ride follows stays in view.
@@ -72,7 +72,6 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
             {texts.nowOnStage} {collegeOnStage.name}
           </span>
         )}
-        {plan.isEstimate && <span className={`${chip} text-ink-quiet`}>{texts.estimate}</span>}
       </div>
 
       {onStage && (

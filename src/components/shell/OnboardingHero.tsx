@@ -1,16 +1,24 @@
-// The welcome side of the start screen: the KFUPM lockup, the journey's promise, the ceremony
-// date from the data, and the running track with a runner already on the lap.
-// Feature 1. Owner: stream 3 (app shell and cards).
+// The welcome side of the start screen: the KFUPM lockup, the countdown to the ceremony, the
+// journey's promise, the ceremony date from the data, and the running track with a runner
+// already on the lap. Features 1 and 6. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useReducedMotionConfig } from "motion/react";
-import type { JourneyData } from "@/contracts/domain";
+import type { Gender, JourneyData } from "@/contracts/domain";
 import { formatInZone } from "@/lib/time-zone";
 import { KfupmLockup } from "./KfupmLockup";
+import { CeremonyCountdown } from "./CeremonyCountdown";
 import { TrackShape } from "./TrackShape";
 import { lapPath, pointOnTrack, stationFraction } from "./track-geometry";
 
-export function OnboardingHero({ data }: { data: JourneyData }) {
+interface OnboardingHeroProps {
+  data: JourneyData;
+  now: number;
+  /** The gender chosen so far, for the congratulation once the ceremony has started. */
+  gender: Gender;
+}
+
+export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
   const reduceMotion = useReducedMotionConfig();
   const { meta, stations } = data;
   const ceremonyDate = formatInZone(meta.ceremonyStartsAt, meta.timeZone, {
@@ -24,6 +32,14 @@ export function OnboardingHero({ data }: { data: JourneyData }) {
   return (
     <section className="flex flex-col gap-5">
       <KfupmLockup />
+      <div className="w-full max-w-md animate-rise rounded-3xl bg-brand px-5 py-4 text-on-brand shadow-lg shadow-brand-deep/15">
+        <CeremonyCountdown
+          startsAt={meta.ceremonyStartsAt}
+          now={now}
+          gender={gender}
+          batch={meta.batch}
+        />
+      </div>
       <p className="w-fit animate-rise rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-sm font-medium text-brand">
         الدفعة {meta.batch}
       </p>

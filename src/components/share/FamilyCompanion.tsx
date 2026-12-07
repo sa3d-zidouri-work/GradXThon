@@ -119,7 +119,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
       <CompanionSteps steps={companion.steps} timeZone={timeZone} />
 
       <div className="flex flex-wrap items-center gap-3 text-sm text-ink-quiet">
-        <p className="min-w-0 flex-1">الأوقات تقديرية وتتبع برنامج الحفل. أبقوا الصفحة مفتوحة.</p>
+        <p className="min-w-0 flex-1">الأوقات تتبع برنامج الحفل. أبقوا الصفحة مفتوحة.</p>
         <button
           type="button"
           onClick={preview.isPlaying ? preview.stop : soundCameraAlert}

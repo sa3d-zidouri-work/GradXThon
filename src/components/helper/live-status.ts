@@ -47,20 +47,19 @@ export function getLiveStatus(
   const night = getCeremonyNight(data);
   const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
   const moment = getYourMoment(data, graduate) ?? getCollegeMoment(data, profile);
-  const estimate = moment?.isEstimate ? " (تقديري)" : "";
 
   function personalLine(): string {
     if (phase === "gates-open" || phase === "seated") {
       return `يبدأ الحفل ${timeUntil(night.startsAt, now)}، الساعة ${time(night.startsAt)}.`;
     }
     if (phase === "speeches") {
-      const yourTurn = moment ? `، وتمر بالمنصة نحو ${time(moment.startsAt)}${estimate}` : "";
+      const yourTurn = moment ? `، وتمر بالمنصة نحو ${time(moment.startsAt)}` : "";
       return `تبدأ المسيرة ${timeUntil(night.processionStartsAt, now)}${yourTurn}.`;
     }
     if (phase === "procession") {
       if (!moment) return "المسيرة جارية، والكليات تسير بترتيب المسيرة المعتمد.";
       if (now < moment.startsAt - getReadyMinutes * minute) {
-        return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
+        return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}.`;
       }
       if (now < moment.startsAt)
         return `اقترب دورك! تمر بالمنصة ${timeUntil(moment.startsAt, now)}.`;
@@ -70,7 +69,7 @@ export function getLiveStatus(
     const exit = getExitWindow(data, profile);
     if (!exit) return "تنتهي مسيرتك عند مخرجك، ثم اللقاء بالأهل.";
     if (now < exit.leaveAt) {
-      return `تخرج من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)} (تقديري).`;
+      return `تخرج من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)}.`;
     }
     return `بعد ${exit.exitName} اتجه إلى نقطة اللقاء بأهلك، ثم توجهوا إلى الحافلة.`;
   }

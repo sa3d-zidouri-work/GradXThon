@@ -7,7 +7,6 @@ import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { lotsNamedByYourStops } from "@/three/campus/campus-labels";
 import type { CampusView } from "@/three/campus/campus-view";
-import { fillColor } from "./fill-color";
 import { boxAround, northUpProjection, toSvgPoints } from "./map-projection";
 
 const smallestMapSide = 280;
@@ -15,10 +14,9 @@ const smallestMapSide = 280;
 interface CampusMapProps {
   data: JourneyData;
   view: CampusView;
-  fills: Map<string, number | null>;
 }
 
-export function CampusMap({ data, view, fills }: CampusMapProps) {
+export function CampusMap({ data, view }: CampusMapProps) {
   const project = northUpProjection(data.campus.frameBearingDeg);
   const points = (path: GroundPoint[]) => toSvgPoints(path, project);
   const box = boxAround(view.mapFocus.map(project), smallestMapSide);
@@ -85,7 +83,7 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
           <polygon
             key={lot.id}
             points={points(lot.polygon)}
-            fill={fillColor(fills.get(lot.id))}
+            fill={lot.id === view.yourLotId ? "#f5c542" : "#4f86c6"}
             stroke={lot.id === view.yourLotId ? "#f5c542" : "#e8e4da"}
             strokeWidth={lot.id === view.yourLotId ? 4 : 1}
           />
