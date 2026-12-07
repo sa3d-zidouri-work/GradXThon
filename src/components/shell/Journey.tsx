@@ -21,6 +21,7 @@ import { JourneyHeader } from "./JourneyHeader";
 import { RunningTrack } from "./RunningTrack";
 import { displayName } from "./shell-text";
 import { StationCarousel } from "./StationCarousel";
+import { bringStationIntoView, isOneColumn, stationViewId } from "./station-view";
 import { TimeMachine } from "./TimeMachine";
 import { TimeMachineBanner } from "./TimeMachineBanner";
 import { TodayCaption } from "./TodayCaption";
@@ -43,6 +44,14 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const isCeremonyDay = dayOf(now) === dayOf(meta.ceremonyStartsAt);
   const collegeColor = { "--college": college?.color } as CSSProperties;
 
+  // On a one-column screen the card sits below the time machine, so after a jump to a
+  // station's day the machine folds away and the card comes into view.
+  const showCardAfterJump = () => {
+    if (!isOneColumn()) return;
+    setTimeMachineOpen(false);
+    bringStationIntoView();
+  };
+
   return (
     <div style={collegeColor} className="min-h-dvh">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
@@ -56,7 +65,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             timeMachineOpen={timeMachineOpen}
             onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
           />
-          {timeMachineOpen && <TimeMachine now={now} />}
+          {timeMachineOpen && <TimeMachine now={now} onJump={showCardAfterJump} />}
           <RunningTrack
             stations={stations}
             selectedId={station.id}
@@ -77,7 +86,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           />
         </aside>
 
-        <main className="flex min-w-0 flex-col gap-4">
+        <main id={stationViewId} className="flex min-w-0 scroll-mt-16 flex-col gap-4">
           <ChapterPlayer stationId={station.id} />
           <StationCarousel stations={stations} station={station} onSelect={selectStation}>
             <StationCard

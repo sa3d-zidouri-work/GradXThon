@@ -11,7 +11,8 @@ type TourPlayer = ReturnType<typeof useTourPlayer>;
 export function TourBar({ player, total }: { player: TourPlayer; total: number }) {
   const name = useJourneyStore((state) => state.profile?.name);
   const progress = ((player.stepIndex + 1) / total) * 100;
-  const control = "rounded px-3 py-1 text-sm border border-line";
+  const control =
+    "flex-1 whitespace-nowrap rounded border border-line px-2 py-1.5 text-sm sm:flex-none sm:px-3 sm:py-1";
 
   return (
     <div
@@ -31,7 +32,7 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-1.5 sm:gap-2">
         <button className={control} onClick={player.previous}>
           السابق
         </button>
@@ -47,7 +48,7 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
         <button className={control} onClick={player.next}>
           التالي
         </button>
-        <button className={`${control} ms-auto`} onClick={player.stop}>
+        <button className={`${control} sm:ms-auto`} onClick={player.stop}>
           إنهاء الجولة
         </button>
       </div>

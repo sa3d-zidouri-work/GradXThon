@@ -1,4 +1,4 @@
-// The card's miniature in its box: it turns gently while on screen, stays still for reduced
+// The card's miniature, filling the box the card header gives it: it turns gently while on screen, stays still for reduced
 // motion, and is left out on devices without WebGL or for a station without a model.
 // Feature 40. Owner: stream 8 (chapters and card objects).
 "use client";
@@ -18,7 +18,7 @@ export function CardObjectView({ stationId }: { stationId: string }) {
 
   if (tier === "flat" || !hasObjectModel(stationId)) return null;
   return (
-    <div ref={setBox} aria-hidden className="mx-auto size-32 shrink-0 sm:size-36">
+    <div ref={setBox} aria-hidden className="size-full">
       <StationObject
         stationId={stationId}
         variant="card"

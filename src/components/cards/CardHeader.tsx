@@ -55,7 +55,7 @@ export function CardHeader(props: CardHeaderProps) {
           </h2>
           <p className="text-lg text-text-quiet">{station.question}</p>
         </div>
-        <div className="size-24 shrink-0 empty:hidden sm:size-28">
+        <div className="size-28 shrink-0 empty:hidden sm:size-36">
           <CardObject stationId={station.id} />
         </div>
       </div>

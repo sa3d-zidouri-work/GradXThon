@@ -2,6 +2,7 @@
 // pause, next, previous and stop. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
 // and offline).
 import { useEffect, useState } from "react";
+import { bringStationIntoView, isOneColumn } from "@/components/shell/station-view";
 import { useJourneyStore } from "@/state/journey-store";
 import type { TourStep } from "./tour-steps";
 
@@ -19,7 +20,10 @@ export function useTourPlayer(steps: TourStep[]) {
     const journey = useJourneyStore.getState();
     journey.setSimulatedNow(step.moment);
     journey.selectStation(step.stationId);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Phones show the card under the track, so it is brought into view; wide screens show
+    // the track and the card side by side from the top.
+    if (isOneColumn()) bringStationIntoView();
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   }, [isRunning, stepIndex, steps]);
 
   // Move on when the step's time is up.
