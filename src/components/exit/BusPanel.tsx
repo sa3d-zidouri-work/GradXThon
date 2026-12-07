@@ -7,7 +7,6 @@ import type { StationPanelProps } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
 import { BusCard } from "./BusCard";
 import { busCardCode, cardHolderName } from "./bus-card-code";
-import { EstimateNote } from "./EstimateNote";
 import { findYourPlan } from "./your-plan";
 
 export function BusPanel({ profile, graduate }: StationPanelProps) {
@@ -22,9 +21,6 @@ export function BusPanel({ profile, graduate }: StationPanelProps) {
         holderName={cardHolderName(data.meta.batch, profile, graduate)}
         code={busCardCode(data.meta.batch, profile, bus)}
       />
-      {data.busLines.estimate && (
-        <EstimateNote>مسارات الحافلات ومحطاتها تقديرية من خطة الدفعة السابقة.</EstimateNote>
-      )}
     </section>
   );
 }

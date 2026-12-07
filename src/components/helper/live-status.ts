@@ -47,20 +47,19 @@ export function getLiveStatus(
   const night = getCeremonyNight(data);
   const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
   const moment = getYourMoment(data, graduate) ?? getCollegeMoment(data, profile);
-  const estimate = moment?.isEstimate ? " (تقديري)" : "";
 
   function personalLine(): string {
     if (phase === "gates-open" || phase === "seated") {
       return `يبدأ الحفل ${timeUntil(night.startsAt, now)}، الساعة ${time(night.startsAt)}.`;
     }
     if (phase === "speeches") {
-      const yourTurn = moment ? `، ودورك على المنصة نحو ${time(moment.startsAt)}${estimate}` : "";
+      const yourTurn = moment ? `، ودورك على المنصة نحو ${time(moment.startsAt)}` : "";
       return `تبدأ المسيرة ${timeUntil(night.processionStartsAt, now)}${yourTurn}.`;
     }
     if (phase === "procession") {
       if (!moment) return "المسيرة جارية، والمنظمون ينادون كل كلية حين يحين دورها.";
       if (now < moment.startsAt - getReadyMinutes * minute) {
-        return `دورك على المنصة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
+        return `دورك على المنصة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}.`;
       }
       if (now < moment.startsAt) return `اقترب دورك! المنصة ${timeUntil(moment.startsAt, now)}.`;
       if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن على المنصة!";
@@ -69,7 +68,7 @@ export function getLiveStatus(
     const exit = getExitWindow(data, profile);
     if (!exit) return "الخروج من المخرج المخصص لك، ثم اللقاء بالأهل.";
     if (now < exit.leaveAt) {
-      return `خروجك من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)} (تقديري).`;
+      return `خروجك من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)}.`;
     }
     return `حان وقت خروجك من ${exit.exitName}، ثم اللقاء بالأهل والتوجه إلى الحافلة.`;
   }

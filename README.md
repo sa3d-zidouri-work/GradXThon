@@ -33,7 +33,7 @@ data/*.json  ->  src/data (checks and normalizes)  ->  src/engine (journey logic
 ```
 
 - `data/`: every date, college, gate, lot and text. Change the JSON and the site follows.
-  Values the organizers have not confirmed carry `"estimate": true`, and the screen says so.
+  Values the organizers have not confirmed carry `"estimate": true` in the data files.
 - `src/contracts/`: the shapes all parts agree on.
 - `src/data/`: the adapter. The only file to swap when the real portal is connected.
 - `src/engine/`: plain TypeScript, no React, tested on all 151 sample graduates.

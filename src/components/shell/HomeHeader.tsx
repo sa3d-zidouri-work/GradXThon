@@ -1,11 +1,13 @@
 // The top of the journey: the university and the class, a greeting with the graduate's name,
-// college and degree, the progress bar and the countdown, and three labeled tools (time
-// machine, easy-read, edit my details) plus the judge tour. Features 3, 6, 7, 43 and 46.
+// college and degree, the progress bar and the countdown, and the labeled tools (listen to
+// the open station, time machine, easy-read, edit my details) plus the judge tour.
+// Features 3, 6, 7, 43 and 46.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { College, Profile } from "@/contracts/domain";
 import type { StationView } from "@/contracts/engine";
+import { ReadAloudButton } from "@/components/cards/ReadAloudButton";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
@@ -23,6 +25,9 @@ interface HomeHeaderProps {
   onSelectStation: (stationId: string) => void;
   ceremonyStartsAt: number;
   now: number;
+  /** The open station and what "listen" reads for it. */
+  stationId: string;
+  speechText: string;
   timeMachineOpen: boolean;
   onToggleTimeMachine: () => void;
 }
@@ -72,6 +77,7 @@ export function HomeHeader(props: HomeHeaderProps) {
       </div>
 
       <div className="flex flex-wrap gap-2">
+        <ReadAloudButton key={props.stationId} text={props.speechText} className={tool} />
         <button
           type="button"
           className={tool}

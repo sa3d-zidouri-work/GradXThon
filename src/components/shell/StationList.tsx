@@ -1,78 +1,83 @@
-// The whole journey as one numbered list, grouped by phase: each row says what the station
-// answers and where it stands (done, needed now, opens on a day). Tap a row to open it.
+// The journey's stations as a bar that opens and closes. Closed, it shows the station the
+// graduate is on; opened, it lists every station, numbered and grouped by phase, each saying
+// where it stands. Tap a row to open that station.
 // Requirements: tap to jump to any station; clear progress. Features 4 and 5.
 // Owner: stream 3 (app shell and cards).
+"use client";
+
+import { useState } from "react";
 import type { StationView } from "@/contracts/engine";
-import { CheckIcon } from "./icons";
-import { describeStation, groupByPhase, type StationTone } from "./station-status";
-
-const dotStyles: Record<StationTone, string> = {
-  done: "bg-green text-white",
-  now: "bg-brand text-on-brand ring-4 ring-brand/15",
-  open: "border-2 border-brand text-brand",
-  later: "border border-line-strong text-ink-quiet",
-  over: "bg-subtle text-ink-quiet",
-};
-
-const labelStyles: Record<StationTone, string> = {
-  done: "text-green",
-  now: "font-semibold text-brand",
-  open: "text-brand",
-  later: "text-ink-quiet",
-  over: "text-ink-quiet",
-};
+import { ChevronDownIcon } from "./icons";
+import { describeStation, groupByPhase } from "./station-status";
+import { StationDot, StationRow } from "./StationRow";
 
 interface StationListProps {
   stations: StationView[];
-  selectedId: string | null;
+  /** The station the graduate is on. */
+  current: StationView;
   completedIds: string[];
   timeZone: string;
   onSelect: (stationId: string) => void;
 }
 
+const listId = "station-list";
+
 export function StationList({
   stations,
-  selectedId,
+  current,
   completedIds,
   timeZone,
   onSelect,
 }: StationListProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const statusOf = (station: StationView) =>
+    describeStation(station, completedIds.includes(station.id), timeZone);
+
   return (
-    <nav aria-label="محطات الرحلة" className="flex flex-col gap-5">
-      {groupByPhase(stations).map((group) => (
-        <section key={group.phase} className="flex flex-col gap-1">
-          <h3 className="px-1 text-sm font-semibold text-ink-quiet">{group.phase}</h3>
-          <ol className="overflow-hidden rounded-2xl border border-line bg-card">
-            {group.stations.map((station) => {
-              const status = describeStation(station, completedIds.includes(station.id), timeZone);
-              const isSelected = station.id === selectedId;
-              return (
-                <li key={station.id} className="border-b border-line last:border-b-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelect(station.id)}
-                    aria-current={isSelected ? "step" : undefined}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-page aria-[current=step]:bg-brand-soft"
-                  >
-                    <span
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums ${dotStyles[status.tone]}`}
-                    >
-                      {status.tone === "done" ? <CheckIcon className="size-4" /> : station.order}
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="font-semibold">{station.title}</span>
-                      <span className="truncate text-sm text-ink-quiet">{station.question}</span>
-                    </span>
-                    <span className={`shrink-0 text-xs ${labelStyles[status.tone]}`}>
-                      {status.label}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+    <nav aria-label="محطات الرحلة" className="flex flex-col gap-4">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={listId}
+        className="flex w-full items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 text-start shadow-sm transition-colors hover:border-line-strong"
+      >
+        <StationDot order={current.order} tone={statusOf(current).tone} />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-xs text-ink-quiet tabular-nums">
+            أنت في المحطة {current.order} من {stations.length}
+          </span>
+          <span className="truncate font-bold">{current.title}</span>
+        </span>
+        <span className="flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-3 py-1.5 text-xs font-bold text-brand">
+          {isOpen ? "إخفاء المحطات" : "كل المحطات"}
+          <ChevronDownIcon
+            className={`size-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          />
+        </span>
+      </button>
+
+      {isOpen && (
+        <div id={listId} className="flex animate-rise flex-col gap-5">
+          {groupByPhase(stations).map((group) => (
+            <section key={group.phase} className="flex flex-col gap-1">
+              <h3 className="px-1 text-sm font-semibold text-ink-quiet">{group.phase}</h3>
+              <ol className="overflow-hidden rounded-2xl border border-line bg-card">
+                {group.stations.map((station) => (
+                  <li key={station.id} className="border-b border-line last:border-b-0">
+                    <StationRow
+                      station={station}
+                      status={statusOf(station)}
+                      isSelected={station.id === current.id}
+                      onSelect={() => onSelect(station.id)}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }

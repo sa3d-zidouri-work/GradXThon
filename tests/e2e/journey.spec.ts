@@ -1,5 +1,5 @@
-// Smoke test on phone, tablet and desktop: answer the three questions once, land on a
-// station card, jump to another station, and come back on reload without being asked again.
+// Smoke test on phone, tablet and desktop: answer the three questions once, open the station
+// bar, jump to another station, and come back on reload without being asked again.
 import { expect, test } from "@playwright/test";
 
 test("a graduate starts the journey and keeps it after reload", async ({ page }) => {
@@ -8,8 +8,10 @@ test("a graduate starts the journey and keeps it after reload", async ({ page })
   await page.getByRole("radio", { name: "خريجة" }).check();
   await page.getByRole("button", { name: "ابدأ رحلتي" }).click();
 
+  // The station bar starts closed, showing the station you are on; open it to see them all.
   const track = page.getByRole("navigation", { name: "محطات الرحلة" });
-  await expect(track.getByRole("button")).toHaveCount(11);
+  await track.getByRole("button", { name: /كل المحطات/ }).click();
+  await expect(track.getByRole("listitem").getByRole("button")).toHaveCount(11);
   await track.getByRole("button", { name: /استلام الزي/ }).click();
   await expect(page.getByRole("heading", { level: 2, name: "استلام الزي" })).toBeVisible();
 

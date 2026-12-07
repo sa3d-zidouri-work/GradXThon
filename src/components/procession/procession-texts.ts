@@ -11,7 +11,6 @@ export const processionTexts = {
   endWalk: "إنهاء الجولة",
   live: "مباشر",
   followNow: "الآن",
-  estimate: "الأوقات تقديرية",
   onStage: "لحظتك على المنصة",
   nowOnStage: "على المنصة:",
   yourCrossing: "لحظتك",
@@ -24,7 +23,6 @@ export const processionTexts = {
   crossStage: "تعبر المنصة",
   backInSeat: "تعود إلى مقعدك",
   approximatePlace: "هذا وقت أول خريج من كليتك؛ وقتك الدقيق يظهر عند ربط بياناتك.",
-  estimateNote: "الأوقات تقديرية حتى تعتمد اللجنة المنظمة سرعة المسيرة.",
   familyTip: "شارك وقت لحظتك مع أهلك ليستعدوا للتصوير.",
   noPlace: "لم نجد مكانك في ترتيب المسيرة بعد.",
 };

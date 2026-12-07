@@ -9,7 +9,6 @@ import { getArrivalAdvice, getArrivalOptions } from "@/engine";
 import { formatInZone } from "@/lib/time-zone";
 import { ArrivalCurve, crowdWords } from "./ArrivalCurve";
 import { onCeremonyDay } from "./ceremony-day";
-import { EstimateNote } from "./EstimateNote";
 
 export function FamilyArrival({ profile }: { profile: Profile }) {
   const data = getJourneyData();
@@ -33,7 +32,6 @@ export function FamilyArrival({ profile }: { profile: Profile }) {
         advisedIndex={advisedIndex}
         timeZone={data.meta.timeZone}
       />
-      {advice.isEstimate && <EstimateNote>منحنى الازدحام تقديري من إحاطة المنظمين.</EstimateNote>}
     </section>
   );
 }

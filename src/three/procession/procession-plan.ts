@@ -45,7 +45,6 @@ export interface ProcessionPlan {
   crossingAt: (position: number) => number;
   /** From the first graduate leaving a seat to the last one back, epoch ms. */
   window: { from: number; to: number };
-  isEstimate: boolean;
 }
 
 const windowMarginMs = 30_000;
@@ -129,6 +128,5 @@ export function buildProcessionPlan(
       from: Math.min(...leaves) - windowMarginMs,
       to: Math.max(...returns) + windowMarginMs,
     },
-    isEstimate: procession.estimate,
   };
 }
