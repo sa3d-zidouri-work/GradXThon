@@ -31,7 +31,7 @@ export function ReadAloudButton({ text }: { text: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={reading}
-      className="flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-sm text-text-quiet transition-colors hover:border-line-strong hover:text-text aria-pressed:border-gold aria-pressed:text-gold easy-read:border-gold easy-read:text-gold"
+      className="flex h-9 items-center pointer-coarse:h-11 gap-1.5 rounded-full border border-line px-3 text-sm text-text-quiet transition-colors hover:border-line-strong hover:text-text aria-pressed:border-gold aria-pressed:text-gold easy-read:border-gold easy-read:text-gold"
     >
       {reading ? <StopIcon className="size-4" /> : <SpeakerIcon className="size-4" />}
       {reading ? "إيقاف" : "استمع"}

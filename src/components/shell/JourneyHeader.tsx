@@ -31,7 +31,10 @@ export function JourneyHeader(props: JourneyHeaderProps) {
         {initialOf(personName)}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-lg leading-tight font-bold">{personName}</p>
+        <h1 className="truncate text-lg leading-tight font-bold">
+          <span className="sr-only">رحلة تخرج </span>
+          {personName}
+        </h1>
         <p className="truncate text-sm text-text-quiet">
           {college?.name} · {degreeLabels[profile.degree]}
         </p>

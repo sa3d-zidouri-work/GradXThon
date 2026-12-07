@@ -62,7 +62,7 @@ export function ArrivalCurve({ slots, options, advisedIndex, timeZone }: Arrival
             <text
               x={x + barWidth / 2}
               y={plotHeight + 15}
-              fontSize={10}
+              fontSize={11}
               textAnchor="middle"
               fill="var(--text-quiet)"
             >

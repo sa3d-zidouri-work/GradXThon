@@ -30,7 +30,7 @@ export function TimeMachineBanner({ now, timeZone }: { now: number; timeZone: st
         <button
           type="button"
           onClick={() => setSimulatedNow(null)}
-          className="shrink-0 rounded-full bg-gold px-3 py-1 font-bold text-night"
+          className="shrink-0 rounded-full bg-gold px-3 py-1 font-bold pointer-coarse:min-h-10 text-night"
         >
           العودة إلى الآن
         </button>

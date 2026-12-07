@@ -18,7 +18,7 @@ interface SeatViewControlsProps {
 }
 
 const buttonClass =
-  "rounded-full bg-night/80 px-3 py-1.5 text-sm font-bold text-text backdrop-blur " +
+  "rounded-full bg-night/80 px-3 py-1.5 text-sm font-bold text-text backdrop-blur pointer-coarse:min-h-11 " +
   "border border-line hover:border-gold focus-visible:outline-2 focus-visible:outline-gold";
 
 export function SeatViewControls({

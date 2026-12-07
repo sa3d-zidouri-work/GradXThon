@@ -20,7 +20,7 @@ export function SuggestedQuestions({ suggestions, onPick, disabled }: SuggestedQ
             type="button"
             disabled={disabled}
             onClick={() => onPick(suggestion)}
-            className="rounded-full border border-gold/60 px-3 py-1 text-sm whitespace-nowrap text-gold transition-colors hover:bg-gold/10 disabled:opacity-50"
+            className="rounded-full border border-gold/60 px-3 py-1 text-sm pointer-coarse:min-h-10 whitespace-nowrap text-gold transition-colors hover:bg-gold/10 disabled:opacity-50"
           >
             {suggestion.question}
           </button>

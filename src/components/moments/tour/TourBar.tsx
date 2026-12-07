@@ -12,7 +12,7 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
   const name = useJourneyStore((state) => state.profile?.name);
   const progress = ((player.stepIndex + 1) / total) * 100;
   const control =
-    "flex-1 whitespace-nowrap rounded border border-line px-2 py-1.5 text-sm sm:flex-none sm:px-3 sm:py-1";
+    "flex-1 whitespace-nowrap rounded border border-line px-2 py-1.5 text-sm pointer-coarse:min-h-10 sm:flex-none sm:px-3 sm:py-1";
 
   return (
     <div

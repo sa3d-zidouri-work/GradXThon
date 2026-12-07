@@ -42,7 +42,11 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
         <p className="text-gold">دليل العائلة · حفل تخرج الدفعة {meta.batch}</p>
         <h1 className="text-2xl font-bold">{profile.name ?? who}</h1>
         {college && (
-          <p className="w-fit rounded-full px-3 py-1 text-sm" style={{ background: college.color }}>
+          <p
+            className="flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-sm"
+            style={{ borderColor: college.color }}
+          >
+            <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: college.color }} />
             {college.name}
           </p>
         )}

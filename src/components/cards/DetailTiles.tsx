@@ -33,7 +33,7 @@ export function DetailTiles({ details, location }: DetailTilesProps) {
             {Array.isArray(value) ? (
               <ul className="flex flex-wrap gap-2">
                 {value.map((item) => (
-                  <li key={item} className="rounded-full bg-red/15 px-3 py-1 text-sm text-red">
+                  <li key={item} className="rounded-full bg-red/15 px-3 py-1 text-sm text-red-300">
                     {item}
                   </li>
                 ))}

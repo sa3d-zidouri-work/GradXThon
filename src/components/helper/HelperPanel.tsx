@@ -86,7 +86,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             type="button"
             onClick={onClose}
             aria-label="إغلاق المساعد"
-            className="rounded-full px-2 text-xl text-text-quiet hover:text-text"
+            className="flex size-10 items-center justify-center rounded-full text-xl text-text-quiet hover:bg-night-high hover:text-text"
           >
             ×
           </button>

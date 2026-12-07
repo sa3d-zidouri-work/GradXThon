@@ -35,7 +35,7 @@ function nextSpeed(speed: number): number {
   return playbackSpeeds.find((option) => option > speed) ?? playbackSpeeds[0];
 }
 const button =
-  "rounded px-2 py-1 font-bold border border-line bg-night-raised aria-pressed:bg-gold aria-pressed:text-night";
+  "rounded px-2 py-1 font-bold border border-line bg-night-raised pointer-coarse:min-h-10 pointer-coarse:min-w-10 aria-pressed:bg-gold aria-pressed:text-night";
 
 export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionControlsProps) {
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
@@ -89,7 +89,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         </button>
         <input
           type="range"
-          className="min-w-32 flex-1 accent-gold"
+          className="h-6 min-w-32 flex-1 cursor-pointer accent-gold pointer-coarse:h-10"
           aria-label={texts.timeline}
           min={from}
           max={to}

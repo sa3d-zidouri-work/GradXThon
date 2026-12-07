@@ -40,7 +40,7 @@ export function FillOrder({ name, fills, isYours }: FillOrderProps) {
                       style={{ width: `${fill.share * 100}%`, background: fillColor(fill.share) }}
                     />
                   </span>
-                  <span className="text-[10px] text-text-quiet">{fillWords(fill.share)}</span>
+                  <span className="text-xs text-text-quiet">{fillWords(fill.share)}</span>
                 </>
               )}
             </span>
