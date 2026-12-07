@@ -42,7 +42,7 @@ describe("personal station text for every mock graduate", () => {
       expect(stepOf(views, "seating", 0)).toContain(`(المنطقة ${zone})`);
       expect(stepOf(views, "seating", 1)).toContain(`(الصف ${row} والمقعد ${number})`);
       expect(stepOf(views, "certificate", 0)).toContain(
-        `(الترتيب ${graduate.collegeOrderInMarch})`,
+        `(الكلية رقم ${graduate.collegeOrderInMarch})`,
       );
     },
   );

@@ -103,7 +103,7 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
               title={stop.label}
               aria-label={`يوم المحطة ${stop.order}: ${stop.label}`}
               onClick={() => jumpTo(stop.at)}
-              className="size-9 rounded-full bg-night text-sm font-bold tabular-nums transition-colors hover:bg-gold hover:text-night"
+              className="size-11 rounded-full bg-night text-sm font-bold tabular-nums sm:size-9 transition-colors hover:bg-gold hover:text-night"
             >
               {stop.order}
             </button>

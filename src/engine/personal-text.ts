@@ -10,7 +10,7 @@ const fieldLabels: Record<string, string> = {
   seat_zone: "المنطقة",
   seat_row: "الصف",
   seat_number: "المقعد",
-  college_order_in_march: "الترتيب",
+  college_order_in_march: "الكلية رقم",
 };
 
 /** A group in parentheses, with the space before it. */
