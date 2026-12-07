@@ -1,21 +1,23 @@
-// Thousands of gowned figures drawn in three draw calls (gown, head, stole), each with its
-// own college color and its own pose. A scene says where each figure is through poseFigure;
-// animated crowds are posed every frame, still crowds (the stands) once.
+// Thousands of graduates drawn as instances, a few draw calls per variant (men and women
+// dress differently, see figure-shape.ts), each with the satin in their college color and
+// their own pose. A scene says where each figure is through poseFigure; animated crowds are
+// posed every frame, still crowds (the seated class) once.
 // The gowned figure used everywhere; feature 10. Owner: stream 6 (procession and figures).
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useLayoutEffect, useRef } from "react";
-import { Color, type InstancedMesh, Object3D } from "three";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { Color, DoubleSide, type InstancedMesh, Object3D } from "three";
 import { figureLook, stepMotion } from "./figure-look";
+import { pieceShade } from "./figure-materials";
 import { createFigurePose, type FigurePose, type FigureVariant } from "./figure-pose";
-import { getFigureParts, seatedDrop } from "./figure-shape";
+import { getFigurePieces, seatedDrop } from "./figure-shape";
 
 interface GownedCrowdProps {
   count: number;
-  /** College color of each figure's stole. */
+  /** College color of each figure's satin. */
   stoleColors: string[];
-  /** Each figure's variant; "female" draws a headscarf. */
+  /** Each figure's variant: "male" (bisht and ghutra) or "female" (gown, hijab and cap). */
   variants: FigureVariant[];
   /** Writes the pose of figure `index` into `pose`. */
   poseFigure: (index: number, pose: FigurePose) => void;
@@ -28,77 +30,107 @@ interface GownedCrowdProps {
 const scratchPose = createFigurePose();
 const scratchBody = new Object3D();
 
+/** Poses the figures listed in `indices` into one variant's meshes. */
 function placeFigures(
   meshes: InstancedMesh[],
-  count: number,
+  indices: number[],
   poseFigure: GownedCrowdProps["poseFigure"],
-): void {
-  for (let index = 0; index < count; index++) {
+) {
+  indices.forEach((figure, slot) => {
     scratchPose.visible = true;
-    poseFigure(index, scratchPose);
+    poseFigure(figure, scratchPose);
     const { lift, rock } = stepMotion(scratchPose.walked, scratchPose.seated);
     const drop = scratchPose.seated ? seatedDrop : 0;
     scratchBody.position.set(scratchPose.x, scratchPose.y + lift - drop, scratchPose.z);
     scratchBody.rotation.set(0, scratchPose.heading, rock);
     scratchBody.scale.setScalar(scratchPose.visible ? 1 : 0);
     scratchBody.updateMatrix();
-    for (const mesh of meshes) mesh.setMatrixAt(index, scratchBody.matrix);
-  }
+    for (const mesh of meshes) mesh.setMatrixAt(slot, scratchBody.matrix);
+  });
   for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
 }
 
-export function GownedCrowd({
-  count,
+interface VariantCrowdProps extends Omit<GownedCrowdProps, "count" | "variants"> {
+  variant: FigureVariant;
+  indices: number[];
+}
+
+function VariantCrowd({
+  variant,
+  indices,
   stoleColors,
-  variants,
   poseFigure,
-  animated = true,
-  castShadow = false,
-}: GownedCrowdProps) {
-  const parts = getFigureParts();
-  const gown = useRef<InstancedMesh>(null);
-  const head = useRef<InstancedMesh>(null);
-  const stole = useRef<InstancedMesh>(null);
+  animated,
+  castShadow,
+}: VariantCrowdProps) {
+  const pieces = getFigurePieces(variant);
+  const meshes = useRef<(InstancedMesh | null)[]>([]);
+  const satinSlot = pieces.findIndex((piece) => piece.material === "satin");
 
   useLayoutEffect(() => {
-    if (!head.current || !stole.current) return;
+    const satin = meshes.current[satinSlot];
+    if (!satin) return;
     const color = new Color();
-    for (let index = 0; index < count; index++) {
-      const isFemale = variants[index] === "female";
-      head.current.setColorAt(index, color.set(isFemale ? figureLook.headscarf : figureLook.skin));
-      stole.current.setColorAt(index, color.set(stoleColors[index] ?? figureLook.highlight));
-    }
-    if (head.current.instanceColor) head.current.instanceColor.needsUpdate = true;
-    if (stole.current.instanceColor) stole.current.instanceColor.needsUpdate = true;
-  }, [count, stoleColors, variants]);
+    indices.forEach((figure, slot) => satin.setColorAt(slot, color.set(stoleColors[figure] ?? figureLook.highlight)));
+    if (satin.instanceColor) satin.instanceColor.needsUpdate = true;
+  }, [indices, stoleColors, satinSlot]);
 
-  const placeEveryFigure = () => {
-    if (gown.current && head.current && stole.current) {
-      placeFigures([gown.current, head.current, stole.current], count, poseFigure);
-    }
+  const placeAll = () => {
+    const drawn = meshes.current.filter((mesh): mesh is InstancedMesh => mesh !== null);
+    if (drawn.length === pieces.length) placeFigures(drawn, indices, poseFigure);
   };
-
-  useLayoutEffect(placeEveryFigure);
+  useLayoutEffect(placeAll);
   useFrame(() => {
-    if (animated) placeEveryFigure();
+    if (animated) placeAll();
   });
 
   return (
     <group>
-      <instancedMesh
-        ref={gown}
-        args={[parts.gown, undefined, count]}
-        frustumCulled={false}
-        castShadow={castShadow}
-      >
-        <meshStandardMaterial color={figureLook.gown} roughness={0.85} />
-      </instancedMesh>
-      <instancedMesh ref={head} args={[parts.head, undefined, count]} frustumCulled={false}>
-        <meshStandardMaterial roughness={0.7} />
-      </instancedMesh>
-      <instancedMesh ref={stole} args={[parts.stole, undefined, count]} frustumCulled={false}>
-        <meshStandardMaterial roughness={0.6} />
-      </instancedMesh>
+      {pieces.map(({ material, geometry }, slot) => (
+        <instancedMesh
+          key={material}
+          ref={(mesh) => {
+            meshes.current[slot] = mesh;
+          }}
+          args={[geometry, undefined, indices.length]}
+          frustumCulled={false}
+          castShadow={castShadow && material === "gown"}
+        >
+          <meshStandardMaterial {...pieceShade(material, "#ffffff")} side={DoubleSide} />
+        </instancedMesh>
+      ))}
+    </group>
+  );
+}
+
+export function GownedCrowd({
+  count,
+  variants,
+  animated = true,
+  castShadow = false,
+  ...rest
+}: GownedCrowdProps) {
+  const groups = useMemo(() => {
+    const byVariant: Record<FigureVariant, number[]> = { male: [], female: [] };
+    for (let index = 0; index < count; index++) byVariant[variants[index] ?? "male"].push(index);
+    return Object.entries(byVariant) as [FigureVariant, number[]][];
+  }, [count, variants]);
+
+  return (
+    <group>
+      {groups.map(
+        ([variant, indices]) =>
+          indices.length > 0 && (
+            <VariantCrowd
+              key={variant}
+              variant={variant}
+              indices={indices}
+              animated={animated}
+              castShadow={castShadow}
+              {...rest}
+            />
+          ),
+      )}
     </group>
   );
 }

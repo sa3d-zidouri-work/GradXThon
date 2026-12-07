@@ -1,11 +1,18 @@
-// The look of the gowned figures: gown, skin and headscarf colors, the highlight gold, and
-// the small walking motion. One place to tune them for the night lighting.
+// The look of the gowned figures, as KFUPM graduates dress (from graduates' photos, Dec
+// 2026): black gown, gold trim and crest, white thobe and ghutra for men, hijab for women
+// (brown, as Reval described it); the satin takes the college color. Also the highlight
+// gold and the small walking motion. One place to tune them for the night lighting.
 // The gowned figure used everywhere. Owner: stream 6 (procession and figures).
 
 export const figureLook = {
-  gown: "#1d2340",
+  gown: "#17171b",
   skin: "#c99a72",
-  headscarf: "#262b44",
+  /** The men's thobe and ghutra. */
+  white: "#efece4",
+  /** The women's hijab. */
+  hijab: "#3a2a22",
+  /** Trim, crest and tassel. */
+  gold: "#d4a640",
   /** The graduate's own figure (matches the app's gold). */
   highlight: "#f5c542",
   /** Flag carried in front of a women's group (the line-up charts show a green flag). */

@@ -1,45 +1,45 @@
 {
-  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are a design choice, not official.",
+  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are the satin of each college's graduation gown and the organizers' line-up flags (from graduates' photos, Dec 2026): Petroleum dark red, Chemicals and Materials amber, Design and Built Environment brown, Business blue, Computing and Mathematics silver-gray, Engineering and Physics orange.",
   "colleges": [
     {
       "code": "CPG",
       "name": "كلية البترول وعلوم الأرض",
-      "color": "#C9822B",
+      "color": "#8C1D2C",
       "menFieldOrder": 1,
       "graduateCount": 208
     },
     {
       "code": "CCH",
       "name": "كلية الكيمياء والمواد",
-      "color": "#8A5CC7",
+      "color": "#E3A21A",
       "menFieldOrder": 2,
       "graduateCount": 407
     },
     {
       "code": "CDB",
       "name": "كلية التصميم والبيئة المبنية",
-      "color": "#2F9C8F",
+      "color": "#8A5A3B",
       "menFieldOrder": 3,
       "graduateCount": 408
     },
     {
       "code": "KBS",
       "name": "كلية إدارة الأعمال",
-      "color": "#C24C5A",
+      "color": "#2E6DB4",
       "menFieldOrder": 4,
       "graduateCount": 424
     },
     {
       "code": "CCM",
       "name": "كلية الحوسبة والرياضيات",
-      "color": "#3B74E0",
+      "color": "#A7AFB8",
       "menFieldOrder": 5,
       "graduateCount": 809
     },
     {
       "code": "CEP",
       "name": "كلية الهندسة والفيزياء",
-      "color": "#4CA352",
+      "color": "#E07A2E",
       "menFieldOrder": 6,
       "graduateCount": 730
     }

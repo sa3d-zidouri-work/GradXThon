@@ -57,6 +57,15 @@ describe("effect budget", () => {
     expect(lite.durationMs).toBe(full.durationMs);
   });
 
+  it("throws caps only for women, who wear the mortarboard; men get more confetti", () => {
+    const man = effectBudget("finale", "full", false);
+    const woman = effectBudget("finale", "full", true);
+    expect(man.caps).toBe(0);
+    expect(woman.caps).toBeGreaterThan(0);
+    expect(man.confetti).toBeGreaterThan(woman.confetti);
+    expect(man.fireworks).toBe(woman.fireworks);
+  });
+
   it("ends every firework before the celebration fades", () => {
     for (const tier of ["full", "lite"] as const) {
       const budget = effectBudget("finale", tier);

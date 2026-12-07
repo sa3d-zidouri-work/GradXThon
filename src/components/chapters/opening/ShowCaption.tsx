@@ -6,6 +6,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useSyncExternalStore } from "react";
 import { askToSenseShake, canSenseShake } from "@/components/moments/motion-permission";
+import { useJourneyStore } from "@/state/journey-store";
 import { openingCues } from "./opening-script";
 import type { WelcomeWords } from "./opening-words";
 
@@ -40,6 +41,8 @@ export function ShowCaption({
 }: ShowCaptionProps) {
   const isFound = moment >= openingCues.seatFound;
   const canShake = useSyncExternalStore(neverChanges, canSenseShake, () => false);
+  // Only women wear the mortarboard at KFUPM; men celebrate without one.
+  const isFemale = useJourneyStore((state) => state.profile?.gender === "female");
   const leaveBy = (way: () => void) => () => {
     void askToSenseShake();
     way();
@@ -106,7 +109,11 @@ export function ShowCaption({
             </button>
           </div>
           {!isExploring && <p className="text-sm text-white/75">أو اسحب لتدوير الملعب</p>}
-          {canShake && <p className="text-sm text-gold">سرّ صغير: هزّ جوالك في أي وقت لترمي قبعتك</p>}
+          {canShake && (
+            <p className="text-sm text-gold">
+              سرّ صغير: هزّ جوالك في أي وقت {isFemale ? "لترمي قبعتك" : "لتحتفل"}
+            </p>
+          )}
         </motion.div>
       )}
     </div>

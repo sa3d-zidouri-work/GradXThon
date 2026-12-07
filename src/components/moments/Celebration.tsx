@@ -49,6 +49,7 @@ export function Celebration({
       size={size}
       words={words}
       collegeColor={collegeColor}
+      throwsCaps={profile?.gender === "female"}
       seed={station.order * 97 + size.length}
     />
   );
