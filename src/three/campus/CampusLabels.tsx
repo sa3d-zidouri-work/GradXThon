@@ -1,5 +1,6 @@
 // The campus name tags as one page layer over the 3D canvas: a small Arabic pill per lot,
-// stop and pin, gold for the graduate's own places. The label board moves them each frame.
+// stop and pin, gold for the graduate's own places. The label board moves them each frame
+// and hides a tag that would cover a more important one.
 // Features 16, 21, 24. Owner: stream 7 (campus, buses and exit).
 "use client";
 
@@ -25,7 +26,12 @@ export function CampusLabels({ labels, board, isHidden }: CampusLabelsProps) {
           dir="rtl"
           ref={(element) =>
             element
-              ? board.attach(label.id, element, [label.at[0], label.height, label.at[1]])
+              ? board.attach(
+                  label.id,
+                  element,
+                  [label.at[0], label.height, label.at[1]],
+                  label.rank,
+                )
               : undefined
           }
           style={{ visibility: "hidden" }}

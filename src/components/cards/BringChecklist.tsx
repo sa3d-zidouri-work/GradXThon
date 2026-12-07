@@ -5,6 +5,11 @@
 import { CheckIcon } from "@/components/shell/icons";
 import { useBringChecklist } from "./bring-checklist-store";
 
+/** The id of a station's checklist heading, so the finish button can lead back to it. */
+export function bringChecklistId(stationId: string): string {
+  return `bring-${stationId}`;
+}
+
 export function BringChecklist({ stationId, items }: { stationId: string; items: string[] }) {
   const packed = useBringChecklist((state) => state.packed[stationId]);
   const toggleItem = useBringChecklist((state) => state.toggleItem);
@@ -14,9 +19,9 @@ export function BringChecklist({ stationId, items }: { stationId: string; items:
   const allPacked = packedCount === items.length;
 
   return (
-    <section aria-labelledby={`bring-${stationId}`} className="flex flex-col gap-3">
+    <section aria-labelledby={bringChecklistId(stationId)} className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
-        <h3 id={`bring-${stationId}`} className="text-lg font-bold">
+        <h3 id={bringChecklistId(stationId)} className="scroll-mt-24 text-lg font-bold">
           أحضر معك
         </h3>
         <span className="text-sm text-ink-quiet tabular-nums">

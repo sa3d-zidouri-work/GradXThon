@@ -100,7 +100,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
       role="dialog"
       aria-modal
       aria-label={text.name}
-      className="fixed inset-0 z-50 overflow-hidden bg-brand-deep"
+      className="blueprint-palette fixed inset-0 z-50 overflow-hidden bg-brand-deep"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

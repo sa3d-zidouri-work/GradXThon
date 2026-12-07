@@ -5,7 +5,7 @@
 
 import type { StationPanelProps } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
-import { pathLength } from "@/three/campus/ground-geometry";
+import { pathLength } from "@/three/campus/ground-points";
 import { walkingMetersPerSecond } from "@/three/campus/exit-simulation";
 import { arabicMinutes } from "./arabic-minutes";
 import { FamilyArrival } from "./FamilyArrival";

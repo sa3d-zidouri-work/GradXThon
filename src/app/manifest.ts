@@ -3,7 +3,7 @@
 // Owner: stream 4 (moments, sharing and offline).
 import type { MetadataRoute } from "next";
 import { getJourneyData } from "@/data";
-import { brandColor, pageColor } from "@/lib/theme-colors";
+import { pageColor } from "@/lib/theme-colors";
 
 export default function manifest(): MetadataRoute.Manifest {
   const { meta } = getJourneyData();
@@ -18,7 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     background_color: pageColor,
-    theme_color: brandColor,
+    theme_color: pageColor,
     categories: ["education"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

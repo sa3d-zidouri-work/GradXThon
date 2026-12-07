@@ -1,4 +1,5 @@
-// Seating station panel: your block, row and seat, your gate, and a switch that previews
+// Seating station panel: your row and column in large figures, your block and gate, and a
+// switch that previews
 // your name on the stadium screens. Features 12, 13 and 45.
 // Owner: stream 5 (3D stadium and world).
 "use client";
@@ -13,21 +14,21 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
   const data = getJourneyData();
   const namePreview = useStadiumView((state) => state.namePreview);
   const setNamePreview = useStadiumView((state) => state.setNamePreview);
-  const { blocks, estimate } = data.seating;
+  const { blocks } = data.seating;
   const seat = seatForProfile(blocks, profile, graduate);
   const block = blocks.find((candidate) => candidate.id === seat?.blockId);
   const hasName = Boolean(profile.name ?? graduate?.name);
 
   if (!seat || !block) return null;
   return (
-    <section className="grid gap-2 rounded-lg border border-line p-3" aria-label="مقعدك">
+    <section className="grid gap-3 rounded-2xl border border-line p-4" aria-label="مقعدك">
       <h3 className="font-bold">مقعدك في الحفل</h3>
       <p>{blockLabel(block, data.colleges)}</p>
       {graduate ? (
-        <dl className="flex flex-wrap gap-x-6 gap-y-1">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <SeatFact label="الصف" value={String(seat.row)} isMain />
+          <SeatFact label="العمود (رقم المقعد)" value={String(seat.number)} isMain />
           <SeatFact label="المنطقة" value={graduate.seat.zone} />
-          <SeatFact label="الصف" value={String(seat.row)} />
-          <SeatFact label="المقعد" value={String(seat.number)} />
           <SeatFact label="البوابة" value={graduate.stadiumGate} />
         </dl>
       ) : (
@@ -45,21 +46,23 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
             checked={namePreview}
             onChange={(event) => setNamePreview(event.target.checked)}
           />
-          اعرض اسمي على شاشات الاستاد كما سيظهر لحظة مرورك بالمنصة
+          اعرض اسمي على شاشات الاستاد كما سيظهر لحظة مروري بالمنصة
         </label>
-      )}
-      {estimate && (
-        <p className="text-xs text-ink-quiet">مواقع المقاعد تقديرية حتى يعتمدها المنظمون.</p>
       )}
     </section>
   );
 }
 
-function SeatFact({ label, value }: { label: string; value: string }) {
+/** One fact of the seat; the row and the column stand out, since they find the chair. */
+function SeatFact({ label, value, isMain }: { label: string; value: string; isMain?: boolean }) {
   return (
-    <div>
-      <dt className="text-xs text-ink-quiet">{label}</dt>
-      <dd className="font-bold">{value}</dd>
+    <div
+      className={`flex flex-col gap-0.5 rounded-2xl px-4 py-3 ${isMain ? "bg-brand text-on-brand" : "bg-page"}`}
+    >
+      <dt className={`text-xs ${isMain ? "text-white/85" : "text-ink-quiet"}`}>{label}</dt>
+      <dd className={`font-bold tabular-nums ${isMain ? "text-4xl leading-none" : "text-lg"}`}>
+        {value}
+      </dd>
     </div>
   );
 }

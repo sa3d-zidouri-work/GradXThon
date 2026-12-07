@@ -23,7 +23,7 @@ const degreeChoices = Object.entries(degreeLabels).map(([value, label]) => ({
   label,
 }));
 
-export function Onboarding() {
+export function Onboarding({ now }: { now: number }) {
   const data = getJourneyData();
   const setProfile = useJourneyStore((state) => state.setProfile);
   const [gender, setGender] = useState<Gender>("male");
@@ -61,12 +61,12 @@ export function Onboarding() {
   }
 
   return (
-    <main className="mx-auto grid min-h-dvh max-w-6xl content-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
+    <main className="mx-auto grid min-h-dvh max-w-6xl grid-cols-[minmax(0,1fr)] content-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
       <div className="flex flex-col gap-6">
         <div className="flex justify-end lg:hidden">
           <EasyReadToggle />
         </div>
-        <OnboardingHero data={data} />
+        <OnboardingHero data={data} now={now} gender={gender} />
       </div>
 
       <form

@@ -5,7 +5,7 @@ import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { findYourPlan, type YourPlan } from "@/components/exit/your-plan";
 import { seatForProfile } from "@/three/stadium/seat-layout";
-import { centerOf, pathPieces } from "./ground-geometry";
+import { centerOf, pathPieces } from "./ground-points";
 
 export interface CampusPin {
   at: GroundPoint;

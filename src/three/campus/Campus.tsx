@@ -9,7 +9,8 @@ import type { CampusFile } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { CampusBuilding } from "@/three/parts/building/CampusBuilding";
 import { useWorldSettings } from "@/three/world/world-settings";
-import { groundShape, isInside, ribbonGeometry } from "./ground-geometry";
+import { groundShape, ribbonGeometry } from "./ground-geometry";
+import { isInside } from "./ground-points";
 import { StreetLamps } from "./StreetLamps";
 
 type Building = CampusFile["buildings"][number];

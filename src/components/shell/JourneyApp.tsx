@@ -35,7 +35,7 @@ export function JourneyApp() {
   if (now === null) return <Splash />; // wait for the browser, so the saved profile is known
   return (
     <MotionConfig reducedMotion={easyRead ? "always" : "user"}>
-      {profile ? <Journey profile={profile} now={now} /> : <Onboarding />}
+      {profile ? <Journey profile={profile} now={now} /> : <Onboarding now={now} />}
     </MotionConfig>
   );
 }

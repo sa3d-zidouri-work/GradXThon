@@ -1,145 +1,107 @@
-// The journey screen. Phones show one thing at a time: today's station page when the journey
-// opens, or the journey home (greeting, progress, today's card, every station as a numbered
-// list). Wide screens keep the list beside the open station. A labeled bar opens maps, family
-// sharing and the helper.
+// The journey screen. Phones get one column: who you are, the whole night alive and the two
+// shows, the running track with the countdown, then the station card. Desktops keep the
+// track beside the card; the column rises in on arrival. Opens on today's station.
 // Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
 "use client";
 
-import { AnimatePresence } from "motion/react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
-import { BlueprintHero } from "@/components/blueprint/BlueprintHero";
 import { StationCard } from "@/components/cards/StationCard";
 import { useStationChanges } from "@/components/cards/use-station-changes";
+import { ChapterPlayer } from "@/components/chapters/ChapterPlayer";
+import { OpeningShowButton } from "@/components/chapters/OpeningShowButton";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
+import { NightAliveButton } from "@/components/moments/night-alive/NightAliveButton";
+import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton";
+import { Celebration } from "@/components/moments/Celebration";
 import { ShakeToToss } from "@/components/moments/ShakeToToss";
-import { JourneyProgress } from "@/components/progress/JourneyProgress";
-import { FamilySheet } from "@/components/share/FamilySheet";
+import { ShareMenu } from "@/components/share/ShareMenu";
 import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
+import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
-import { AppNav } from "./AppNav";
-import { CompletionCelebration } from "./CompletionCelebration";
-import { HomeHeader } from "./HomeHeader";
-import { MapsSheet } from "./MapsSheet";
+import { CeremonyCountdown } from "./CeremonyCountdown";
+import { JourneyHeader } from "./JourneyHeader";
+import { RunningTrack } from "./RunningTrack";
 import { displayName } from "./shell-text";
 import { StationCarousel } from "./StationCarousel";
-import { StationList } from "./StationList";
-import { describeStation } from "./station-status";
-import { stationViewId } from "./station-view";
-import { StationTopBar } from "./StationTopBar";
+import { bringStationIntoView, isOneColumn, stationViewId } from "./station-view";
 import { TimeMachine } from "./TimeMachine";
 import { TimeMachineBanner } from "./TimeMachineBanner";
-import { TodayCard } from "./TodayCard";
+import { TodayCaption } from "./TodayCaption";
 
 export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const data = getJourneyData();
   const { meta } = data;
-  const journey = useJourneyStore();
+  const selectedStationId = useJourneyStore((state) => state.selectedStationId);
+  const selectStation = useJourneyStore((state) => state.selectStation);
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
-
-  // The journey opens on today's station (organizers' brief); "رحلتي" goes back to the list.
-  useEffect(() => {
-    useJourneyStore.setState({ selectedStationId: null, stationOpen: true });
-  }, []);
   const { changesByStation, markSeen } = useStationChanges(data.stations);
 
   const stations = getStationViews(data, profile, now);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
-  const station = stations.find((candidate) => candidate.id === journey.selectedStationId) ?? today;
-  const next = stations.find((candidate) => candidate.order === station.order + 1) ?? null;
+  const station = stations.find((candidate) => candidate.id === selectedStationId) ?? today;
   const college = findCollege(data, profile.collegeCode);
-  const personName = displayName(profile, meta.batch);
-  const isCompleted = journey.completedIds.includes(station.id);
-  const collegeColor = { "--college": college?.color } as CSSProperties;
   const graduate = findGraduate(data, profile);
-  const openStation = (stationId: string) => {
-    journey.selectStation(stationId);
-    window.scrollTo({ top: 0 });
+  const personName = displayName(profile, meta.batch);
+  const dayOf = (moment: number) => formatInZone(moment, meta.timeZone, { dateStyle: "short" });
+  const isCeremonyDay = dayOf(now) === dayOf(meta.ceremonyStartsAt);
+  const collegeColor = { "--college": college?.color } as CSSProperties;
+
+  // On a one-column screen the card sits below the time machine, so after a jump to a
+  // station's day the machine folds away and the card comes into view.
+  const showCardAfterJump = () => {
+    if (!isOneColumn()) return;
+    setTimeMachineOpen(false);
+    bringStationIntoView();
   };
 
   return (
-    <div style={collegeColor} className="min-h-dvh pb-24 lg:pb-10">
+    <div style={collegeColor} className="min-h-dvh">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:grid lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] lg:gap-8 lg:pt-8">
-        <h1 className="sr-only">رحلة تخرج {personName}</h1>
-        <aside
-          className={`${journey.stationOpen ? "hidden" : "flex"} min-w-0 flex-col gap-5 lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:pb-4`}
-        >
-          <HomeHeader
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
+        <aside className="flex min-w-0 stagger-rise flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
+          <JourneyHeader
             profile={profile}
             personName={personName}
             college={college}
-            batch={meta.batch}
-            stations={stations}
-            completedIds={journey.completedIds}
-            timeZone={meta.timeZone}
-            onSelectStation={openStation}
-            ceremonyStartsAt={meta.ceremonyStartsAt}
-            now={now}
             timeMachineOpen={timeMachineOpen}
             onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
           />
-          {timeMachineOpen && (
-            <TimeMachine
-              now={now}
-              onJump={() => {
-                // Show the station of the day the graduate jumped to.
-                setTimeMachineOpen(false);
-                useJourneyStore.setState({ selectedStationId: null, stationOpen: true });
-              }}
-            />
-          )}
-          <div className="lg:hidden">
-            <TodayCard station={today} now={now} onOpen={() => openStation(today.id)} />
+          <NightAliveButton />
+          <div className="flex gap-2 *:flex-1 *:basis-0">
+            <OpeningShowButton />
+            <NightFilmButton />
           </div>
-          <StationList
+          {timeMachineOpen && <TimeMachine now={now} onJump={showCardAfterJump} />}
+          <RunningTrack
             stations={stations}
             selectedId={station.id}
-            completedIds={journey.completedIds}
-            timeZone={meta.timeZone}
-            onSelect={openStation}
+            updatedIds={new Set(changesByStation.keys())}
+            onSelect={selectStation}
+          >
+            <CeremonyCountdown
+              startsAt={meta.ceremonyStartsAt}
+              now={now}
+              gender={profile.gender}
+              batch={meta.batch}
+            />
+          </RunningTrack>
+          <TodayCaption
+            today={today}
+            selectedId={station.id}
+            onBackToToday={() => selectStation(null)}
           />
-          <div className="hidden lg:block">
-            <AppNav />
-          </div>
         </aside>
 
-        <section
-          id={stationViewId}
-          aria-label={station.title}
-          className={`${journey.stationOpen ? "flex" : "hidden"} min-w-0 flex-col gap-4 lg:flex`}
-        >
-          <StationTopBar
-            order={station.order}
-            total={stations.length}
-            onBack={() => {
-              journey.closeStation();
-              window.scrollTo({ top: 0 });
-            }}
-          />
-          <JourneyProgress
-            stations={stations}
-            completedIds={journey.completedIds}
-            currentId={station.id}
-            now={now}
-            timeZone={meta.timeZone}
-            surface="page"
-            onSelect={openStation}
-          />
-          <BlueprintHero
-            station={station}
-            stationCount={stations.length}
-            profile={profile}
-            graduate={graduate}
-          />
-          <StationCarousel stations={stations} station={station} onSelect={journey.selectStation}>
+        <main id={stationViewId} className="flex min-w-0 scroll-mt-16 flex-col gap-4">
+          <ChapterPlayer stationId={station.id} />
+          <StationCarousel stations={stations} station={station} onSelect={selectStation}>
             <StationCard
               station={station}
               stationCount={stations.length}
-              statusLabel={describeStation(station, isCompleted, meta.timeZone).label}
               profile={profile}
               graduate={graduate}
               college={college}
@@ -148,23 +110,13 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
               timeZone={meta.timeZone}
               changes={changesByStation.get(station.id) ?? []}
               onChangesSeen={() => markSeen(station.id)}
-              isCompleted={isCompleted}
-              nextTitle={next?.title ?? null}
-              onComplete={() => journey.completeStation(station.id)}
             />
           </StationCarousel>
+          <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
           <ShakeToToss />
-        </section>
-      </main>
-
-      <div className="lg:hidden">
-        <AppNav />
+          <ShareMenu />
+        </main>
       </div>
-      <CompletionCelebration completedIds={journey.completedIds} now={now} />
-      <AnimatePresence>
-        {journey.sheet === "maps" && <MapsSheet key="maps" stations={stations} />}
-        {journey.sheet === "family" && <FamilySheet key="family" />}
-      </AnimatePresence>
       <HelperButton />
     </div>
   );

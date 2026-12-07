@@ -1,15 +1,16 @@
-// Graduation caps thrown up from the bottom of the screen, spinning, then falling back.
-// Feature 19 (cap toss and fireworks finale). Owner: stream 4 (moments, sharing and offline).
+// Graduation caps thrown up from the bottom of the screen, spinning, then falling back: the
+// black KFUPM mortarboard with its gold tassel, as the women graduates wear it. Feature 19 (cap toss and fireworks finale). Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { Color, type InstancedMesh, Object3D } from "three";
+import { type InstancedMesh, Object3D } from "three";
 import { makeCapBodyGeometry, makeTasselGeometry } from "./cap-geometry";
-import { between, pickOne, seededRandom } from "./random";
+import { between, seededRandom } from "./random";
 
 const GRAVITY = 19;
-const CAP_COLOR = "#161b2c";
+const CAP_COLOR = "#141416";
+const TASSEL_COLOR = "#d9a93a";
 
 /** Narrow phone screens get fewer, smaller caps, so the toss stays a toss and not a wall. */
 function fitToScreen(count: number, screenWidth: number) {
@@ -21,7 +22,6 @@ function fitToScreen(count: number, screenWidth: number) {
 interface CapTossProps {
   count: number;
   seed: number;
-  tasselColors: string[];
 }
 
 interface Throw {
@@ -41,7 +41,7 @@ function planThrows(count: number, seed: number, halfWidth: number, bottom: numb
   }));
 }
 
-export function CapToss({ count, seed, tasselColors }: CapTossProps) {
+export function CapToss({ count, seed }: CapTossProps) {
   const bodies = useRef<InstancedMesh>(null);
   const tassels = useRef<InstancedMesh>(null);
   const { viewport } = useThree();
@@ -54,16 +54,6 @@ export function CapToss({ count, seed, tasselColors }: CapTossProps) {
   );
   const pose = useMemo(() => new Object3D(), []);
   const elapsed = useRef(0);
-
-  useEffect(() => {
-    const mesh = tassels.current;
-    if (!mesh) return;
-    const random = seededRandom(seed + 1);
-    for (let index = 0; index < shown; index++) {
-      mesh.setColorAt(index, new Color(pickOne(random, tasselColors)));
-    }
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [shown, seed, tasselColors]);
 
   useEffect(
     () => () => [bodyGeometry, tasselGeometry].forEach((geometry) => geometry.dispose()),
@@ -96,7 +86,12 @@ export function CapToss({ count, seed, tasselColors }: CapTossProps) {
         <meshStandardMaterial color={CAP_COLOR} roughness={0.55} metalness={0.15} />
       </instancedMesh>
       <instancedMesh ref={tassels} args={[tasselGeometry, undefined, shown]} frustumCulled={false}>
-        <meshStandardMaterial roughness={0.4} emissive="#3a2a00" />
+        <meshStandardMaterial
+          color={TASSEL_COLOR}
+          roughness={0.35}
+          metalness={0.4}
+          emissive="#3a2a00"
+        />
       </instancedMesh>
     </>
   );

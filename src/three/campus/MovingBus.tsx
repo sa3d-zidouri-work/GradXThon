@@ -9,7 +9,7 @@ import type { Group } from "three";
 import type { GroundPoint } from "@/contracts/data-files";
 import { ShuttleBus } from "@/three/parts/bus/ShuttleBus";
 import { useWorldSettings } from "@/three/world/world-settings";
-import { pathLength, pointAlongPath } from "./ground-geometry";
+import { pathLength, pointAlongPath } from "./ground-points";
 
 /** Seconds for one trip from the first stop to the last. */
 const secondsPerTrip = 14;

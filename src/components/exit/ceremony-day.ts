@@ -1,5 +1,6 @@
 // Turns a clock time on ceremony day ("16:00") into an exact moment, in the time zone the
-// data names. Used by the lot fill estimate. Feature 21. Owner: stream 7 (campus, buses and exit).
+// data names. Used by the lot fill estimate behind the living night and by the family arrival
+// advice. Features 21 and 49. Owner: stream 7 (campus, buses and exit).
 import type { JourneyData } from "@/contracts/domain";
 import { formatInZone, zonedLocalToEpoch } from "@/lib/time-zone";
 

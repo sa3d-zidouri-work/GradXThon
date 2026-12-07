@@ -1,6 +1,7 @@
 // Estimates how full each lot is at a given moment on ceremony day: cars arrive along the
 // crowd curve in crowd.json and fill each category's lots in its fill order. Every number
-// here is an estimate and the panel says so. Feature 21. Owner: stream 7 (campus, buses and exit).
+// here is an estimate; the living night uses it to park cars and shows no percentages.
+// Feature 21. Owner: stream 7 (campus, buses and exit).
 import type { JourneyData } from "@/contracts/domain";
 import { isCeremonyDay, onCeremonyDay } from "./ceremony-day";
 import type { ParkingCategory } from "./plan-types";

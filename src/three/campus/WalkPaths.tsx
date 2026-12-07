@@ -8,7 +8,8 @@ import { useMemo, useRef } from "react";
 import type { Group } from "three";
 import type { GroundPoint } from "@/contracts/data-files";
 import type { CampusPin } from "./campus-view";
-import { pathLength, pointAlongPath, ribbonGeometry } from "./ground-geometry";
+import { ribbonGeometry } from "./ground-geometry";
+import { pathLength, pointAlongPath } from "./ground-points";
 
 const safeGreen = "#7cf29a";
 const marchingLights = 10;

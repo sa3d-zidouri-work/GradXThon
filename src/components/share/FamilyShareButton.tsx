@@ -37,7 +37,7 @@ export function FamilyShareButton({ profile }: { profile: Profile }) {
         className="rounded border border-brand px-4 py-2 text-brand"
         onClick={shareWithFamily}
       >
-        {copied ? "نسخنا الرابط، أرسله لعائلتك" : "أرسل دليل الحفل لعائلتك"}
+        {copied ? "نُسخ الرابط، أرسله إلى عائلتك" : "أرسل دليل الحفل إلى عائلتك"}
       </button>
       {linkToShow && (
         <p className="text-sm text-ink-quiet">

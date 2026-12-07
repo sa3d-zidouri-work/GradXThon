@@ -1,5 +1,5 @@
-// Free guest tickets: the organizers let each graduate invite two people to the ceremony for
-// free (Dec 7 clarification). This builds a ticket from the graduate and a guest's name, puts
+// Guest tickets: the organizers let each graduate invite two people to the ceremony for free,
+// and more tickets are bought from the university (Dec 7 clarification). This builds a ticket from the graduate and a guest's name, puts
 // it in a link the guest opens on their phone, reads that link back, and gathers what a guest
 // needs on the night from the data (gate, arrival, parking, bus, rules).
 // Plain TypeScript, tested. Feature: guest tickets (invitations station). Owner: stream 4.
@@ -16,8 +16,8 @@ export interface GuestTicket {
 
 const MAX_GUEST_NAME_LENGTH = 40;
 
-/** A graduate's free tickets: their own count when known, else the class's base allowance
- *  (the smallest count any graduate has in the organizers' data). */
+/** A graduate's tickets: their own count from the organizers' record (guest_tickets) when known,
+ *  else the class's base allowance (the smallest count any graduate has, two free). */
 export function freeTicketCount(data: JourneyData, graduate: Graduate | null): number {
   if (graduate) return graduate.guestTickets;
   return Math.min(...data.graduates.map((candidate) => candidate.guestTickets));

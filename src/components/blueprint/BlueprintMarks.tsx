@@ -1,11 +1,11 @@
 // The blueprint's marks that keep their screen size at any zoom: parking and building labels,
-// the gates, the CAD dimension lines and the pins of the station on screen. Each level of
-// detail fades in as the camera comes close enough to read it. Feature 28.
+// the gates and the pins of the station on screen. The stadium's name shows from far away
+// and its gates once the camera is close enough to read them. Feature 28.
 // Owner: stream 3 (app shell and cards).
 import type { CSSProperties, ReactNode } from "react";
 import type { GroundPoint } from "@/contracts/data-files";
 import type { BlueprintFocus } from "./blueprint-focus";
-import type { BlueprintShapes, Dimension } from "./blueprint-shapes";
+import type { BlueprintShapes } from "./blueprint-shapes";
 
 /** A mark drawn in screen pixels, placed at a ground point. */
 function Mark({
@@ -30,10 +30,10 @@ function Chip({ text, tone }: { text: string; tone: "brand" | "lot" | "gold" }) 
   const width = text.length * 6.4 + 16;
   const fill = {
     brand: "fill-card stroke-brand",
-    lot: "fill-card stroke-[#5b7f99]",
+    lot: "fill-card stroke-[#3f6f9f]",
     gold: "fill-gold stroke-gold",
   }[tone];
-  const ink = { brand: "fill-brand", lot: "fill-[#2f5670]", gold: "fill-ink" }[tone];
+  const ink = { brand: "fill-brand", lot: "fill-[#1f4466]", gold: "fill-ink" }[tone];
   return (
     <>
       <rect
@@ -49,49 +49,6 @@ function Chip({ text, tone }: { text: string; tone: "brand" | "lot" | "gold" }) 
         {text}
       </text>
     </>
-  );
-}
-
-function DimensionLine({ dimension }: { dimension: Dimension }) {
-  const [x1, y1] = dimension.from;
-  const [x2, y2] = dimension.to;
-  const length = Math.hypot(x2 - x1, y2 - y1) || 1;
-  // The dimension line runs beside the measured edge, offset along its normal.
-  const nx = (-(y2 - y1) / length) * dimension.offset;
-  const ny = ((x2 - x1) / length) * dimension.offset;
-  const a: GroundPoint = [x1 + nx, y1 + ny];
-  const b: GroundPoint = [x2 + nx, y2 + ny];
-  const thin = { vectorEffect: "non-scaling-stroke" } as const;
-  const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-  return (
-    <g className="bp-level-stadium">
-      <path
-        d={`M${x1} ${y1}L${a[0]} ${a[1]}M${x2} ${y2}L${b[0]} ${b[1]}`}
-        className="stroke-brand/40"
-        style={thin}
-      />
-      <path d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} className="stroke-brand" style={thin} />
-      {[a, b].map((end, index) => (
-        <Mark key={index} at={end}>
-          <path
-            d="M-4 4L4 -4"
-            className="stroke-brand"
-            strokeWidth={1.5}
-            transform={`rotate(${angle})`}
-          />
-        </Mark>
-      ))}
-      <Mark at={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]}>
-        <rect x={-26} y={-9} width={52} height={18} rx={3} className="fill-page" />
-        <text
-          y={4}
-          textAnchor="middle"
-          className="fill-brand font-mono text-[10.5px] font-semibold"
-        >
-          {dimension.label}
-        </text>
-      </Mark>
-    </g>
   );
 }
 
@@ -114,22 +71,41 @@ export function BlueprintMarks({
   shapes: BlueprintShapes;
   focus: BlueprintFocus;
 }) {
+  /** A building under one of the station's pins is already named by the pin. */
+  const isUnpinned = (building: BlueprintShapes["buildings"][number]) =>
+    !focus.pins.some(
+      (pin) => Math.hypot(pin.at[0] - building.center[0], pin.at[1] - building.center[1]) < 1,
+    );
   return (
     <g style={{ fontFamily: "inherit" }}>
-      <g className="bp-level-campus">
-        {shapes.lots.map((lot) => (
+      {shapes.lots
+        .filter((lot) => lot.id !== focus.lotId)
+        .map((lot) => (
           <Mark key={lot.id} at={lot.center}>
-            <Chip text={/^\d/.test(lot.id) ? `P ${lot.id}` : lot.id} tone="lot" />
+            {lot.categoryId === focus.lotCategoryId ? (
+              <Chip text={lot.label} tone="lot" />
+            ) : (
+              <text y={4} textAnchor="middle" className="fill-[#1f4466] text-[10px] font-bold">
+                {lot.label}
+              </text>
+            )}
           </Mark>
         ))}
-        {shapes.buildings.map((building) => (
-          <Mark key={building.id} at={building.center}>
-            <text textAnchor="middle" className="fill-ink-quiet text-[10px] font-semibold">
+      {shapes.buildings.filter(isUnpinned).map((building) => (
+        <Mark
+          key={building.id}
+          at={building.center}
+          className={building.isStadium ? "bp-level-campus" : "bp-level-stadium"}
+        >
+          {building.isStadium ? (
+            <Chip text={building.name} tone="brand" />
+          ) : (
+            <text y={4} textAnchor="middle" className="fill-ink-quiet text-[10px] font-semibold">
               {building.name}
             </text>
-          </Mark>
-        ))}
-      </g>
+          )}
+        </Mark>
+      ))}
       <g className="bp-level-stadium">
         {shapes.gates.map((gate) => (
           <Mark key={gate.id} at={gate.at}>
@@ -144,9 +120,6 @@ export function BlueprintMarks({
           </Mark>
         ))}
       </g>
-      {shapes.dimensions.map((dimension) => (
-        <DimensionLine key={`${dimension.label}-${dimension.offset}`} dimension={dimension} />
-      ))}
       {focus.pins.map((pin) => (
         <Pin key={`${pin.name}-${pin.at.join()}`} at={pin.at} name={pin.name} />
       ))}

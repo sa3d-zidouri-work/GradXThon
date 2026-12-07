@@ -78,6 +78,6 @@ ownership requests to the integration thread directly.
    Higgsfield prompt sheet the team uses to make the clips.
 9. **Helper, live mode and prayer.** The scripted Arabic helper (about 40 questions in
    `faq.json`, keyword match, suggested questions, each answer linked to its station), the
-   live ceremony banner, and prayer times with prayer spots on the gate station.
+   live ceremony banner, and the prayer spots on the gate station.
 10. **Integration.** Merge pull requests in order (1 and 2 first), keep CI green, test on every
     screen size, keep the README's grading map current.
