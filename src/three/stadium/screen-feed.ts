@@ -1,6 +1,6 @@
 // Paints what the stadium screens show: the class title over a moving light sweep, or, at a
-// graduate's moment, their name in large letters. Arabic text is drawn by the browser's own
-// canvas, which shapes and orders it right to left. Features 17 and 45.
+// graduate's moment, their name in large letters. Text is drawn by the browser's own canvas,
+// which shapes it and orders it in the page's reading direction (Arabic right to left). Features 17 and 45.
 // Owner: stream 5 (3D stadium and world).
 
 /** What the screens say. With a name, the screens celebrate that graduate. */
@@ -39,7 +39,7 @@ export function paintScreen(
   context.lineWidth = 6;
   context.strokeRect(12, 12, width - 24, height - 24);
 
-  context.direction = "rtl";
+  context.direction = document.documentElement.dir === "ltr" ? "ltr" : "rtl";
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.fillStyle = "#ffffff";
