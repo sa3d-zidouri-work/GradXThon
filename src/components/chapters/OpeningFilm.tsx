@@ -1,22 +1,31 @@
-// The opening, the first time the journey opens: a full-screen 16:9 film that hands off to
-// the live 3D stadium in the same frame (the clip ends on the scene's own camera shot), then
-// steps aside for the journey. Feature 34. Owner: stream 8 (chapters and card objects).
+// The opening, the first time the journey opens. With a clip, a 16:9 film plays first and
+// hands off to the live 3D stadium in the same frame; without one, the live show fills the
+// screen at once: the stadium lights up, a follow spot finds the graduate's own chair, and
+// their name appears with a cheer. Then it steps aside for the journey ("تخطي" at any time).
+// Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { motion, useIsPresent } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
 import { filmTimeLimitMs, type OpeningChapter, type OpeningPlan } from "./chapter-plan";
 import { AiMadeLabel, FilmCaption, Letterbox } from "./FilmDecor";
+import { openingCues } from "./opening/opening-script";
+import { ShowCaption } from "./opening/ShowCaption";
+import { useOpeningAudio } from "./opening/use-opening-audio";
+import { useOpeningGuest } from "./opening/use-opening-guest";
+import { useShowMoment } from "./opening/use-show-moment";
 
 const OpeningStadium = dynamic(
   () => import("./OpeningStadium").then((module) => module.OpeningStadium),
   { ssr: false },
 );
 
-/** How long the live stadium stays before the journey shows, unless someone turns it. */
-const liveSeconds = 4;
+/** Seconds the finished show stays before the journey shows, unless someone turns it. */
+const lingerSeconds = 3;
+/** If the 3D has drawn nothing by then (a phone without working WebGL), move on. */
+const pictureTimeLimitMs = 7000;
 
 interface OpeningFilmProps {
   opening: OpeningChapter;
@@ -26,26 +35,54 @@ interface OpeningFilmProps {
 }
 
 export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) {
-  const [phase, setPhase] = useState<"film" | "live">("film");
+  const hasFilm = opening.video !== null;
+  const showsLive = plan === "film-then-live";
+  const offset = hasFilm ? openingCues.showOn : 0;
+  const [phase, setPhase] = useState<"film" | "show">(hasFilm ? "film" : "show");
   const [isExploring, setIsExploring] = useState(false);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const hasPicture = useRef(false);
   // While the opening fades out, the stadium holds its last frame instead of drawing new ones.
   const isClosing = !useIsPresent();
-  const endFilm = () => (plan === "film-then-live" ? setPhase("live") : onClose());
+  const guest = useOpeningGuest();
+  const { moment, secondsNow } = useShowMoment(startedAt, offset);
+  const startSound = useOpeningAudio(guest?.words.spoken ?? "");
+
+  const startShow = () => {
+    if (startedAt !== null) return;
+    setStartedAt(performance.now());
+    startSound(offset);
+  };
+  const onFirstFrame = () => {
+    hasPicture.current = true;
+    if (phase === "show") startShow();
+  };
+  const endFilm = () => {
+    if (!showsLive) return onClose();
+    setPhase("show");
+    if (hasPicture.current) startShow();
+  };
   const endFilmLater = useEffectEvent(endFilm);
   const closeLater = useEffectEvent(onClose);
-  const filmMs = opening.video ? filmTimeLimitMs(opening) : opening.durationSeconds * 1000;
 
   useEffect(() => {
     if (phase !== "film") return;
-    const timer = setTimeout(endFilmLater, filmMs);
+    const timer = setTimeout(endFilmLater, filmTimeLimitMs(opening));
     return () => clearTimeout(timer);
-  }, [phase, filmMs]);
+  }, [phase, opening]);
 
   useEffect(() => {
-    if (phase !== "live" || isExploring) return;
-    const timer = setTimeout(closeLater, liveSeconds * 1000);
+    if (phase !== "show" || startedAt !== null) return;
+    const timer = setTimeout(closeLater, pictureTimeLimitMs);
     return () => clearTimeout(timer);
-  }, [phase, isExploring]);
+  }, [phase, startedAt]);
+
+  useEffect(() => {
+    if (startedAt === null || isExploring) return;
+    const showMs = (openingCues.end - offset + lingerSeconds) * 1000;
+    const timer = setTimeout(closeLater, startedAt + showMs - performance.now());
+    return () => clearTimeout(timer);
+  }, [startedAt, isExploring, offset]);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && closeLater();
@@ -58,20 +95,23 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
       role="dialog"
       aria-modal
       aria-label={opening.caption}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-black"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black"
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
     >
       <div
-        className="relative aspect-video overflow-hidden"
-        style={{ width: "min(100vw, calc(100dvh * 16 / 9))" }}
+        className={hasFilm ? "relative aspect-video" : "absolute inset-0"}
+        style={hasFilm ? { width: "min(100vw, calc(100dvh * 16 / 9))" } : undefined}
         onPointerDown={() => setIsExploring(true)}
       >
-        {plan === "film-then-live" && tier !== "flat" && (
+        {showsLive && guest && tier !== "flat" && (
           <div className="absolute inset-0">
             <OpeningStadium
               tier={tier}
-              flyInSeconds={opening.video ? null : opening.durationSeconds}
+              guest={guest}
+              moment={moment}
+              secondsNow={secondsNow}
+              onFirstFrame={onFirstFrame}
               isPaused={isClosing}
             />
           </div>
@@ -90,38 +130,23 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
             transition={{ duration: 0.8 }}
           />
         )}
-        <Letterbox />
-        {opening.video && phase === "film" && <AiMadeLabel />}
-        <div className="hidden landscape:block">
-          <FilmCaption caption={opening.caption} />
-        </div>
+        {hasFilm && <Letterbox />}
+        {hasFilm && phase === "film" && <AiMadeLabel />}
+        {hasFilm && phase === "film" && <FilmCaption caption={opening.caption} />}
       </div>
 
-      {/* On a portrait phone the words sit under the frame, so they never hide the stadium. */}
-      <div className="flex min-h-28 flex-col items-center gap-3 px-5 text-center landscape:absolute landscape:inset-x-0 landscape:bottom-6 landscape:min-h-0">
-        <motion.p
-          className="text-2xl font-bold landscape:hidden"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-        >
-          {opening.caption}
-        </motion.p>
-        {phase === "live" && (
-          <motion.div
-            className="flex flex-col items-center gap-2"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            {!isExploring && <p className="text-sm text-text-quiet">يمكنك تدوير الملعب بالسحب</p>}
-            <button className="rounded bg-gold px-6 py-2 font-bold text-night" onClick={onClose}>
-              إلى رحلتي
-            </button>
-          </motion.div>
-        )}
-      </div>
+      {phase === "show" && guest && (
+        <ShowCaption
+          moment={moment}
+          title={opening.caption}
+          searching={guest.searching}
+          words={guest.words}
+          isExploring={isExploring}
+          onLeave={onClose}
+        />
+      )}
       <button
-        className="absolute end-4 top-4 rounded-full bg-white/10 px-4 py-1.5 text-sm hover:bg-white/20"
+        className="absolute end-4 top-[max(1rem,env(safe-area-inset-top))] rounded-full bg-white/15 px-4 py-1.5 text-sm backdrop-blur hover:bg-white/25"
         onClick={onClose}
       >
         تخطي
