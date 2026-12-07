@@ -4,28 +4,36 @@
 "use client";
 
 import type { Profile } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
 import { getArrivalAdvice, getArrivalOptions } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { ArrivalCurve, crowdWords } from "./ArrivalCurve";
 import { onCeremonyDay } from "./ceremony-day";
 import { EstimateNote } from "./EstimateNote";
+import { screenLocale } from "./screen-locale";
 
 export function FamilyArrival({ profile }: { profile: Profile }) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const advice = getArrivalAdvice(data, profile);
   const options = getArrivalOptions(data);
   const advisedIndex = options.findIndex((option) => option.arriveBy === advice?.arriveBy);
   const advisedSlot = data.crowd.arrival[advisedIndex];
   if (!advice || !advisedSlot) return null;
-  const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
+  const time = (moment: number) =>
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, screenLocale(language));
 
   return (
-    <section aria-label="أفضل وقت لوصول أهلك" className="flex flex-col gap-2">
-      <h3 className="font-bold">أفضل وقت لوصول أهلك</h3>
+    <section aria-label={t("exit.familyArrivalTitle")} className="flex flex-col gap-2">
+      <h3 className="font-bold">{t("exit.familyArrivalTitle")}</h3>
       <p>
-        انصح أهلك بالوصول بين {time(onCeremonyDay(data, advisedSlot.time))} و{time(advice.arriveBy)}
-        ، والبوابات وقتها في {crowdWords[advice.crowdLevel]}.
+        {t("exit.familyArrivalAdvice", {
+          from: time(onCeremonyDay(data, advisedSlot.time)),
+          until: time(advice.arriveBy),
+          crowd: t(crowdWords[advice.crowdLevel]),
+        })}
       </p>
       <ArrivalCurve
         slots={data.crowd.arrival}
@@ -33,7 +41,7 @@ export function FamilyArrival({ profile }: { profile: Profile }) {
         advisedIndex={advisedIndex}
         timeZone={data.meta.timeZone}
       />
-      {advice.isEstimate && <EstimateNote>منحنى الازدحام تقديري من إحاطة المنظمين.</EstimateNote>}
+      {advice.isEstimate && <EstimateNote>{t("exit.crowdCurveEstimate")}</EstimateNote>}
     </section>
   );
 }

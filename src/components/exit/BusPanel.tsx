@@ -4,29 +4,28 @@
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { BusCard } from "./BusCard";
 import { busCardCode, cardHolderName } from "./bus-card-code";
 import { EstimateNote } from "./EstimateNote";
 import { findYourPlan } from "./your-plan";
 
 export function BusPanel({ profile, graduate }: StationPanelProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const { lot, bus } = findYourPlan(data, profile, graduate);
   if (!bus) return null;
   return (
-    <section aria-label="حافلتك" className="flex flex-col gap-2">
+    <section aria-label={t("exit.yourBus")} className="flex flex-col gap-2">
       <BusCard
         bus={bus}
         lot={lot}
-        holderName={cardHolderName(data.meta.batch, profile, graduate)}
+        holderName={cardHolderName(language, data.meta.batch, profile, graduate)}
         code={busCardCode(data.meta.batch, profile, bus)}
       />
-      {data.busLines.estimate && (
-        <EstimateNote>
-          مسارات الحافلات من خريطة المواقف المعتمدة، ومواضع المحطات تقديرية.
-        </EstimateNote>
-      )}
+      {data.busLines.estimate && <EstimateNote>{t("exit.busEstimate")}</EstimateNote>}
     </section>
   );
 }

@@ -3,6 +3,8 @@
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 export interface ConversationMessage {
   id: number;
   from: "graduate" | "helper";
@@ -16,6 +18,7 @@ interface HelperMessageProps {
 }
 
 export function HelperMessage({ message, onOpenStation }: HelperMessageProps) {
+  const t = useT();
   const { station } = message;
   const isGraduate = message.from === "graduate";
   return (
@@ -33,7 +36,7 @@ export function HelperMessage({ message, onOpenStation }: HelperMessageProps) {
           onClick={() => onOpenStation(station.id)}
           className="self-start rounded-full bg-card px-3 py-1 text-sm font-bold text-brand"
         >
-          افتح محطة «{station.title}»
+          {t("helper.openStation", { title: station.title })}
         </button>
       )}
     </li>

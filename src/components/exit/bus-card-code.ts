@@ -3,6 +3,8 @@
 // belongs to. Feature 20.
 // Owner: stream 7 (campus, buses and exit).
 import type { Graduate, Profile } from "@/contracts/domain";
+import type { Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import type { YourBus } from "./your-bus";
 
 export function busCardCode(batch: number, profile: Profile, bus: YourBus): string {
@@ -10,8 +12,15 @@ export function busCardCode(batch: number, profile: Profile, bus: YourBus): stri
   return [`C${batch}`, holder, bus.line.id, bus.pickup.id].join("|");
 }
 
-const graduateWord = { male: "خريج", female: "خريجة" } as const;
+const holderWords = { male: "exit.holderMale", female: "exit.holderFemale" } as const;
 
-export function cardHolderName(batch: number, profile: Profile, graduate: Graduate | null) {
-  return graduate?.name ?? profile.name ?? `${graduateWord[profile.gender]} الدفعة ${batch}`;
+export function cardHolderName(
+  language: Language,
+  batch: number,
+  profile: Profile,
+  graduate: Graduate | null,
+) {
+  return (
+    graduate?.name ?? profile.name ?? translate(language, holderWords[profile.gender], { batch })
+  );
 }

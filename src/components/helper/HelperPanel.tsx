@@ -6,6 +6,7 @@
 import { motion } from "motion/react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { Profile } from "@/contracts/domain";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { HelperMessage } from "./HelperMessage";
 import { SuggestedQuestions } from "./SuggestedQuestions";
@@ -20,6 +21,7 @@ interface HelperPanelProps {
 
 export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
   const { messages, suggestions, isWaiting, ask } = useHelperConversation(profile, now);
+  const t = useT();
   const selectStation = useJourneyStore((state) => state.selectStation);
   const easyRead = useJourneyStore((state) => state.easyRead);
   const [draft, setDraft] = useState("");
@@ -78,14 +80,14 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
         <header className="flex shrink-0 items-start justify-between gap-2">
           <div>
             <h2 id="helper-title" className="text-lg font-bold">
-              مساعد الخريج
+              {t("helper.title")}
             </h2>
-            <p className="text-xs text-ink-quiet">إجابات من دليل الحفل وبياناتك</p>
+            <p className="text-xs text-ink-quiet">{t("helper.subtitle")}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق المساعد"
+            aria-label={t("helper.close")}
             className="flex size-10 items-center justify-center rounded-full text-xl text-ink-quiet hover:bg-subtle hover:text-ink"
           >
             ×
@@ -97,7 +99,10 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             <HelperMessage key={message.id} message={message} onOpenStation={openStation} />
           ))}
           {isWaiting && (
-            <li className="self-start animate-pulse text-ink-quiet" aria-label="يكتب الإجابة">
+            <li
+              className="self-start animate-pulse text-ink-quiet"
+              aria-label={t("helper.writingAnswer")}
+            >
               …
             </li>
           )}
@@ -116,8 +121,8 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
           <input
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            aria-label="اكتب سؤالك"
-            placeholder="مثال: أين أوقف سيارتي؟"
+            aria-label={t("helper.questionLabel")}
+            placeholder={t("helper.questionExample")}
             maxLength={300}
             className="min-w-0 flex-1 rounded-full border border-line bg-page px-4 py-2"
           />
@@ -127,7 +132,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             disabled={isWaiting || draft.trim() === ""}
             className="shrink-0 rounded-full bg-brand px-4 py-2 font-bold text-on-brand disabled:opacity-50"
           >
-            اسأل
+            {t("helper.ask")}
           </button>
         </form>
       </motion.div>

@@ -11,7 +11,7 @@ import { createFigurePose } from "@/three/figures/figure-pose";
 import { yourWalker } from "@/three/procession/procession-actions";
 import { useProcessionClock } from "@/three/procession/procession-clock";
 import type { ProcessionPlan } from "@/three/procession/procession-plan";
-import { processionTexts } from "./procession-texts";
+import { useT } from "@/i18n/use-t";
 
 interface ProcessionMap2DProps {
   plan: ProcessionPlan;
@@ -81,6 +81,7 @@ function drawMap(canvas: HTMLCanvasElement, plan: ProcessionPlan, seating: Seati
 }
 
 export function ProcessionMap2D({ plan, seating }: ProcessionMap2DProps) {
+  const t = useT();
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -98,7 +99,7 @@ export function ProcessionMap2D({ plan, seating }: ProcessionMap2DProps) {
       ref={canvas}
       className="h-full w-full"
       role="img"
-      aria-label={processionTexts.mapLabel}
+      aria-label={t("procession.mapLabel")}
     />
   );
 }

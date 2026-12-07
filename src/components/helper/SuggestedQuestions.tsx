@@ -3,6 +3,7 @@
 "use client";
 
 import type { SuggestedQuestion } from "@/app/api/ask/ask-contract";
+import { useT } from "@/i18n/use-t";
 
 interface SuggestedQuestionsProps {
   suggestions: SuggestedQuestion[];
@@ -11,9 +12,13 @@ interface SuggestedQuestionsProps {
 }
 
 export function SuggestedQuestions({ suggestions, onPick, disabled }: SuggestedQuestionsProps) {
+  const t = useT();
   if (suggestions.length === 0) return null;
   return (
-    <ul aria-label="أسئلة مقترحة" className="flex shrink-0 gap-2 overflow-x-auto py-1 sm:flex-wrap">
+    <ul
+      aria-label={t("helper.suggestedQuestions")}
+      className="flex shrink-0 gap-2 overflow-x-auto py-1 sm:flex-wrap"
+    >
       {suggestions.map((suggestion) => (
         <li key={suggestion.id} className="shrink-0">
           <button

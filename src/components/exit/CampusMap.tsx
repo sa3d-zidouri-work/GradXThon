@@ -2,8 +2,11 @@
 // walking paths and pins as the 3D campus, north up, zoomed to the station's place.
 // Features 16, 18, 21, 22, 24 (and 28 tiers).
 // Owner: stream 7 (campus, buses and exit).
+"use client";
+
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
+import { useT } from "@/i18n/use-t";
 import type { CampusView } from "@/three/campus/campus-view";
 import { fillColor } from "./fill-color";
 import { boxAround, northUpProjection, toSvgPoints } from "./map-projection";
@@ -17,6 +20,7 @@ interface CampusMapProps {
 }
 
 export function CampusMap({ data, view, fills }: CampusMapProps) {
+  const t = useT();
   const project = northUpProjection(data.campus.frameBearingDeg);
   const points = (path: GroundPoint[]) => toSvgPoints(path, project);
   const box = boxAround(view.mapFocus.map(project), smallestMapSide);
@@ -51,7 +55,7 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
   return (
     <svg
       role="img"
-      aria-label="خريطة الحرم الجامعي: المواقف وخطوط الحافلات"
+      aria-label={t("exit.campusMap")}
       viewBox={`${box.minX} ${box.minY} ${box.width} ${box.height}`}
       className="h-full w-full bg-[#1d2333]"
     >
@@ -153,7 +157,7 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
         fontSize={textSize}
         fill="#aab1c8"
       >
-        ↑ الشمال
+        {t("exit.north")}
       </text>
     </svg>
   );

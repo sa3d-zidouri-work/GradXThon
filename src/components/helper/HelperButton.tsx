@@ -1,5 +1,5 @@
 // The Arabic helper's sheet: scripted answers from data/faq.json, each linked to its station
-// (feature 31). It opens from "اسأل" in the journey's bottom bar, so no button floats over
+// (feature 31). It opens from "Ask" in the journey's bottom bar, so no button floats over
 // the page. Owner: stream 9 (helper, live mode and prayer).
 "use client";
 

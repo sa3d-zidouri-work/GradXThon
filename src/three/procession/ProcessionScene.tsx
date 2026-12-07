@@ -10,6 +10,7 @@ import type { StationSceneProps } from "@/contracts/scene";
 import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
 import { getJourneyData } from "@/data";
+import { useLanguage } from "@/i18n/use-t";
 import { Stadium } from "@/three/stadium/Stadium";
 import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { getCameraShot } from "@/three/world/camera-shots";
@@ -34,8 +35,12 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
 
   const onStage = useProcessionClock((clock) => isYourMomentOnStage(plan, clock.time, clock.speed));
   const name = profile.name ?? graduate?.name;
-  const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
-  const screenMessage = onStage && name ? yourMomentMessage(name, collegeName) : undefined;
+  const language = useLanguage();
+  const collegeName = getJourneyData(language).colleges.find(
+    (college) => college.code === profile.collegeCode,
+  )?.name;
+  const screenMessage =
+    onStage && name ? yourMomentMessage(name, collegeName, language) : undefined;
 
   useClockTicker();
   useEffect(() => openProcessionClock(plan, now, prefersReducedMotion()), [plan, now]);

@@ -5,8 +5,10 @@
 "use client";
 
 import { motion } from "motion/react";
-import { getJourneyData } from "@/data";
+import { screenLocale } from "@/components/exit/screen-locale";
 import { findGraduate } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
 import { getLiveStatus } from "./live-status";
@@ -15,15 +17,17 @@ import { LiveTimeline } from "./LiveTimeline";
 
 export function LiveBanner({ now }: { now: number }) {
   const profile = useJourneyStore((state) => state.profile);
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   if (!profile) return null;
-  const data = getJourneyData();
-  const status = getLiveStatus(data, profile, findGraduate(data, profile), now);
+  const status = getLiveStatus(data, profile, findGraduate(data, profile), now, language);
   if (!status) return null;
   const { timeZone } = data.meta;
 
   return (
     <motion.aside
-      aria-label="الحفل مباشر"
+      aria-label={t("helper.liveNow")}
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       className="flex flex-col gap-2 rounded-lg border border-brand/50 bg-card p-3 shadow-lg shadow-brand-deep/10"
@@ -33,10 +37,10 @@ export function LiveBanner({ now }: { now: number }) {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-red-500 opacity-75 motion-reduce:animate-none" />
           <span className="relative inline-flex size-2.5 rounded-full bg-red-500" />
         </span>
-        <span className="text-sm font-bold text-red-400">مباشر</span>
-        <h2 className="font-bold">{livePhaseLabels[status.phase]}</h2>
+        <span className="text-sm font-bold text-red-400">{t("helper.live")}</span>
+        <h2 className="font-bold">{t(livePhaseLabels[status.phase])}</h2>
         <span className="ms-auto text-sm text-ink-quiet tabular-nums">
-          {formatInZone(now, timeZone, { timeStyle: "short" })}
+          {formatInZone(now, timeZone, { timeStyle: "short" }, screenLocale(language))}
         </span>
       </div>
       <p aria-live="polite">{status.personalLine}</p>
