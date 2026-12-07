@@ -45,7 +45,7 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
             checked={namePreview}
             onChange={(event) => setNamePreview(event.target.checked)}
           />
-          اعرض اسمي على شاشات الاستاد كما سيظهر لحظة مرورك بالمنصة
+          اعرض اسمي على شاشات الاستاد كما سيظهر لحظة مروري بالمنصة
         </label>
       )}
       {estimate && (

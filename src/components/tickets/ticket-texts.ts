@@ -4,7 +4,7 @@
 export const ticketTexts = {
   panelTitle: "ادعُ ضيوفك مجانًا",
   panelIntro: (count: string) =>
-    `لك ${count} مجانية لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.`,
+    `لك ${count} مجانًا لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.`,
   ticketCount: (count: number) => (count === 2 ? "تذكرتان" : `${count} تذاكر`),
   issued: (issued: number, total: number) => `أصدرت ${issued} من ${total}`,
   guestLabel: (slot: number) => `اسم الضيف ${slot}`,
