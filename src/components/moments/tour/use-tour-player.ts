@@ -32,9 +32,9 @@ export function useTourPlayer(steps: TourStep[]) {
     else window.scrollTo({ top: 0, behavior: "smooth" });
     if (step.focus !== "see") return;
     // Glide down once the station's chapter has folded away.
-    let waitedMs = 0;
+    const shownAt = performance.now();
     const glide = setInterval(() => {
-      waitedMs += TICK_MS;
+      const waitedMs = performance.now() - shownAt;
       if (waitedMs < SEE_DELAY_SECONDS * 1000 || isChapterPlaying() || isShowOnScreen()) return;
       clearInterval(glide);
       glideToScene();
@@ -42,13 +42,19 @@ export function useTourPlayer(steps: TourStep[]) {
     return () => clearInterval(glide);
   }, [isRunning, stepIndex, steps]);
 
-  // Move on when the step's time is up; the clock stops while a full-screen show is up.
+  // Move on when the step's time is up; the clock stops while a full-screen show is up. It
+  // counts real time between ticks, so a busy 3D scene that delays the ticks on a slow device
+  // does not stretch the step.
   useEffect(() => {
     if (status !== "playing") return;
     let elapsedMs = 0;
+    let lastTickAt = performance.now();
     const timer = setInterval(() => {
+      const tickAt = performance.now();
+      const sinceLastTickMs = tickAt - lastTickAt;
+      lastTickAt = tickAt;
       if (isShowOnScreen()) return;
-      elapsedMs += TICK_MS;
+      elapsedMs += sinceLastTickMs;
       if (elapsedMs < steps[stepIndex].seconds * 1000) return;
       clearInterval(timer);
       if (stepIndex + 1 < steps.length) setStepIndex(stepIndex + 1);

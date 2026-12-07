@@ -1,5 +1,5 @@
 // One station card: when it is, what to do now, what is yours, what to bring, the next
-// appointment and one clear action, plus the station's own panels and 3D scene from the slot
+// appointment and one clear action, plus the station's own banner, panels and 3D scene from the slot
 // registry. Requirement: each station shows do now, bring, next appointment. Its parts rise
 // into view as you scroll, the 3D scene opens like a shutter and the header moves in depth.
 // Features 4 and 7. Owner: stream 3 (app shell and cards).
@@ -41,7 +41,7 @@ interface StationCardProps {
 export function StationCard(props: StationCardProps) {
   const { station, profile, graduate, now, timeZone } = props;
   const tier = useDeviceTier();
-  const { panels, scene: Scene } = getStationExtras(station.id);
+  const { panels, scene: Scene, banner: Banner } = getStationExtras(station.id);
   const card = useRef<HTMLElement>(null);
   const depth = useCardParallax(card);
 
@@ -69,6 +69,7 @@ export function StationCard(props: StationCardProps) {
           onChangesSeen={props.onChangesSeen}
           objectDepth={depth}
         />
+        {Banner && <Banner station={station} profile={profile} graduate={graduate} now={now} />}
         <Reveal>
           <p className="text-lg leading-relaxed">{station.summary}</p>
         </Reveal>
@@ -93,7 +94,13 @@ export function StationCard(props: StationCardProps) {
               className="h-80 overflow-hidden rounded-2xl border border-line sm:h-96 lg:h-[28rem]"
               onPointerDown={(event) => event.stopPropagation()}
             >
-              <Scene station={station} profile={profile} graduate={graduate} tier={tier} now={now} />
+              <Scene
+                station={station}
+                profile={profile}
+                graduate={graduate}
+                tier={tier}
+                now={now}
+              />
             </div>
           </Reveal>
         )}
@@ -111,7 +118,6 @@ export function StationCard(props: StationCardProps) {
           <RulesList rules={station.rules} note={station.note} />
         </Reveal>
         <CardActions links={station.links} />
-        <p className="text-xs text-ink-quiet/80">المصدر: {station.source}</p>
       </div>
     </article>
   );

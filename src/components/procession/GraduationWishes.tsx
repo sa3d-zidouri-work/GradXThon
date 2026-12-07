@@ -15,13 +15,13 @@ export function GraduationWishes({ profile, graduate }: StationPanelProps) {
   return (
     <section
       aria-labelledby="graduation-wishes"
-      className="relative flex flex-col gap-3 overflow-hidden rounded-3xl bg-brand p-6 text-on-brand sm:p-8"
+      className="relative flex flex-col gap-3 overflow-hidden rounded-3xl bg-turquoise p-6 text-white sm:p-8"
     >
       <CapIcon
         aria-hidden="true"
         className="pointer-events-none absolute -end-6 -top-8 size-44 text-white/10"
       />
-      <p className="flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-ink">
+      <p className="flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-on-brand">
         <CapIcon className="size-4" />
         الدفعة {data.meta.batch}
       </p>
@@ -33,7 +33,7 @@ export function GraduationWishes({ profile, graduate }: StationPanelProps) {
           ? "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتكِ: ارفعي رأسكِ، ابتسمي، وامشي إلى المنصة بفخر."
           : "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتك: ارفع رأسك، ابتسم، وامشِ إلى المنصة بفخر."}
       </p>
-      <p className="font-semibold text-gold">
+      <p className="font-semibold text-white">
         {isFemale ? "أهلكِ وجامعتكِ فخورون بكِ" : "أهلك وجامعتك فخورون بك"}
         {college ? ` · ${college.name}` : ""}
       </p>
