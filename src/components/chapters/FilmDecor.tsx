@@ -4,6 +4,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useT } from "@/i18n/use-t";
 
 export function Letterbox() {
   return (
@@ -22,12 +23,12 @@ export function Letterbox() {
   );
 }
 
-/** Fills from right to left (the reading direction) over the chapter's length. */
+/** Fills in the reading direction (right to left in Arabic) over the chapter's length. */
 export function ProgressLine({ seconds }: { seconds: number }) {
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-0 bottom-0 h-0.5 origin-right bg-brand"
+      className="absolute inset-x-0 bottom-0 h-0.5 origin-right bg-brand ltr:origin-left"
       initial={{ scaleX: 0 }}
       animate={{ scaleX: 1 }}
       transition={{ duration: seconds, ease: "linear" }}
@@ -36,9 +37,10 @@ export function ProgressLine({ seconds }: { seconds: number }) {
 }
 
 export function AiMadeLabel() {
+  const t = useT();
   return (
     <p className="absolute start-3 top-3 rounded bg-black/50 px-2 py-0.5 text-xs text-ink-quiet">
-      مشهد مُولَّد بالذكاء الاصطناعي
+      {t("chapters.aiMade")}
     </p>
   );
 }

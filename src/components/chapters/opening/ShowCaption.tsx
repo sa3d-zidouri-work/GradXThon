@@ -6,6 +6,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useSyncExternalStore } from "react";
 import { askToSenseShake, canSenseShake } from "@/components/moments/motion-permission";
+import { useT } from "@/i18n/use-t";
 import { openingCues } from "./opening-script";
 import type { WelcomeWords } from "./opening-words";
 
@@ -38,6 +39,7 @@ export function ShowCaption({
   onLeave,
   onLiveTheNight,
 }: ShowCaptionProps) {
+  const t = useT();
   const isFound = moment >= openingCues.seatFound;
   const canShake = useSyncExternalStore(neverChanges, canSenseShake, () => false);
   const leaveBy = (way: () => void) => () => {
@@ -93,20 +95,20 @@ export function ShowCaption({
         >
           <div className="flex flex-wrap justify-center gap-2">
             <button
-              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-ink shadow-lg shadow-gold/30"
+              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-ink shadow-lg shadow-gold/30 dark:text-on-brand"
               onClick={leaveBy(onLeave)}
             >
-              إلى رحلتي
+              {t("chapters.toMyJourney")}
             </button>
             <button
               className="rounded-full border border-gold/70 bg-black/40 px-6 py-3 text-lg font-bold text-gold"
               onClick={leaveBy(onLiveTheNight)}
             >
-              عِش ليلة الحفل الآن
+              {t("chapters.liveTheNight")}
             </button>
           </div>
-          {!isExploring && <p className="text-sm text-white/75">أو اسحب لتدوير الملعب</p>}
-          {canShake && <p className="text-sm text-gold">سرّ صغير: هزّ جوالك في أي وقت لترمي قبعتك</p>}
+          {!isExploring && <p className="text-sm text-white/75">{t("chapters.dragToTurn")}</p>}
+          {canShake && <p className="text-sm text-gold">{t("chapters.shakeSecret")}</p>}
         </motion.div>
       )}
     </div>

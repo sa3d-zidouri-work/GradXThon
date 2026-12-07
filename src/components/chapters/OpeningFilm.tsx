@@ -2,7 +2,7 @@
 // hands off to the live 3D stadium in the same frame; without one, the live show fills the
 // screen at once: the stadium lights up, a follow spot finds the graduate's own chair, and
 // their name appears with a cheer. Then it steps aside for the journey, or for ceremony night
-// on the time machine, where the stadium stations come alive ("تخطي" at any time).
+// on the time machine, where the stadium stations come alive ("skip" at any time).
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -10,7 +10,8 @@ import { motion, useIsPresent } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { filmTimeLimitMs, type OpeningChapter, type OpeningPlan } from "./chapter-plan";
 import { AiMadeLabel, FilmCaption, Letterbox } from "./FilmDecor";
@@ -48,11 +49,14 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
   // While the opening fades out, the stadium holds its last frame instead of drawing new ones.
   const isClosing = !useIsPresent();
   const guest = useOpeningGuest();
+  const { ceremonyStartsAt } = useJourneyData().meta;
+  const language = useLanguage();
+  const t = useT();
   const { moment, secondsNow } = useShowMoment(startedAt, offset);
-  const startSound = useOpeningAudio(guest?.words.spoken ?? "");
+  const startSound = useOpeningAudio(guest?.words.spoken ?? "", language);
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const liveTheNight = () => {
-    setSimulatedNow(getJourneyData().meta.ceremonyStartsAt);
+    setSimulatedNow(ceremonyStartsAt);
     onClose();
   };
 
@@ -158,7 +162,7 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
         className="absolute end-4 top-[max(1rem,env(safe-area-inset-top))] rounded-full bg-white/15 px-4 py-1.5 text-sm backdrop-blur hover:bg-white/25"
         onClick={onClose}
       >
-        تخطي
+        {t("chapters.skip")}
       </button>
     </motion.div>
   );

@@ -7,13 +7,13 @@ import { AnimatePresence } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { PlayIcon } from "@/components/shell/icons";
-import { getJourneyData } from "@/data";
 import { findGraduate } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { askToSenseTilt } from "../motion-permission";
-import { seatLookText as text } from "./seat-look-text";
 import { SeatLookAround } from "./SeatLookAround";
 
 const noChanges = () => () => {};
@@ -21,6 +21,8 @@ const noChanges = () => () => {};
 export function SeatLookButton({ seat }: { seat: SeatSpot }) {
   const profile = useJourneyStore((state) => state.profile);
   const tier = useDeviceTier();
+  const data = useJourneyData();
+  const t = useT();
   const [isOpen, setIsOpen] = useState(false);
   const isInBrowser = useSyncExternalStore(
     noChanges,
@@ -38,12 +40,12 @@ export function SeatLookButton({ seat }: { seat: SeatSpot }) {
       <button
         type="button"
         onClick={open}
-        className="flex items-center gap-1.5 rounded-full bg-gold py-1.5 ps-1.5 pe-3 text-sm font-bold text-brand-deep shadow-[0_0_16px] shadow-gold/50 pointer-coarse:min-h-11"
+        className="flex items-center gap-1.5 rounded-full bg-gold py-1.5 ps-1.5 pe-3 text-sm font-bold text-brand-deep shadow-[0_0_16px] shadow-gold/50 pointer-coarse:min-h-11 dark:text-on-brand"
       >
-        <span className="flex size-6 items-center justify-center rounded-full bg-brand-deep text-gold">
+        <span className="flex size-6 items-center justify-center rounded-full bg-brand-deep text-gold dark:bg-on-brand">
           <PlayIcon className="size-3" />
         </span>
-        {text.name}
+        {t("moments.seatLookName")}
       </button>
       {isInBrowser &&
         createPortal(
@@ -52,7 +54,7 @@ export function SeatLookButton({ seat }: { seat: SeatSpot }) {
               <SeatLookAround
                 key="seat-look"
                 profile={profile}
-                graduate={findGraduate(getJourneyData(), profile)}
+                graduate={findGraduate(data, profile)}
                 seat={seat}
                 tier={tier}
                 onClose={() => setIsOpen(false)}

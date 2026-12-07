@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { gateIdFor } from "@/three/stadium/gate-lookup";
 import { seatForProfile } from "@/three/stadium/seat-layout";
 import { blockLabel } from "./seat-labels";
@@ -23,12 +24,18 @@ const tabClass = (isOn: boolean) =>
 
 export function FlatSeating({ data, profile, graduate }: FlatSeatingProps) {
   const { blocks } = data.seating;
+  const language = useLanguage();
+  const t = useT();
   const mySeat = seatForProfile(blocks, profile, graduate);
   const [blockId, setBlockId] = useState(mySeat?.blockId ?? null);
   const [showingView, setShowingView] = useState(false);
   const block = blocks.find((candidate) => candidate.id === blockId);
   const caption =
-    block && block.id === mySeat?.blockId ? "مقعدك" : block ? blockLabel(block, data.colleges) : "";
+    block && block.id === mySeat?.blockId
+      ? t("stadium.yourSeatInSentence")
+      : block
+        ? blockLabel(block, data.colleges, language)
+        : "";
 
   const openBlock = (tappedId: string) => {
     setBlockId(tappedId);
@@ -38,7 +45,7 @@ export function FlatSeating({ data, profile, graduate }: FlatSeatingProps) {
   return (
     <div className="flex h-full min-h-80 flex-col gap-2 p-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1.5" role="tablist" aria-label="طريقة العرض">
+        <div className="flex gap-1.5" role="tablist" aria-label={t("stadium.viewMode")}>
           <button
             type="button"
             role="tab"
@@ -46,7 +53,7 @@ export function FlatSeating({ data, profile, graduate }: FlatSeatingProps) {
             className={tabClass(!showingView)}
             onClick={() => setShowingView(false)}
           >
-            الخريطة
+            {t("stadium.mapTab")}
           </button>
           {block && (
             <button
@@ -56,7 +63,7 @@ export function FlatSeating({ data, profile, graduate }: FlatSeatingProps) {
               className={tabClass(showingView)}
               onClick={() => setShowingView(true)}
             >
-              المنظر من المقعد
+              {t("stadium.seatViewTab")}
             </button>
           )}
         </div>

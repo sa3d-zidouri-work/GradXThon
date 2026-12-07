@@ -7,7 +7,7 @@
 import type { RefObject } from "react";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { CameraShot, DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { getProcessionPlan } from "@/three/procession/procession-plan";
 import { Stadium } from "@/three/stadium/Stadium";
 import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
@@ -26,7 +26,7 @@ interface SeatLookStadiumProps {
 }
 
 export function SeatLookStadium({ profile, graduate, tier, shot, gaze }: SeatLookStadiumProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
   const name = profile.name ?? graduate?.name;
   const college = data.colleges.find((each) => each.code === profile.collegeCode);
   const plan = getProcessionPlan(data, profile, graduate);

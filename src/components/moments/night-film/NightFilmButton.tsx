@@ -7,19 +7,21 @@ import { AnimatePresence } from "motion/react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { PlayIcon } from "@/components/shell/icons";
-import { getJourneyData } from "@/data";
 import { findGraduate } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { ShowLaunchButton } from "../ShowLaunchButton";
 import { planNightFilm } from "./night-film-plan";
-import { nightFilmText as text } from "./night-film-text";
+import { nightFilmWords } from "./night-film-text";
 import { NightFilm } from "./NightFilm";
 
 const noChanges = () => () => {};
 
 export function NightFilmButton({ look = "header" }: { look?: "header" | "chip" }) {
   const profile = useJourneyStore((state) => state.profile);
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const text = nightFilmWords(useLanguage());
   const graduate = profile ? findGraduate(data, profile) : null;
   const filmSeconds = useMemo(
     () =>
@@ -50,7 +52,7 @@ export function NightFilmButton({ look = "header" }: { look?: "header" | "chip" 
           onClick={open}
           className="flex h-10 items-center gap-1.5 rounded-full bg-brand ps-2 pe-3.5 text-sm font-semibold text-on-brand shadow-sm transition hover:bg-brand-deep"
         >
-          <span className="flex size-6 items-center justify-center rounded-full bg-gold text-brand-deep">
+          <span className="flex size-6 items-center justify-center rounded-full bg-gold text-brand-deep dark:text-on-brand">
             <PlayIcon className="size-3" />
           </span>
           {text.name}

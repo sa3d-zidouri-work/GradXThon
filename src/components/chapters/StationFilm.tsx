@@ -3,13 +3,13 @@
 // Owner: stream 8 (chapters and card objects).
 "use client";
 
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { findChapter } from "./chapter-plan";
 import { ChapterBand } from "./ChapterBand";
 
 export function StationFilm({ stationId }: { stationId: string }) {
-  const { chapters, stations } = getJourneyData();
+  const { chapters, stations } = useJourneyData();
   const tier = useDeviceTier();
   const chapter = findChapter(chapters, stationId);
   if (!chapter) return null;
