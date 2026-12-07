@@ -1,9 +1,10 @@
-// The judge tour's control bar while it plays: which station, whose journey, a progress line,
-// and previous, pause or play, next and stop. Feature 46 (judge tour).
+// The judge tour's control bar while it plays: which station, whose journey, what to notice
+// there, a progress line, and previous, pause or play, next and stop. Feature 46 (judge tour).
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { useJourneyStore } from "@/state/journey-store";
+import { tourBarId } from "./tour-page";
 import type { useTourPlayer } from "./use-tour-player";
 
 type TourPlayer = ReturnType<typeof useTourPlayer>;
@@ -16,6 +17,7 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
 
   return (
     <div
+      id={tourBarId}
       role="region"
       aria-label="جولة المحكّمين"
       className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-brand-deep/10 backdrop-blur"
@@ -26,6 +28,12 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
         </span>
         {name && <span className="text-ink-quiet"> · رحلة {name}</span>}
       </p>
+      {player.step.note && (
+        <p aria-live="polite" className="text-sm leading-relaxed text-ink">
+          <span className="font-bold text-brand">لاحظ: </span>
+          {player.step.note}
+        </p>
+      )}
       <div className="h-1 overflow-hidden rounded bg-line" aria-hidden>
         <div
           className="h-full bg-brand transition-[width] duration-500"
