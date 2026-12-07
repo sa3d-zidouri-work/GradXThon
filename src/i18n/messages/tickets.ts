@@ -1,0 +1,88 @@
+// Screen texts for the guest tickets (the invitations panel, each ticket and the ticket page a
+// guest opens), in Arabic and English, read as "tickets.<key>" through useT() or translate().
+// Requirement: the whole site in Arabic and English. Feature: guest tickets.
+// Owner: stream 4 (moments, sharing and offline).
+import { defineMessages } from "../define-messages";
+
+export const ticketsMessages = defineMessages({
+  ar: {
+    panelTitle: "ادعُ ضيوفك",
+    panelIntro:
+      "لك {count} لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.",
+    freeAndExtra: "لكل خريج تذكرتان مجانيتان، ومن يحتاج أكثر يشتري تذاكر إضافية من الجامعة.",
+    twoTickets: "تذكرتان",
+    ticketCount: "{count} تذاكر",
+    issued: "أصدرت {issued} من {total}",
+    guestLabel: "اسم الضيف {slot}",
+    guestPlaceholder: "مثال: أمي",
+    issue: "أصدر التذكرة",
+    ticketNumber: "تذكرة {slot}",
+    sendWhatsApp: "أرسلها عبر واتساب",
+    share: "شارك الرابط",
+    copied: "نُسخ الرابط",
+    open: "اعرض التذكرة",
+    cancel: "ألغِ التذكرة",
+    whatsAppMessage:
+      "{guest}، يسعدني حضورك حفل تخرجي. هذه تذكرتك، اعرضها عند بوابة الجامعة:\n{link}\n{graduate}",
+    rehearsalBonus: "احضر البروفة لتحصل على دعوة إضافية مجانية.",
+    demoNote: "تذاكر تجريبية لأغراض الهاكاثون؛ في البوابة الحقيقية تصدرها الجامعة وتتحقق منها.",
+    pageTitle: "تذكرة حفل التخرج",
+    invitedBy: "بدعوة من",
+    guest: "الضيف",
+    when: "الموعد",
+    venue: "المكان",
+    arrival: "الاستقبال",
+    gates: "بوابات الضيوف",
+    parking: "المواقف",
+    parkingText: "مواقف العوائل بالترتيب: {lots}{bus}.",
+    parkingBus: "، ثم {line} إلى {dropOff}",
+    lotsJoiner: " ثم ",
+    rules: "قبل الحضور",
+    showAtGate: "اعرض هذا الرمز عند بوابة الجامعة، حيث يُمسح لتسجيل دخولك",
+    familyGuide: "دليل العائلة كاملًا",
+    brokenTitle: "لم نتعرف على هذه التذكرة",
+    brokenText: "اطلب من الخريج إرسال رابط التذكرة مرة أخرى.",
+    openJourney: "افتح رحلة الخريج",
+  },
+  en: {
+    panelTitle: "Invite your guests",
+    panelIntro:
+      "You have {count} for the ceremony. Type each guest's name to issue them a ticket with an entry code. Each ticket is for one person only.",
+    freeAndExtra:
+      "Every graduate gets two free tickets, and anyone who needs more can buy extra tickets from the university.",
+    twoTickets: "two tickets",
+    ticketCount: "{count} tickets",
+    issued: "{issued} of {total} issued",
+    guestLabel: "Guest {slot} name",
+    guestPlaceholder: "For example: Mum",
+    issue: "Issue ticket",
+    ticketNumber: "Ticket {slot}",
+    sendWhatsApp: "Send on WhatsApp",
+    share: "Share the link",
+    copied: "Link copied",
+    open: "View ticket",
+    cancel: "Cancel ticket",
+    whatsAppMessage:
+      "{guest}, I would love you to be at my graduation. Here is your ticket; show it at the university gate:\n{link}\n{graduate}",
+    rehearsalBonus: "Attend the rehearsal to get one extra free invitation.",
+    demoNote:
+      "Demo tickets for the hackathon; at the real gate, the university issues and checks the tickets.",
+    pageTitle: "Graduation ceremony ticket",
+    invitedBy: "Invited by",
+    guest: "Guest",
+    when: "When",
+    venue: "Where",
+    arrival: "Arrival",
+    gates: "Guest gates",
+    parking: "Parking",
+    parkingText: "Family parking, in this order: {lots}{bus}.",
+    parkingBus: ", then {line} to {dropOff}",
+    lotsJoiner: " then ",
+    rules: "Before you come",
+    showAtGate: "Show this code at the university gate, where it is scanned to check you in",
+    familyGuide: "The full family guide",
+    brokenTitle: "We didn't recognise this ticket",
+    brokenText: "Ask the graduate to send the ticket link again.",
+    openJourney: "Open the Graduate Journey",
+  },
+});

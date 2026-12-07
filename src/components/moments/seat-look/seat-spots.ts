@@ -1,12 +1,13 @@
 // "Sit anywhere, see anyone": where you sit when you tap a place during "look around from
 // your seat": any graduate chair on the field (the caption names whose college area it is)
 // or any spot in the stands, where the families sit. Plain math over the seat views of
-// features 12 and 13, so it is tested. Owner: stream 4 (moments, sharing and offline).
+// features 12 and 13, so it is tested. Captions in Arabic or English. Owner: stream 4 (moments, sharing and offline).
 import type { JourneyData } from "@/contracts/domain";
 import type { CameraShot, Vec3 } from "@/contracts/scene";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { chairViewShot, standViewShot } from "@/three/stadium/seat-view";
-import { seatLookText as text } from "./seat-look-text";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { seatLookWords } from "./seat-look-text";
 
 export interface SittingSpot {
   shot: CameraShot;
@@ -27,7 +28,9 @@ export function chairSpot(
   seat: SeatSpot,
   yourSeat: SeatSpot | null,
   hasSeat: boolean,
+  language: Language = defaultLanguage,
 ): SittingSpot {
+  const text = seatLookWords(language);
   const shot = chairViewShot(seat, data.seating.stage);
   if (sameChair(seat, yourSeat)) {
     return {
@@ -45,10 +48,14 @@ export function chairSpot(
 }
 
 /** Sitting in the stands, with the families. */
-export function standSpot(data: JourneyData, point: Vec3): SittingSpot {
+export function standSpot(
+  data: JourneyData,
+  point: Vec3,
+  language: Language = defaultLanguage,
+): SittingSpot {
   return {
     shot: standViewShot(point, data.seating.stage),
-    caption: text.inTheStands,
+    caption: seatLookWords(language).inTheStands,
     isYours: false,
   };
 }

@@ -9,7 +9,8 @@ import type { RefObject } from "react";
 import type { Vector3 } from "three";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { CameraShot, DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { getProcessionPlan } from "@/three/procession/procession-plan";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { Stadium } from "@/three/stadium/Stadium";
@@ -36,7 +37,8 @@ interface SeatLookStadiumProps {
 
 export function SeatLookStadium(props: SeatLookStadiumProps) {
   const { profile, graduate, tier, shot, eye, gaze, onSeatTap, onStandTap } = props;
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
   const name = profile.name ?? graduate?.name;
   const college = data.colleges.find((each) => each.code === profile.collegeCode);
   const plan = getProcessionPlan(data, profile, graduate);
@@ -46,7 +48,7 @@ export function SeatLookStadium(props: SeatLookStadiumProps) {
       <Stadium
         data={data}
         highlightCollegeCode={profile.collegeCode}
-        screenMessage={name ? yourMomentMessage(name, college?.name) : undefined}
+        screenMessage={name ? yourMomentMessage(name, college?.name, language) : undefined}
         onSeatTap={onSeatTap}
         onStandTap={onStandTap}
       />

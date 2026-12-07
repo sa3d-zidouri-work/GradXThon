@@ -56,4 +56,10 @@ describe("journey link", () => {
     const link = read(`g=male&c=KBS&d=phd&id=${graduate.id}`);
     expect(link?.profile).toEqual(profileFromGraduate(graduate));
   });
+
+  it("carries English, and leaves Arabic (the default) out of the link", () => {
+    const profile = { gender: "female" as const, collegeCode: "KBS", degree: "master" as const };
+    expect(read(journeyLinkQuery({ profile, language: "en" }))?.language).toBe("en");
+    expect(journeyLinkQuery({ profile, language: "ar" })).not.toContain("l=");
+  });
 });

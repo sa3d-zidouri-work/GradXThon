@@ -1,7 +1,11 @@
 // The graduate's night as a row of steps with their times: done steps are ticked and the
-// current one glows, so the family sees how far the night has come.
+// current one glows, so the family sees how far the night has come. In Arabic or English.
 // Feature 25 (family share link), ceremony night. Owner: stream 4 (moments, sharing and
 // offline).
+"use client";
+
+import { localeOf } from "@/i18n/language";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import type { CompanionStep } from "./family-companion";
 import { companionStepLabels } from "./family-companion-text";
@@ -13,8 +17,10 @@ const stepStyles: Record<CompanionStep["state"], string> = {
 };
 
 export function CompanionSteps({ steps, timeZone }: { steps: CompanionStep[]; timeZone: string }) {
+  const language = useLanguage();
+  const t = useT();
   return (
-    <ol aria-label="ليلة الخريج خطوة بخطوة" className="grid auto-cols-fr grid-flow-col gap-1">
+    <ol aria-label={t("share.stepsLabel")} className="grid auto-cols-fr grid-flow-col gap-1">
       {steps.map((step) => (
         <li
           key={step.stage}
@@ -23,10 +29,10 @@ export function CompanionSteps({ steps, timeZone }: { steps: CompanionStep[]; ti
         >
           <span>
             {step.state === "done" && <span aria-hidden>✓ </span>}
-            {companionStepLabels[step.stage]}
+            {t(companionStepLabels[step.stage])}
           </span>
           <span className="tabular-nums">
-            {formatInZone(step.startsAt, timeZone, { timeStyle: "short" })}
+            {formatInZone(step.startsAt, timeZone, { timeStyle: "short" }, localeOf(language))}
           </span>
         </li>
       ))}

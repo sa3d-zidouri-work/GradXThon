@@ -5,6 +5,7 @@
 // objects, so the timing is tested. Owner: stream 4 (moments, sharing and offline).
 import type { SeatingLayoutFile } from "@/contracts/data-files";
 import type { Vec3 } from "@/contracts/scene";
+import type { MessageKey } from "@/i18n/messages";
 import { tierBack, tierTop } from "@/three/parts/main-stand/main-stand-shape";
 import {
   floodlightMasts,
@@ -18,8 +19,8 @@ export type ModelPartId =
   "field" | "seats" | "officials" | "stage" | "gates" | "stands" | "mainStand" | "masts";
 
 export interface ModelPart {
-  /** The name floating over the part while the model is apart. Screen text is Arabic. */
-  name: string;
+  /** The name floating over the part while the model is apart, as a screen-text key. */
+  name: MessageKey;
   /** How high the part floats when the model is apart, in meters. */
   lift: number;
   /** Building order, from the ground up: taking apart starts from the top part, putting
@@ -51,13 +52,13 @@ export function modelParts(seating: SeatingLayoutFile): Record<ModelPartId, Mode
   const gateAt = nearGate?.position ?? [0, stands.frontRadius];
   return {
     field: {
-      name: "أرض الملعب والمضمار",
+      name: "moments.modelField",
       lift: 0,
       order: 0,
       nameAt: [halfStraight * 0.7, 1, track.innerRadius * 0.6],
     },
     seats: {
-      name: "مقاعد الخريجين",
+      name: "moments.modelSeats",
       lift: 6,
       order: 1,
       nameAt: [
@@ -67,27 +68,32 @@ export function modelParts(seating: SeatingLayoutFile): Record<ModelPartId, Mode
       ],
     },
     officials: {
-      name: "مقاعد كبار الضيوف وهيئة التدريس",
+      name: "moments.modelOfficials",
       lift: 10,
       order: 2,
       nameAt: [stage.center[0] + stage.depth / 2 + 8, 2, stage.center[1] - stage.width / 2],
     },
     stage: {
-      name: "منصة الحفل وشاشاتها",
+      name: "moments.modelStage",
       lift: 14,
       order: 3,
       nameAt: [stage.center[0], 14, stage.center[1]],
     },
-    gates: { name: "بوابات الاستاد", lift: 18, order: 4, nameAt: [gateAt[0], 8, gateAt[1]] },
+    gates: { name: "moments.modelGates", lift: 18, order: 4, nameAt: [gateAt[0], 8, gateAt[1]] },
     stands: {
-      name: "المدرجات",
+      name: "moments.modelStands",
       lift: 24,
       order: 5,
       nameAt: [0, standsTopHeight + 2, -(stands.frontRadius + 6)],
     },
-    mainStand: { name: "المدرج الرئيسي", lift: 30, order: 6, nameAt: [0, tierTop + 2, tierBack] },
+    mainStand: {
+      name: "moments.modelMainStand",
+      lift: 30,
+      order: 6,
+      nameAt: [0, tierTop + 2, tierBack],
+    },
     masts: {
-      name: "أبراج الإنارة",
+      name: "moments.modelMasts",
       lift: 16,
       order: 7,
       nameAt: [

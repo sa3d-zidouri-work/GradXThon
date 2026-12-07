@@ -1,11 +1,13 @@
 // The ceremony night as a row of steps with their times, like a flight status board: done
-// steps are ticked, the current one glows. Feature 42.
+// steps are ticked, the current one glows. In Arabic and English. Feature 42.
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
+import { localeOf } from "@/i18n/language";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import type { LiveTimelineStep } from "./live-status";
-import { livePhaseShortLabels } from "./live-phase-labels";
+import { livePhaseShortKeys } from "./live-phase-labels";
 
 const stepStyles: Record<LiveTimelineStep["state"], string> = {
   done: "border-line text-ink-quiet",
@@ -14,8 +16,10 @@ const stepStyles: Record<LiveTimelineStep["state"], string> = {
 };
 
 export function LiveTimeline({ steps, timeZone }: { steps: LiveTimelineStep[]; timeZone: string }) {
+  const language = useLanguage();
+  const t = useT();
   return (
-    <ol aria-label="برنامج ليلة الحفل" className="flex gap-1 overflow-x-auto pb-1">
+    <ol aria-label={t("helper.nightProgramme")} className="flex gap-1 overflow-x-auto pb-1">
       {steps.map((step) => (
         <li
           key={step.phase}
@@ -24,10 +28,10 @@ export function LiveTimeline({ steps, timeZone }: { steps: LiveTimelineStep[]; t
         >
           <span>
             {step.state === "done" && <span aria-hidden>✓ </span>}
-            {livePhaseShortLabels[step.phase]}
+            {t(livePhaseShortKeys[step.phase])}
           </span>
           <span className="tabular-nums">
-            {formatInZone(step.startsAt, timeZone, { timeStyle: "short" })}
+            {formatInZone(step.startsAt, timeZone, { timeStyle: "short" }, localeOf(language))}
           </span>
         </li>
       ))}

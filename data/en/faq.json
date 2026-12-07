@@ -1,0 +1,499 @@
+{
+  "items": [
+    {
+      "id": "am-i-graduating",
+      "question": "How do I check that I am graduating?",
+      "keywords": [
+        "graduation status",
+        "my name",
+        "graduate list",
+        "am i graduating",
+        "graduating",
+        "on the list"
+      ],
+      "answer": "Check that your name, your college ({college}) and your degree appear in your details, then confirm you will attend and fill in the size and guests survey. {deadline}."
+    },
+    {
+      "id": "confirm-attendance",
+      "question": "How do I confirm I will attend the ceremony?",
+      "keywords": ["confirm", "rsvp", "confirm attendance", "attending", "register"],
+      "answer": "On the Graduation status station, tap “Confirm attendance” and fill in the form, then fill in the size and guest count survey. {deadline}."
+    },
+    {
+      "id": "size-survey",
+      "question": "Where do I fill in the size survey?",
+      "keywords": ["size", "survey", "measurement", "gown size"],
+      "answer": "The size and guest count survey is on the Graduation status station; fill it in after you confirm your attendance. {deadline}."
+    },
+    {
+      "id": "gown-when",
+      "question": "When do I collect my graduation gown?",
+      "keywords": [
+        "when do i collect",
+        "gown date",
+        "collection date",
+        "collection day",
+        "pickup day",
+        "when do i get my gown",
+        "gown schedule"
+      ],
+      "answer": "Your collection day: {gownDay|shown in your details}. Collection hours: {details.window}."
+    },
+    {
+      "id": "gown-outside-region",
+      "question": "I am outside the Eastern Province. How do I collect my gown?",
+      "keywords": [
+        "outside the eastern",
+        "outside the region",
+        "travel",
+        "another city",
+        "far away"
+      ],
+      "answer": "If you are outside the Eastern Province, wait for the organizers to contact you to arrange collecting your gown. {deadline}."
+    },
+    {
+      "id": "gown-where",
+      "question": "Where do I collect my graduation gown?",
+      "keywords": [
+        "where do i collect",
+        "where do i pick up",
+        "collection point",
+        "gown location",
+        "room",
+        "where is my gown",
+        "robe",
+        "pickup location"
+      ],
+      "answer": "Collect your gown from {details.location}. Bring {bring} with you, and check the size when you collect it."
+    },
+    {
+      "id": "gown-bring",
+      "question": "What do I bring to collect my gown?",
+      "keywords": ["university id", "id card", "bring to collect", "collect my gown"],
+      "answer": "Bring {bring} with you, and check the gown size before you leave the collection point ({details.location})."
+    },
+    {
+      "id": "dress-code",
+      "question": "What is the dress code for the ceremony?",
+      "keywords": [
+        "dress code",
+        "clothes",
+        "what to wear",
+        "wear",
+        "thobe",
+        "abaya",
+        "bisht",
+        "gown",
+        "outfit"
+      ],
+      "answer": "{details.dress_code} {note}"
+    },
+    {
+      "id": "dress-not-allowed",
+      "question": "What is not allowed in the ceremony dress?",
+      "keywords": ["not allowed", "forbidden", "banned", "prohibited", "cannot wear"],
+      "answer": "Not allowed at the ceremony: {details.not_allowed}. {note}"
+    },
+    {
+      "id": "shmagh",
+      "question": "Can I wear a red shemagh?",
+      "keywords": ["shemagh", "shmagh", "ghutra", "red"],
+      "answer": "No, the red shemagh is not allowed. The approved dress: {details.dress_code}"
+    },
+    {
+      "id": "bag",
+      "question": "Can I carry a bag at the ceremony?",
+      "keywords": ["bag", "handbag", "purse", "my things"],
+      "answer": "No, women graduates may not carry a bag at the ceremony. Here is the full list of what is not allowed: {details.not_allowed}."
+    },
+    {
+      "id": "hijab",
+      "question": "What hijab colour is allowed?",
+      "keywords": ["hijab", "headscarf", "scarf", "heels", "shoes"],
+      "answer": "{details.dress_code} Not allowed: {details.not_allowed}."
+    },
+    {
+      "id": "invites-count",
+      "question": "How many invitations do I get?",
+      "keywords": [
+        "how many invitations",
+        "number of invitations",
+        "invitations",
+        "invitation",
+        "tickets",
+        "ticket",
+        "how many guests",
+        "how many people",
+        "number of guests",
+        "invited",
+        "invite"
+      ],
+      "answer": "Every graduate gets two free tickets, and you have {guestTickets|2}: write each guest's name on the Invitations station and they get a ticket with an entry code. Each ticket is for one person only. Need more? Buy extra tickets from the university."
+    },
+    {
+      "id": "invites-send",
+      "question": "How do I send the invitation to my family?",
+      "keywords": [
+        "send the invitation",
+        "share the invitation",
+        "whatsapp",
+        "email",
+        "e mail",
+        "did not arrive"
+      ],
+      "answer": "Write each guest's name on the Invitations station to issue their ticket, then send it to them by WhatsApp or link. Each ticket is for one person and does not cover everyone in the car."
+    },
+    {
+      "id": "extra-invite",
+      "question": "How do I get an extra invitation?",
+      "keywords": [
+        "extra invitation",
+        "extra ticket",
+        "third invitation",
+        "more than two",
+        "buy",
+        "buy tickets",
+        "purchase",
+        "more tickets"
+      ],
+      "answer": "You can buy extra tickets from the university, and anyone who attends the rehearsal gets one extra free invitation. The rehearsal is on {rehearsalDay} at {rehearsalTime}."
+    },
+    {
+      "id": "kids",
+      "question": "Are children allowed in?",
+      "keywords": ["children", "child", "kids", "baby", "babies", "infant", "toddler"],
+      "answer": "Children under eight, including babies, may not enter."
+    },
+    {
+      "id": "no-invite",
+      "question": "Can my friends come in without an invitation?",
+      "keywords": [
+        "without an invitation",
+        "without invitation",
+        "my friends",
+        "friends",
+        "no invitation",
+        "classmates",
+        "colleagues"
+      ],
+      "answer": "No, nobody may enter without an invitation, including university students who are not graduating."
+    },
+    {
+      "id": "rehearsal-when",
+      "question": "When is the rehearsal?",
+      "keywords": ["rehearsal", "rehearse", "practice", "training"],
+      "answer": "The rehearsal is on {rehearsalDay}, from {rehearsalTime} to {rehearsalEnd}. Being there helps organize the procession, and it earns you one extra free invitation."
+    },
+    {
+      "id": "rehearsal-required",
+      "question": "Do I have to attend the rehearsal?",
+      "keywords": ["rehearsal", "compulsory", "mandatory", "do i have to", "required"],
+      "answer": "Attending the rehearsal matters so you learn your place in the procession, and anyone who attends gets one extra free invitation. It is on {rehearsalDay} at {rehearsalTime}."
+    },
+    {
+      "id": "parking-where",
+      "question": "Where do I park my car?",
+      "keywords": ["park", "parking", "car park", "my car", "drive", "lot", "where do i park"],
+      "answer": "Your parking on ceremony day: {details.parking}. {summary}"
+    },
+    {
+      "id": "family-parking",
+      "question": "Where does my family park?",
+      "keywords": [
+        "family parking",
+        "family park",
+        "guest parking",
+        "parents park",
+        "families park"
+      ],
+      "answer": "Your family follows the university security signs to the family lots. At the Class 56 ceremony they filled in this order: 59, then 42, then 73. Anyone who parks in a farther lot is taken to the stadium by the shuttle buses."
+    },
+    {
+      "id": "accessibility",
+      "question": "Are there services for elderly and disabled guests?",
+      "keywords": [
+        "disability",
+        "disabled",
+        "wheelchair",
+        "elderly",
+        "senior",
+        "grandmother",
+        "grandfather",
+        "grandparent",
+        "cart",
+        "accessible",
+        "special needs"
+      ],
+      "answer": "Accessible parking is available when you show supporting documents, carts take elderly guests from the guest lots to the stadium, and disabled guests enter through the South Gate (4)."
+    },
+    {
+      "id": "traffic",
+      "question": "When should my family arrive to avoid the crowds?",
+      "keywords": ["traffic", "crowd", "congestion", "rush", "busy", "avoid"],
+      "answer": "Your family can arrive whenever suits them, a little early or a little late depending on how far away they live. The guest welcome starts at 5:00 pm. At the last ceremony, cars started arriving at 4:00 pm and the peak came at about 6:00 pm, so anyone who wants less traffic should arrive before the peak."
+    },
+    {
+      "id": "bus-where",
+      "question": "Where do I catch the bus?",
+      "keywords": ["bus", "shuttle", "catch the bus", "buses", "transport", "ride"],
+      "answer": "Catch the bus at {details.pickup}. {deadline}."
+    },
+    {
+      "id": "bus-drop-points",
+      "question": "Where does the bus drop me at the stadium?",
+      "keywords": ["stadium point", "drop off", "drop me", "get off", "point 1", "point 2"],
+      "answer": "Buses drop their riders at the two stadium points and leave from them after the ceremony: point 1, south-west of the stadium, for the blue, green and orange lines, and point 2, south-east of it, for the pink, brown and purple lines."
+    },
+    {
+      "id": "bus-family",
+      "question": "How does my family get from the parking lot to the stadium?",
+      "keywords": [
+        "shuttle",
+        "drop off point",
+        "family get",
+        "guest buses",
+        "from the parking lot"
+      ],
+      "answer": "Shuttle buses take guests from the lots to the two stadium points: point 1 for families in the northern lots (blue line), and point 2 for families from the consulate lots (purple line). From there they walk to the stand gates. The driver gives each family a coloured card with their lot number, so keep it for the way back."
+    },
+    {
+      "id": "bus-card",
+      "question": "I forgot my lot number. How do I get back to my car?",
+      "keywords": [
+        "forgot",
+        "lot number",
+        "coloured card",
+        "colored card",
+        "where is my car",
+        "lost",
+        "where did i park"
+      ],
+      "answer": "The coloured card the bus driver gives you has your lot number on it, and the bus of the same colour takes you back there. Take a photo of the card when you get it."
+    },
+    {
+      "id": "gather-men",
+      "question": "Where do I gather before the ceremony?",
+      "keywords": ["gather", "gathering", "assembly", "gathering building", "wait"],
+      "answer": "You gather with your college in Building 54. Arrive at 5:00 pm; after the security check, you stay inside the building until the groups head to the stadium at about 7:00 pm."
+    },
+    {
+      "id": "gather-women",
+      "question": "Where do I gather before the ceremony?",
+      "keywords": ["gather", "gathering", "assembly", "gathering building", "wait"],
+      "answer": "You gather with your college in Building 60. Arrive at 5:00 pm; after the security check, you stay inside the building until the groups head to the stadium at about 7:00 pm."
+    },
+    {
+      "id": "gate-which",
+      "question": "Which gate do I use to enter the stadium?",
+      "keywords": ["gate", "enter", "stadium entrance", "entrance"],
+      "answer": "You enter the stadium through the {details.stadium_gate} with your group, and sit in your assigned seat before the ceremony program begins. {note}"
+    },
+    {
+      "id": "guest-gates",
+      "question": "Which gate does my family use?",
+      "keywords": [
+        "family gate",
+        "guest gate",
+        "gate does my family",
+        "family enter",
+        "guests enter",
+        "parents enter",
+        "gate for guests"
+      ],
+      "answer": "{guests.stadium_gates}. {guests.arrival}"
+    },
+    {
+      "id": "arrival-time",
+      "question": "When should I arrive on ceremony day?",
+      "keywords": [
+        "when should i arrive",
+        "what time",
+        "arrival time",
+        "arrive",
+        "late",
+        "running late"
+      ],
+      "answer": "Arrive at 5:00 pm on {ceremonyDay}; the ceremony starts at {ceremonyTime}."
+    },
+    {
+      "id": "what-to-bring",
+      "question": "What do I bring on ceremony day?",
+      "keywords": [
+        "bring with me",
+        "what to bring",
+        "take with me",
+        "what do i bring",
+        "what should i bring"
+      ],
+      "answer": "Bring: {bring}. And check the dress code before you leave home."
+    },
+    {
+      "id": "security",
+      "question": "Is there a security check before the ceremony?",
+      "keywords": ["security", "inspection", "search", "bag check"],
+      "answer": "Yes, graduates go through a security check at the gates of the gathering buildings, then stay inside until it is time to head to the stadium."
+    },
+    {
+      "id": "prayer",
+      "question": "What are the prayer times on ceremony day, and where can I pray?",
+      "keywords": ["prayer", "pray", "prayer room", "mosque", "maghrib", "isha", "asr", "adhan"],
+      "answer": "Prayer times on ceremony day: {ceremonyPrayers}. You will find the prayer spots on the station “The way to the gate”."
+    },
+    {
+      "id": "activities",
+      "question": "What is there for my family before the ceremony?",
+      "keywords": [
+        "activities",
+        "exhibition",
+        "shops",
+        "prize draw",
+        "competitions",
+        "food",
+        "eat"
+      ],
+      "answer": "{guests.activities}"
+    },
+    {
+      "id": "hospitality",
+      "question": "Is there hospitality in the gathering building?",
+      "keywords": ["hospitality", "hungry", "water", "drink", "coffee", "thirsty"],
+      "answer": "Yes, the gathering buildings have hospitality, food and photo stands."
+    },
+    {
+      "id": "seat-where",
+      "question": "Where is my seat in the stadium?",
+      "keywords": [
+        "seat",
+        "my seat",
+        "sit",
+        "chair",
+        "seating",
+        "my row",
+        "sitting",
+        "where do i sit"
+      ],
+      "answer": "Your seat: {seat|in your college's area on the field in front of the stage}. {summary} Open the station to see the view from your seat."
+    },
+    {
+      "id": "seat-choose",
+      "question": "Can I sit next to my friend?",
+      "keywords": [
+        "next to",
+        "next to my friend",
+        "choose my seat",
+        "change my seat",
+        "swap seats"
+      ],
+      "answer": "No. {summary}"
+    },
+    {
+      "id": "family-seats",
+      "question": "Where does my family sit?",
+      "keywords": ["stands", "stand", "guest seats", "family sit", "family seats"],
+      "answer": "Families sit anywhere in the stands: no seats or areas are assigned in advance."
+    },
+    {
+      "id": "women-seats",
+      "question": "Where do the women graduates sit?",
+      "keywords": ["women graduates", "women", "female graduates"],
+      "answer": "Women graduates sit in the northern part of the field: bachelor's first, then postgraduate. Men graduates sit across the rest of the field by college."
+    },
+    {
+      "id": "ceremony-when",
+      "question": "When does the ceremony start?",
+      "keywords": [
+        "when is the ceremony",
+        "ceremony time",
+        "ceremony start",
+        "what time is the ceremony",
+        "ceremony date",
+        "date of the ceremony",
+        "where is the ceremony",
+        "ceremony venue"
+      ],
+      "answer": "The ceremony starts on {ceremonyDay} at {ceremonyTime}, at {venue}."
+    },
+    {
+      "id": "ceremony-end",
+      "question": "When does the ceremony end?",
+      "keywords": ["end", "finish", "how long is the ceremony", "ceremony end", "duration"],
+      "answer": "The ceremony starts at {ceremonyTime}. {deadline}; you leave by your exit with your college's procession, then meet your family."
+    },
+    {
+      "id": "ceremony-program",
+      "question": "What is the ceremony program?",
+      "keywords": ["program", "programme", "agenda", "speeches", "royal anthem"],
+      "answer": "The ceremony starts at {ceremonyTime} with the Royal Anthem, then the official video and the families' video, and speeches by the university president, the chair of the board of trustees and the graduates. Then the graduates line up in the approved procession order and walk college by college to the exit gate, and the women graduates close the procession."
+    },
+    {
+      "id": "my-turn",
+      "question": "When is my turn in the procession?",
+      "keywords": ["my turn", "procession", "march", "when do i walk", "line up"],
+      "answer": "Your group in the procession: {marchGroup|your college's group}, and your college's place in it: {marchOrder|as set in the line-up plan}. Open the station to see your place in the procession."
+    },
+    {
+      "id": "no-certificate",
+      "question": "Do I receive my certificate on stage?",
+      "keywords": [
+        "certificate",
+        "certificates",
+        "my certificate",
+        "receive the certificate",
+        "collect my certificate",
+        "diploma"
+      ],
+      "answer": "Certificates are not handed out at the ceremony, so the procession is your moment: you line up with your college in its turn ({marchOrder|as set in the line-up plan}) and walk the route past the stage to the exit gate. Open the station to see when your turn comes."
+    },
+    {
+      "id": "march-route",
+      "question": "What is the procession route?",
+      "keywords": ["route", "procession route", "track", "which way do i walk"],
+      "answer": "First you sit in your seat, then you line up with your college at the start of the procession in the south-east corner of the field. You walk north along the east side, then west along the north side past the procession gate, then south past the stage. After that, the men graduates leave westwards by their exit south of the stage, and the women graduates carry on east to their exit in the south-east corner."
+    },
+    {
+      "id": "exit-which",
+      "question": "Where do I leave after the ceremony?",
+      "keywords": ["leave", "exit", "way out", "after the ceremony"],
+      "answer": "After passing the stage, the men graduates leave westwards by their exit on the south-west side of the stadium, towards the Building 60 car parks, and the women graduates carry on along the route to their exit in the south-east corner, towards the Building 54 car parks. Your exit: {details.exit}."
+    },
+    {
+      "id": "meet-family-men",
+      "question": "Where do I meet my family after the ceremony?",
+      "keywords": [
+        "meet",
+        "meet my family",
+        "find my family",
+        "see my family",
+        "family after",
+        "photos with my family"
+      ],
+      "answer": "After you leave by the men graduates' exit on the south-west side, head to the Lot 60 square. Families meet the men graduates in the squares and lots near Buildings 54 and 60. Agree on a meeting point with your family before the ceremony."
+    },
+    {
+      "id": "meet-family-women",
+      "question": "Where do I meet my family after the ceremony?",
+      "keywords": [
+        "meet",
+        "meet my family",
+        "find my family",
+        "see my family",
+        "family after",
+        "photos with my family"
+      ],
+      "answer": "After you leave by the women graduates' exit in the south-east corner, head to the Building 54 square. Families meet the women graduates in the squares and lots near Buildings 54 and 60. Agree on a meeting point with your family before the ceremony."
+    },
+    {
+      "id": "exit-duration",
+      "question": "How long does it take to leave after the ceremony?",
+      "keywords": [
+        "how long does it take",
+        "take to leave",
+        "leaving campus",
+        "two hours",
+        "waiting",
+        "get home"
+      ],
+      "answer": "Leaving the university can take about two hours, with the wait for buses, photos and road traffic. Plan time for photos first, then head to the bus."
+    }
+  ]
+}

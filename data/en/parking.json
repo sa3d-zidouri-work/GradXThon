@@ -1,0 +1,40 @@
+{
+  "categories": [
+    { "id": "family", "name": "Families" },
+    { "id": "students", "name": "Students" },
+    { "id": "vip", "name": "VIP guests" },
+    { "id": "male-students", "name": "Students from Station 303 (living off campus)" },
+    { "id": "female-students", "name": "Female students" },
+    { "id": "faculty", "name": "Faculty" },
+    { "id": "overflow", "name": "Overflow parking" }
+  ],
+  "lots": [
+    { "id": "59", "name": "Lot 59" },
+    { "id": "42", "name": "Lot 42" },
+    { "id": "73", "name": "Lot 73" },
+    { "id": "59B", "name": "Small lot 59" },
+    { "id": "72", "name": "Lot 72" },
+    { "id": "58", "name": "Lot 58" },
+    { "id": "48", "name": "Lot 48" },
+    { "id": "10", "name": "Lot 10" },
+    { "id": "81", "name": "Lot 81" },
+    { "id": "consulate", "name": "Consulate parking (for families)" },
+    { "id": "64", "name": "Lot 64" },
+    { "id": "63", "name": "Lot 63" },
+    { "id": "14", "name": "Lot 14" },
+    { "id": "18", "name": "Lot 18" },
+    { "id": "19", "name": "Lot 19" },
+    { "id": "19B", "name": "Small lot 19" },
+    { "id": "20", "name": "Lot 20" },
+    { "id": "23", "name": "Lot 23" },
+    { "id": "25", "name": "Lot 25" },
+    { "id": "77", "name": "Lot 77" },
+    { "id": "54", "name": "VVIP guest parking" },
+    { "id": "60", "name": "VIP guest parking" },
+    { "id": "P71", "name": "Lot 71 (students living off campus)" },
+    { "id": "P1", "name": "Schools parking (P1)" },
+    { "id": "900", "name": "Lot 900" },
+    { "id": "P2-1", "name": "Faculty parking (P2-1)" },
+    { "id": "P74", "name": "Overflow lot 74" }
+  ]
+}

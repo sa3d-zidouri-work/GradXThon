@@ -1,8 +1,10 @@
 // The helper's answer endpoint. Today: scripted answers matched from data/faq.json and filled
-// with the graduate's own facts. Later: the same route can call a language model with our data
-// as its only source, and the page does not change.
+// with the graduate's own facts, in Arabic or (with "lang": "en") from the English wording in
+// data/en/faq.json. Later: the same route can call a language model with our data as its only
+// source, and the page does not change.
 // Feature 31. Owner: stream 9 (helper, live mode and prayer).
 import { getJourneyData } from "@/data";
+import { defaultLanguage } from "@/i18n/language";
 import { answerQuestion } from "./answer-question";
 import { askRequestSchema } from "./ask-contract";
 
@@ -14,5 +16,6 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  return Response.json(answerQuestion(getJourneyData(), body.data));
+  const language = body.data.lang ?? defaultLanguage;
+  return Response.json(answerQuestion(getJourneyData(language), body.data));
 }

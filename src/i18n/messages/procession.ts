@@ -1,0 +1,91 @@
+// Screen texts for the procession scene, its controls, the procession panel and the words of
+// congratulation, in Arabic and English, read as "procession.<key>" through useT() or
+// translate(), kept in one place so they read as one voice.
+// Requirement: the whole site in Arabic and English.
+// Features 10, 14 and 15. Owner: stream 6 (procession and figures).
+import { defineMessages } from "../define-messages";
+
+export const processionMessages = defineMessages({
+  ar: {
+    play: "تشغيل",
+    pause: "إيقاف مؤقت",
+    timeline: "وقت المسيرة",
+    speeds: "سرعة العرض",
+    yourMoment: "لحظتي",
+    walkWithMe: "امشِ معي",
+    endWalk: "إنهاء الجولة",
+    rideViews: "زاوية المشاهدة",
+    rideViewAuto: "تلقائي",
+    rideViewEyes: "بعيني",
+    rideViewBehind: "من خلفي",
+    rideViewStands: "من المدرجات",
+    rideViewAbove: "من الأعلى",
+    live: "مباشر",
+    followNow: "الآن",
+    onStage: "مرورك بالمنصة",
+    nowOnStage: "يمر بالمنصة:",
+    yourCrossing: "لحظتك",
+    collegeCrossing: "دور كليتك",
+    mapLabel: "خريطة المسيرة من الأعلى: كل نقطة خريج بلون كليته، والنقطة الذهبية أنت",
+    panelTitle: "مكانك في المسيرة",
+    placeInLine: "ترتيبك في المسيرة {place} من {total}",
+    collegeTurn: "كليتك رقم {order} من {colleges} في مجموعتك",
+    leaveSeat: "تقوم وتصطف",
+    passStage: "تمر بالمنصة",
+    throughExitGate: "تخرج من مخرجك",
+    approximatePlace: "هذا وقت أول خريج من كليتك؛ وقتك الدقيق يظهر عند ربط بياناتك.",
+    familyTip: "شارك وقت لحظتك مع أهلك ليستعدوا للتصوير.",
+    noPlace: "لم نجد مكانك في ترتيب المسيرة بعد.",
+    classOf: "الدفعة {batch}",
+    congratulations: "مبروك التخرج{name}!",
+    congratulationsName: " يا {name}",
+    wishesMale:
+      "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتك: ارفع رأسك، ابتسم، وامشِ إلى المنصة بفخر.",
+    wishesFemale:
+      "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتكِ: ارفعي رأسكِ، ابتسمي، وامشي إلى المنصة بفخر.",
+    proudMale: "أهلك وجامعتك فخورون بك",
+    proudFemale: "أهلكِ وجامعتكِ فخورون بكِ",
+  },
+  en: {
+    play: "Play",
+    pause: "Pause",
+    timeline: "Procession time",
+    speeds: "Playback speed",
+    yourMoment: "My moment",
+    walkWithMe: "Walk with me",
+    endWalk: "End the walk",
+    rideViews: "Viewing angle",
+    rideViewAuto: "Auto",
+    rideViewEyes: "My eyes",
+    rideViewBehind: "Behind me",
+    rideViewStands: "From the stands",
+    rideViewAbove: "From above",
+    live: "Live",
+    followNow: "Now",
+    onStage: "You're crossing the stage",
+    nowOnStage: "On stage:",
+    yourCrossing: "Your moment",
+    collegeCrossing: "Your college's turn",
+    mapLabel:
+      "The procession from above: each dot is a graduate in their college colour, and the gold dot is you",
+    panelTitle: "Your place in the procession",
+    placeInLine: "Your place in the procession: {place} of {total}",
+    collegeTurn: "Your college is number {order} of {colleges} in your group",
+    leaveSeat: "You stand and line up",
+    passStage: "You cross the stage",
+    throughExitGate: "You leave through your exit",
+    approximatePlace:
+      "This is the time of the first graduate from your college; your exact time shows once your details are linked.",
+    familyTip: "Share your moment's time with your family so they're ready to film.",
+    noPlace: "We haven't found your place in the procession order yet.",
+    classOf: "Class {batch}",
+    congratulations: "Congratulations{name}!",
+    congratulationsName: ", {name}",
+    wishesMale:
+      "Years of late nights and hard work are crowned tonight. This is your moment: lift your head, smile, and walk to the stage with pride.",
+    wishesFemale:
+      "Years of late nights and hard work are crowned tonight. This is your moment: lift your head, smile, and walk to the stage with pride.",
+    proudMale: "Your family and your university are proud of you",
+    proudFemale: "Your family and your university are proud of you",
+  },
+});

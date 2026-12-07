@@ -9,6 +9,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { JourneyData } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
 import { ExitSimulationControls } from "@/components/exit/ExitSimulationControls";
+import { useT } from "@/i18n/use-t";
 import { Stadium } from "@/three/stadium/Stadium";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
@@ -36,6 +37,7 @@ interface CampusWorldProps {
 }
 
 export function CampusWorld({ data, view, stationId, collegeCode, tier }: CampusWorldProps) {
+  const t = useT();
   const overview = getCameraShot(data, "campus");
   const stops = useMemo(
     () =>
@@ -85,7 +87,7 @@ export function CampusWorld({ data, view, stationId, collegeCode, tier }: Campus
             onClick={isWalking ? stopTour : startWalk}
             className="absolute inset-x-0 bottom-3 z-20 mx-auto w-fit rounded-full border border-line bg-page px-3 py-1 text-sm font-bold text-brand shadow-lg pointer-coarse:min-h-10"
           >
-            {isWalking ? "أوقف المشي" : "🚶 امشِ معي إلى مقعدي"}
+            {isWalking ? t("three.stopWalking") : `🚶 ${t("three.walkMeToMySeat")}`}
           </button>
         )}
       </div>
