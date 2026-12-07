@@ -1,5 +1,6 @@
 /* Design tokens and base styles: the KFUPM palette in light (the default) and dark (ceremony
-   night), motion timing, easy-read mode and the right-to-left page base.
+   night), motion timing (the curves of the team's presentation, shared with
+   src/components/motion/motion-curves.ts), easy-read mode and the right-to-left page base.
    Features 28 (layout) and 43 (easy-read); light and dark mode.
    Owner: stream 3 (app shell and cards). */
 @import "tailwindcss";
@@ -66,17 +67,23 @@
   --color-college: var(--college);
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-display: "KFUPM Display", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-glide: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --animate-rise: rise 0.5s var(--ease-out-soft) both;
+  --ease-mask: cubic-bezier(0.2, 0.8, 0.1, 1);
+  /* Every hover, press and color change glides like the presentation's buttons. */
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --animate-rise: rise 0.6s var(--ease-glide) both;
+  --animate-arrive: rise 0.9s var(--ease-glide) both;
   --animate-beacon: beacon 1.8s ease-out infinite;
   --animate-float: float 3.2s ease-in-out infinite;
 }
 
+/* Rise out of a soft blur, the way each line of the presentation arrives. */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(22px);
+    filter: blur(8px);
   }
 }
 
@@ -87,25 +94,6 @@
   to {
     box-shadow: 0 0 0 12px rgb(240 186 79 / 0);
   }
-}
-
-/* Reveal: inside a [data-reveal] container, each [data-r] piece rises out of a soft blur in
-   turn once the container gets data-shown (see use-reveal.ts). */
-[data-reveal] [data-r] {
-  opacity: 0;
-  transform: translateY(22px);
-  filter: blur(8px);
-  transition:
-    opacity 0.8s var(--ease-glide),
-    transform 1s var(--ease-glide),
-    filter 0.9s var(--ease-glide);
-  transition-delay: calc(var(--r, 0) * 90ms + 120ms);
-}
-
-[data-reveal][data-shown] [data-r] {
-  opacity: 1;
-  transform: none;
-  filter: none;
 }
 
 @keyframes float {
@@ -187,24 +175,24 @@ h2 {
   transition: none !important;
 }
 
-/* Children of a station card rise in one after another when the card opens. */
+/* Children rise in one after another, 0.12 s apart, like the lines of a presentation slide. */
 @utility stagger-rise {
   & > * {
-    animation: var(--animate-rise);
+    animation: var(--animate-arrive);
   }
   & > *:nth-child(2) {
-    animation-delay: 50ms;
+    animation-delay: 120ms;
   }
   & > *:nth-child(3) {
-    animation-delay: 100ms;
+    animation-delay: 240ms;
   }
   & > *:nth-child(4) {
-    animation-delay: 150ms;
+    animation-delay: 360ms;
   }
   & > *:nth-child(5) {
-    animation-delay: 200ms;
+    animation-delay: 480ms;
   }
   & > *:nth-child(n + 6) {
-    animation-delay: 250ms;
+    animation-delay: 600ms;
   }
 }

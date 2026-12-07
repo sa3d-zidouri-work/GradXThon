@@ -1,10 +1,12 @@
 // The top of a station card: where it sits in the journey, its status, the station's question,
 // the graduate's name and college, the 3D object and the read-aloud button. The object has its
 // own box at the card's end edge; the text flows beside it and then under it, so nothing ever
-// sits on top of the object. Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
+// sits on top of the object. The title's words rise out of a mask as the card arrives.
+// Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { motion, type MotionValue } from "motion/react";
+import { MaskTitle } from "@/components/motion/MaskTitle";
 import type { College } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { CardObject } from "@/three/objects/CardObject";
@@ -65,7 +67,7 @@ export function CardHeader(props: CardHeaderProps) {
         id={`station-${station.id}`}
         className="text-3xl leading-tight font-bold text-pretty sm:text-4xl"
       >
-        {station.title}
+        <MaskTitle text={station.title} delay={0.1} />
       </h2>
       <p className="mt-1.5 text-lg text-pretty text-ink-quiet">{station.question}</p>
       <p className="mt-3 flex items-center gap-2 text-sm">

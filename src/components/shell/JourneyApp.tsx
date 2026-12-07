@@ -1,12 +1,14 @@
 // The app shell: a splash while the phone's saved answers load, then the start screen once, then
-// the journey. Applies easy-read and the light or dark look to the whole page, and calms every
-// animation when easy-read is on.
+// the journey, the start screen giving way to the journey like a presentation's scene change.
+// Applies easy-read and the light or dark look to the whole page, and calms every animation
+// when easy-read is on.
 // Requirement: ask gender, college and degree once. Features 1 and 43.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
+import { ScreenSwap } from "@/components/motion/ScreenSwap";
 import { applyTheme } from "@/lib/theme";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
@@ -40,7 +42,9 @@ export function JourneyApp() {
   if (now === null) return <Splash />; // wait for the browser, so the saved profile is known
   return (
     <MotionConfig reducedMotion={easyRead ? "always" : "user"}>
-      {profile ? <Journey profile={profile} now={now} /> : <Onboarding now={now} />}
+      <ScreenSwap screen={profile ? "journey" : "start"}>
+        {profile ? <Journey profile={profile} now={now} /> : <Onboarding now={now} />}
+      </ScreenSwap>
     </MotionConfig>
   );
 }
