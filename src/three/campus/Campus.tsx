@@ -1,14 +1,13 @@
 // The miniature campus around the stadium: the ground, the roads with their street lamps and
-// the buildings from data/campus.json (in the KFUPM facade part), and the water tower part. The
-// stadium's own building is left to the Stadium model.
-// Feature 16. Owner: stream 7 (campus, buses and exit); the building and tower parts: src/three/parts.
+// the buildings from data/campus.json (in the KFUPM facade part). The stadium's own building is
+// left to the Stadium model.
+// Feature 16. Owner: stream 7 (campus, buses and exit); the building part: src/three/parts.
 "use client";
 
 import { useMemo } from "react";
 import type { CampusFile } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { CampusBuilding } from "@/three/parts/building/CampusBuilding";
-import { WaterTower } from "@/three/parts/water-tower/WaterTower";
 import { useWorldSettings } from "@/three/world/world-settings";
 import { groundShape, isInside, ribbonGeometry } from "./ground-geometry";
 import { StreetLamps } from "./StreetLamps";
@@ -52,7 +51,6 @@ export function Campus({ data }: { data: JourneyData }) {
       {buildings.map((building) => (
         <BuildingBlock key={building.id} building={building} nightGlow={lighting.night} />
       ))}
-      <WaterTower />
     </group>
   );
 }

@@ -1,5 +1,5 @@
 // The parts showroom: each detailed 3D landmark part on its own (/parts?part=stage|mast|gate|
-// bus|tower). Owner: integration; the showroom itself belongs to the landmark parts folder.
+// bus|vip). Owner: integration; the showroom itself belongs to the landmark parts folder.
 import type { Metadata } from "next";
 import type { DeviceTier } from "@/contracts/scene";
 import { PartsShowroom } from "@/three/parts/PartsShowroom";

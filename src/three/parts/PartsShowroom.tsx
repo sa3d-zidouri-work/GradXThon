@@ -19,7 +19,6 @@ import { FloodlightMast } from "./floodlight/FloodlightMast";
 import { GateHouse } from "./gate/GateHouse";
 import { type PartId, partsCatalog } from "./parts-catalog";
 import { StageSet } from "./stage/StageSet";
-import { WaterTower } from "./water-tower/WaterTower";
 
 const stageTitle = ["حفل", "تخرج", "الدفعة"];
 
@@ -57,8 +56,6 @@ function PartModel({ id }: { id: PartId }) {
       return <GateHouse gateNumber={1} bandColor="#f5c542" bandGlow={2.4} nightGlow={1} />;
     case "bus":
       return <ShuttleBus lineColor={lineColor} />;
-    case "tower":
-      return <WaterTower position={[0, 0, 0]} />;
   }
 }
 

@@ -1,6 +1,6 @@
 // Unit tests for the detailed 3D landmark parts: each part is built from real sizes, so these
 // check the built geometry against them (mast height, bus length and wheels on the ground,
-// gate span, stage set inside the CAD stage plus its towers, tower height).
+// gate span, stage set inside the CAD stage plus its towers).
 // Detailed 3D landmark parts. Owner: landmark parts (src/three/parts).
 import { Box3, type BufferGeometry } from "three";
 import { describe, expect, it } from "vitest";
@@ -10,7 +10,6 @@ import { gateHouseShape, gateSize } from "@/three/parts/gate/gate-house-shape";
 import { box, strut, weld } from "@/three/parts/part-kit";
 import { ledWallShape } from "@/three/parts/stage/led-wall-shape";
 import { deckHeight, stageDeckShape } from "@/three/parts/stage/stage-deck-shape";
-import { towerHeight, waterTowerShape } from "@/three/parts/water-tower/water-tower-shape";
 import { getJourneyData } from "@/data";
 
 function bounds(...geometries: BufferGeometry[]): Box3 {
@@ -84,14 +83,5 @@ describe("stage set", () => {
       expect(Math.abs(z) + panel.width / 2).toBeLessThanOrEqual(backing.max.z);
       expect(y + panel.height / 2).toBeLessThanOrEqual(backing.max.y);
     }
-  });
-});
-
-describe("water tower", () => {
-  it("stands on the ground and ends in the spire tip", () => {
-    const part = waterTowerShape();
-    const size = bounds(part.concrete);
-    expect(size.min.y).toBeCloseTo(0);
-    expect(size.max.y).toBeCloseTo(towerHeight);
   });
 });

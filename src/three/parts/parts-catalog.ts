@@ -1,9 +1,9 @@
 // The list of detailed landmark parts the showroom (/parts) can show on their own: the Arabic
 // name, a one-line note, and the camera shot that frames each part.
-// Detailed 3D landmark parts (features 11, 16, 17, 24). Owner: landmark parts (src/three/parts).
+// Detailed 3D landmark parts (features 11, 17, 24). Owner: landmark parts (src/three/parts).
 import type { CameraShot } from "@/contracts/scene";
 
-export type PartId = "stage" | "mast" | "gate" | "bus" | "tower";
+export type PartId = "stage" | "mast" | "gate" | "bus";
 
 export interface CatalogPart {
   id: PartId;
@@ -36,11 +36,5 @@ export const partsCatalog: CatalogPart[] = [
     name: "حافلة النقل",
     note: "تأخذ لون خطها، بأبواب ونوافذ وإضاءة ليلية",
     shot: { id: "part-bus", position: [10, 5, 12], target: [0, 1.6, 0], fov: 45 },
-  },
-  {
-    id: "tower",
-    name: "برج المياه",
-    note: "معلم الجامعة خلف المنصة (موقعه تقديري)",
-    shot: { id: "part-tower", position: [60, 40, 70], target: [0, 36, 0], fov: 45 },
   },
 ];
