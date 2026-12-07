@@ -7,8 +7,8 @@ import { useJourneyStore } from "@/state/journey-store";
 
 const statusStyles: Record<StationView["status"], string> = {
   done: "border-green text-green",
-  open: "border-gold text-gold",
-  upcoming: "border-line text-text-quiet",
+  open: "border-brand text-brand",
+  upcoming: "border-line text-ink-quiet",
 };
 
 export function StationTrack({
@@ -27,7 +27,7 @@ export function StationTrack({
           onClick={() => selectStation(station.id)}
           aria-current={station.id === selectedId ? "step" : undefined}
           className={`shrink-0 rounded-full border px-3 py-1 text-sm ${statusStyles[station.status]} ${
-            station.id === selectedId ? "bg-night-raised font-bold" : ""
+            station.id === selectedId ? "bg-card font-bold" : ""
           }`}
         >
           {station.order}. {station.title}

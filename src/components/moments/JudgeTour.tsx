@@ -30,7 +30,7 @@ export function JudgeTour() {
       <button
         aria-label="جولة المحكّمين"
         title="جولة المحكّمين"
-        className="fixed start-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full border border-gold bg-night-raised text-gold shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5"
+        className="fixed start-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full border border-brand bg-card text-brand shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5"
         onClick={() => setOpenChoice(true)}
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-6 fill-current">

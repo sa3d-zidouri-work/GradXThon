@@ -9,9 +9,9 @@ import { CheckIcon } from "./icons";
 import { pointOnTrack, stationFraction, toPercent } from "./track-geometry";
 
 const statusStyles: Record<StationView["status"], string> = {
-  done: "bg-green text-night",
-  open: "bg-gold text-night animate-beacon",
-  upcoming: "bg-night-high text-text-quiet ring-1 ring-line-strong",
+  done: "bg-green text-on-brand",
+  open: "bg-brand text-on-brand animate-beacon",
+  upcoming: "bg-subtle text-ink-quiet ring-1 ring-line-strong",
 };
 
 interface TrackMarkerProps {
@@ -41,7 +41,7 @@ export function TrackMarker(props: TrackMarkerProps) {
     >
       {station.status === "done" && !isSelected ? <CheckIcon className="size-4" /> : station.order}
       {isUpdated && (
-        <span className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full bg-red ring-2 ring-night" />
+        <span className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full bg-red ring-2 ring-page" />
       )}
     </button>
   );

@@ -26,13 +26,13 @@ export function JourneyHeader(props: JourneyHeaderProps) {
       <span
         aria-hidden="true"
         className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg shadow-black/30 [text-shadow:0_1px_2px_rgb(0_0_0/0.4)]"
-        style={{ background: college?.color ?? "var(--gold)" }}
+        style={{ background: college?.color ?? "var(--brand)" }}
       >
         {initialOf(personName)}
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-lg leading-tight font-bold">{personName}</p>
-        <p className="truncate text-sm text-text-quiet">
+        <p className="truncate text-sm text-ink-quiet">
           {college?.name} · {degreeLabels[profile.degree]}
         </p>
       </div>

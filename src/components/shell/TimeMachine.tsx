@@ -17,7 +17,7 @@ const steps = [
   { label: "بعد يوم", by: 24 * HOUR },
 ];
 
-const chip = "rounded-full bg-night px-3 py-1.5 text-sm transition-colors hover:bg-night-high";
+const chip = "rounded-full bg-page px-3 py-1.5 text-sm transition-colors hover:bg-subtle";
 
 interface TimeMachineProps {
   now: number;
@@ -43,16 +43,16 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
     <section
       id="time-machine"
       aria-label="آلة الزمن"
-      className="flex animate-rise flex-col gap-4 rounded-3xl border border-gold/30 bg-night-raised p-4 sm:p-5"
+      className="flex animate-rise flex-col gap-4 rounded-3xl border border-brand/30 bg-card p-4 sm:p-5"
     >
       <div>
-        <h2 className="font-bold text-gold">آلة الزمن</h2>
-        <p className="text-sm text-text-quiet">جرّب أي يوم من الرحلة، وستتغير المحطات معه.</p>
+        <h2 className="font-bold text-brand">آلة الزمن</h2>
+        <p className="text-sm text-ink-quiet">جرّب أي يوم من الرحلة، وستتغير المحطات معه.</p>
       </div>
 
       <p aria-live="polite" className="text-xl leading-snug font-bold">
         {formatInZone(now, meta.timeZone, { weekday: "long", day: "numeric", month: "long" })}
-        <span className="block text-base font-medium text-text-quiet">
+        <span className="block text-base font-medium text-ink-quiet">
           {formatInZone(now, meta.timeZone, { year: "numeric" })} ·{" "}
           {formatInZone(now, meta.timeZone, { timeStyle: "short" })}
         </span>
@@ -67,7 +67,7 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
           step={30 * 60_000}
           value={clampToRange(now, range)}
           onChange={(event) => goTo(Number(event.target.value))}
-          className="h-8 w-full cursor-pointer accent-gold"
+          className="h-8 w-full cursor-pointer accent-brand"
         />
         <div aria-hidden="true" className="pointer-events-none relative mx-2 h-2">
           {stationJumps.map((stop) => (
@@ -86,7 +86,7 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
             key={step.label}
             type="button"
             onClick={() => goTo(now + step.by)}
-            className="h-10 rounded-xl border border-line text-sm font-medium transition-colors hover:border-gold"
+            className="h-10 rounded-xl border border-line text-sm font-medium transition-colors hover:border-brand"
           >
             {step.label}
           </button>
@@ -94,7 +94,7 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-text-quiet">انتقل إلى يوم المحطة</p>
+        <p className="text-sm text-ink-quiet">انتقل إلى يوم المحطة</p>
         <div className="flex flex-wrap gap-1.5">
           {stationJumps.map((stop) => (
             <button
@@ -103,7 +103,7 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
               title={stop.label}
               aria-label={`يوم المحطة ${stop.order}: ${stop.label}`}
               onClick={() => jumpTo(stop.at)}
-              className="size-11 rounded-full bg-night text-sm font-bold tabular-nums sm:size-9 transition-colors hover:bg-gold hover:text-night"
+              className="size-11 rounded-full bg-page text-sm font-bold tabular-nums sm:size-9 transition-colors hover:bg-brand hover:text-on-brand"
             >
               {stop.order}
             </button>

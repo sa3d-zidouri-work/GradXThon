@@ -22,7 +22,7 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
       <p className="text-center text-base font-bold drop-shadow sm:text-lg">
         ألف مبروك يا {genderLabels[gender]}
         <br />
-        <span className="text-gold">الدفعة {batch}</span>
+        <span className="text-brand">الدفعة {batch}</span>
       </p>
     );
   }

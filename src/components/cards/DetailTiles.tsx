@@ -24,7 +24,7 @@ export function DetailTiles({ details, location }: DetailTilesProps) {
             Array.isArray(value) || key === "dress_code" ? "sm:col-span-2" : ""
           }`}
         >
-          <dt className="flex items-center gap-1.5 text-sm text-text-quiet">
+          <dt className="flex items-center gap-1.5 text-sm text-ink-quiet">
             {key === "location" && <PinIcon className="size-4" />}
             {Array.isArray(value) && <WarningIcon className="size-4 text-red" />}
             {detailLabels[key] ?? key}

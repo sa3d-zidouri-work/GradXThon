@@ -41,7 +41,7 @@ export function StationCard(props: StationCardProps) {
   return (
     <article
       aria-labelledby={`station-${station.id}`}
-      className="relative overflow-hidden rounded-[2rem] border border-line bg-night-raised shadow-2xl shadow-black/30"
+      className="relative overflow-hidden rounded-[2rem] border border-line bg-card shadow-2xl shadow-black/30"
     >
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-college" />
       <div
@@ -81,7 +81,7 @@ export function StationCard(props: StationCardProps) {
         <BringChecklist stationId={station.id} items={station.bring} />
         <RulesList rules={station.rules} note={station.note} />
         <CardActions links={station.links} />
-        <p className="text-xs text-text-quiet/80">المصدر: {station.source}</p>
+        <p className="text-xs text-ink-quiet/80">المصدر: {station.source}</p>
       </div>
     </article>
   );

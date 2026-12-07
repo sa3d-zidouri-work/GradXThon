@@ -30,7 +30,7 @@ export function CampusLabels({ labels, board, isHidden }: CampusLabelsProps) {
           }
           style={{ visibility: "hidden" }}
           className={`absolute left-0 top-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold shadow ${
-            label.isYours ? "bg-gold text-night" : "bg-night/80 text-text"
+            label.isYours ? "bg-brand text-on-brand" : "bg-page/80 text-ink"
           }`}
         >
           {label.text}

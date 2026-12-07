@@ -49,7 +49,7 @@ export function RunningTrack(props: RunningTrackProps) {
         <motion.path
           d={lapPath()}
           fill="none"
-          stroke="var(--gold)"
+          stroke="var(--brand)"
           strokeWidth={5}
           strokeLinecap="round"
           style={{ pathLength: lapDone }}

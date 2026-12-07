@@ -24,7 +24,7 @@ export function HelperButton() {
         onClick={() => setIsOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="fixed end-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full bg-gold text-xl font-bold text-night shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5 xl:text-sm"
+        className="fixed end-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full bg-brand text-xl font-bold text-on-brand shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5 xl:text-sm"
       >
         <span aria-hidden>💬</span>
         <span className="sr-only xl:not-sr-only">اسأل المساعد</span>

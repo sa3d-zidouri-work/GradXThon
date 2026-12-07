@@ -12,8 +12,8 @@ import { UpdatedBadge } from "./UpdatedBadge";
 
 const statusStyles: Record<StationView["status"], string> = {
   done: "bg-green/15 text-green",
-  open: "bg-gold text-night",
-  upcoming: "bg-night-high text-text-quiet",
+  open: "bg-brand text-on-brand",
+  upcoming: "bg-subtle text-ink-quiet",
 };
 
 interface CardHeaderProps {
@@ -32,7 +32,7 @@ export function CardHeader(props: CardHeaderProps) {
   return (
     <header className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-text-quiet tabular-nums">
+        <span className="text-ink-quiet tabular-nums">
           المحطة {station.order} من {stationCount} · {station.phase}
         </span>
         <span
@@ -41,7 +41,7 @@ export function CardHeader(props: CardHeaderProps) {
           {statusLabels[station.status]}
         </span>
         {station.isToday && (
-          <span className="rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold">
+          <span className="rounded-full border border-brand/50 px-2.5 py-0.5 text-xs font-bold text-brand">
             محطة اليوم
           </span>
         )}
@@ -53,7 +53,7 @@ export function CardHeader(props: CardHeaderProps) {
           <h2 id={`station-${station.id}`} className="text-3xl leading-tight font-bold sm:text-4xl">
             {station.title}
           </h2>
-          <p className="text-lg text-text-quiet">{station.question}</p>
+          <p className="text-lg text-ink-quiet">{station.question}</p>
         </div>
         <div className="size-28 shrink-0 empty:hidden sm:size-36">
           <CardObject stationId={station.id} />
@@ -65,11 +65,11 @@ export function CardHeader(props: CardHeaderProps) {
           <span
             aria-hidden="true"
             className="size-2.5 shrink-0 rounded-full"
-            style={{ background: college?.color ?? "var(--gold)" }}
+            style={{ background: college?.color ?? "var(--brand)" }}
           />
           <span className="truncate">
             <span className="font-semibold">{personName}</span>
-            {college && <span className="text-text-quiet"> · {college.name}</span>}
+            {college && <span className="text-ink-quiet"> · {college.name}</span>}
           </span>
         </p>
         <ReadAloudButton text={speechText} />

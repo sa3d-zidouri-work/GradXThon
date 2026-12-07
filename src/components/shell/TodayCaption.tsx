@@ -11,9 +11,9 @@ interface TodayCaptionProps {
 export function TodayCaption({ today, selectedId, onBackToToday }: TodayCaptionProps) {
   return (
     <div className="flex min-h-9 items-center justify-between gap-3 text-sm">
-      <p className="min-w-0 truncate text-text-quiet">
+      <p className="min-w-0 truncate text-ink-quiet">
         محطة اليوم:{" "}
-        <span className="font-semibold text-text">
+        <span className="font-semibold text-ink">
           {today.order}. {today.title}
         </span>
       </p>
@@ -21,7 +21,7 @@ export function TodayCaption({ today, selectedId, onBackToToday }: TodayCaptionP
         <button
           type="button"
           onClick={onBackToToday}
-          className="shrink-0 animate-rise rounded-full border border-gold/50 px-3 py-1.5 font-medium text-gold transition-colors hover:bg-gold hover:text-night"
+          className="shrink-0 animate-rise rounded-full border border-brand/50 px-3 py-1.5 font-medium text-brand transition-colors hover:bg-brand hover:text-on-brand"
         >
           عُد إلى محطة اليوم
         </button>

@@ -18,17 +18,17 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
     <div
       role="region"
       aria-label="جولة المحكّمين"
-      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-gold/50 bg-night-raised/95 p-3 shadow-lg shadow-black/50 backdrop-blur"
+      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-black/50 backdrop-blur"
     >
       <p className="text-sm">
-        <span className="font-bold text-gold">
+        <span className="font-bold text-brand">
           المحطة {player.stepIndex + 1} من {total}: {player.step.title}
         </span>
-        {name && <span className="text-text-quiet"> · رحلة {name}</span>}
+        {name && <span className="text-ink-quiet"> · رحلة {name}</span>}
       </p>
       <div className="h-1 overflow-hidden rounded bg-line" aria-hidden>
         <div
-          className="h-full bg-gold transition-[width] duration-500"
+          className="h-full bg-brand transition-[width] duration-500"
           style={{ width: `${progress}%` }}
         />
       </div>
