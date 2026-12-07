@@ -89,16 +89,18 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
       </AnimatePresence>
 
       {/* Both corners stay clear until the page is wide: the judge tour button sits at the
-          start, the helper's button at the end. */}
-      <div className="sticky bottom-3 z-10 mx-[4.5rem] grid grid-cols-2 gap-2 rounded-2xl xl:mx-0 border border-line bg-night-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md">
+          start, the helper's button at the end. On phones "previous" is just an arrow, so the
+          next station's name has room. */}
+      <div className="sticky bottom-3 z-10 mx-[4.5rem] grid grid-cols-[3rem_minmax(0,1fr)] gap-2 rounded-2xl xl:mx-0 border border-line bg-night-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md sm:grid-cols-2">
         <button
           type="button"
           disabled={!previous}
           onClick={() => goTo(previous)}
-          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl px-2 text-start transition-colors hover:bg-night-high disabled:opacity-30 sm:gap-2 sm:px-3"
+          aria-label={`السابقة: ${previous?.title ?? "البداية"}`}
+          className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-xl text-start transition-colors hover:bg-night-high disabled:opacity-30 sm:justify-start sm:px-3"
         >
           <ArrowStartIcon className="size-5 shrink-0" />
-          <span className="flex min-w-0 flex-1 flex-col">
+          <span className="hidden min-w-0 flex-1 flex-col sm:flex">
             <span className="text-[0.7rem] opacity-70">السابقة</span>
             <span className="truncate text-sm">{previous?.title ?? "البداية"}</span>
           </span>

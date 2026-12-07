@@ -1,5 +1,6 @@
 // "Send to my family": a link to the family page with the guest gate, the timing, where the
-// graduate sits and their moment on stage. Uses the share sheet, or copies the link.
+// graduate sits and their moment on stage. Uses the share sheet, or copies the link, or shows
+// the link to press and hold when the browser allows neither.
 // Feature 25 (family share link). Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -9,6 +10,7 @@ import { journeyLinkQuery } from "./share-link";
 
 export function FamilyShareButton({ profile }: { profile: Profile }) {
   const [copied, setCopied] = useState(false);
+  const [linkToShow, setLinkToShow] = useState<string | null>(null);
 
   const shareWithFamily = async () => {
     const url = `${window.location.origin}/family?${journeyLinkQuery({ profile })}`;
@@ -21,13 +23,27 @@ export function FamilyShareButton({ profile }: { profile: Profile }) {
         if ((error as DOMException).name === "AbortError") return;
       }
     }
-    await navigator.clipboard.writeText(`${text}\n${url}`);
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      setCopied(true);
+    } catch {
+      setLinkToShow(url);
+    }
   };
 
   return (
-    <button className="rounded border border-gold px-4 py-2 text-gold" onClick={shareWithFamily}>
-      {copied ? "نسخنا الرابط، أرسله لعائلتك" : "أرسل دليل الحفل لعائلتك"}
-    </button>
+    <div className="flex flex-col gap-1">
+      <button className="rounded border border-gold px-4 py-2 text-gold" onClick={shareWithFamily}>
+        {copied ? "نسخنا الرابط، أرسله لعائلتك" : "أرسل دليل الحفل لعائلتك"}
+      </button>
+      {linkToShow && (
+        <p className="text-sm text-text-quiet">
+          اضغط مطولًا على الرابط لنسخه:{" "}
+          <a href={linkToShow} className="break-all text-gold underline" dir="ltr">
+            {linkToShow}
+          </a>
+        </p>
+      )}
+    </div>
   );
 }
