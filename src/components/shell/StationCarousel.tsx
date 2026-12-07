@@ -154,7 +154,7 @@ export function StationCarousel(props: StationCarouselProps) {
             type="button"
             onClick={() => (next ? goTo(next) : onFinish())}
             aria-label={next ? `التالية: ${next.title}` : "نهاية الرحلة: شارك واحفظ"}
-            className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-on-brand transition hover:brightness-105 sm:gap-2 sm:px-3"
+            className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-on-gold transition hover:brightness-105 sm:gap-2 sm:px-3"
           >
             <span className="flex min-w-0 flex-1 flex-col text-end">
               <span className="hidden text-xs opacity-75 sm:block">

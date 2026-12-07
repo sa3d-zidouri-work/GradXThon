@@ -41,7 +41,7 @@ export function NightScrubber(props: NightScrubberProps) {
         type="button"
         onClick={onPlayPause}
         aria-label={isPlaying ? text.pause : text.play}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-on-brand shadow-[0_0_24px] shadow-gold/50 transition hover:brightness-110 active:scale-95"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-on-gold shadow-[0_0_24px] shadow-gold/50 transition hover:brightness-110 active:scale-95"
       >
         {isPlaying ? <PauseIcon /> : <PlayIcon className="size-4" />}
       </button>

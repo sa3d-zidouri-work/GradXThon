@@ -17,7 +17,7 @@ export function ShowLaunchButton({ title, detail, onClick }: ShowLaunchButtonPro
       onClick={onClick}
       className="group flex min-h-14 min-w-0 items-center gap-3 rounded-2xl border border-line bg-card p-2.5 pe-3 text-start text-ink transition hover:border-line-strong active:scale-[0.98]"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold text-on-brand shadow-[0_0_18px] shadow-gold/50 transition group-hover:scale-105">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold text-on-gold shadow-[0_0_18px] shadow-gold/50 transition group-hover:scale-105">
         <PlayIcon className="size-4" />
       </span>
       <span className="flex min-w-0 flex-col">

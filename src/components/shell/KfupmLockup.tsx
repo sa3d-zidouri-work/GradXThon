@@ -1,20 +1,30 @@
-// The KFUPM lockup on the start screen, in the negative (white) version that the brand guide
-// sets for dark backgrounds. It draws itself in once, from the university's own lockup
-// animation; with reduced motion it shows the still lockup. Feature 1 (welcome).
+// The KFUPM lockup on the start screen: the turquoise (positive) version on the light page and
+// the white (negative) version on ceremony night, as the brand guide sets for light and dark
+// backgrounds. It draws itself in once, from the university's own lockup animation; with
+// reduced motion it shows the still lockup. Feature 1 (welcome).
 // Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useReducedMotionConfig } from "motion/react";
+import { useJourneyStore } from "@/state/journey-store";
 
 const universityName = "جامعة الملك فهد للبترول والمعادن";
 
+/** The lockup files in public/media/brand, and how the video's plain background melts away. */
+const lockups = {
+  light: { name: "kfupm-lockup-positive", blend: "mix-blend-multiply" },
+  dark: { name: "kfupm-lockup-negative", blend: "mix-blend-screen" },
+} as const;
+
 export function KfupmLockup() {
   const reduceMotion = useReducedMotionConfig();
+  const theme = useJourneyStore((state) => state.theme);
+  const lockup = lockups[theme];
   if (reduceMotion) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- a plain SVG file, no resizing needed
       <img
-        src="/media/brand/kfupm-lockup-negative.svg"
+        src={`/media/brand/${lockup.name}.svg`}
         alt={universityName}
         className="h-16 w-auto self-start"
       />
@@ -22,12 +32,13 @@ export function KfupmLockup() {
   }
   return (
     <video
-      src="/media/brand/kfupm-lockup-negative.mp4"
+      key={lockup.name}
+      src={`/media/brand/${lockup.name}.mp4`}
       aria-label={universityName}
       autoPlay
       muted
       playsInline
-      className="h-20 w-auto self-start mix-blend-screen"
+      className={`h-20 w-auto self-start ${lockup.blend}`}
     />
   );
 }

@@ -35,7 +35,7 @@ export function NightLabelLayer({ labels, board, layerRef }: NightLabelLayerProp
           style={{ visibility: "hidden" }}
           className={`absolute top-0 left-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap shadow-[0_0_14px_rgb(0_0_0/0.5)] backdrop-blur ${
             label.isYours
-              ? "bg-gold text-on-brand"
+              ? "bg-gold text-on-gold"
               : "border border-white/25 bg-[#071030]/75 text-white/90"
           }`}
         >
