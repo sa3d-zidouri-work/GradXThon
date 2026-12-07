@@ -76,7 +76,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
         <CameraRig shot={shot} view={view} />
         {isFull && (
           <Suspense fallback={null}>
-            <MiniatureEffects tiltShift={!isLifeSize} />
+            <MiniatureEffects tiltShift={!isLifeSize} night={levels.night} />
           </Suspense>
         )}
         <PerformanceMonitor onDecline={isFull ? stepDownTier : () => setIsLiteStruggling(true)} />
