@@ -1,34 +1,36 @@
 // "Add my dates to the calendar": one file with every date (Apple Calendar, Outlook and
-// Google all open it), and a Google Calendar link for each date on its own.
-// Feature 27 (add to calendar). Owner: stream 4 (moments, sharing and offline).
+// Google all open it), and a Google Calendar link for each date on its own, in the chosen
+// language. Feature 27 (add to calendar). Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import type { Graduate } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { journeyCalendarEvents } from "./calendar-events";
 import { calendarFile, googleCalendarLink } from "./calendar-file";
 import { downloadFile } from "./download-file";
+import { zoneLocale } from "./zone-locale";
 
 export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const { timeZone, batch } = data.meta;
-  const events = journeyCalendarEvents(data, graduate);
+  const events = journeyCalendarEvents(data, graduate, language);
 
   const saveAllDates = () => {
-    const text = calendarFile(events, timeZone, window.location.origin);
+    const text = calendarFile(events, timeZone, window.location.origin, language);
     downloadFile(new File([text], `class-${batch}-dates.ics`, { type: "text/calendar" }));
   };
 
   return (
     <div className="flex flex-col gap-2">
       <button className="rounded bg-brand px-4 py-2 font-bold text-on-brand" onClick={saveAllDates}>
-        أضف مواعيدي إلى التقويم ({events.length})
+        {t("share.addAllDates", { count: events.length })}
       </button>
       <details className="text-sm">
-        <summary className="cursor-pointer text-ink-quiet">
-          أو أضف موعدًا واحدًا إلى تقويم Google
-        </summary>
+        <summary className="cursor-pointer text-ink-quiet">{t("share.addOneToGoogle")}</summary>
         <ul className="mt-2 flex flex-col gap-1">
           {events.map((event) => (
             <li key={event.id}>
@@ -42,10 +44,12 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
               </a>
               <span className="text-ink-quiet">
                 {" · "}
-                {formatInZone(event.startsAt, timeZone, {
-                  dateStyle: "medium",
-                  ...(event.allDay ? {} : { timeStyle: "short" }),
-                })}
+                {formatInZone(
+                  event.startsAt,
+                  timeZone,
+                  { dateStyle: "medium", ...(event.allDay ? {} : { timeStyle: "short" }) },
+                  zoneLocale(language),
+                )}
               </span>
             </li>
           ))}

@@ -1,7 +1,10 @@
 // Turns calendar events into an .ics file (opens Apple Calendar, Outlook or Google Calendar
-// with every date at once) and into a single-event Google Calendar link.
+// with every date at once) and into a single-event Google Calendar link. The calendar's name
+// follows the chosen language.
 // Feature 27 (add to calendar). Owner: stream 4 (moments, sharing and offline).
 import { createEvents, type DateArray, type EventAttributes } from "ics";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
 import type { CalendarEvent } from "./calendar-events";
 
@@ -40,10 +43,15 @@ function toIcsEvent(event: CalendarEvent, timeZone: string, appUrl: string): Eve
   };
 }
 
-export function calendarFile(events: CalendarEvent[], timeZone: string, appUrl: string): string {
+export function calendarFile(
+  events: CalendarEvent[],
+  timeZone: string,
+  appUrl: string,
+  language: Language = defaultLanguage,
+): string {
   const { error, value } = createEvents(
     events.map((event) => toIcsEvent(event, timeZone, appUrl)),
-    { calName: "رحلة الخريج" },
+    { calName: translate(language, "share.calendarName") },
   );
   if (error || !value) throw error ?? new Error("Could not build the calendar file");
   return value;

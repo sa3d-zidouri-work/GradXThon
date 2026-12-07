@@ -1,11 +1,16 @@
-// The Arabic words of the live family companion: one headline and one line for each stage of
-// the night, written about the graduate ("he" or "she") for the family reading it.
+// The words of the live family companion: one headline and one line for each stage of the
+// night, written about the graduate ("he" or "she") for the family reading it, in the chosen
+// language (the texts are in src/i18n/messages/share-companion.ts).
 // Feature 25 (family share link), ceremony night. Owner: stream 4 (moments, sharing and
 // offline).
 import type { Graduate, JourneyData } from "@/contracts/domain";
 import { getCeremonyNight } from "@/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import type { MessageKey } from "@/i18n/messages";
+import { translate, type MessageValues } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
 import type { CompanionStage, FamilyCompanion } from "./family-companion";
+import { zoneLocale } from "./zone-locale";
 
 export interface CompanionWords {
   headline: string;
@@ -20,16 +25,32 @@ export interface CompanionReader {
 }
 
 /** Short names for the row of steps. */
-export const companionStepLabels: Record<CompanionStage, string> = {
-  gathering: "التجمع",
-  seated: "الجلوس",
-  speeches: "الافتتاح",
-  "in-line": "المسيرة",
-  "get-ready": "المسيرة",
-  "on-stage": "المنصة",
-  graduated: "المنصة",
-  exit: "الخروج",
+export const companionStepLabels: Record<CompanionStage, MessageKey> = {
+  gathering: "share.stepGathering",
+  seated: "share.stepSeated",
+  speeches: "share.stepSpeeches",
+  "in-line": "share.stepProcession",
+  "get-ready": "share.stepProcession",
+  "on-stage": "share.stepStage",
+  graduated: "share.stepStage",
+  exit: "share.stepExit",
 };
+
+/** Texts written twice, once about him and once about her. */
+type Gendered =
+  | "turnOwn"
+  | "turnCollege"
+  | "gatheringHeadline"
+  | "gatheringDetail"
+  | "seatedHeadline"
+  | "getReadyOwn"
+  | "getReadyCollege"
+  | "onStageCollegeHeadline"
+  | "onStageDetail"
+  | "graduatedHeadline"
+  | "graduatedDetail"
+  | "exitDetail"
+  | "exitFallback";
 
 /** "1:45" until a moment, for the last minutes before the turn. */
 export function minutesAndSeconds(until: number, now: number): string {
@@ -37,59 +58,75 @@ export function minutesAndSeconds(until: number, now: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+/** English sentences start with a capital, also when they open on "your graduate". */
+function sentence(text: string, language: Language): string {
+  return language === "en" ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
 export function companionWords(
   data: JourneyData,
   companion: FamilyCompanion,
   { who, isFemale, graduate }: CompanionReader,
+  language: Language = defaultLanguage,
 ): CompanionWords {
-  const say = (male: string, female: string) => (isFemale ? female : male);
-  const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
+  const text = (key: MessageKey, values?: MessageValues) => translate(language, key, values);
+  const say = (base: Gendered, values?: MessageValues) => {
+    const key = `share.${base}${isFemale ? "Female" : "Male"}` as const;
+    return text(key, values);
+  };
+  const time = (moment: number) =>
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, zoneLocale(language));
   const night = getCeremonyNight(data);
   const { turn, exit } = companion;
-  const estimate = turn?.isEstimate ? " (تقديري)" : "";
-  const turnName = turn?.isOwn ? say("دوره", "دورها") : say("دور كليته", "دور كليتها");
-  const turnLine = turn ? `${turnName} على المنصة نحو ${time(turn.startsAt)}${estimate}.` : "";
-  const seat = graduate ? `، الصف ${graduate.seat.row}، المقعد ${graduate.seat.number}` : "";
+  const estimate = turn?.isEstimate ? text("share.estimateMark") : "";
+  const turnName = turn?.isOwn ? say("turnOwn") : say("turnCollege");
+  const turnLine = turn
+    ? text("share.turnLine", { turn: turnName, time: time(turn.startsAt), estimate })
+    : "";
+  const seat = graduate
+    ? text("share.seatOnField", { row: graduate.seat.row, number: graduate.seat.number })
+    : "";
+  const gate = graduate ? text("share.gateSuffix", { gate: graduate.stadiumGate }) : "";
+  const startsAt = time(night.startsAt);
 
   const words: Record<CompanionStage, CompanionWords> = {
     gathering: {
-      headline: `${who} ${say("يتجمع مع كليته", "تتجمع مع كليتها")} الآن`,
-      detail: `${say("يدخل", "تدخل")} الاستاد${graduate ? ` من ${graduate.stadiumGate}` : ""}. يبدأ الحفل الساعة ${time(night.startsAt)}.`,
+      headline: say("gatheringHeadline", { who }),
+      detail: say("gatheringDetail", { gate, time: startsAt }),
     },
     seated: {
-      headline: `${who} في ${say("مقعده", "مقعدها")} الآن`,
-      detail: `في أرض الملعب${seat}. يبدأ الحفل الساعة ${time(night.startsAt)}.`,
+      headline: say("seatedHeadline", { who }),
+      detail: text("share.seatedDetail", { seat, time: startsAt }),
     },
     speeches: {
-      headline: "بدأ الحفل: الافتتاح والكلمات",
-      detail: `تبدأ المسيرة الساعة ${time(night.processionStartsAt)}. ${turnLine}`,
+      headline: text("share.speechesHeadline"),
+      detail: text("share.speechesDetail", { time: time(night.processionStartsAt), turnLine }),
     },
     "in-line": {
-      headline: "المسيرة بدأت",
-      detail: turnLine || "المنظمون ينادون كل كلية حين يحين دورها.",
+      headline: text("share.inLineHeadline"),
+      detail: turnLine || text("share.inLineDetail"),
     },
     "get-ready": {
-      headline: "جهّزوا الكاميرا!",
-      detail: turn?.isOwn
-        ? `${who} ${say("يصعد", "تصعد")} إلى المنصة بعد لحظات.`
-        : `${say("كليته تصعد", "كليتها تصعد")} إلى المنصة بعد لحظات.`,
+      headline: text("share.getReadyHeadline"),
+      detail: turn?.isOwn ? say("getReadyOwn", { who }) : say("getReadyCollege"),
     },
     "on-stage": {
       headline: turn?.isOwn
-        ? `${who} على المنصة الآن!`
-        : `${say("كليته", "كليتها")} على المنصة الآن!`,
-      detail: `${who} ${say("يمر", "تمر")} بالمنصة مع ${say("زملائه", "زميلاتها")} في المسيرة.`,
+        ? text("share.onStageOwnHeadline", { who })
+        : say("onStageCollegeHeadline"),
+      detail: say("onStageDetail", { who }),
     },
     graduated: {
-      headline: `مبروك! ${who} ${say("مرّ", "مرّت")} بالمنصة`,
-      detail: `${say("يواصل", "تواصل")} السير مع الدفعة حتى بوابة الخروج.`,
+      headline: say("graduatedHeadline", { who }),
+      detail: say("graduatedDetail"),
     },
     exit: {
-      headline: "انتهى الحفل، مبروك التخرج",
+      headline: text("share.exitHeadline"),
       detail: exit
-        ? `${say("يخرج", "تخرج")} ${who} من ${exit.exitName} نحو ${time(exit.leaveAt)} (تقديري).`
-        : `${say("يخرج", "تخرج")} ${who} من ${say("مخرجه المخصص", "مخرجها المخصص")}، ثم اللقاء بكم.`,
+        ? say("exitDetail", { who, exit: exit.exitName, time: time(exit.leaveAt) })
+        : say("exitFallback", { who }),
     },
   };
-  return words[companion.stage];
+  const { headline, detail } = words[companion.stage];
+  return { headline: sentence(headline, language), detail: sentence(detail, language) };
 }

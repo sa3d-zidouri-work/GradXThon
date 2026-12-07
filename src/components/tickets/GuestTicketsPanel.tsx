@@ -6,7 +6,8 @@
 
 import { useState } from "react";
 import type { StationPanelProps } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import {
   cleanGuestName,
   createGuestTicket,
@@ -15,13 +16,13 @@ import {
 } from "./guest-ticket";
 import { useGuestTickets } from "./guest-tickets-store";
 import { IssuedTicket } from "./IssuedTicket";
-import { ticketTexts as texts } from "./ticket-texts";
 
 const inputClass =
   "h-11 min-w-0 flex-1 rounded-xl border border-line bg-card px-3 text-base text-ink placeholder:text-ink-quiet/60 focus:border-brand focus:outline-none";
 
 function NewTicketForm({ slot, onIssue }: { slot: number; onIssue: (name: string) => void }) {
   const [name, setName] = useState("");
+  const t = useT();
   return (
     <form
       className="flex gap-2"
@@ -31,13 +32,13 @@ function NewTicketForm({ slot, onIssue }: { slot: number; onIssue: (name: string
       }}
     >
       <label className="sr-only" htmlFor={`guest-${slot}`}>
-        {texts.guestLabel(slot)}
+        {t("tickets.guestLabel", { slot })}
       </label>
       <input
         id={`guest-${slot}`}
         value={name}
         onChange={(event) => setName(event.target.value)}
-        placeholder={texts.guestPlaceholder}
+        placeholder={t("tickets.guestPlaceholder")}
         className={inputClass}
       />
       <button
@@ -45,14 +46,15 @@ function NewTicketForm({ slot, onIssue }: { slot: number; onIssue: (name: string
         disabled={!cleanGuestName(name)}
         className="shrink-0 rounded-xl bg-brand px-4 font-bold text-on-brand disabled:opacity-40"
       >
-        {texts.issue}
+        {t("tickets.issue")}
       </button>
     </form>
   );
 }
 
 export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const t = useT();
   const holder = ticketHolderKey(profile);
   const names = useGuestTickets((state) => state.guestsByHolder[holder]) ?? [];
   const { issue, cancel } = useGuestTickets();
@@ -68,17 +70,23 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
     >
       <div className="flex items-baseline justify-between gap-2">
         <h3 id="guest-tickets" className="font-bold">
-          {texts.panelTitle}
+          {t("tickets.panelTitle")}
         </h3>
-        <span className="text-sm text-brand">{texts.issued(issuedCount, total)}</span>
+        <span className="text-sm text-brand">
+          {t("tickets.issued", { issued: issuedCount, total })}
+        </span>
       </div>
-      <p className="text-sm">{texts.panelIntro(texts.ticketCount(total))}</p>
+      <p className="text-sm">
+        {t("tickets.panelIntro", {
+          count: total === 2 ? t("tickets.twoTickets") : t("tickets.ticketCount", { count: total }),
+        })}
+      </p>
       <ol className="flex flex-col gap-2">
         {slots.map((slot) => {
           const guestName = names[slot - 1];
           return (
             <li key={slot} className="flex flex-col gap-1">
-              <span className="text-sm text-ink-quiet">{texts.ticketNumber(slot)}</span>
+              <span className="text-sm text-ink-quiet">{t("tickets.ticketNumber", { slot })}</span>
               {guestName ? (
                 <IssuedTicket
                   ticket={createGuestTicket(data.meta.batch, profile, slot, guestName)}
@@ -92,8 +100,8 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
           );
         })}
       </ol>
-      <p className="text-sm">{texts.rehearsalBonus}</p>
-      <p className="text-sm text-ink-quiet">{texts.demoNote}</p>
+      <p className="text-sm">{t("tickets.rehearsalBonus")}</p>
+      <p className="text-sm text-ink-quiet">{t("tickets.demoNote")}</p>
     </section>
   );
 }

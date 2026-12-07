@@ -1,11 +1,12 @@
 // One issued guest ticket on the invitations panel: the guest's name and code, and the ways to
-// send it (WhatsApp, the share sheet or a copied link), open it, or cancel it.
+// send it (WhatsApp, the share sheet or a copied link) with a message in the chosen language,
+// open it, or cancel it.
 // Feature: guest tickets. Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { useState } from "react";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { type GuestTicket, ticketLinkQuery } from "./guest-ticket";
-import { ticketTexts as texts } from "./ticket-texts";
 
 interface IssuedTicketProps {
   ticket: GuestTicket;
@@ -17,14 +18,21 @@ const actionClass = "rounded-lg border border-line px-3 py-1.5 text-sm hover:bor
 
 export function IssuedTicket({ ticket, graduateName, onCancel }: IssuedTicketProps) {
   const [copied, setCopied] = useState(false);
-  const path = `/ticket?${ticketLinkQuery(ticket)}`;
+  const language = useLanguage();
+  const t = useT();
+  const path = `/ticket?${ticketLinkQuery(ticket, language)}`;
   const link = () => `${window.location.origin}${path}`;
-  const message = () => texts.whatsAppMessage(ticket.guestName, graduateName, link());
+  const message = () =>
+    t("tickets.whatsAppMessage", {
+      guest: ticket.guestName,
+      graduate: graduateName,
+      link: link(),
+    });
 
   const share = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: texts.pageTitle, text: message() });
+        await navigator.share({ title: t("tickets.pageTitle"), text: message() });
         return;
       } catch (error) {
         if ((error as DOMException).name === "AbortError") return;
@@ -54,16 +62,16 @@ export function IssuedTicket({ ticket, graduateName, onCancel }: IssuedTicketPro
             )
           }
         >
-          {texts.sendWhatsApp}
+          {t("tickets.sendWhatsApp")}
         </button>
         <button type="button" className={actionClass} onClick={share}>
-          {copied ? texts.copied : texts.share}
+          {copied ? t("tickets.copied") : t("tickets.share")}
         </button>
         <a className={actionClass} href={path} target="_blank" rel="noreferrer">
-          {texts.open}
+          {t("tickets.open")}
         </a>
         <button type="button" className={`${actionClass} text-ink-quiet`} onClick={onCancel}>
-          {texts.cancel}
+          {t("tickets.cancel")}
         </button>
       </div>
     </div>
