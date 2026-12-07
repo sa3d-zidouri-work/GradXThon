@@ -1,13 +1,17 @@
 // Words of congratulation at the top of the procession station: the graduate's name, their
-// class, and a few lines for the night they pass the stage. Feature 14 (view).
-// Owner: stream 6 (procession and figures).
+// class, and a few lines for the night they pass the stage, in Arabic and English.
+// Feature 14 (view). Owner: stream 6 (procession and figures).
+"use client";
+
 import type { StationPanelProps } from "@/contracts/scene";
 import { CapIcon } from "@/components/shell/icons";
-import { getJourneyData } from "@/data";
 import { findCollege } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 
 export function GraduationWishes({ profile, graduate }: StationPanelProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const t = useT();
   const isFemale = profile.gender === "female";
   const name = profile.name ?? graduate?.name;
   const college = findCollege(data, profile.collegeCode);
@@ -23,18 +27,18 @@ export function GraduationWishes({ profile, graduate }: StationPanelProps) {
       />
       <p className="flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-on-gold">
         <CapIcon className="size-4" />
-        الدفعة {data.meta.batch}
+        {t("procession.classOf", { batch: data.meta.batch })}
       </p>
       <h3 id="graduation-wishes" className="text-3xl leading-tight font-bold sm:text-4xl">
-        مبروك التخرج{name ? ` يا ${name}` : ""}!
+        {t("procession.congratulations", {
+          name: name ? t("procession.congratulationsName", { name }) : "",
+        })}
       </h3>
       <p className="max-w-xl text-lg leading-relaxed text-white/90">
-        {isFemale
-          ? "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتكِ: ارفعي رأسكِ، ابتسمي، وامشي إلى المنصة بفخر."
-          : "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتك: ارفع رأسك، ابتسم، وامشِ إلى المنصة بفخر."}
+        {t(isFemale ? "procession.wishesFemale" : "procession.wishesMale")}
       </p>
       <p className="font-semibold text-white">
-        {isFemale ? "أهلكِ وجامعتكِ فخورون بكِ" : "أهلك وجامعتك فخورون بك"}
+        {t(isFemale ? "procession.proudFemale" : "procession.proudMale")}
         {college ? ` · ${college.name}` : ""}
       </p>
     </section>

@@ -11,7 +11,7 @@ const graduate = data.graduates[0];
 const profile = profileFromGraduate(graduate);
 const moment = getYourMoment(data, graduate);
 const minute = 60_000;
-const statusAt = (now: number) => getLiveStatus(data, profile, graduate, now);
+const statusAt = (now: number) => getLiveStatus(data, profile, graduate, now, "ar");
 
 describe("getLiveStatus", () => {
   it("stays hidden before the gates open and after the transfer ends", () => {

@@ -1,18 +1,21 @@
 // The phone compass: an arrow that points to your gate or your family meeting point, with the
-// distance, once you allow location and motion. Feature 32. Owner: stream 7.
+// distance, once you allow location and motion, in Arabic and English. Feature 32.
+// Owner: stream 7.
 "use client";
 
 import { useState } from "react";
 import type { GroundPoint } from "@/contracts/data-files";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import { bearingBetween, frameToLatLon, metersBetween } from "./compass-math";
 import { allowCompass, useCompass } from "./use-compass";
 
 export function PlaceCompass({ target, name }: { target: GroundPoint; name: string }) {
-  const { campus } = getJourneyData();
+  const { campus } = useJourneyData();
+  const t = useT();
   const [isOn, setIsOn] = useState(false);
   const [isDenied, setIsDenied] = useState(false);
-  const { position, heading, error } = useCompass(isOn);
+  const { position, heading, locationFailed } = useCompass(isOn);
   if (!campus.origin) return null;
   const place = frameToLatLon(target, campus.origin, campus.frameBearingDeg);
   const turnOn = async () => {
@@ -30,9 +33,9 @@ export function PlaceCompass({ target, name }: { target: GroundPoint; name: stri
         onClick={turnOn}
         className="self-start rounded-full border border-brand px-3 py-1 text-brand pointer-coarse:min-h-11"
       >
-        🧭 وجّهني إلى {name}
+        🧭 {t("exit.guideMeTo", { name })}
         {isDenied && (
-          <span className="block text-xs text-ink-quiet">لم يُسمح بالوصول إلى البوصلة.</span>
+          <span className="block text-xs text-ink-quiet">{t("exit.compassDenied")}</span>
         )}
       </button>
     );
@@ -48,9 +51,9 @@ export function PlaceCompass({ target, name }: { target: GroundPoint; name: stri
       </span>
       <p className="text-sm">
         {position
-          ? `${name}: ${Math.round(metersBetween(position, place))} م`
-          : (error ?? "جارٍ تحديد موقعك...")}
-        {position && heading === null && " (أمسك الجوال أفقيًا ليعمل السهم)"}
+          ? t("exit.distanceTo", { name, meters: Math.round(metersBetween(position, place)) })
+          : t(locationFailed ? "exit.locationFailed" : "exit.findingYou")}
+        {position && heading === null && t("exit.holdPhoneFlat")}
       </p>
     </div>
   );

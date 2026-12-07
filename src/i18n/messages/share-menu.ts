@@ -1,12 +1,11 @@
-// Screen texts for the "For my family" sheet: the family link, the calendar file, the story card
-// and "continue on your phone", in Arabic and English. Part of the share area ("share.<key>").
+// Screen texts for "Share and save" under each station: the family link, the calendar file, the
+// story card and "continue on your phone", in Arabic and English. Part of the share area ("share.<key>").
 // Features 25, 26, 27 and 47. Owner: stream 4 (moments, sharing and offline).
 import { defineMessages } from "../define-messages";
 
 export const shareMenuMessages = defineMessages({
   ar: {
-    sheetTitle: "لعائلتي",
-    menuIntro: "أرسل لأهلك دليل الحفل، واحفظ مواعيدك في التقويم.",
+    shareAndSave: "شارك واحفظ",
     familyShareTitle: "حفل تخرجي",
     familyShareText: "حفل تخرجي: بوابتكم وموعدكم ومكان جلوسي، كلها في هذا الرابط.",
     familyShareButton: "أرسل دليل الحفل إلى عائلتك",
@@ -34,8 +33,7 @@ export const shareMenuMessages = defineMessages({
     continueText: "امسح الرمز بكاميرا الجوال، فتفتح رحلتك على المحطة نفسها دون أن نسألك من جديد.",
   },
   en: {
-    sheetTitle: "For my family",
-    menuIntro: "Send your family the ceremony guide, and save your dates in your calendar.",
+    shareAndSave: "Share and save",
     familyShareTitle: "My graduation",
     familyShareText: "My graduation: your gate, your time and where I sit, all in this link.",
     familyShareButton: "Send the ceremony guide to your family",

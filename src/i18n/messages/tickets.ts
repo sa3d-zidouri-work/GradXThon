@@ -6,9 +6,10 @@ import { defineMessages } from "../define-messages";
 
 export const ticketsMessages = defineMessages({
   ar: {
-    panelTitle: "ادعُ ضيوفك مجانًا",
+    panelTitle: "ادعُ ضيوفك",
     panelIntro:
-      "لك {count} مجانًا لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.",
+      "لك {count} لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.",
+    freeAndExtra: "لكل خريج تذكرتان مجانيتان، ومن يحتاج أكثر يشتري تذاكر إضافية من الجامعة.",
     twoTickets: "تذكرتان",
     ticketCount: "{count} تذاكر",
     issued: "أصدرت {issued} من {total}",
@@ -22,7 +23,7 @@ export const ticketsMessages = defineMessages({
     open: "اعرض التذكرة",
     cancel: "ألغِ التذكرة",
     whatsAppMessage:
-      "{guest}، يسعدني حضورك حفل تخرجي. هذه تذكرتك المجانية، اعرضها عند البوابة:\n{link}\n{graduate}",
+      "{guest}، يسعدني حضورك حفل تخرجي. هذه تذكرتك، اعرضها عند بوابة الجامعة:\n{link}\n{graduate}",
     rehearsalBonus: "احضر البروفة لتحصل على دعوة إضافية مجانية.",
     demoNote: "تذاكر تجريبية لأغراض الهاكاثون؛ في البوابة الحقيقية تصدرها الجامعة وتتحقق منها.",
     pageTitle: "تذكرة حفل التخرج",
@@ -37,16 +38,18 @@ export const ticketsMessages = defineMessages({
     parkingBus: "، ثم {line} إلى {dropOff}",
     lotsJoiner: " ثم ",
     rules: "قبل الحضور",
-    showAtGate: "اعرض هذا الرمز عند بوابة الاستاد",
+    showAtGate: "اعرض هذا الرمز عند بوابة الجامعة، حيث يُمسح لتسجيل دخولك",
     familyGuide: "دليل العائلة كاملًا",
     brokenTitle: "لم نتعرف على هذه التذكرة",
     brokenText: "اطلب من الخريج إرسال رابط التذكرة مرة أخرى.",
     openJourney: "افتح رحلة الخريج",
   },
   en: {
-    panelTitle: "Invite your guests for free",
+    panelTitle: "Invite your guests",
     panelIntro:
-      "You have {count} for the ceremony, free of charge. Type each guest's name to issue them a ticket with an entry code. Each ticket is for one person only.",
+      "You have {count} for the ceremony. Type each guest's name to issue them a ticket with an entry code. Each ticket is for one person only.",
+    freeAndExtra:
+      "Every graduate gets two free tickets, and anyone who needs more can buy extra tickets from the university.",
     twoTickets: "two tickets",
     ticketCount: "{count} tickets",
     issued: "{issued} of {total} issued",
@@ -60,7 +63,7 @@ export const ticketsMessages = defineMessages({
     open: "View ticket",
     cancel: "Cancel ticket",
     whatsAppMessage:
-      "{guest}, I would love you to be at my graduation. Here is your free ticket; show it at the gate:\n{link}\n{graduate}",
+      "{guest}, I would love you to be at my graduation. Here is your ticket; show it at the university gate:\n{link}\n{graduate}",
     rehearsalBonus: "Attend the rehearsal to get one extra free invitation.",
     demoNote:
       "Demo tickets for the hackathon; at the real gate, the university issues and checks the tickets.",
@@ -76,7 +79,7 @@ export const ticketsMessages = defineMessages({
     parkingBus: ", then {line} to {dropOff}",
     lotsJoiner: " then ",
     rules: "Before you come",
-    showAtGate: "Show this code at the stadium gate",
+    showAtGate: "Show this code at the university gate, where it is scanned to check you in",
     familyGuide: "The full family guide",
     brokenTitle: "We didn't recognise this ticket",
     brokenText: "Ask the graduate to send the ticket link again.",

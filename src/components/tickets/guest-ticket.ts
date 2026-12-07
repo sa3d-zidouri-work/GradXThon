@@ -5,6 +5,7 @@
 // Plain TypeScript, tested. Feature: guest tickets (invitations station). Owner: stream 4.
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { journeyLinkQuery, readJourneyLink } from "@/components/share/share-link";
+import type { Language } from "@/i18n/language";
 
 export interface GuestTicket {
   /** 1 for the first ticket, 2 for the second. */
@@ -58,9 +59,10 @@ export function createGuestTicket(
   };
 }
 
-/** The ticket page's query: the graduate's journey link plus the guest, slot and code. */
-export function ticketLinkQuery(ticket: GuestTicket): string {
-  const query = new URLSearchParams(journeyLinkQuery({ profile: ticket.profile }));
+/** The ticket page's query: the graduate's journey link (with the language it was sent in)
+ *  plus the guest, slot and code. */
+export function ticketLinkQuery(ticket: GuestTicket, language?: Language): string {
+  const query = new URLSearchParams(journeyLinkQuery({ profile: ticket.profile, language }));
   query.set("guest", ticket.guestName);
   query.set("slot", String(ticket.slot));
   query.set("ticket", ticket.code);
