@@ -136,7 +136,8 @@ export function StationCarousel(props: StationCarouselProps) {
           isCovered ? "invisible" : ""
         }`}
       >
-        <div className="grid grid-cols-[3rem_minmax(0,1fr)] gap-2 sm:grid-cols-2">
+        {/* Below lg the helper and tour buttons sit at the two ends of this row. */}
+        <div className="mx-14 grid grid-cols-[3rem_minmax(0,1fr)] gap-2 sm:grid-cols-2 lg:mx-0">
           <button
             type="button"
             disabled={!previous}
