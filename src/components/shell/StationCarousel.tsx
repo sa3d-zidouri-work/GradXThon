@@ -1,21 +1,22 @@
-// Swipe between station cards: drag sideways on a phone, use the arrow keys on a computer, or
-// the previous/next bar under the card. In Arabic the next station waits on the left, so
-// pulling the card to the right brings it in. Feature 5. Owner: stream 3 (app shell and cards).
+// Move between station pages: swipe sideways on a phone, use the arrow keys on a computer, or
+// the previous/next buttons at the end of the page. In Arabic the next station waits on the
+// left, so pulling the page to the right brings it in. Feature 5.
+// Owner: stream 3 (app shell and cards).
 "use client";
 
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { StationView } from "@/contracts/engine";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
 
-const swipeDistance = 70;
-const swipeSpeed = 450;
+const swipeDistance = 80;
+const swipeSpeed = 500;
 
-// direction 1 = moving forward: the new card comes from the left, the old one leaves right.
+// direction 1 = moving forward: the new page comes from the left, the old one leaves right.
 const slide = {
-  enter: (direction: number) => ({ x: direction > 0 ? "-30%" : "30%", opacity: 0, scale: 0.97 }),
-  center: { x: 0, opacity: 1, scale: 1 },
-  exit: (direction: number) => ({ x: direction > 0 ? "30%" : "-30%", opacity: 0, scale: 0.97 }),
+  enter: (direction: number) => ({ x: direction > 0 ? "-12%" : "12%", opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (direction: number) => ({ x: direction > 0 ? "12%" : "-12%", opacity: 0 }),
 };
 
 interface StationCarouselProps {
@@ -26,7 +27,6 @@ interface StationCarouselProps {
 }
 
 export function StationCarousel({ stations, station, onSelect, children }: StationCarouselProps) {
-  const sectionRef = useRef<HTMLElement>(null);
   const [shownOrder, setShownOrder] = useState(station.order);
   const [direction, setDirection] = useState(0);
   if (station.order !== shownOrder) {
@@ -41,8 +41,7 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
   function goTo(target: StationView | undefined) {
     if (!target) return;
     onSelect(target.id);
-    const top = sectionRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 0) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.scrollTo({ top: 0 });
   }
 
   function handleDragEnd(_event: unknown, { offset, velocity }: PanInfo) {
@@ -63,10 +62,9 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
 
   return (
     <section
-      ref={sectionRef}
       aria-roledescription="carousel"
-      aria-label="بطاقات المحطات"
-      className="relative flex scroll-mt-16 flex-col gap-3"
+      aria-label="صفحات المحطات"
+      className="flex flex-col gap-4"
     >
       <AnimatePresence mode="popLayout" initial={false} custom={direction}>
         <motion.div
@@ -76,11 +74,11 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           initial="enter"
           animate="center"
           exit="exit"
-          transition={{ type: "spring", stiffness: 280, damping: 32 }}
+          transition={{ type: "spring", stiffness: 300, damping: 34 }}
           drag="x"
           dragDirectionLock
           dragSnapToOrigin
-          dragElastic={0.25}
+          dragElastic={0.2}
           onDragEnd={handleDragEnd}
           className="touch-pan-y"
         >
@@ -88,32 +86,28 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
         </motion.div>
       </AnimatePresence>
 
-      {/* Both corners stay clear until the page is wide: the judge tour button sits at the
-          start, the helper's button at the end. On phones "previous" is just an arrow, so the
-          next station's name has room. */}
-      <div className="sticky bottom-3 z-10 mx-[4.5rem] grid grid-cols-[3rem_minmax(0,1fr)] gap-2 rounded-2xl xl:mx-0 border border-line bg-page-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <button
           type="button"
           disabled={!previous}
           onClick={() => goTo(previous)}
-          aria-label={`السابقة: ${previous?.title ?? "البداية"}`}
-          className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-xl text-start transition-colors hover:bg-subtle disabled:opacity-30 sm:justify-start sm:px-3"
+          className="flex h-14 min-w-0 items-center gap-2 rounded-2xl border border-line bg-card px-3 text-start transition-colors hover:border-brand disabled:opacity-40"
         >
-          <ArrowStartIcon className="size-5 shrink-0" />
-          <span className="hidden min-w-0 flex-1 flex-col sm:flex">
-            <span className="text-[0.7rem] opacity-70">السابقة</span>
-            <span className="truncate text-sm">{previous?.title ?? "البداية"}</span>
+          <ArrowStartIcon className="size-5 shrink-0 text-brand" />
+          <span className="flex min-w-0 flex-col">
+            <span className="text-xs text-ink-quiet">السابقة</span>
+            <span className="truncate text-sm font-semibold">{previous?.title ?? "البداية"}</span>
           </span>
         </button>
         <button
           type="button"
           disabled={!next}
           onClick={() => goTo(next)}
-          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-brand px-2 font-bold text-on-brand transition hover:brightness-105 disabled:bg-subtle disabled:text-ink-quiet sm:gap-2 sm:px-3"
+          className="flex h-14 min-w-0 items-center justify-end gap-2 rounded-2xl bg-brand px-3 text-on-brand transition hover:bg-brand-deep disabled:bg-subtle disabled:text-ink-quiet"
         >
-          <span className="flex min-w-0 flex-1 flex-col text-end">
-            <span className="text-[0.7rem] opacity-70">التالية</span>
-            <span className="truncate text-sm">{next?.title ?? "نهاية الرحلة"}</span>
+          <span className="flex min-w-0 flex-col text-end">
+            <span className="text-xs opacity-80">التالية</span>
+            <span className="truncate text-sm font-semibold">{next?.title ?? "نهاية الرحلة"}</span>
           </span>
           <ArrowEndIcon className="size-5 shrink-0" />
         </button>

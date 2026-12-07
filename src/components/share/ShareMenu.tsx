@@ -1,6 +1,6 @@
-// Share and save, under each station: add every date to the calendar, send the family guide,
-// share a story card, continue on the phone by QR code, install the app for offline use, and
-// turn celebration sounds on or off. Features 25, 26, 27, 30, 35 and 47.
+// Share and save, in the "لعائلتي" sheet: send the family guide, add every date to the
+// calendar, share a story card, continue on the phone by QR code, install the app for offline
+// use, and turn celebration sounds on or off. Features 25, 26, 27, 30, 35 and 47.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -24,18 +24,13 @@ export function ShareMenu() {
   const graduate = findGraduate(getJourneyData(), profile);
 
   return (
-    <section
-      aria-labelledby="share-menu-title"
-      className="flex flex-col gap-3 rounded-lg border border-line p-4"
-    >
-      <h2 id="share-menu-title" className="text-lg font-bold">
-        شارك واحفظ
-      </h2>
+    <section aria-labelledby="share-menu-title" className="flex flex-col gap-3">
+      <p id="share-menu-title" className="text-sm text-ink-quiet">
+        أرسل لأهلك دليل الحفل، واحفظ مواعيدك في التقويم.
+      </p>
+      <FamilyShareButton profile={profile} />
       <AddToCalendar graduate={graduate} />
-      <div className="grid gap-2 sm:grid-cols-2">
-        <FamilyShareButton profile={profile} />
-        <StoryCardButton profile={profile} now={now} />
-      </div>
+      <StoryCardButton profile={profile} now={now} />
       <ContinueOnPhone
         link={{
           profile,
