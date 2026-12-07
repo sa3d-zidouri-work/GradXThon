@@ -14,13 +14,15 @@ import { exitFlow } from "./exit-flow";
 import { createLotOccupancy, type LotOccupancy } from "./lot-occupancy";
 import { minute, nightRates } from "./night-rates";
 import { buildNightWindow, type NightWindow, phaseAt } from "./night-window";
-import { stadiumRing } from "./stadium-ring";
+import { type StadiumRing, stadiumRing } from "./stadium-ring";
 import { type Trip, tripStartsAt } from "./trip";
 import { buildYourRoute, type YourRoute } from "./your-route";
 
 export interface NightAlive {
   window: NightWindow;
   curve: ArrivalCurve;
+  /** The walkway around the stadium, which also gives its size. */
+  ring: StadiumRing;
   /** Families arriving: lot, bus, stadium point, gate. */
   guests: Trip[];
   /** Graduates arriving: gathering building, gate, chair. */
@@ -96,6 +98,7 @@ export function buildNightAlive(
   return {
     window: buildNightWindow(data, yourMomentAt, lastBoarding),
     curve,
+    ring,
     guests,
     graduates: arrivals.trips,
     exits,

@@ -31,6 +31,10 @@ export const nightRates = {
   homeboundMinutes: 12,
   /** The photo stop at the meeting plaza, from the exit model (stream 7). */
   photoMinutes,
+  /** Cars on the campus roads: speed in meters per second, and the gap between them at
+   *  the busiest moment of the night, in meters. */
+  carMetersPerSecond: 11,
+  carGapMeters: 30,
   /** Size of a painted parking space, meters across and along. */
   carSpace: { across: 3, along: 6 },
 };
