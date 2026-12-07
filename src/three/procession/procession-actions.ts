@@ -61,15 +61,15 @@ export function followRealTime(now: number) {
   clock.setPlaying(true);
 }
 
-/** Rides along with your figure from your seat, past the stage and back, in rideSeconds. */
+/** Rides along with your figure from your seat, past the stage and out of the exit gate. */
 export function startWalkWithMe(plan: ProcessionPlan) {
   const walker = yourWalker(plan);
   if (!walker) return;
   const leaves = plan.timeline.leavesSeatAt(walker);
-  const back = plan.timeline.backInSeatAt(walker);
+  const out = plan.timeline.throughExitGateAt(walker);
   const clock = useProcessionClock.getState();
   clock.seek(leaves);
-  clock.setSpeed((back - leaves) / 1000 / processionLook.rideSeconds);
+  clock.setSpeed((out - leaves) / 1000 / processionLook.rideSeconds);
   clock.setPlaying(true);
   clock.setRiding(true);
 }

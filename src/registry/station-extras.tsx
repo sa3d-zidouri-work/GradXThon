@@ -14,6 +14,7 @@ import { ParkingPanel } from "@/components/exit/ParkingPanel";
 import { PrayerTimesCard } from "@/components/helper/PrayerTimesCard";
 import { CertificatePanel } from "@/components/procession/CertificatePanel";
 import { SeatingPanel } from "@/components/stadium/SeatingPanel";
+import { GuestTicketsPanel } from "@/components/tickets/GuestTicketsPanel";
 
 // 3D scenes load only in the browser and only when their station is on screen.
 const SeatingScene = dynamic(
@@ -39,6 +40,7 @@ export interface StationExtras {
 const noExtras: StationExtras = { title: "", panels: [], scene: null };
 
 const extrasByStationId: Record<string, StationExtras> = {
+  invitations: { title: "ادعُ ضيوفك", panels: [GuestTicketsPanel], scene: null },
   parking: { title: "موقفك على الخريطة", panels: [ParkingPanel], scene: CampusScene },
   buses: { title: "حافلتك وخطها", panels: [BusPanel], scene: CampusScene },
   gate: { title: "طريقك إلى البوابة", panels: [GatePanel, PrayerTimesCard], scene: CampusScene },

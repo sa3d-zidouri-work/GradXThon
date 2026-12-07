@@ -1,6 +1,6 @@
 // Certificate station panel: your place in the procession and your moment on the stage,
-// with the times you leave your seat, cross the stage and sit back down, so your family
-// knows when to film. Times come from the engine's line-up, the walking from the procession
+// with the times you leave your seat to line up, cross the stage and walk out of the exit
+// gate (the organizers' rule), so your family knows when to film. Times come from the engine's line-up, the walking from the procession
 // timeline. Features 10 and 14 (view). Owner: stream 6 (procession and figures).
 "use client";
 
@@ -33,7 +33,7 @@ export function CertificatePanel({ profile, graduate }: StationPanelProps) {
   const steps = [
     { label: texts.leaveSeat, at: walker && plan.timeline.leavesSeatAt(walker) },
     { label: texts.crossStage, at: moment.startsAt },
-    { label: texts.backInSeat, at: walker && plan.timeline.backInSeatAt(walker) },
+    { label: texts.throughExitGate, at: walker && plan.timeline.throughExitGateAt(walker) },
   ];
 
   return (

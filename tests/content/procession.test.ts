@@ -1,5 +1,6 @@
 // The procession data agrees with the seating and the station times: the route circles every
-// seat, crosses the stage, and every graduate has walked before the certificate station closes.
+// seat, crosses the stage, ends at the exit gate, and every graduate has walked before the
+// certificate station closes.
 // Features 10, 14 and 15 (data). Owner: stream 1 (data and content).
 import { describe, expect, it } from "vitest";
 import { getJourneyData } from "@/data";
@@ -9,8 +10,10 @@ describe("procession data", () => {
   const xs = procession.route.map(([x]) => x);
   const zs = procession.route.map(([, z]) => z);
 
-  it("runs a closed loop around every seat", () => {
-    expect(procession.route.at(-1)).toEqual(procession.route[0]);
+  it("runs around every seat and ends at the exit gate in the stadium's wall", () => {
+    const [exitX, exitZ] = procession.route.at(-1)!;
+    const wallRadius = 84.8;
+    expect(Math.hypot(Math.abs(exitX) - 36.2, exitZ)).toBeCloseTo(wallRadius, 0);
     for (const block of seating.blocks) {
       const east = block.origin[0] + (block.seatsPerRow - 1) * block.seatSpacing;
       const south = block.origin[1] + (block.rows - 1) * block.rowSpacing;

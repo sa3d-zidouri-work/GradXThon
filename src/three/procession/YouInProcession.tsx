@@ -1,6 +1,6 @@
 // Your own figure in the procession: gold stole and a beacon overhead, so you can follow
-// yourself from your seat, around the track, over the stage and back, holding your
-// certificate once you have crossed. Hidden during the walk-with-me ride, when the camera
+// yourself from your seat, around the track, over the stage and out of the exit gate,
+// holding your certificate once you have crossed. Hidden during the walk-with-me ride, when the camera
 // is your eyes.
 // Feature 10 (yours highlighted). Owner: stream 6 (procession and figures).
 "use client";
@@ -29,7 +29,7 @@ export function YouInProcession({ plan }: { plan: ProcessionPlan }) {
     const { time, riding } = useProcessionClock.getState();
     plan.timeline.poseAt(walker, time, pose);
     const { lift, rock } = stepMotion(pose.walked, pose.seated);
-    figure.current.visible = !riding;
+    figure.current.visible = !riding && pose.visible;
     figure.current.position.set(pose.x, pose.y + lift - (pose.seated ? seatedDrop : 0), pose.z);
     figure.current.rotation.set(0, pose.heading, rock);
     if (certificate.current) certificate.current.visible = time >= yourCrossingAt(plan);
