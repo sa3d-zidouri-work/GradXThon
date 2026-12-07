@@ -20,7 +20,14 @@ const timeline = createProcessionTimeline({
   speed: 1,
   facing: [-20, 0],
 });
-const walker: Walker = { position: 0, seat: [10, 6] };
+/** Leaves by the route's end, 4 m after the stage. */
+const byRouteEnd = {
+  routeMeters: 4,
+  leavePoint: [-10, 0] as [number, number],
+  exitPosition: [-10, 0] as [number, number],
+  offRouteMeters: 0,
+};
+const walker: Walker = { position: 0, seat: [10, 6], exit: byRouteEnd };
 const pose = createFigurePose();
 const poseAt = (who: Walker, time: number) => {
   timeline.poseAt(who, time, pose);
@@ -60,9 +67,24 @@ describe("procession timeline", () => {
   });
 
   it("keeps the moving line evenly spaced at speed times pace", () => {
-    const next: Walker = { position: 1, seat: [10, 6] };
+    const next: Walker = { position: 1, seat: [10, 6], exit: byRouteEnd };
     const time = 99_000;
     const gap = timeline.routeDistanceAt(walker, time) - timeline.routeDistanceAt(next, time);
     expect(gap).toBeCloseTo(2);
+  });
+
+  it("leaves the route for its own exit gate and walks straight to it", () => {
+    const sideExit = {
+      routeMeters: 2,
+      leavePoint: [-8, 0] as [number, number],
+      exitPosition: [-8, 5] as [number, number],
+      offRouteMeters: 5,
+    };
+    const leaver: Walker = { position: 0, seat: [10, 6], exit: sideExit };
+    expect(timeline.throughExitGateAt(leaver)).toBe(100_000 + 7_000);
+    const offRoute = poseAt(leaver, 100_000 + 4_500);
+    expect(offRoute.x).toBeCloseTo(-8);
+    expect(offRoute.z).toBeCloseTo(2.5);
+    expect(poseAt(leaver, 100_000 + 7_001).visible).toBe(false);
   });
 });
