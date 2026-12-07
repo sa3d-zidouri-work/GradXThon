@@ -1,18 +1,30 @@
 // The ground around the stadium when it is shown on its own (the campus scene draws its own
 // ground instead): the paved plaza out to the perimeter fence, the fence itself and a ring of
-// date palms (the palm part) like the Google Earth views. Feature 11 (miniature look, 17).
+// date palms (the palm part) like the Google Earth views. By day the ground takes the campus
+// scene's sand color, so both scenes match in light mode. Feature 11 (miniature look, 17).
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { DoubleSide, type InstancedMesh, Object3D } from "three";
+import { Color, DoubleSide, type InstancedMesh, Object3D } from "three";
 import { palmShape } from "@/three/parts/palm/palm-shape";
+import { useWorldSettings } from "@/three/world/world-settings";
 import { pointsAlongOval } from "./oval-path";
 import { layFlat, ovalLine, ovalShape } from "./oval-shapes";
 import { halfStraight, perimeterRadius } from "./stadium-shape";
 
 const palmRingRadius = perimeterRadius - 5;
 const palmSpacing = 10;
+
+/** Ground and plaza colors by day (the campus scene's sand) and by night. */
+const groundColors = {
+  ground: { day: "#b5aa8c", night: "#6e6555" },
+  plaza: { day: "#a29d94", night: "#5f5c57" },
+};
+
+function colorAt(colors: { day: string; night: string }, night: number): Color {
+  return new Color(colors.day).lerp(new Color(colors.night), night);
+}
 
 export function Surroundings() {
   const parts = useMemo(
@@ -24,6 +36,9 @@ export function Surroundings() {
     [],
   );
   const palmPart = palmShape();
+  const { night } = useWorldSettings().lighting;
+  const ground = useMemo(() => colorAt(groundColors.ground, night), [night]);
+  const plaza = useMemo(() => colorAt(groundColors.plaza, night), [night]);
   const trunks = useRef<InstancedMesh>(null);
   const crowns = useRef<InstancedMesh>(null);
 
@@ -55,11 +70,11 @@ export function Surroundings() {
     <group>
       <mesh rotation={layFlat} position={[0, -0.08, 0]} receiveShadow>
         <circleGeometry args={[900, 64]} />
-        <meshStandardMaterial color="#6e6555" roughness={1} />
+        <meshStandardMaterial color={ground} roughness={1} />
       </mesh>
       <mesh rotation={layFlat} position={[0, -0.05, 0]} receiveShadow>
         <shapeGeometry args={[parts.plaza, 64]} />
-        <meshStandardMaterial color="#5f5c57" roughness={0.95} />
+        <meshStandardMaterial color={plaza} roughness={0.95} />
       </mesh>
       <lineLoop geometry={parts.fence} position={[0, 1.2, 0]}>
         <lineBasicMaterial color="#c9ccd6" />
