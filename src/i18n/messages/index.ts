@@ -10,7 +10,6 @@ import { exitMessages } from "./exit";
 import { helperMessages } from "./helper";
 import { momentsMessages } from "./moments";
 import { processionMessages } from "./procession";
-import { progressMessages } from "./progress";
 import { pwaMessages } from "./pwa";
 import { registryMessages } from "./registry";
 import { settingsMessages } from "./settings";
@@ -30,7 +29,6 @@ export const catalog = {
   helper: helperMessages,
   moments: momentsMessages,
   procession: processionMessages,
-  progress: progressMessages,
   pwa: pwaMessages,
   registry: registryMessages,
   settings: settingsMessages,

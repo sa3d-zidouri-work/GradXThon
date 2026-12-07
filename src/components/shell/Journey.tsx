@@ -50,7 +50,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const isCalm = useReducedMotionConfig() ?? false;
   const journeyEnd = useRef<HTMLDivElement>(null);
 
-  const stations = getStationViews(data, profile, now);
+  const stations = getStationViews(data, profile, now, language);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
   const station = stations.find((candidate) => candidate.id === selectedStationId) ?? today;
   const college = findCollege(data, profile.collegeCode);
