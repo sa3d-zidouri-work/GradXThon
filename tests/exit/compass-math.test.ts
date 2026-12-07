@@ -1,7 +1,7 @@
 // The phone compass math: a point in the stadium frame lands where the frame's bearing says,
 // and the bearing and distance back to it come out right. Feature 32. Owner: stream 7.
 import { describe, expect, it } from "vitest";
-import { arabicMinutes } from "@/components/exit/arabic-minutes";
+import { minutesText } from "@/components/exit/minutes-text";
 import { bearingBetween, frameToLatLon, metersBetween } from "@/components/exit/compass-math";
 
 const origin = { latitude: 26.3077, longitude: 50.1517 };
@@ -22,11 +22,18 @@ describe("compass math", () => {
   });
 });
 
-describe("Arabic minutes", () => {
+describe("minutes text", () => {
   it.each([
     [1, "دقيقة واحدة"],
     [2, "دقيقتان"],
     [5, "5 دقائق"],
     [27, "27 دقيقة"],
-  ])("%i minutes reads %s", (count, words) => expect(arabicMinutes(count)).toBe(words));
+  ])("%i minutes reads %s", (count, words) => expect(minutesText("ar", count)).toBe(words));
+
+  it.each([
+    [1, "1 minute"],
+    [27, "27 minutes"],
+  ])("%i minutes reads %s in English", (count, words) =>
+    expect(minutesText("en", count)).toBe(words),
+  );
 });

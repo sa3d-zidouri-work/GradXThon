@@ -11,7 +11,6 @@ export const sharePassMessages = defineMessages({
     passCeremony: "حفل التخرج",
     passQrAlt: "رمز QR لدليل العائلة",
     passFamilyNote: "لعائلتك: يمسحون الرمز فيعرفون بوابتهم وموعدهم ومكان جلوسك.",
-    passSeatsEstimate: " المقاعد تقديرية.",
     passHint: "حرّك جوالك أو الفأرة، وشاهد البريق يتحرك",
     close: "إغلاق",
     fieldCeremony: "الحفل",
@@ -35,7 +34,6 @@ export const sharePassMessages = defineMessages({
     passQrAlt: "QR code for the family guide",
     passFamilyNote:
       "For your family: they scan the code to see their gate, their time and your seat.",
-    passSeatsEstimate: " Seats are estimates.",
     passHint: "Move your phone or the mouse and watch the shine move",
     close: "Close",
     fieldCeremony: "Ceremony",

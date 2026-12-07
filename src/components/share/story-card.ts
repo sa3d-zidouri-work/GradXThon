@@ -1,5 +1,6 @@
 // Draws the story card (1080 x 1920, the size of a Snapchat or WhatsApp status): the night
-// stadium, the gold cap, the graduate's name and college, and the countdown.
+// stadium, the gold cap, the graduate's name and college, and the countdown, written right to
+// left for Arabic and left to right for English.
 // Feature 26 (story card). Owner: stream 4 (moments, sharing and offline).
 import { between, seededRandom } from "@/components/moments/effects/random";
 
@@ -12,6 +13,7 @@ export interface StoryCardContent {
   dateLine: string;
   venue: string;
   footer: string;
+  direction: "rtl" | "ltr";
 }
 
 const WIDTH = 1080;
@@ -133,7 +135,7 @@ function drawCap(
 }
 
 function drawWords(context: CanvasRenderingContext2D, content: StoryCardContent) {
-  context.direction = "rtl";
+  context.direction = content.direction;
   context.textAlign = "center";
   const write = (text: string, y: number, size: number, color: string, weight = 400) => {
     let fontSize = size;

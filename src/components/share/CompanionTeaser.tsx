@@ -1,7 +1,11 @@
 // Before ceremony night: tells the family that this page will follow their graduate live,
-// and lets them play a short preview of the minutes around the turn on stage.
-// Feature 25 (family share link), ceremony night. Owner: stream 4 (moments, sharing and
-// offline).
+// and lets them play a short preview of the minutes around the turn on stage, in Arabic or
+// English. Feature 25 (family share link), ceremony night. Owner: stream 4 (moments, sharing
+// and offline).
+"use client";
+
+import { useT } from "@/i18n/use-t";
+
 interface CompanionTeaserProps {
   who: string;
   isFemale: boolean;
@@ -10,24 +14,22 @@ interface CompanionTeaserProps {
 }
 
 export function CompanionTeaser({ who, isFemale, onPreview }: CompanionTeaserProps) {
+  const t = useT();
   return (
     <section
-      aria-label="المتابعة المباشرة ليلة الحفل"
+      aria-label={t("share.teaserLabel")}
       className="flex flex-col gap-2 rounded-lg border border-brand/50 bg-card p-4"
     >
-      <h2 className="text-lg font-bold text-brand">ليلة الحفل: تابعوا {who} مباشرة</h2>
-      <p>
-        في ليلة الحفل تخبركم هذه الصفحة أين {who} الآن، وتنبهكم قبيل {isFemale ? "مرورها" : "مروره"}{" "}
-        بالمنصة لتجهزوا الكاميرا.
-      </p>
-      <p className="text-sm text-ink-quiet">أبقوا الصفحة مفتوحة تلك الليلة ليصلكم التنبيه.</p>
+      <h2 className="text-lg font-bold text-brand">{t("share.teaserTitle", { who })}</h2>
+      <p>{t(isFemale ? "share.teaserTextFemale" : "share.teaserTextMale", { who })}</p>
+      <p className="text-sm text-ink-quiet">{t("share.teaserKeepOpen")}</p>
       {onPreview && (
         <button
           type="button"
           onClick={onPreview}
           className="min-h-11 w-fit rounded-full bg-brand px-5 py-2 font-bold text-on-brand"
         >
-          شاهدوا كيف ستبدو
+          {t("share.teaserPreview")}
         </button>
       )}
     </section>

@@ -1,12 +1,24 @@
-// Arabic names of the prayers, for the prayer card and the helper's answers.
+// The names of the prayers in Arabic and English, for the helper's answers.
 // Feature 50. Owner: stream 9 (helper, live mode and prayer).
+import { defaultLanguage, type Language } from "@/i18n/language";
+import type { MessageKey } from "@/i18n/messages";
+import { translate } from "@/i18n/translate";
 import type { PrayerName } from "./prayer-times";
 
-export const prayerLabels: Record<PrayerName, string> = {
-  fajr: "الفجر",
-  sunrise: "الشروق",
-  dhuhr: "الظهر",
-  asr: "العصر",
-  maghrib: "المغرب",
-  isha: "العشاء",
-};
+const prayerKeys = {
+  fajr: "helper.fajr",
+  sunrise: "helper.sunrise",
+  dhuhr: "helper.dhuhr",
+  asr: "helper.asr",
+  maghrib: "helper.maghrib",
+  isha: "helper.isha",
+} as const satisfies Record<PrayerName, MessageKey>;
+
+export function prayerLabel(language: Language, name: PrayerName): string {
+  return translate(language, prayerKeys[name]);
+}
+
+/** The Arabic names, for callers that do not pass a language yet. */
+export const prayerLabels = Object.fromEntries(
+  Object.keys(prayerKeys).map((name) => [name, prayerLabel(defaultLanguage, name as PrayerName)]),
+) as Record<PrayerName, string>;

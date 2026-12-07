@@ -1,6 +1,7 @@
-// Screen texts for the procession scene, its controls and the procession panel, in Arabic and
-// English, read as "procession.<key>" through useT() or translate(), kept in one place so
-// they read as one voice. Requirement: the whole site in Arabic and English.
+// Screen texts for the procession scene, its controls, the procession panel and the words of
+// congratulation, in Arabic and English, read as "procession.<key>" through useT() or
+// translate(), kept in one place so they read as one voice.
+// Requirement: the whole site in Arabic and English.
 // Features 10, 14 and 15. Owner: stream 6 (procession and figures).
 import { defineMessages } from "../define-messages";
 
@@ -13,9 +14,14 @@ export const processionMessages = defineMessages({
     yourMoment: "لحظتي",
     walkWithMe: "امشِ معي",
     endWalk: "إنهاء الجولة",
+    rideViews: "زاوية المشاهدة",
+    rideViewAuto: "تلقائي",
+    rideViewEyes: "بعيني",
+    rideViewBehind: "من خلفي",
+    rideViewStands: "من المدرجات",
+    rideViewAbove: "من الأعلى",
     live: "مباشر",
     followNow: "الآن",
-    estimate: "الأوقات تقديرية",
     onStage: "مرورك بالمنصة",
     nowOnStage: "يمر بالمنصة:",
     yourCrossing: "لحظتك",
@@ -26,11 +32,19 @@ export const processionMessages = defineMessages({
     collegeTurn: "كليتك رقم {order} من {colleges} في مجموعتك",
     leaveSeat: "تقوم وتصطف",
     passStage: "تمر بالمنصة",
-    throughExitGate: "تخرج من بوابة الخروج",
+    throughExitGate: "تخرج من مخرجك",
     approximatePlace: "هذا وقت أول خريج من كليتك؛ وقتك الدقيق يظهر عند ربط بياناتك.",
-    estimateNote: "الأوقات تقديرية حتى تعتمد اللجنة المنظمة سرعة المسيرة.",
     familyTip: "شارك وقت لحظتك مع أهلك ليستعدوا للتصوير.",
     noPlace: "لم نجد مكانك في ترتيب المسيرة بعد.",
+    classOf: "الدفعة {batch}",
+    congratulations: "مبروك التخرج{name}!",
+    congratulationsName: " يا {name}",
+    wishesMale:
+      "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتك: ارفع رأسك، ابتسم، وامشِ إلى المنصة بفخر.",
+    wishesFemale:
+      "سنوات من السهر والاجتهاد تتوَّج الليلة. هذه لحظتكِ: ارفعي رأسكِ، ابتسمي، وامشي إلى المنصة بفخر.",
+    proudMale: "أهلك وجامعتك فخورون بك",
+    proudFemale: "أهلكِ وجامعتكِ فخورون بكِ",
   },
   en: {
     play: "Play",
@@ -40,9 +54,14 @@ export const processionMessages = defineMessages({
     yourMoment: "My moment",
     walkWithMe: "Walk with me",
     endWalk: "End the walk",
+    rideViews: "Viewing angle",
+    rideViewAuto: "Auto",
+    rideViewEyes: "My eyes",
+    rideViewBehind: "Behind me",
+    rideViewStands: "From the stands",
+    rideViewAbove: "From above",
     live: "Live",
     followNow: "Now",
-    estimate: "Times are estimates",
     onStage: "You're crossing the stage",
     nowOnStage: "On stage:",
     yourCrossing: "Your moment",
@@ -54,12 +73,19 @@ export const processionMessages = defineMessages({
     collegeTurn: "Your college is number {order} of {colleges} in your group",
     leaveSeat: "You stand and line up",
     passStage: "You cross the stage",
-    throughExitGate: "You leave through the exit gate",
+    throughExitGate: "You leave through your exit",
     approximatePlace:
       "This is the time of the first graduate from your college; your exact time shows once your details are linked.",
-    estimateNote:
-      "Times are estimates until the organizing committee confirms the procession's pace.",
     familyTip: "Share your moment's time with your family so they're ready to film.",
     noPlace: "We haven't found your place in the procession order yet.",
+    classOf: "Class {batch}",
+    congratulations: "Congratulations{name}!",
+    congratulationsName: ", {name}",
+    wishesMale:
+      "Years of late nights and hard work are crowned tonight. This is your moment: lift your head, smile, and walk to the stage with pride.",
+    wishesFemale:
+      "Years of late nights and hard work are crowned tonight. This is your moment: lift your head, smile, and walk to the stage with pride.",
+    proudMale: "Your family and your university are proud of you",
+    proudFemale: "Your family and your university are proud of you",
   },
 });
