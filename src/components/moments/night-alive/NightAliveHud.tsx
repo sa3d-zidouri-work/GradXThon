@@ -1,7 +1,7 @@
-// What the living night writes over the 3D world: its name and the estimate label, the
-// night's clock (ticked by the playback loop through a ref) with the live phase under it, a
-// close button, the live counts of the night (cars, stands, chairs, marchers, homes), the
-// graduate's own gold line saying where they are now, and the scrubber.
+// What the living night writes over the 3D world: its name, the night's clock (ticked by
+// the playback loop through a ref) with the live phase under it, a close button, the live
+// counts of the night (graduates seated and marching), the graduate's own gold line saying
+// where they are now, and the scrubber.
 // Part of "the whole night, alive". Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -51,7 +51,6 @@ export function NightAliveHud(props: NightAliveHudProps) {
       <div className="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-[1fr_auto_1fr] items-start gap-2 bg-linear-to-b from-[#030716] via-[#030716]/70 to-transparent px-4 pt-[max(0.9rem,env(safe-area-inset-top))] pb-12 text-white sm:px-8">
         <div className="flex min-w-0 flex-col">
           <p className="truncate text-sm font-bold sm:text-lg">{text.name}</p>
-          <p className="text-[11px] text-gold sm:text-xs">{text.estimate}</p>
         </div>
         <div className="flex flex-col items-center">
           <span
