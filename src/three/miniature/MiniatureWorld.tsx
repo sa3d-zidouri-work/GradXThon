@@ -1,4 +1,4 @@
-// The whole miniature world in one piece, for the 3D station map and the night film: the
+// The whole miniature world in one piece, for the night film and any 3D map: the
 // campus with its KFUPM buildings, every lot and bus line with moving
 // shuttles, the stadium built from its parts, and on top what the station is about (your
 // lot, your line, your walk and pins, your seat as a light pillar, the march route in gold).
