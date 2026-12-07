@@ -1,16 +1,58 @@
 // Unit tests for the detailed 3D landmark parts: each part is built from real sizes, so these
 // check the built geometry against them (mast height, bus length and wheels on the ground,
-// gate span, stage set inside the CAD stage plus its towers).
+// gate span and height behind the bowl, stage set inside the CAD stage plus its towers).
 // Detailed 3D landmark parts. Owner: landmark parts (src/three/parts).
 import { Box3, type BufferGeometry } from "three";
 import { describe, expect, it } from "vitest";
 import { busSize, shuttleBusShape } from "@/three/parts/bus/shuttle-bus-shape";
 import { floodlightMastShape, mastSize } from "@/three/parts/floodlight/floodlight-mast-shape";
 import { gateHouseShape, gateSize } from "@/three/parts/gate/gate-house-shape";
+import {
+  aisleXs,
+  mainStandShape,
+  tierBack,
+  tierTop,
+  upperTier,
+  upperTierSeats,
+} from "@/three/parts/main-stand/main-stand-shape";
 import { box, strut, weld } from "@/three/parts/part-kit";
 import { ledWallShape } from "@/three/parts/stage/led-wall-shape";
 import { deckHeight, stageDeckShape } from "@/three/parts/stage/stage-deck-shape";
 import { getJourneyData } from "@/data";
+import { halfStraight, standsBackRadius, standsTopHeight } from "@/three/stadium/stadium-shape";
+
+/** The four corners of the field, where the graduate chairs reach furthest. */
+function fieldCorners(length: number, width: number): [number, number][] {
+  return [-1, 1].flatMap((sx) =>
+    [-1, 1].map((sz): [number, number] => [(sx * length) / 2, (sz * width) / 2]),
+  );
+}
+
+/** How far a point lies from the oval's middle line (the CAD rings' distance). */
+function ovalDistance(x: number, z: number): number {
+  const along = Math.max(0, Math.abs(x) - halfStraight);
+  return Math.hypot(along, z);
+}
+
+/**
+ * Seen by a seated graduate at the field point, the top walkway's back edge hides everything
+ * at the gate below this height.
+ */
+function hiddenHeightAt(gate: [number, number], eye: [number, number]): number {
+  const eyeHeight = 1.15;
+  const steps = 4000;
+  let rimShare = 1;
+  for (let step = 1; step <= steps; step++) {
+    const share = step / steps;
+    const x = eye[0] + (gate[0] - eye[0]) * share;
+    const z = eye[1] + (gate[1] - eye[1]) * share;
+    if (ovalDistance(x, z) >= standsBackRadius) {
+      rimShare = share;
+      break;
+    }
+  }
+  return eyeHeight + (standsTopHeight - eyeHeight) / rimShare;
+}
 
 function bounds(...geometries: BufferGeometry[]): Box3 {
   const total = new Box3();
@@ -56,12 +98,45 @@ describe("shuttle bus", () => {
 });
 
 describe("stadium gate", () => {
-  it("spans the fence on both sides and carries the sign above the lintel", () => {
+  it("spans the fence on both sides and keeps every piece and the sign under its top", () => {
     const part = gateHouseShape();
-    const size = bounds(part.steel, part.stone);
+    const size = bounds(part.steel, part.stone, part.roof);
     expect(size.max.x).toBeCloseTo(gateSize.fenceReach, 0);
     expect(size.min.x).toBeCloseTo(-gateSize.fenceReach, 0);
-    expect(bounds(part.stone).max.y).toBeLessThan(gateSize.signY);
+    expect(size.max.y).toBeLessThanOrEqual(gateSize.topY);
+    expect(gateSize.lintelY + gateSize.signDiameter / 2).toBeLessThanOrEqual(gateSize.topY);
+  });
+
+  it("hides behind the bowl from every corner of the field, so it never floats above it", () => {
+    const { field, gates } = getJourneyData().seating;
+    for (const gate of gates) {
+      for (const [x, z] of fieldCorners(field.length, field.width)) {
+        expect(gateSize.topY).toBeLessThan(hiddenHeightAt(gate.position, [x, z]));
+      }
+    }
+  });
+});
+
+describe("main stand", () => {
+  it("rises behind the bowl's top walkway, from its front wall to the parapet", () => {
+    const part = mainStandShape();
+    const size = bounds(part.rows, part.concrete);
+    expect(size.min.z).toBeGreaterThanOrEqual(standsBackRadius);
+    expect(size.max.z).toBeCloseTo(tierBack + upperTier.wall, 1);
+    expect(size.max.y).toBeCloseTo(tierTop + upperTier.parapet, 1);
+    expect(Math.abs(size.min.x)).toBeCloseTo(upperTier.halfLength + 0.6, 1);
+  });
+
+  it("seats its guests on the rows and keeps the aisles clear", () => {
+    const seats = upperTierSeats(0.6);
+    expect(seats.length).toBeGreaterThan(800);
+    for (const [x, , z] of seats) {
+      expect(z).toBeGreaterThan(upperTier.front);
+      expect(z).toBeLessThan(tierBack);
+      aisleXs().forEach((aisle) =>
+        expect(Math.abs(x - aisle)).toBeGreaterThan(upperTier.aisleWidth / 2),
+      );
+    }
   });
 });
 
