@@ -7,8 +7,9 @@
 import { AnimatePresence } from "motion/react";
 import { useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
-import { BlueprintHero } from "@/components/blueprint/BlueprintHero";
 import { StationCard } from "@/components/cards/StationCard";
+import { CeremonyOverlay } from "@/components/ceremony/CeremonyOverlay";
+import { CeremonyPoster } from "@/components/ceremony/CeremonyPoster";
 import { useStationChanges } from "@/components/cards/use-station-changes";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
@@ -23,6 +24,7 @@ import { HomeHeader } from "./HomeHeader";
 import { MapsSheet } from "./MapsSheet";
 import { displayName } from "./shell-text";
 import { StationCarousel } from "./StationCarousel";
+import { StationHero, useNightSteps } from "./StationHero";
 import { StationList } from "./StationList";
 import { describeStation } from "./station-status";
 import { stationViewId } from "./station-view";
@@ -47,6 +49,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const isCompleted = journey.completedIds.includes(station.id);
   const collegeColor = { "--college": college?.color } as CSSProperties;
   const graduate = findGraduate(data, profile);
+  const nightSteps = useNightSteps(profile, graduate, null);
   const openStation = (stationId: string) => {
     journey.selectStation(stationId);
     window.scrollTo({ top: 0 });
@@ -87,6 +90,12 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           <div className="lg:hidden">
             <TodayCard station={today} now={now} onOpen={() => openStation(today.id)} />
           </div>
+          <CeremonyPoster
+            chapter="stadium"
+            title="ليلة الحفل"
+            line="عِش حفلك قبل موعده: منطقتك ومقعدك وطريقك ومسيرتك، في استاد ثلاثي الأبعاد."
+            steps={nightSteps}
+          />
           <StationList
             stations={stations}
             selectedId={station.id}
@@ -120,7 +129,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             surface="page"
             onSelect={openStation}
           />
-          <BlueprintHero
+          <StationHero
             station={station}
             stationCount={stations.length}
             profile={profile}
@@ -156,6 +165,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
         {journey.sheet === "family" && <FamilySheet key="family" />}
       </AnimatePresence>
       <HelperButton />
+      <CeremonyOverlay profile={profile} graduate={graduate} />
     </div>
   );
 }
