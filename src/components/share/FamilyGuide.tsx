@@ -113,7 +113,7 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
       {moment && (
         <section className="rounded-lg border border-brand p-4">
           <h2 className="text-lg font-bold text-brand">
-            لحظة {isFemale ? "صعودها" : "صعوده"} إلى المنصة
+            لحظة {isFemale ? "مرورها" : "مروره"} بالمنصة
           </h2>
           <p>
             قرابة {formatInZone(moment.startsAt, meta.timeZone, { timeStyle: "short" })}، و

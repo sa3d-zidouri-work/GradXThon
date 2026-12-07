@@ -31,7 +31,7 @@ export const ticketTexts = {
   parkingText: (lots: string, line: string | null, dropOff: string | null) =>
     `مواقف العوائل بالترتيب: ${lots}${line && dropOff ? `، ثم ${line} إلى ${dropOff}` : ""}.`,
   rules: "قبل الحضور",
-  showAtGate: "اعرض هذا الرمز عند بوابة الاستاد",
+  showAtGate: "اعرض هذا الرمز عند بوابة الجامعة، حيث يُمسح لتسجيل دخولك",
   familyGuide: "دليل العائلة كاملًا",
   brokenTitle: "لم نتعرف على هذه التذكرة",
   brokenText: "اطلب من الخريج إرسال رابط التذكرة مرة أخرى.",

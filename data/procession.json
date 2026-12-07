@@ -1,6 +1,6 @@
 {
   "estimate": true,
-  "note": "Route traced from the organizers' CAD plan (the students' path ring around the seats: east x = 65.3, north z = -41.3, west x = -46.8, south z = 41.1) and their procession photo. Organizers' rule (Dec 7 2026): graduates enter by the entry gate and sit in their seats, the program starts, then they line up in the approved order and walk the route to the exit gate. The route starts at the line-up point in the south-east corner of the seats, runs north along the east side and west along the north side, then south along the west side straight past the front of the stage (the route photo: the line walks by the stage without climbing it or stopping), then east along the south side, curves off it before the corner and leaves by the exit gate (the south-east tunnel). The exit curve is traced from the route photo (purple band centerline, scaled on the band's corners); its end is the CAD position of the stadium's gate 3 tunnel. Men march college by college (college_order_in_march), then the women close it. Estimates: pace, start offset and the order of the two women's groups.",
+  "note": "Route traced from the organizers' CAD plan (the students' path ring around the seats: east x = 65.3, north z = -41.3, west x = -46.8, south z = 41.1) and their procession photo. Organizers' rule (Dec 7 2026): graduates enter by the entry gate and sit in their seats, the program starts, then they line up in the approved order and walk the route to the exit gate. The route starts at the line-up point in the south-east corner of the seats, runs north along the east side and west along the north side, then south along the west side straight past the front of the stage (the route photo: the line walks by the stage without climbing it or stopping), then east along the south side, curves off it before the corner and leaves by the exit gate (the south-east tunnel). The exit curve is traced from the route photo (purple band centerline, scaled on the band's corners); its end is the CAD position of the stadium's gate 3 tunnel. Men march college by college (college_order_in_march), then the women close it. Women's groups follow the line-up chart's numbering: II Female Graduate Students, then III Female Undergraduate Students. Estimates: pace and start offset.",
   "startOffsetMinutes": 40,
   "paceSecondsPerGraduate": 2,
   "route": [
@@ -25,13 +25,13 @@
       "order": 1
     },
     {
-      "id": "women-bachelor",
-      "name": "الخريجات بكالوريوس",
+      "id": "women-graduate",
+      "name": "الخريجات دراسات عليا",
       "order": 2
     },
     {
-      "id": "women-graduate",
-      "name": "الخريجات دراسات عليا",
+      "id": "women-bachelor",
+      "name": "الخريجات بكالوريوس",
       "order": 3
     }
   ]

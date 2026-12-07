@@ -26,8 +26,8 @@ export const companionStepLabels: Record<CompanionStage, string> = {
   speeches: "الافتتاح",
   "in-line": "المسيرة",
   "get-ready": "المسيرة",
-  "on-stage": "المنصة",
-  graduated: "المنصة",
+  "on-stage": "مرور المنصة",
+  graduated: "مرور المنصة",
   exit: "الخروج",
 };
 
@@ -48,7 +48,7 @@ export function companionWords(
   const { turn, exit } = companion;
   const estimate = turn?.isEstimate ? " (تقديري)" : "";
   const turnName = turn?.isOwn ? say("دوره", "دورها") : say("دور كليته", "دور كليتها");
-  const turnLine = turn ? `${turnName} على المنصة نحو ${time(turn.startsAt)}${estimate}.` : "";
+  const turnLine = turn ? `${turnName} للمرور بالمنصة نحو ${time(turn.startsAt)}${estimate}.` : "";
   const seat = graduate ? `، الصف ${graduate.seat.row}، المقعد ${graduate.seat.number}` : "";
 
   const words: Record<CompanionStage, CompanionWords> = {
@@ -66,18 +66,18 @@ export function companionWords(
     },
     "in-line": {
       headline: "المسيرة بدأت",
-      detail: turnLine || "المنظمون ينادون كل كلية حين يحين دورها.",
+      detail: turnLine || "تسير الكليات بترتيب المسيرة المعتمد.",
     },
     "get-ready": {
       headline: "جهّزوا الكاميرا!",
       detail: turn?.isOwn
-        ? `${who} ${say("يصعد", "تصعد")} إلى المنصة بعد لحظات.`
-        : `${say("كليته تصعد", "كليتها تصعد")} إلى المنصة بعد لحظات.`,
+        ? `${who} ${say("يمر", "تمر")} بالمنصة بعد لحظات.`
+        : `${say("كليته تمر", "كليتها تمر")} بالمنصة بعد لحظات.`,
     },
     "on-stage": {
       headline: turn?.isOwn
-        ? `${who} على المنصة الآن!`
-        : `${say("كليته", "كليتها")} على المنصة الآن!`,
+        ? `${who} ${say("يمر", "تمر")} بالمنصة الآن!`
+        : `${say("كليته تمر", "كليتها تمر")} بالمنصة الآن!`,
       detail: `${who} ${say("يمر", "تمر")} بالمنصة مع ${say("زملائه", "زميلاتها")} في المسيرة.`,
     },
     graduated: {

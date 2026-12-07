@@ -58,7 +58,7 @@ export function getLiveStatus(
       return `تبدأ المسيرة ${timeUntil(night.processionStartsAt, now)}${yourTurn}.`;
     }
     if (phase === "procession") {
-      if (!moment) return "المسيرة جارية، والمنظمون ينادون كل كلية حين يحين دورها.";
+      if (!moment) return "المسيرة جارية، والكليات تسير بترتيب المسيرة المعتمد.";
       if (now < moment.startsAt - getReadyMinutes * minute) {
         return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
       }
