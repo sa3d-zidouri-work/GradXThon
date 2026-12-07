@@ -18,7 +18,7 @@ import { IssuedTicket } from "./IssuedTicket";
 import { ticketTexts as texts } from "./ticket-texts";
 
 const inputClass =
-  "h-11 min-w-0 flex-1 rounded-xl border border-line bg-night px-3 text-base text-text placeholder:text-text-quiet/50 focus:border-gold focus:outline-none";
+  "h-11 min-w-0 flex-1 rounded-xl border border-line bg-card px-3 text-base text-ink placeholder:text-ink-quiet/60 focus:border-brand focus:outline-none";
 
 function NewTicketForm({ slot, onIssue }: { slot: number; onIssue: (name: string) => void }) {
   const [name, setName] = useState("");
@@ -43,7 +43,7 @@ function NewTicketForm({ slot, onIssue }: { slot: number; onIssue: (name: string
       <button
         type="submit"
         disabled={!cleanGuestName(name)}
-        className="shrink-0 rounded-xl bg-gold px-4 font-bold text-night disabled:opacity-40"
+        className="shrink-0 rounded-xl bg-brand px-4 font-bold text-on-brand disabled:opacity-40"
       >
         {texts.issue}
       </button>
@@ -64,13 +64,13 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
   return (
     <section
       aria-labelledby="guest-tickets"
-      className="flex flex-col gap-3 rounded-lg border border-gold/60 p-3"
+      className="flex flex-col gap-3 rounded-lg border border-brand/40 p-3"
     >
       <div className="flex items-baseline justify-between gap-2">
         <h3 id="guest-tickets" className="font-bold">
           {texts.panelTitle}
         </h3>
-        <span className="text-sm text-gold">{texts.issued(issuedCount, total)}</span>
+        <span className="text-sm text-brand">{texts.issued(issuedCount, total)}</span>
       </div>
       <p className="text-sm">{texts.panelIntro(texts.ticketCount(total))}</p>
       <ol className="flex flex-col gap-2">
@@ -78,7 +78,7 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
           const guestName = names[slot - 1];
           return (
             <li key={slot} className="flex flex-col gap-1">
-              <span className="text-sm text-text-quiet">{texts.ticketNumber(slot)}</span>
+              <span className="text-sm text-ink-quiet">{texts.ticketNumber(slot)}</span>
               {guestName ? (
                 <IssuedTicket
                   ticket={createGuestTicket(data.meta.batch, profile, slot, guestName)}
@@ -93,7 +93,7 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
         })}
       </ol>
       <p className="text-sm">{texts.rehearsalBonus}</p>
-      <p className="text-sm text-text-quiet">{texts.demoNote}</p>
+      <p className="text-sm text-ink-quiet">{texts.demoNote}</p>
     </section>
   );
 }

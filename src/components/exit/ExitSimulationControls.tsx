@@ -45,7 +45,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
             type="button"
             aria-pressed={mode === each}
             onClick={() => onModeChange(each)}
-            className={`rounded-full px-2 py-1 ${mode === each ? "bg-brand font-bold text-on-brand" : "border border-line"}`}
+            className={`rounded-full px-2 py-1 pointer-coarse:min-h-10 pointer-coarse:px-3 ${mode === each ? "bg-brand font-bold text-on-brand" : "border border-line"}`}
           >
             {modeNames[each]}
           </button>
@@ -54,7 +54,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
           type="button"
           onClick={togglePlaying}
           aria-label={isPlaying ? "إيقاف مؤقت" : "تشغيل"}
-          className="rounded-full border border-line px-2 py-1"
+          className="rounded-full border border-line px-2 py-1 pointer-coarse:min-h-10 pointer-coarse:px-3"
         >
           {isPlaying ? "❚❚" : "▶"}
         </button>

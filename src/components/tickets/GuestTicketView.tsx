@@ -20,10 +20,10 @@ function TicketCode({ ticket }: { ticket: GuestTicket }) {
       {/* A data URL made in the browser, so next/image has nothing to optimize. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {qr && <img src={qr} alt={texts.showAtGate} className="size-44 rounded-lg bg-white p-2" />}
-      <span className="font-mono text-lg tracking-widest text-gold" dir="ltr">
+      <span className="font-mono text-lg tracking-widest text-brand" dir="ltr">
         {ticket.code}
       </span>
-      <span className="text-sm text-text-quiet">{texts.showAtGate}</span>
+      <span className="text-sm text-ink-quiet">{texts.showAtGate}</span>
     </div>
   );
 }
@@ -31,7 +31,7 @@ function TicketCode({ ticket }: { ticket: GuestTicket }) {
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-sm text-text-quiet">{label}</dt>
+      <dt className="text-sm text-ink-quiet">{label}</dt>
       <dd className="font-bold">{children}</dd>
     </div>
   );
@@ -46,7 +46,7 @@ export function GuestTicketView() {
     return (
       <main className="mx-auto flex max-w-md flex-col gap-3 p-6">
         <h1 className="text-xl font-bold">{texts.brokenTitle}</h1>
-        <p className="text-text-quiet">{texts.brokenText}</p>
+        <p className="text-ink-quiet">{texts.brokenText}</p>
         <Link className="underline" href="/">
           {texts.openJourney}
         </Link>
@@ -65,8 +65,8 @@ export function GuestTicketView() {
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-5">
-      <section className="flex flex-col gap-4 rounded-3xl border border-gold/60 bg-night-raised p-5">
-        <h1 className="text-center text-xl font-bold text-gold">{texts.pageTitle}</h1>
+      <section className="flex flex-col gap-4 rounded-3xl border border-brand/40 bg-card p-5">
+        <h1 className="text-center text-xl font-bold text-brand">{texts.pageTitle}</h1>
         <dl className="grid grid-cols-2 gap-3">
           <Fact label={texts.guest}>{ticket.guestName}</Fact>
           <Fact label={texts.invitedBy}>
@@ -114,10 +114,10 @@ export function GuestTicketView() {
           </Fact>
         )}
       </dl>
-      <Link className="text-gold underline" href={`/family?${journeyLinkQuery(ticket)}`}>
+      <Link className="text-brand underline" href={`/family?${journeyLinkQuery(ticket)}`}>
         {texts.familyGuide}
       </Link>
-      <p className="text-sm text-text-quiet">{texts.demoNote}</p>
+      <p className="text-sm text-ink-quiet">{texts.demoNote}</p>
     </main>
   );
 }

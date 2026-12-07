@@ -64,7 +64,7 @@ export function SectionNav({ stationId, sections }: SectionNavProps) {
           key={section.id}
           href={`#${sectionAnchor(stationId, section.id)}`}
           aria-current={section.id === currentId ? "step" : undefined}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm whitespace-nowrap text-ink-quiet transition-colors aria-[current=step]:border-brand aria-[current=step]:bg-brand aria-[current=step]:text-on-brand"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm whitespace-nowrap pointer-coarse:min-h-10 text-ink-quiet transition-colors aria-[current=step]:border-brand aria-[current=step]:bg-brand aria-[current=step]:text-on-brand"
         >
           <span className="font-bold tabular-nums">{index + 1}</span>
           {section.title}

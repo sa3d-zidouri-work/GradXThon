@@ -28,7 +28,7 @@ interface HomeHeaderProps {
 }
 
 const tool =
-  "flex h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 text-xs font-medium text-on-brand transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-brand aria-expanded:bg-white aria-expanded:text-brand";
+  "flex h-9 items-center gap-1.5 rounded-full border border-white/25 pointer-coarse:h-10 px-3 text-xs font-medium text-on-brand transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-brand aria-expanded:bg-white aria-expanded:text-brand";
 
 export function HomeHeader(props: HomeHeaderProps) {
   const { profile, personName, college } = props;

@@ -98,7 +98,7 @@ export function BlueprintHud({ ref, order, total, phase, estimate }: BlueprintHu
           </span>
         </div>
         {estimate && (
-          <p className="rounded-full bg-card/70 px-2.5 py-1 text-[10px] text-ink-quiet backdrop-blur">
+          <p className="rounded-full bg-card/80 px-2.5 py-1 text-xs text-ink-quiet backdrop-blur">
             مخطط تقريبي من خرائط المنظمين
           </p>
         )}

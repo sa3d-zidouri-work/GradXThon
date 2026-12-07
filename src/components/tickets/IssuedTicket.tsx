@@ -13,7 +13,7 @@ interface IssuedTicketProps {
   onCancel: () => void;
 }
 
-const actionClass = "rounded-lg border border-line px-3 py-1.5 text-sm hover:border-gold";
+const actionClass = "rounded-lg border border-line px-3 py-1.5 text-sm hover:border-brand";
 
 export function IssuedTicket({ ticket, graduateName, onCancel }: IssuedTicketProps) {
   const [copied, setCopied] = useState(false);
@@ -35,10 +35,10 @@ export function IssuedTicket({ ticket, graduateName, onCancel }: IssuedTicketPro
   };
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-line bg-night/60 p-3">
+    <div className="flex flex-col gap-2 rounded-xl border border-line bg-subtle p-3">
       <div className="flex items-baseline justify-between gap-2">
         <strong className="text-lg">{ticket.guestName}</strong>
-        <span className="font-mono text-sm text-gold" dir="ltr">
+        <span className="font-mono text-sm text-brand" dir="ltr">
           {ticket.code}
         </span>
       </div>
@@ -62,7 +62,7 @@ export function IssuedTicket({ ticket, graduateName, onCancel }: IssuedTicketPro
         <a className={actionClass} href={path} target="_blank" rel="noreferrer">
           {texts.open}
         </a>
-        <button type="button" className={`${actionClass} text-text-quiet`} onClick={onCancel}>
+        <button type="button" className={`${actionClass} text-ink-quiet`} onClick={onCancel}>
           {texts.cancel}
         </button>
       </div>

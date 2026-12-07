@@ -50,7 +50,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
   const todayIndex = Math.min(total - 1, Math.floor(today));
 
   return (
-    <nav aria-label="تقدمك في الرحلة" className="flex flex-col gap-1">
+    <nav aria-label="تقدمك في الرحلة" className="flex flex-col gap-2.5">
       <div className={`flex items-baseline justify-between text-xs ${quiet[surface]}`}>
         <span>
           أنجزت <b className={`font-mono text-sm tabular-nums ${loud[surface]}`}>{done}</b> من{" "}
@@ -92,7 +92,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
                       style={{ insetInlineStart: `${(today - todayIndex) * 100}%` }}
                     >
                       <span
-                        className={`absolute -top-3.5 left-1/2 -translate-x-1/2 text-[9px] font-semibold whitespace-nowrap ${loud[surface]}`}
+                        className={`absolute -top-2.5 left-1/2 -translate-x-1/2 text-[11px] leading-none font-semibold whitespace-nowrap ${loud[surface]}`}
                       >
                         اليوم
                       </span>
@@ -101,7 +101,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
                 </button>
               ))}
             </div>
-            <span className={`truncate text-[10px] ${quiet[surface]}`}>{phase}</span>
+            <span className={`truncate text-xs ${quiet[surface]}`}>{phase}</span>
           </div>
         ))}
       </div>

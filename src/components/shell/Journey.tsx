@@ -57,7 +57,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
     <div style={collegeColor} className="min-h-dvh pb-24 lg:pb-10">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:grid lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] lg:gap-8 lg:pt-8">
+      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:grid lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] lg:gap-8 lg:pt-8">
+        <h1 className="sr-only">رحلة تخرج {personName}</h1>
         <aside
           className={`${journey.stationOpen ? "hidden" : "flex"} min-w-0 flex-col gap-5 lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:pb-4`}
         >
@@ -100,8 +101,9 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           </div>
         </aside>
 
-        <main
+        <section
           id={stationViewId}
+          aria-label={station.title}
           className={`${journey.stationOpen ? "flex" : "hidden"} min-w-0 flex-col gap-4 lg:flex`}
         >
           <StationTopBar
@@ -146,8 +148,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             />
           </StationCarousel>
           <ShakeToToss />
-        </main>
-      </div>
+        </section>
+      </main>
 
       <div className="lg:hidden">
         <AppNav />
