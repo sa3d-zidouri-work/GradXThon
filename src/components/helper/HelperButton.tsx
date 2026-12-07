@@ -1,11 +1,14 @@
 // The Arabic helper's floating button: opens a chat sheet with scripted answers from
-// data/faq.json, each linked to its station (feature 31). A round icon in the corner the
-// shell leaves free; the label shows once the screen is wide.
-// Owner: stream 9 (helper, live mode and prayer).
+// data/faq.json, each linked to its station (feature 31). It shares the judge tour button's
+// look and placement rules (shell's floating-buttons) and hides while its own sheet, a show
+// or the tour is up. Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { useCallback } from "react";
+import { ChatIcon } from "@/components/shell/ChatIcon";
+import { floatingButtonClass, floatingLabelClass } from "@/components/shell/floating-buttons";
+import { useOverlayOpen } from "@/components/shell/use-overlay-open";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
 import { HelperPanel } from "./HelperPanel";
@@ -16,6 +19,7 @@ export function HelperButton() {
   const openSheet = useJourneyStore((state) => state.openSheet);
   const now = useNow();
   const close = useCallback(() => openSheet(null), [openSheet]);
+  const isCovered = useOverlayOpen(true);
   if (!profile || now === null) return null;
 
   return (
@@ -23,12 +27,14 @@ export function HelperButton() {
       <button
         type="button"
         onClick={() => openSheet("helper")}
+        aria-label="اسأل المساعد"
+        title="اسأل المساعد"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="fixed end-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full bg-gold text-xl font-bold text-on-brand shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5 xl:text-sm"
+        className={floatingButtonClass("helper", isCovered || isOpen)}
       >
-        <span aria-hidden>💬</span>
-        <span className="sr-only xl:not-sr-only">اسأل المساعد</span>
+        <ChatIcon className="size-5 shrink-0" />
+        <span className={floatingLabelClass}>اسأل المساعد</span>
       </button>
       <AnimatePresence>
         {isOpen && <HelperPanel key="helper" profile={profile} now={now} onClose={close} />}

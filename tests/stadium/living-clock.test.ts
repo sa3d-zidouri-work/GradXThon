@@ -1,9 +1,9 @@
 // The living clock: the sun over the stadium on ceremony day, and the show and crowd levels
-// around the ceremony. Feature 44. Owner: stream 5.
+// around the ceremony, and light mode's daylight look. Feature 44. Owner: stream 5.
 import { describe, expect, it } from "vitest";
 import { getJourneyData } from "@/data";
 import { zonedLocalToEpoch } from "@/lib/time-zone";
-import { crowdLevel, livingLook, showLevel } from "@/three/world/living-clock";
+import { crowdLevel, daylightLook, livingLook, showLevel } from "@/three/world/living-clock";
 import { directionInFrame, sunPosition } from "@/three/world/sun-position";
 
 const data = getJourneyData();
@@ -54,5 +54,24 @@ describe("show and crowd around the ceremony", () => {
   it("makes ceremony night dark and noon bright", () => {
     expect(livingLook(at("2027-04-15T20:45"), data.meta, place).lighting.night).toBe(1);
     expect(livingLook(at("2027-04-15T12:00"), data.meta, place).lighting.night).toBe(0);
+  });
+});
+
+describe("light mode's daylight look", () => {
+  it("keeps the ceremony set up under the afternoon sun", () => {
+    const ceremonyNight = at("2027-04-15T20:45");
+    const look = daylightLook(ceremonyNight, data.meta, place);
+    expect(look.lighting).toEqual({ night: 0, show: 1, crowd: 1 });
+    expect(look.sky).toEqual(livingLook(at("2027-04-15T15:00"), data.meta, place).sky);
+    expect(look.keyLight.intensity).toBeGreaterThan(1.5);
+  });
+
+  it("follows the time machine for the show and the stands", () => {
+    const morning = at("2027-04-15T09:00");
+    expect(daylightLook(morning, data.meta, place).lighting).toEqual({
+      night: 0,
+      show: 0,
+      crowd: 0,
+    });
   });
 });

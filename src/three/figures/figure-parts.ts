@@ -1,9 +1,10 @@
 // Small parts shared by both figures: the head and face, the head cloth (ghutra or hijab),
-// the gold octagon crest set on the cloth, cords and shoes. Meters; the figure stands
+// the gold octagon crest set on the cloth, cords, hands and shoes. Meters; the figure stands
 // on y = 0 and faces +z; the wearer's right is -x.
 // The gowned figure used everywhere. Owner: stream 6 (procession and figures).
 import {
   type BufferGeometry,
+  CapsuleGeometry,
   CylinderGeometry,
   Quaternion,
   SphereGeometry,
@@ -70,6 +71,14 @@ export function cord(shape: ClothShape, angle: number, from: number, to: number)
   const knot = placed(new SphereGeometry(0.014, 6, 5), [top.x, to, top.z]);
   const tassel = placed(new CylinderGeometry(0.006, 0.018, 0.07, 6), [top.x, to - 0.045, top.z]);
   return merged([string, knot, tassel]);
+}
+
+/** A hand coming out of the sleeve: `closed` is a fist gathering the cloth at the waist,
+ * held across the body; otherwise it hangs open at the side. */
+export function hand(shape: ClothShape, angle: number, height: number, closed: boolean): BufferGeometry {
+  const at = clothPoint(shape, angle, height, closed ? 0.012 : 0.02);
+  const palm = closed ? new CapsuleGeometry(0.036, 0.06, 3, 8).scale(1, 1, 0.6) : new CapsuleGeometry(0.03, 0.08, 3, 8);
+  return placed(palm, [at.x, at.y, at.z], closed ? [0, 0, Math.PI / 2] : [0, 0, 0]);
 }
 
 /** One black shoe under the hem; the walk moves it (see figure-look.ts). */

@@ -28,6 +28,8 @@ export function GraduationPassDialog({ content, onClose }: GraduationPassDialogP
   return (
     <motion.div
       role="dialog"
+      // Always ceremony night, whatever the page look: its tokens switch to the dark values.
+      data-theme="dark"
       aria-modal
       aria-label="بطاقة الخريج"
       className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-black text-white bg-[radial-gradient(circle_at_50%_40%,rgb(245_197_66/0.12),transparent_60%)] p-4"

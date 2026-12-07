@@ -19,10 +19,10 @@ export function ParkingPanel({ profile }: StationPanelProps) {
     <section aria-label="مواقفك" className="flex flex-col gap-4">
       {lot && (
         <div className="flex items-center gap-3 rounded-2xl bg-brand p-4 text-on-brand">
-          <span className="rounded-xl bg-white/15 px-3 py-1 text-2xl font-bold">{lot.id}</span>
+          <span className="rounded-xl bg-on-brand/10 px-3 py-1 text-2xl font-bold">{lot.id}</span>
           <div>
             <p className="font-bold">موقفك: {lot.name}</p>
-            {yourCategory && <p className="text-sm text-white/85">{yourCategory.name}</p>}
+            {yourCategory && <p className="text-sm text-on-brand/80">{yourCategory.name}</p>}
           </div>
         </div>
       )}

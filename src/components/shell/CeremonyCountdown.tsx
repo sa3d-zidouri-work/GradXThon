@@ -1,5 +1,6 @@
-// The countdown to the ceremony, drawn on the field inside the running track: days, hours,
-// minutes and seconds, ticking with the real clock or the time machine.
+// The countdown to the ceremony, drawn on the field inside the running track and on the start
+// screen's gold card: days, hours, minutes and seconds, ticking with the real clock or the time
+// machine. Its labels take the color of the surface it sits on, so they read on both.
 // Requirement: countdown to the ceremony. Feature 6. Owner: stream 3 (app shell and cards).
 import type { Gender } from "@/contracts/domain";
 import { getCountdown } from "@/engine";
@@ -33,14 +34,14 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
       aria-label="العد التنازلي للحفل"
       className="flex flex-col items-center gap-0.5"
     >
-      <p className="text-xs font-medium text-white/85">حتى ليلة الحفل</p>
+      <p className="text-xs font-medium opacity-85">حتى ليلة الحفل</p>
       <div className="flex gap-2 tabular-nums drop-shadow sm:gap-3">
         {units.map((unit) => (
           <div key={unit} className="flex min-w-8 flex-col items-center">
             <span className="text-xl leading-none font-bold sm:text-2xl">
               {String(countdown[unit]).padStart(2, "0")}
             </span>
-            <span className="mt-1 text-xs text-white/80">{countdownUnitLabels[unit]}</span>
+            <span className="mt-1 text-xs opacity-80">{countdownUnitLabels[unit]}</span>
           </div>
         ))}
       </div>

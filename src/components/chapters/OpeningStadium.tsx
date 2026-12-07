@@ -9,6 +9,7 @@ import { useMemo } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
 import { Stadium } from "@/three/stadium/Stadium";
+import { Surroundings } from "@/three/stadium/Surroundings";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { DarkStart } from "./opening/DarkStart";
@@ -50,6 +51,7 @@ export function OpeningStadium(props: OpeningStadiumProps) {
 
   return (
     <WorldCanvas shot={shot} tier={tier} isPaused={isPaused} lighting={lightingAt(moment)}>
+      <Surroundings />
       <Stadium
         data={data}
         highlightCollegeCode={isFound ? guest.collegeCode : undefined}

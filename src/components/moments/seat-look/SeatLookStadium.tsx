@@ -10,6 +10,7 @@ import type { CameraShot, DeviceTier } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
 import { getProcessionPlan } from "@/three/procession/procession-plan";
 import { Stadium } from "@/three/stadium/Stadium";
+import { Surroundings } from "@/three/stadium/Surroundings";
 import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { ceremonyNight } from "@/three/world/world-settings";
@@ -32,6 +33,7 @@ export function SeatLookStadium({ profile, graduate, tier, shot, gaze }: SeatLoo
   const plan = getProcessionPlan(data, profile, graduate);
   return (
     <WorldCanvas shot={shot} view={shot} tier={tier} lighting={ceremonyNight}>
+      <Surroundings />
       <Stadium
         data={data}
         highlightCollegeCode={profile.collegeCode}

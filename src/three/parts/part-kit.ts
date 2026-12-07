@@ -55,7 +55,6 @@ export function strut(from: Triple, to: Triple, radius: number, sides = 4): Buff
   return geometry;
 }
 
-/** Welds pieces into one geometry. Extruded shapes are not indexed, so all are unindexed. */
 /** A plan outline ([x, z] points) raised into a solid slab from `bottom` up to `top`. */
 export function slab(outline: [number, number][], bottom: number, top: number): BufferGeometry {
   const shape = new Shape(outline.map(([x, z]) => new Vector2(x, z)));
@@ -65,6 +64,7 @@ export function slab(outline: [number, number][], bottom: number, top: number): 
   return placed(solid, [0, top, 0], [Math.PI / 2, 0, 0]);
 }
 
+/** Welds pieces into one geometry. Extruded shapes are not indexed, so all are unindexed. */
 export function weld(pieces: BufferGeometry[]): BufferGeometry {
   const ready = pieces.map((piece) => {
     const flat = piece.index ? piece.toNonIndexed() : piece;

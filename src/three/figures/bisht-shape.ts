@@ -3,10 +3,11 @@
 // color, edged with thin gold piping. Gold braid runs down both front edges, gold cords hang
 // from the chest, and the gold octagon crest sits on the right chest. White ghutra with a
 // black agal; no cap. The satin is part of the bisht's own surface, not a layer on top.
+// One hand gathers the front of the bisht at the waist, the other hangs from the sleeve.
 // The gowned figure used everywhere. Owner: stream 6 (procession and figures).
 import { type BufferGeometry, CylinderGeometry, LatheGeometry, TorusGeometry, Vector2 } from "three";
 import { along, bothSides, type ClothRegion, type ClothShape } from "./cloth-surface";
-import { cord, crest, face, headCloth, merged, placed, shoe } from "./figure-parts";
+import { cord, crest, face, hand, headCloth, merged, placed, shoe } from "./figure-parts";
 import type { FigurePiece } from "./figure-shape";
 
 const bisht: ClothShape = {
@@ -139,7 +140,10 @@ export function bishtPieces(): FigurePiece[] {
       material: "white",
       geometry: merged([thobe(), neckBand, headCloth(0.2, 1.38), ...ghutraFront()]),
     },
-    { material: "skin", geometry: face() },
+    {
+      material: "skin",
+      geometry: merged([face(), hand(bisht, -0.3, 0.98, true), hand(bisht, PI / 2 + 0.15, 0.74, false)]),
+    },
     { material: "gown", geometry: shoe(1), foot: 1 },
     { material: "gown", geometry: shoe(-1), foot: -1 },
   ];

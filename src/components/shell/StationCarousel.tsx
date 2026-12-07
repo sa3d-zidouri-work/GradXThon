@@ -1,7 +1,9 @@
 // Swipe between station cards: drag sideways on a phone, use the arrow keys on a computer, or
 // the previous/next bar under the card. In Arabic the next station waits on the left, so
 // pulling the card to the right brings it in. Cards turn in depth as they swap, like pages of
-// a book, and a band of gold light sweeps across the new one.
+// a book, and a band of gold light sweeps across the new one. The bar is a solid strip pinned
+// to the screen's bottom edge (full width on one-column screens) that hides while a show or
+// dialog is open; on the last station its gold button leads on to "share and save".
 // Feature 5. Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -9,7 +11,9 @@ import { AnimatePresence, motion, type PanInfo, useReducedMotionConfig } from "m
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoneStamp } from "@/components/moments/DoneStamp";
 import type { StationView } from "@/contracts/engine";
+import { revealCardHeader, stationBarId, stationCardsId } from "./card-header-reveal";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
+import { useOverlayOpen } from "./use-overlay-open";
 
 const swipeDistance = 70;
 const swipeSpeed = 450;
@@ -49,12 +53,16 @@ interface StationCarouselProps {
   stations: StationView[];
   station: StationView;
   onSelect: (stationId: string) => void;
+  /** What the gold button does on the last station: lead on past the cards. */
+  onFinish: () => void;
   children: ReactNode;
 }
 
-export function StationCarousel({ stations, station, onSelect, children }: StationCarouselProps) {
+export function StationCarousel(props: StationCarouselProps) {
+  const { stations, station, onSelect, onFinish, children } = props;
   const sectionRef = useRef<HTMLElement>(null);
-  const isCalm = useReducedMotionConfig();
+  const isCalm = useReducedMotionConfig() ?? false;
+  const isCovered = useOverlayOpen();
   const [shownOrder, setShownOrder] = useState(station.order);
   const [direction, setDirection] = useState(0);
   if (station.order !== shownOrder) {
@@ -70,7 +78,9 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
     if (!target) return;
     onSelect(target.id);
     const top = sectionRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 0) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const behavior = isCalm ? "instant" : "smooth";
+    if (top < 0) sectionRef.current?.scrollIntoView({ behavior, block: "start" });
+    else revealCardHeader(target.id, isCalm);
   }
 
   function handleDragEnd(_event: unknown, { offset, velocity }: PanInfo) {
@@ -94,62 +104,70 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="بطاقات المحطات"
-      className="relative flex scroll-mt-16 flex-col gap-3 overflow-x-clip perspective-[1600px]"
+      className="relative flex scroll-mt-16 flex-col gap-3"
     >
-      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-        <motion.div
-          key={station.id}
-          custom={direction}
-          variants={slide}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ type: "spring", stiffness: 280, damping: 32 }}
-          drag="x"
-          dragDirectionLock
-          dragSnapToOrigin
-          dragElastic={0.25}
-          onDragEnd={handleDragEnd}
-          className="relative touch-pan-y overflow-hidden rounded-[2rem]"
-        >
-          {children}
-          {!isCalm && direction !== 0 && <ArrivalSweep direction={direction} />}
-          <DoneStamp station={station} />
-        </motion.div>
-      </AnimatePresence>
+      <div id={stationCardsId} className="relative overflow-x-clip perspective-[1600px]">
+        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+          <motion.div
+            key={station.id}
+            custom={direction}
+            variants={slide}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "spring", stiffness: 280, damping: 32 }}
+            drag="x"
+            dragDirectionLock
+            dragSnapToOrigin
+            dragElastic={0.25}
+            onDragEnd={handleDragEnd}
+            className="relative touch-pan-y overflow-hidden rounded-[2rem]"
+          >
+            {children}
+            {!isCalm && direction !== 0 && <ArrivalSweep direction={direction} />}
+            <DoneStamp station={station} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-      {/* Both corners stay clear until the page is wide: the judge tour button sits at the
-          start, the helper's button at the end. On phones "previous" is just an arrow and "next"
-          is the station's name on up to two lines, so the name is never cut. */}
-      <div className="sticky bottom-3 z-10 mx-[4.5rem] grid grid-cols-[3rem_minmax(0,1fr)] gap-2 rounded-2xl xl:mx-0 border border-line bg-page-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md sm:grid-cols-2">
-        <button
-          type="button"
-          disabled={!previous}
-          onClick={() => goTo(previous)}
-          aria-label={`السابقة: ${previous?.title ?? "البداية"}`}
-          className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-xl text-start transition-colors hover:bg-subtle disabled:opacity-30 sm:justify-start sm:px-3"
-        >
-          <ArrowStartIcon className="size-5 shrink-0" />
-          <span className="hidden min-w-0 flex-1 flex-col sm:flex">
-            <span className="text-xs opacity-75">السابقة</span>
-            <span className="truncate text-sm">{previous?.title ?? "البداية"}</span>
-          </span>
-        </button>
-        <button
-          type="button"
-          disabled={!next}
-          onClick={() => goTo(next)}
-          aria-label={`التالية: ${next?.title ?? "نهاية الرحلة"}`}
-          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-page transition hover:brightness-105 disabled:bg-subtle disabled:text-ink-quiet sm:gap-2 sm:px-3"
-        >
-          <span className="flex min-w-0 flex-1 flex-col text-end">
-            <span className="hidden text-xs opacity-75 sm:block">التالية</span>
-            <span className="line-clamp-2 text-sm leading-tight sm:truncate">
-              {next?.title ?? "نهاية الرحلة"}
+      <div
+        id={stationBarId}
+        className={`sticky bottom-0 z-20 -mx-4 bg-page px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-page before:to-transparent sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 ${
+          isCovered ? "invisible" : ""
+        }`}
+      >
+        {/* Below lg the helper and tour buttons sit at the two ends of this row. */}
+        <div className="mx-14 grid grid-cols-[3rem_minmax(0,1fr)] gap-2 sm:grid-cols-2 lg:mx-0">
+          <button
+            type="button"
+            disabled={!previous}
+            onClick={() => goTo(previous)}
+            aria-label={`السابقة: ${previous?.title ?? "البداية"}`}
+            className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-xl border border-line bg-card text-start transition-colors hover:bg-subtle disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-quiet disabled:opacity-60 sm:justify-start sm:px-3"
+          >
+            <ArrowStartIcon className="size-5 shrink-0" />
+            <span className="hidden min-w-0 flex-1 flex-col sm:flex">
+              <span className="text-xs opacity-75">السابقة</span>
+              <span className="truncate text-sm">{previous?.title ?? "البداية"}</span>
             </span>
-          </span>
-          <ArrowEndIcon className="size-5 shrink-0" />
-        </button>
+          </button>
+          <button
+            type="button"
+            onClick={() => (next ? goTo(next) : onFinish())}
+            aria-label={next ? `التالية: ${next.title}` : "نهاية الرحلة: شارك واحفظ"}
+            className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-on-gold transition hover:brightness-105 sm:gap-2 sm:px-3"
+          >
+            <span className="flex min-w-0 flex-1 flex-col text-end">
+              <span className="hidden text-xs opacity-75 sm:block">
+                {next ? "التالية" : "شارك واحفظ"}
+              </span>
+              <span className="line-clamp-2 text-sm leading-tight sm:truncate">
+                {next?.title ?? "نهاية الرحلة"}
+              </span>
+            </span>
+            <ArrowEndIcon className="size-5 shrink-0" />
+          </button>
+        </div>
       </div>
     </section>
   );

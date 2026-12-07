@@ -6,6 +6,7 @@
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { askToSenseTilt } from "@/components/moments/motion-permission";
+import { primaryButton } from "@/components/cards/button-styles";
 import { CapIcon } from "@/components/shell/icons";
 import type { Graduate, Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
@@ -27,10 +28,7 @@ export function GraduationPassButton({ profile, graduate }: GraduationPassButton
 
   return (
     <>
-      <button
-        className="flex items-center justify-center gap-2 rounded-lg bg-linear-to-l from-gold via-[#ffe8a3] to-gold px-4 py-3 font-bold text-brand-deep shadow-lg shadow-gold/20 transition hover:brightness-105 active:scale-[0.98]"
-        onClick={open}
-      >
+      <button type="button" className={primaryButton} onClick={open}>
         <CapIcon className="size-5" />
         افتح بطاقة الخريج
       </button>

@@ -1,6 +1,7 @@
 // What plays inside a station chapter's frame: the Higgsfield clip once it has arrived, or
-// until then the station's miniature under a slow camera push-in (the plan's safety net).
-// Feature 33. Owner: stream 8 (chapters and card objects).
+// until then the station's miniature under a slow camera push-in (the plan's safety net),
+// framed between the letterbox bars so the bars never cut the model. Feature 33.
+// Owner: stream 8 (chapters and card objects).
 "use client";
 
 import dynamic from "next/dynamic";
@@ -43,7 +44,7 @@ export function ChapterScreen({ chapter, tier, onEnded }: ChapterScreenProps) {
   }
   if (tier === "flat") return null;
   return (
-    <div className="absolute inset-0" aria-hidden>
+    <div className="absolute inset-x-0 top-[8%] bottom-[8%]" aria-hidden>
       <StationObject
         stationId={chapter.stationId}
         variant="hero"

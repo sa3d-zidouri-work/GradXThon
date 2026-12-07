@@ -12,6 +12,7 @@ import { getJourneyData } from "@/data";
 import type { DeviceTier } from "@/contracts/scene";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { Stadium } from "@/three/stadium/Stadium";
+import { Surroundings } from "@/three/stadium/Surroundings";
 import { useScreenFeed } from "@/three/stadium/use-screen-feed";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { ceremonyNight } from "@/three/world/world-settings";
@@ -59,7 +60,12 @@ function PartModel({ id }: { id: PartId }) {
       return <ShuttleBus lineColor={lineColor} />;
     case "seats":
     case "stadium":
-      return <Stadium data={getJourneyData()} />;
+      return (
+        <>
+          <Surroundings />
+          <Stadium data={getJourneyData()} />
+        </>
+      );
   }
 }
 
