@@ -5,6 +5,8 @@
 "use client";
 
 import type { College, Profile } from "@/contracts/domain";
+import type { StationView } from "@/contracts/engine";
+import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
 import { ClockIcon, PencilIcon, PlayIcon, TextSizeIcon } from "./icons";
@@ -15,8 +17,10 @@ interface HomeHeaderProps {
   personName: string;
   college: College | null;
   batch: number;
-  completed: number;
-  total: number;
+  stations: StationView[];
+  completedIds: string[];
+  timeZone: string;
+  onSelectStation: (stationId: string) => void;
   ceremonyStartsAt: number;
   now: number;
   timeMachineOpen: boolean;
@@ -27,12 +31,11 @@ const tool =
   "flex h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 text-xs font-medium text-on-brand transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-brand aria-expanded:bg-white aria-expanded:text-brand";
 
 export function HomeHeader(props: HomeHeaderProps) {
-  const { profile, personName, college, completed, total } = props;
+  const { profile, personName, college } = props;
   const easyRead = useJourneyStore((state) => state.easyRead);
   const setEasyRead = useJourneyStore((state) => state.setEasyRead);
   const setProfile = useJourneyStore((state) => state.setProfile);
   const openSheet = useJourneyStore((state) => state.openSheet);
-  const percent = Math.round((completed / total) * 100);
 
   return (
     <header className="flex flex-col gap-4 rounded-3xl bg-brand p-5 text-on-brand sm:p-6">
@@ -46,26 +49,17 @@ export function HomeHeader(props: HomeHeaderProps) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between text-sm">
-          <span>
-            أنجزت <strong className="tabular-nums">{completed}</strong> من {total} محطة
-          </span>
-          <span className="text-white/75 tabular-nums">{percent}%</span>
-        </div>
-        <div
-          role="progressbar"
-          aria-label="تقدمك في الرحلة"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={completed}
-          className="h-2 overflow-hidden rounded-full bg-white/20"
-        >
-          <div
-            className="h-full rounded-full bg-[#9fd3b5] transition-[width] duration-700"
-            style={{ width: `${percent}%` }}
-          />
-        </div>
+      {/* Wide screens show the same bar above the open station, beside this header. */}
+      <div className="lg:hidden">
+        <JourneyProgress
+          stations={props.stations}
+          completedIds={props.completedIds}
+          currentId={null}
+          now={props.now}
+          timeZone={props.timeZone}
+          surface="brand"
+          onSelect={props.onSelectStation}
+        />
       </div>
 
       <div className="rounded-2xl bg-white/10 px-4 py-3">

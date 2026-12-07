@@ -1,5 +1,5 @@
-// The bar above a station page on phones: back to the journey list, and how far along the
-// journey this station is. Wide screens show the list beside the page instead.
+// The bar above a station page on phones: back to the journey list, and which station of the
+// journey this is. Wide screens show the list beside the page instead.
 // Feature 5. Owner: stream 3 (app shell and cards).
 import { ArrowStartIcon } from "./icons";
 
@@ -20,15 +20,9 @@ export function StationTopBar({ order, total, onBack }: StationTopBarProps) {
         <ArrowStartIcon className="size-5" />
         رحلتي
       </button>
-      <div className="flex items-center gap-1" aria-label={`المحطة ${order} من ${total}`}>
-        {Array.from({ length: total }, (_, index) => (
-          <span
-            key={index}
-            aria-hidden="true"
-            className={`h-1.5 rounded-full ${index + 1 === order ? "w-5 bg-brand" : "w-1.5 bg-line-strong"}`}
-          />
-        ))}
-      </div>
+      <span className="font-mono text-xs text-ink-quiet" dir="ltr">
+        {String(order).padStart(2, "0")} / {String(total).padStart(2, "0")}
+      </span>
     </div>
   );
 }

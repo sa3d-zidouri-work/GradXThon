@@ -8,16 +8,34 @@ import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import type { StationView } from "@/contracts/engine";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
+import { useReveal } from "./use-reveal";
 
 const swipeDistance = 80;
 const swipeSpeed = 500;
 
-// direction 1 = moving forward: the new page comes from the left, the old one leaves right.
-const slide = {
-  enter: (direction: number) => ({ x: direction > 0 ? "-12%" : "12%", opacity: 0 }),
-  center: { x: 0, opacity: 1 },
-  exit: (direction: number) => ({ x: direction > 0 ? "12%" : "-12%", opacity: 0 }),
+// The old page fades into a blur and drifts the way the graduate is going (forward is to the
+// left in Arabic); the new page then reveals its pieces one after another (use-reveal.ts)
+// while the blueprint camera flies to the new place.
+const page = {
+  enter: { opacity: 1 },
+  center: { opacity: 1, x: 0, filter: "blur(0px)" },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? "6%" : "-6%",
+    filter: "blur(6px)",
+    transition: { duration: 0.22, ease: "easeIn" as const },
+  }),
 };
+
+/** One station page, revealing its pieces in turn when it appears. */
+function RevealPage({ children }: { children: ReactNode }) {
+  const ref = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} data-reveal>
+      {children}
+    </div>
+  );
+}
 
 interface StationCarouselProps {
   stations: StationView[];
@@ -66,15 +84,15 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
       aria-label="صفحات المحطات"
       className="flex flex-col gap-4"
     >
-      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+      <AnimatePresence mode="wait" initial={false} custom={direction}>
         <motion.div
           key={station.id}
           custom={direction}
-          variants={slide}
+          variants={page}
           initial="enter"
           animate="center"
           exit="exit"
-          transition={{ type: "spring", stiffness: 300, damping: 34 }}
+          transition={{ duration: 0.2 }}
           drag="x"
           dragDirectionLock
           dragSnapToOrigin
@@ -82,7 +100,7 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           onDragEnd={handleDragEnd}
           className="touch-pan-y"
         >
-          {children}
+          <RevealPage>{children}</RevealPage>
         </motion.div>
       </AnimatePresence>
 

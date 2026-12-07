@@ -4,7 +4,7 @@
 // and next appointment, step by step. Features 4 and 7. Owner: stream 3 (app shell and cards).
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { getStationExtras } from "@/registry/station-extras";
@@ -90,17 +90,19 @@ export function StationCard(props: StationCardProps) {
 
   return (
     <article aria-labelledby={`station-${station.id}`} className="flex flex-col gap-4">
-      <CardHeader
-        station={station}
-        stationCount={props.stationCount}
-        statusLabel={props.statusLabel}
-        personName={props.personName}
-        college={props.college}
-        speechText={stationSpeechText(station, timeZone)}
-        timeZone={timeZone}
-        changes={props.changes}
-        onChangesSeen={props.onChangesSeen}
-      />
+      <div data-r>
+        <CardHeader
+          station={station}
+          stationCount={props.stationCount}
+          statusLabel={props.statusLabel}
+          personName={props.personName}
+          college={props.college}
+          speechText={stationSpeechText(station, timeZone)}
+          timeZone={timeZone}
+          changes={props.changes}
+          onChangesSeen={props.onChangesSeen}
+        />
+      </div>
       <SectionNav stationId={station.id} sections={sections} />
       {sections.map((section, index) => (
         <StationSection
@@ -108,15 +110,18 @@ export function StationCard(props: StationCardProps) {
           anchor={sectionAnchor(station.id, section.id)}
           number={index + 1}
           title={section.title}
+          revealOrder={index + 1}
         >
           {content[section.id]}
         </StationSection>
       ))}
-      <FinishStation
-        isCompleted={props.isCompleted}
-        nextTitle={props.nextTitle}
-        onComplete={props.onComplete}
-      />
+      <div data-r style={{ "--r": sections.length + 1 } as CSSProperties}>
+        <FinishStation
+          isCompleted={props.isCompleted}
+          nextTitle={props.nextTitle}
+          onComplete={props.onComplete}
+        />
+      </div>
       <p className="text-xs text-ink-quiet">المصدر: {station.source}</p>
     </article>
   );

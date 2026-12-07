@@ -41,11 +41,16 @@ export function SectionNav({ stationId, sections }: SectionNavProps) {
     };
   }, [stationId, sections]);
 
-  // Keep the marked step in sight when the pills overflow a phone's width.
+  // Keep the marked step in sight when the pills overflow a phone's width. Only the bar
+  // scrolls sideways; the page itself must not move.
   useEffect(() => {
-    navRef.current
-      ?.querySelector("[aria-current=step]")
-      ?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const nav = navRef.current;
+    const pill = nav?.querySelector("[aria-current=step]");
+    if (!nav || !pill) return;
+    const pillBox = pill.getBoundingClientRect();
+    const navBox = nav.getBoundingClientRect();
+    const offCenter = pillBox.left + pillBox.width / 2 - (navBox.left + navBox.width / 2);
+    nav.scrollBy({ left: offCenter, behavior: "smooth" });
   }, [currentId]);
 
   return (

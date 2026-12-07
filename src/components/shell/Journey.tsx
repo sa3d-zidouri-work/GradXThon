@@ -7,10 +7,12 @@
 import { AnimatePresence } from "motion/react";
 import { useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
+import { BlueprintHero } from "@/components/blueprint/BlueprintHero";
 import { StationCard } from "@/components/cards/StationCard";
 import { useStationChanges } from "@/components/cards/use-station-changes";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
+import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { FamilySheet } from "@/components/share/FamilySheet";
 import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
@@ -22,7 +24,7 @@ import { MapsSheet } from "./MapsSheet";
 import { displayName } from "./shell-text";
 import { StationCarousel } from "./StationCarousel";
 import { StationList } from "./StationList";
-import { countCompleted, describeStation } from "./station-status";
+import { describeStation } from "./station-status";
 import { stationViewId } from "./station-view";
 import { StationTopBar } from "./StationTopBar";
 import { TimeMachine } from "./TimeMachine";
@@ -44,6 +46,11 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const personName = displayName(profile, meta.batch);
   const isCompleted = journey.completedIds.includes(station.id);
   const collegeColor = { "--college": college?.color } as CSSProperties;
+  const graduate = findGraduate(data, profile);
+  const openStation = (stationId: string) => {
+    journey.selectStation(stationId);
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <div style={collegeColor} className="min-h-dvh pb-24 lg:pb-10">
@@ -58,8 +65,10 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             personName={personName}
             college={college}
             batch={meta.batch}
-            completed={countCompleted(stations, journey.completedIds)}
-            total={stations.length}
+            stations={stations}
+            completedIds={journey.completedIds}
+            timeZone={meta.timeZone}
+            onSelectStation={openStation}
             ceremonyStartsAt={meta.ceremonyStartsAt}
             now={now}
             timeMachineOpen={timeMachineOpen}
@@ -76,17 +85,14 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             />
           )}
           <div className="lg:hidden">
-            <TodayCard station={today} now={now} onOpen={() => journey.selectStation(today.id)} />
+            <TodayCard station={today} now={now} onOpen={() => openStation(today.id)} />
           </div>
           <StationList
             stations={stations}
             selectedId={station.id}
             completedIds={journey.completedIds}
             timeZone={meta.timeZone}
-            onSelect={(stationId) => {
-              journey.selectStation(stationId);
-              window.scrollTo({ top: 0 });
-            }}
+            onSelect={openStation}
           />
           <div className="hidden lg:block">
             <AppNav />
@@ -105,13 +111,28 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
               window.scrollTo({ top: 0 });
             }}
           />
+          <JourneyProgress
+            stations={stations}
+            completedIds={journey.completedIds}
+            currentId={station.id}
+            now={now}
+            timeZone={meta.timeZone}
+            surface="page"
+            onSelect={openStation}
+          />
+          <BlueprintHero
+            station={station}
+            stationCount={stations.length}
+            profile={profile}
+            graduate={graduate}
+          />
           <StationCarousel stations={stations} station={station} onSelect={journey.selectStation}>
             <StationCard
               station={station}
               stationCount={stations.length}
               statusLabel={describeStation(station, isCompleted, meta.timeZone).label}
               profile={profile}
-              graduate={findGraduate(data, profile)}
+              graduate={graduate}
               college={college}
               personName={personName}
               now={now}
