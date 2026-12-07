@@ -20,7 +20,7 @@ export function CertificatePanel({ profile, graduate }: StationPanelProps) {
   const moment = exactMoment ?? getCollegeMoment(data, profile);
   const lineUp = getProcessionLineUp(data);
   const place = moment ? lineUp[moment.positionInLine] : undefined;
-  if (!moment || !place) return <p className="text-text-quiet">{texts.noPlace}</p>;
+  if (!moment || !place) return <p className="text-ink-quiet">{texts.noPlace}</p>;
 
   const group = data.procession.groups.find((candidate) => candidate.id === place.groupId);
   const collegesInGroup = [
@@ -55,15 +55,15 @@ export function CertificatePanel({ profile, graduate }: StationPanelProps) {
         {steps.map((step, index) => (
           <li
             key={step.label}
-            className={`rounded border border-line p-2 ${index === 1 ? "border-gold text-gold" : ""}`}
+            className={`rounded border border-line p-2 ${index === 1 ? "border-brand text-brand" : ""}`}
           >
             <span className="block text-sm">{step.label}</span>
             <strong className="tabular-nums">{step.at ? clockTime(step.at) : "—"}</strong>
           </li>
         ))}
       </ol>
-      {!exactMoment && <p className="text-sm text-text-quiet">{texts.approximatePlace}</p>}
-      {moment.isEstimate && <p className="text-sm text-text-quiet">{texts.estimateNote}</p>}
+      {!exactMoment && <p className="text-sm text-ink-quiet">{texts.approximatePlace}</p>}
+      {moment.isEstimate && <p className="text-sm text-ink-quiet">{texts.estimateNote}</p>}
       <p className="text-sm">{texts.familyTip}</p>
     </section>
   );

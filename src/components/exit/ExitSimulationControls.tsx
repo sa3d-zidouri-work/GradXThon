@@ -36,7 +36,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
   };
 
   return (
-    <div className="absolute inset-x-2 bottom-2 z-20 flex flex-col gap-1 rounded-lg bg-night/85 p-2 text-xs">
+    <div className="absolute inset-x-2 bottom-2 z-20 flex flex-col gap-1 rounded-lg bg-page/85 p-2 text-xs">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-bold">محاكاة الخروج:</span>
         {(Object.keys(modeNames) as ExitMode[]).map((each) => (
@@ -45,7 +45,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
             type="button"
             aria-pressed={mode === each}
             onClick={() => onModeChange(each)}
-            className={`rounded-full px-2 py-1 ${mode === each ? "bg-gold font-bold text-night" : "border border-line"}`}
+            className={`rounded-full px-2 py-1 ${mode === each ? "bg-brand font-bold text-on-brand" : "border border-line"}`}
           >
             {modeNames[each]}
           </button>
@@ -64,7 +64,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
           </span>
         )}
       </div>
-      <p className="text-text-quiet">
+      <p className="text-ink-quiet">
         أطول انتظار للحافلة:{" "}
         {(Object.keys(modeNames) as ExitMode[])
           .map((each) => {

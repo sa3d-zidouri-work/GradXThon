@@ -66,7 +66,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
   return (
     <section
       aria-label="متابعة الخريج مباشرة"
-      className="relative flex flex-col gap-3 rounded-lg border border-gold bg-night-raised p-4 shadow-lg shadow-black/40"
+      className="relative flex flex-col gap-3 rounded-lg border border-brand bg-card p-4 shadow-lg shadow-brand-deep/10"
     >
       {stage === "get-ready" && (
         <span
@@ -76,26 +76,26 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
       )}
       <div className="flex items-center gap-2 text-sm">
         {preview.isPlaying ? (
-          <span className="rounded-full bg-gold px-2 py-0.5 font-bold text-night">معاينة</span>
+          <span className="rounded-full bg-brand px-2 py-0.5 font-bold text-on-brand">معاينة</span>
         ) : (
-          <span className="flex items-center gap-1.5 font-bold text-red-400">
-            <span aria-hidden className="size-2.5 rounded-full bg-red-500" />
+          <span className="flex items-center gap-1.5 font-bold text-red">
+            <span aria-hidden className="size-2.5 rounded-full bg-red" />
             مباشر
           </span>
         )}
-        <span className="text-text-quiet">أين {who} الآن؟</span>
-        <span className="ms-auto text-text-quiet tabular-nums">
+        <span className="text-ink-quiet">أين {who} الآن؟</span>
+        <span className="ms-auto text-ink-quiet tabular-nums">
           {formatInZone(time, timeZone, { timeStyle: "short" })}
         </span>
       </div>
 
       <div aria-live="assertive">
-        <h2 className={`text-2xl font-bold ${isUrgent ? "text-gold" : ""}`}>{words.headline}</h2>
+        <h2 className={`text-2xl font-bold ${isUrgent ? "text-brand" : ""}`}>{words.headline}</h2>
         <p>{words.detail}</p>
       </div>
 
       {stage === "get-ready" && turn && (
-        <p className="text-5xl font-bold text-gold tabular-nums" dir="ltr">
+        <p className="text-5xl font-bold text-brand tabular-nums" dir="ltr">
           {minutesAndSeconds(turn.startsAt, time)}
         </p>
       )}
@@ -106,24 +106,24 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
             {turn.isOwn ? (isFemale ? "قبلها" : "قبله") : isFemale ? "قبل كليتها" : "قبل كليته"} في
             المسيرة: <strong className="text-lg tabular-nums">{placesAhead}</strong>
           </p>
-          <div className="h-2 overflow-hidden rounded-full bg-night">
+          <div className="h-2 overflow-hidden rounded-full bg-subtle">
             <div className="h-full rounded-full bg-gold" style={{ width: `${lineDone * 100}%` }} />
           </div>
         </div>
       )}
 
       {companion.onStageCollege && stage === "in-line" && (
-        <p className="text-sm text-gold">على المنصة الآن: {companion.onStageCollege}</p>
+        <p className="text-sm text-brand">على المنصة الآن: {companion.onStageCollege}</p>
       )}
 
       <CompanionSteps steps={companion.steps} timeZone={timeZone} />
 
-      <div className="flex flex-wrap items-center gap-3 text-sm text-text-quiet">
+      <div className="flex flex-wrap items-center gap-3 text-sm text-ink-quiet">
         <p className="min-w-0 flex-1">الأوقات تقديرية وتتبع برنامج الحفل. أبقوا الصفحة مفتوحة.</p>
         <button
           type="button"
           onClick={preview.isPlaying ? preview.stop : soundCameraAlert}
-          className="min-h-11 rounded-full border border-gold px-4 text-gold"
+          className="min-h-11 rounded-full border border-brand px-4 text-brand"
         >
           {preview.isPlaying ? "أنهوا المعاينة" : "جرّبوا صوت التنبيه"}
         </button>

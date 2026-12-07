@@ -29,7 +29,7 @@ export function SeatViewImage({ blockId, caption }: SeatViewImageProps) {
         onError={() => setMissingZone(zone)}
         unoptimized
       />
-      <figcaption className="text-xs text-text-quiet">
+      <figcaption className="text-xs text-ink-quiet">
         المنظر من {caption} ليلة الحفل، صورة ثابتة من النموذج ثلاثي الأبعاد.
       </figcaption>
     </figure>

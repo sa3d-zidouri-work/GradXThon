@@ -7,8 +7,8 @@ import type { CompanionStep } from "./family-companion";
 import { companionStepLabels } from "./family-companion-text";
 
 const stepStyles: Record<CompanionStep["state"], string> = {
-  done: "border-line text-text-quiet",
-  now: "border-gold bg-gold font-bold text-night",
+  done: "border-line text-ink-quiet",
+  now: "border-brand bg-brand font-bold text-on-brand",
   next: "border-line",
 };
 

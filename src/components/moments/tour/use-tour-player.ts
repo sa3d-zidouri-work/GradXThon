@@ -20,6 +20,8 @@ export function useTourPlayer(steps: TourStep[]) {
     const journey = useJourneyStore.getState();
     journey.setSimulatedNow(step.moment);
     journey.selectStation(step.stationId);
+    // Each step counts as finished, so its celebration plays as the tour moves on.
+    if (stepIndex > 0) journey.completeStation(steps[stepIndex - 1].stationId);
     // Phones show the card under the track, so it is brought into view; wide screens show
     // the track and the card side by side from the top.
     if (isOneColumn()) bringStationIntoView();

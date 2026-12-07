@@ -20,7 +20,7 @@ export function FamilyView() {
     return (
       <main className="mx-auto flex max-w-md flex-col gap-3 p-6">
         <h1 className="text-xl font-bold">لم نتعرف على هذا الرابط</h1>
-        <p className="text-text-quiet">اطلب من الخريج إرسال رابط دليل العائلة مرة أخرى.</p>
+        <p className="text-ink-quiet">اطلب من الخريج إرسال رابط دليل العائلة مرة أخرى.</p>
         <Link className="underline" href="/">
           افتح رحلة الخريج
         </Link>

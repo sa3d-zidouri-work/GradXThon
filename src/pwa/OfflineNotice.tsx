@@ -10,7 +10,7 @@ export function OfflineNotice() {
   return (
     <p
       role="status"
-      className="fixed inset-x-0 top-0 z-50 mx-auto w-fit max-w-[92vw] rounded-b-lg border border-t-0 border-line bg-night-raised px-4 py-2 text-center text-sm shadow-lg"
+      className="fixed inset-x-0 top-0 z-50 mx-auto w-fit max-w-[92vw] rounded-b-lg border border-t-0 border-line bg-card px-4 py-2 text-center text-sm shadow-lg"
     >
       أنت الآن دون اتصال، ورحلتك محفوظة على جهازك وتعمل كما هي.
     </p>

@@ -12,7 +12,7 @@ export function CardActions({ links }: { links: Station["links"] }) {
         href={primary.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-13 items-center justify-center gap-2 rounded-2xl bg-gold px-6 text-lg font-bold text-night shadow-lg shadow-gold/20 transition active:scale-[0.98]"
+        className="group flex h-13 items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-lg font-bold text-on-brand shadow-lg shadow-brand/20 transition active:scale-[0.98]"
       >
         {primary.label}
         <ArrowEndIcon className="size-5 transition-transform group-hover:-translate-x-1" />
@@ -23,7 +23,7 @@ export function CardActions({ links }: { links: Station["links"] }) {
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-13 items-center justify-center rounded-2xl border border-line-strong px-6 font-semibold transition-colors hover:border-gold"
+          className="flex h-13 items-center justify-center rounded-2xl border border-line-strong px-6 font-semibold transition-colors hover:border-brand"
         >
           {link.label}
         </a>

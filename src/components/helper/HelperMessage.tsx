@@ -22,8 +22,8 @@ export function HelperMessage({ message, onOpenStation }: HelperMessageProps) {
     <li
       className={`flex max-w-[85%] flex-col gap-2 rounded-2xl px-4 py-2 ${
         isGraduate
-          ? "self-end rounded-ee-sm bg-gold text-night"
-          : "self-start rounded-es-sm border border-line bg-night"
+          ? "self-end rounded-ee-sm bg-brand text-on-brand"
+          : "self-start rounded-es-sm border border-line bg-page"
       }`}
     >
       <p>{message.text}</p>
@@ -31,7 +31,7 @@ export function HelperMessage({ message, onOpenStation }: HelperMessageProps) {
         <button
           type="button"
           onClick={() => onOpenStation(station.id)}
-          className="self-start rounded-full bg-night-raised px-3 py-1 text-sm font-bold text-gold"
+          className="self-start rounded-full bg-card px-3 py-1 text-sm font-bold text-brand"
         >
           افتح محطة «{station.title}»
         </button>

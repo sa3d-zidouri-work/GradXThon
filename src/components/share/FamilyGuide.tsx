@@ -46,7 +46,7 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4">
       <header className="flex flex-col gap-1">
-        <p className="text-gold">دليل العائلة · حفل تخرج الدفعة {meta.batch}</p>
+        <p className="text-brand">دليل العائلة · حفل تخرج الدفعة {meta.batch}</p>
         <h1 className="text-2xl font-bold">{profile.name ?? who}</h1>
         {college && (
           <p className="w-fit rounded-full px-3 py-1 text-sm" style={{ background: college.color }}>
@@ -64,14 +64,14 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
         collegeColor={college?.color}
       />
 
-      <section className="rounded-lg border border-line bg-night-raised p-4" aria-label="الموعد">
+      <section className="rounded-lg border border-line bg-card p-4" aria-label="الموعد">
         <p className="text-lg font-bold">
           {countdown.isOver
             ? "بدأ الحفل"
             : `${countdown.days} يوم ${countdown.hours} ساعة ${countdown.minutes} دقيقة على الحفل`}
         </p>
         <p>{at(meta.ceremonyStartsAt)}</p>
-        <p className="text-text-quiet">{meta.venue}</p>
+        <p className="text-ink-quiet">{meta.venue}</p>
       </section>
 
       <section className="rounded-lg border border-line p-4">
@@ -103,15 +103,15 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
       </section>
 
       {moment && (
-        <section className="rounded-lg border border-gold p-4">
-          <h2 className="text-lg font-bold text-gold">
+        <section className="rounded-lg border border-brand p-4">
+          <h2 className="text-lg font-bold text-brand">
             لحظة {isFemale ? "صعودها" : "صعوده"} إلى المنصة
           </h2>
           <p>
             قرابة {formatInZone(moment.startsAt, meta.timeZone, { timeStyle: "short" })}، و
             {isFemale ? "ترتيبها" : "ترتيبه"} في المسيرة {moment.positionInLine + 1}.
           </p>
-          {moment.isEstimate && <p className="text-sm text-text-quiet">وقت تقديري.</p>}
+          {moment.isEstimate && <p className="text-sm text-ink-quiet">وقت تقديري.</p>}
         </section>
       )}
 
@@ -121,7 +121,7 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
           <dl>
             {Object.entries(lastStation.details).map(([key, value]) => (
               <div key={key}>
-                <dt className="text-sm text-text-quiet">{detailLabels[key] ?? key}</dt>
+                <dt className="text-sm text-ink-quiet">{detailLabels[key] ?? key}</dt>
                 <dd>{Array.isArray(value) ? value.join("، ") : value}</dd>
               </div>
             ))}

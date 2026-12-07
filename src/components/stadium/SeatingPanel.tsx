@@ -31,11 +31,11 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
           <SeatFact label="البوابة" value={graduate.stadiumGate} />
         </dl>
       ) : (
-        <p className="text-sm text-text-quiet">
+        <p className="text-sm text-ink-quiet">
           نعرض منتصف منطقة كليتك؛ يظهر صفك ومقعدك بالتحديد عند ربط بياناتك.
         </p>
       )}
-      <p className="text-sm text-text-quiet">
+      <p className="text-sm text-ink-quiet">
         العمود الذهبي في الاستاد يحدد مقعدك، وتراه عائلتك من المدرجات.
       </p>
       {hasName && (
@@ -49,7 +49,7 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
         </label>
       )}
       {estimate && (
-        <p className="text-xs text-text-quiet">مواقع المقاعد تقديرية حتى يعتمدها المنظمون.</p>
+        <p className="text-xs text-ink-quiet">مواقع المقاعد تقديرية حتى يعتمدها المنظمون.</p>
       )}
     </section>
   );
@@ -58,7 +58,7 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
 function SeatFact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs text-text-quiet">{label}</dt>
+      <dt className="text-xs text-ink-quiet">{label}</dt>
       <dd className="font-bold">{value}</dd>
     </div>
   );

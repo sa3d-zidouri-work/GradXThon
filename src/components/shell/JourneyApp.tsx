@@ -15,7 +15,7 @@ import { Onboarding } from "./Onboarding";
 function Splash() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4" aria-busy="true">
-      <span className="flex size-16 animate-float items-center justify-center rounded-full bg-gold text-night">
+      <span className="flex size-16 animate-float items-center justify-center rounded-full bg-brand text-on-brand">
         <CapIcon className="size-9" />
       </span>
       <p className="text-lg font-bold">رحلة الخريج</p>

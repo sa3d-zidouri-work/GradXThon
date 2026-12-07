@@ -19,21 +19,21 @@ export function BringChecklist({ stationId, items }: { stationId: string; items:
         <h3 id={`bring-${stationId}`} className="text-lg font-bold">
           أحضر معك
         </h3>
-        <span className="text-sm text-text-quiet tabular-nums">
+        <span className="text-sm text-ink-quiet tabular-nums">
           {packedCount} من {items.length}
         </span>
       </div>
       <ul className="grid gap-2 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item}>
-            <label className="flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-night px-4 py-3 transition-colors has-checked:border-green/60 has-checked:bg-green/10">
+            <label className="flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-page px-4 py-3 transition-colors has-checked:border-green/60 has-checked:bg-green/10">
               <input
                 type="checkbox"
                 checked={packed?.includes(item) ?? false}
                 onChange={() => toggleItem(stationId, item)}
                 className="peer size-5 shrink-0 accent-green"
               />
-              <span className="transition-colors peer-checked:text-text-quiet peer-checked:line-through">
+              <span className="transition-colors peer-checked:text-ink-quiet peer-checked:line-through">
                 {item}
               </span>
             </label>
