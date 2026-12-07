@@ -1,11 +1,14 @@
 // The blueprint's drawing, built from the data files: roads, buildings, parking lots, bus
 // lines, the stadium with its track, field, stage and seat blocks, the gates and the march
-// route. Ground points are [x, z] in meters, which map straight to SVG x and y. Plain
-// TypeScript, unit tested.
+// route. Ground points are [x, z] in meters, which map straight to SVG x and y. Names follow
+// the data's language; a gate without one is named in Arabic or English. Plain TypeScript,
+// unit tested.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { lotLabel } from "@/components/exit/lot-label";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { blockCorners } from "@/three/stadium/seat-layout";
 
 export interface BlueprintShapes {
@@ -42,7 +45,10 @@ export function shortName(name: string): string {
   return name.replace(/\s*\(.*\)\s*$/, "");
 }
 
-export function buildShapes(data: JourneyData): BlueprintShapes {
+export function buildShapes(
+  data: JourneyData,
+  language: Language = defaultLanguage,
+): BlueprintShapes {
   const colorOf = new Map(data.colleges.map((college) => [college.code, college.color]));
   const gateName = new Map(data.meta.gates.map((gate) => [gate.id, gate.name]));
   const { field, stage } = data.seating;
@@ -85,7 +91,7 @@ export function buildShapes(data: JourneyData): BlueprintShapes {
     gates: data.seating.gates.map((gate) => ({
       id: gate.id,
       at: gate.position,
-      name: gateName.get(gate.id) ?? `بوابة ${gate.id}`,
+      name: gateName.get(gate.id) ?? translate(language, "blueprint.gateNumber", { id: gate.id }),
     })),
     field,
     track: {

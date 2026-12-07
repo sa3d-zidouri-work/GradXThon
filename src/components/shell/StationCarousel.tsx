@@ -1,9 +1,10 @@
 // Swipe between station cards: drag sideways on a phone, use the arrow keys on a computer, or
-// the previous/next bar under the card. In Arabic the next station waits on the left, so
-// pulling the card to the right brings it in. Cards turn in depth as they swap, like pages of
-// a book, and a band of gold light sweeps across the new one. The bar is a solid strip pinned
-// to the screen's bottom edge (full width on one-column screens) that hides while a show or
-// dialog is open; on the last station its gold button leads on to "share and save".
+// the previous/next bar under the card. The next station waits on the side the line ends: the
+// left in Arabic, so pulling the card to the right brings it in, and the right in English.
+// Labels are in Arabic or English. Cards turn in depth as they swap, like pages of a book, and
+// a band of gold light sweeps across the new one. The bar is a solid strip pinned to the
+// screen's bottom edge (full width on one-column screens) that hides while a show or dialog is
+// open; on the last station its gold button leads on to "share and save".
 // Feature 5. Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -11,6 +12,7 @@ import { AnimatePresence, motion, type PanInfo, useReducedMotionConfig } from "m
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoneStamp } from "@/components/moments/DoneStamp";
 import type { StationView } from "@/contracts/engine";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { revealCardHeader, stationBarId, stationCardsId } from "./card-header-reveal";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
 import { useOverlayOpen } from "./use-overlay-open";
@@ -18,8 +20,8 @@ import { useOverlayOpen } from "./use-overlay-open";
 const swipeDistance = 70;
 const swipeSpeed = 450;
 
-// direction 1 = moving forward: the new card comes from the left, the old one leaves right,
-// each turned away a little in depth.
+// drift 1 = toward the left: the new card comes from the left, the old one leaves right, each
+// turned away a little in depth. Moving forward drifts left in Arabic and right in English.
 const slide = {
   enter: (direction: number) => ({
     x: direction > 0 ? "-45%" : "45%",
@@ -63,6 +65,9 @@ export function StationCarousel(props: StationCarouselProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const isCalm = useReducedMotionConfig() ?? false;
   const isCovered = useOverlayOpen();
+  const t = useT();
+  // +1 when the line runs right to left (Arabic), -1 when it runs left to right (English).
+  const reading = useLanguage() === "ar" ? 1 : -1;
   const [shownOrder, setShownOrder] = useState(station.order);
   const [direction, setDirection] = useState(0);
   if (station.order !== shownOrder) {
@@ -70,6 +75,7 @@ export function StationCarousel(props: StationCarouselProps) {
     setShownOrder(station.order);
   }
 
+  const drift = direction * reading;
   const index = stations.findIndex((candidate) => candidate.id === station.id);
   const previous = stations[index - 1];
   const next = stations[index + 1];
@@ -83,34 +89,39 @@ export function StationCarousel(props: StationCarouselProps) {
     else revealCardHeader(target.id, isCalm);
   }
 
+  /** Pulling the card away from the side the next station waits on brings it in. */
   function handleDragEnd(_event: unknown, { offset, velocity }: PanInfo) {
-    if (offset.x > swipeDistance || velocity.x > swipeSpeed) goTo(next);
-    else if (offset.x < -swipeDistance || velocity.x < -swipeSpeed) goTo(previous);
+    const pull = offset.x * reading;
+    const speed = velocity.x * reading;
+    if (pull > swipeDistance || speed > swipeSpeed) goTo(next);
+    else if (pull < -swipeDistance || speed < -swipeSpeed) goTo(previous);
   }
 
   useEffect(() => {
+    const towardEnd = reading > 0 ? "ArrowLeft" : "ArrowRight";
+    const towardStart = reading > 0 ? "ArrowRight" : "ArrowLeft";
     function handleKey(event: KeyboardEvent) {
       const typing = event.target instanceof HTMLElement && event.target.closest("input, textarea");
       if (typing || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === "ArrowLeft" && next) onSelect(next.id);
-      if (event.key === "ArrowRight" && previous) onSelect(previous.id);
+      if (event.key === towardEnd && next) onSelect(next.id);
+      if (event.key === towardStart && previous) onSelect(previous.id);
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [next, previous, onSelect]);
+  }, [next, previous, onSelect, reading]);
 
   return (
     <section
       ref={sectionRef}
       aria-roledescription="carousel"
-      aria-label="بطاقات المحطات"
+      aria-label={t("shell.stationCards")}
       className="relative flex scroll-mt-16 flex-col gap-3"
     >
       <div id={stationCardsId} className="relative overflow-x-clip perspective-[1600px]">
-        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+        <AnimatePresence mode="popLayout" initial={false} custom={drift}>
           <motion.div
             key={station.id}
-            custom={direction}
+            custom={drift}
             variants={slide}
             initial="enter"
             animate="center"
@@ -124,7 +135,7 @@ export function StationCarousel(props: StationCarouselProps) {
             className="relative touch-pan-y overflow-hidden rounded-[2rem]"
           >
             {children}
-            {!isCalm && direction !== 0 && <ArrivalSweep direction={direction} />}
+            {!isCalm && direction !== 0 && <ArrivalSweep direction={drift} />}
             <DoneStamp station={station} />
           </motion.div>
         </AnimatePresence>
@@ -142,27 +153,31 @@ export function StationCarousel(props: StationCarouselProps) {
             type="button"
             disabled={!previous}
             onClick={() => goTo(previous)}
-            aria-label={`السابقة: ${previous?.title ?? "البداية"}`}
+            aria-label={t("shell.previousStation", {
+              title: previous?.title ?? t("shell.journeyStart"),
+            })}
             className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-xl border border-line bg-card text-start transition-colors hover:bg-subtle disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-quiet disabled:opacity-60 sm:justify-start sm:px-3"
           >
             <ArrowStartIcon className="size-5 shrink-0" />
             <span className="hidden min-w-0 flex-1 flex-col sm:flex">
-              <span className="text-xs opacity-75">السابقة</span>
-              <span className="truncate text-sm">{previous?.title ?? "البداية"}</span>
+              <span className="text-xs opacity-75">{t("shell.previous")}</span>
+              <span className="truncate text-sm">{previous?.title ?? t("shell.journeyStart")}</span>
             </span>
           </button>
           <button
             type="button"
             onClick={() => (next ? goTo(next) : onFinish())}
-            aria-label={next ? `التالية: ${next.title}` : "نهاية الرحلة: شارك واحفظ"}
+            aria-label={
+              next ? t("shell.nextStation", { title: next.title }) : t("shell.journeyEndShare")
+            }
             className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-on-gold transition hover:brightness-105 sm:gap-2 sm:px-3"
           >
             <span className="flex min-w-0 flex-1 flex-col text-end">
               <span className="hidden text-xs opacity-75 sm:block">
-                {next ? "التالية" : "شارك واحفظ"}
+                {next ? t("shell.next") : t("shell.shareAndSave")}
               </span>
               <span className="line-clamp-2 text-sm leading-tight sm:truncate">
-                {next?.title ?? "نهاية الرحلة"}
+                {next?.title ?? t("shell.journeyEnd")}
               </span>
             </span>
             <ArrowEndIcon className="size-5 shrink-0" />

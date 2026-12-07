@@ -2,7 +2,8 @@
 // shows, the running track with the countdown, then the station card. Desktops keep the
 // track beside the card; the column rises in on arrival. Opens on today's station. Choosing
 // a station keeps its title clear of the prev/next bar, and the page ends with room for the
-// bar and the floating buttons. Features 2 to 7 and 28 (layout).
+// bar and the floating buttons. Stations and names come in the chosen language (Arabic or
+// English). Features 2 to 7 and 28 (layout).
 // Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -22,6 +23,8 @@ import { ShakeToToss } from "@/components/moments/ShakeToToss";
 import { ShareMenu } from "@/components/share/ShareMenu";
 import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
@@ -36,12 +39,14 @@ import { TimeMachineBanner } from "./TimeMachineBanner";
 import { TodayCaption } from "./TodayCaption";
 
 export function Journey({ profile, now }: { profile: Profile; now: number }) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
   const { meta } = data;
   const selectedStationId = useJourneyStore((state) => state.selectedStationId);
   const selectStation = useJourneyStore((state) => state.selectStation);
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
-  const { changesByStation, markSeen } = useStationChanges(data.stations);
+  // Changes are found in the Arabic source, so switching language never marks a station new.
+  const { changesByStation, markSeen } = useStationChanges(getJourneyData().stations);
   const isCalm = useReducedMotionConfig() ?? false;
   const journeyEnd = useRef<HTMLDivElement>(null);
 
@@ -50,7 +55,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const station = stations.find((candidate) => candidate.id === selectedStationId) ?? today;
   const college = findCollege(data, profile.collegeCode);
   const graduate = findGraduate(data, profile);
-  const personName = displayName(profile, meta.batch);
+  const personName = displayName(profile, meta.batch, language);
   const dayOf = (moment: number) => formatInZone(moment, meta.timeZone, { dateStyle: "short" });
   const isCeremonyDay = dayOf(now) === dayOf(meta.ceremonyStartsAt);
   const collegeColor = { "--college": college?.color } as CSSProperties;

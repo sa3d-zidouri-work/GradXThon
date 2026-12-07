@@ -1,15 +1,17 @@
 // Who this journey belongs to (name, college, degree, wrapping to a second line rather than
-// cut off) and the tools: time machine, light or dark look, easy-read and "edit my details".
+// cut off) and the tools: time machine, language, light or dark look, easy-read and "edit my
+// details", in Arabic and English.
 // Features 3, 7 and 43. Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { College, Profile } from "@/contracts/domain";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { EasyReadToggle } from "./EasyReadToggle";
 import { IconButton } from "./IconButton";
 import { ClockIcon, PencilIcon } from "./icons";
 import { readableTextColor } from "./readable-text-color";
-import { degreeLabels, initialOf } from "./shell-text";
+import { degreeLabel, initialOf } from "./shell-text";
 import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -24,6 +26,8 @@ interface JourneyHeaderProps {
 export function JourneyHeader(props: JourneyHeaderProps) {
   const { profile, personName, college, timeMachineOpen, onToggleTimeMachine } = props;
   const setProfile = useJourneyStore((state) => state.setProfile);
+  const t = useT();
+  const language = useLanguage();
 
   return (
     // On narrow phones the tools move to a row of their own, so the name keeps its room.
@@ -40,16 +44,16 @@ export function JourneyHeader(props: JourneyHeaderProps) {
       </span>
       <div className="min-w-32 flex-1">
         <h1 className="truncate text-lg leading-tight font-bold">
-          <span className="sr-only">رحلة تخرج </span>
+          <span className="sr-only">{t("shell.journeyOf")}</span>
           {personName}
         </h1>
         <p className="line-clamp-2 text-sm text-pretty text-ink-quiet">
-          {college?.name} · {degreeLabels[profile.degree]}
+          {college?.name} · {degreeLabel(profile.degree, language)}
         </p>
       </div>
       <div className="ms-auto flex shrink-0 gap-1.5">
         <IconButton
-          label="آلة الزمن"
+          label={t("shell.timeMachine")}
           aria-expanded={timeMachineOpen}
           aria-controls="time-machine"
           onClick={onToggleTimeMachine}
@@ -59,7 +63,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
         <LanguageToggle />
         <ThemeToggle />
         <EasyReadToggle />
-        <IconButton label="تعديل بياناتي" onClick={() => setProfile(null)}>
+        <IconButton label={t("shell.editDetails")} onClick={() => setProfile(null)}>
           <PencilIcon className="size-5" />
         </IconButton>
       </div>
