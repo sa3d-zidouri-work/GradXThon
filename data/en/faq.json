@@ -128,7 +128,7 @@
         "invited",
         "invite"
       ],
-      "answer": "The number of guests you can invite to the ceremony for free: {guestTickets|2}. Write each guest's name on the Invitations station and they get a ticket with an entry code. Each ticket is for one person only."
+      "answer": "Every graduate gets two free tickets, and you have {guestTickets|2}: write each guest's name on the Invitations station and they get a ticket with an entry code. Each ticket is for one person only. Need more? Buy extra tickets from the university."
     },
     {
       "id": "invites-send",
@@ -146,8 +146,17 @@
     {
       "id": "extra-invite",
       "question": "How do I get an extra invitation?",
-      "keywords": ["extra invitation", "extra ticket", "extra", "more than two"],
-      "answer": "Anyone who attends the rehearsal gets one extra free invitation. The rehearsal is on {rehearsalDay} at {rehearsalTime}."
+      "keywords": [
+        "extra invitation",
+        "extra ticket",
+        "third invitation",
+        "more than two",
+        "buy",
+        "buy tickets",
+        "purchase",
+        "more tickets"
+      ],
+      "answer": "You can buy extra tickets from the university, and anyone who attends the rehearsal gets one extra free invitation. The rehearsal is on {rehearsalDay} at {rehearsalTime}."
     },
     {
       "id": "kids",
@@ -221,7 +230,7 @@
       "id": "traffic",
       "question": "When should my family arrive to avoid the crowds?",
       "keywords": ["traffic", "crowd", "congestion", "rush", "busy", "avoid"],
-      "answer": "At the last ceremony, cars started arriving at 4:00 pm and the peak came at about 6:00 pm, so it is best for your family to arrive before the peak. The guest welcome starts at 5:00 pm."
+      "answer": "Your family can arrive whenever suits them, a little early or a little late depending on how far away they live. The guest welcome starts at 5:00 pm. At the last ceremony, cars started arriving at 4:00 pm and the peak came at about 6:00 pm, so anyone who wants less traffic should arrive before the peak."
     },
     {
       "id": "bus-where",
@@ -408,7 +417,7 @@
       "id": "ceremony-end",
       "question": "When does the ceremony end?",
       "keywords": ["end", "finish", "how long is the ceremony", "ceremony end", "duration"],
-      "answer": "The ceremony starts at {ceremonyTime}. {deadline}; you leave through the exit gate as your college's procession ends, then meet your family."
+      "answer": "The ceremony starts at {ceremonyTime}. {deadline}; you leave by your exit with your college's procession, then meet your family."
     },
     {
       "id": "ceremony-program",
@@ -439,13 +448,13 @@
       "id": "march-route",
       "question": "What is the procession route?",
       "keywords": ["route", "procession route", "track", "which way do i walk"],
-      "answer": "First you sit in your seat, then you line up with your college at the start of the procession in the south-east corner of the field. You walk north along the east side, then west along the north side, then south past the stage, then east to the exit gate."
+      "answer": "First you sit in your seat, then you line up with your college at the start of the procession in the south-east corner of the field. You walk north along the east side, then west along the north side past the procession gate, then south past the stage. After that, the men graduates leave westwards by their exit south of the stage, and the women graduates carry on east to their exit in the south-east corner."
     },
     {
       "id": "exit-which",
       "question": "Where do I leave after the ceremony?",
       "keywords": ["leave", "exit", "way out", "after the ceremony"],
-      "answer": "Your procession ends at the exit gate in the south-east corner of the stadium, so you leave through it as your college's procession ends, then follow the {details.exit} to the meeting point."
+      "answer": "After passing the stage, the men graduates leave westwards by their exit on the south-west side of the stadium, towards the Building 60 car parks, and the women graduates carry on along the route to their exit in the south-east corner, towards the Building 54 car parks. Your exit: {details.exit}."
     },
     {
       "id": "meet-family-men",
@@ -458,7 +467,7 @@
         "family after",
         "photos with my family"
       ],
-      "answer": "After you leave through the exit gate, head to the Lot 60 square. Families meet the men graduates in the squares and lots near Buildings 54 and 60. Agree on a meeting point with your family before the ceremony."
+      "answer": "After you leave by the men graduates' exit on the south-west side, head to the Lot 60 square. Families meet the men graduates in the squares and lots near Buildings 54 and 60. Agree on a meeting point with your family before the ceremony."
     },
     {
       "id": "meet-family-women",
@@ -471,7 +480,7 @@
         "family after",
         "photos with my family"
       ],
-      "answer": "After you leave through the exit gate, head to the Building 54 square. Families meet the women graduates in the squares and lots near Buildings 54 and 60. Agree on a meeting point with your family before the ceremony."
+      "answer": "After you leave by the women graduates' exit in the south-east corner, head to the Building 54 square. Families meet the women graduates in the squares and lots near Buildings 54 and 60. Agree on a meeting point with your family before the ceremony."
     },
     {
       "id": "exit-duration",

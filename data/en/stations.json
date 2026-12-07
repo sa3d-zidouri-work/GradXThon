@@ -109,7 +109,7 @@
       "phase": "Before the ceremony",
       "title": "Invitations",
       "question": "Whom do I invite, and how?",
-      "summary": "Invite two people to your ceremony for free: write each guest's name here and they get an e-ticket with an entry code. Each ticket is for one person only.",
+      "summary": "Every graduate gets two free tickets to the ceremony, and anyone who needs more can buy extra tickets from the university. Write each guest's name here and they get an e-ticket with an entry code. Each ticket is for one person only.",
       "steps": [
         "Write your two guests' names to issue their free tickets.",
         "Send each ticket to its owner by WhatsApp or link: one ticket does not cover everyone in the car.",
@@ -123,7 +123,7 @@
       "next_deadline": {
         "label": "Rehearsal"
       },
-      "source": "Class 56 ceremony information and instructions, and the organizers' note on tickets (two free guests)"
+      "source": "Class 56 ceremony information and instructions, and the organizers' note on tickets (two free tickets per graduate, and more to buy from the university)"
     },
     {
       "id": "rehearsal",
@@ -244,13 +244,13 @@
       "phase": "In the stadium and after",
       "title": "The procession",
       "question": "When do I line up, and how do I walk in the procession?",
-      "summary": "The ceremony starts on Thursday 15 April 2027 at 8:00 pm. Certificates are not handed out at the ceremony, so the procession is your moment: after the program, graduates line up in the approved procession order, and each college walks in its turn along the set route, past the stage, to the exit gate.",
+      "summary": "The ceremony starts on Thursday 15 April 2027 at 8:00 pm. Certificates are not handed out at the ceremony, so the procession is your moment: after the program, graduates line up in the approved procession order, and each college walks in its turn along the set route, past the stage. Then the men graduates leave westwards by their exit south of the stage, and the women graduates carry on to their exit in the south-east.",
       "steps": [
         "Stay in your seat during the program, then line up with your college when its turn comes (college_order_in_march).",
         "Walk the procession route in your place in line, past the stage.",
-        "Keep walking along the route to the exit gate."
+        "Keep walking to your exit (stadium_exit)."
       ],
-      "location": "The procession route on the field, up to the exit gate",
+      "location": "The procession route around the seating area, up to your exit",
       "next_deadline": {
         "label": "Ceremony ends"
       },
@@ -261,9 +261,9 @@
       "phase": "In the stadium and after",
       "title": "After the ceremony",
       "question": "How do I leave, and what comes next?",
-      "summary": "The procession ends at the exit gate, so you leave through it as your college's procession ends, then head to the meeting point with your family outside the stadium.",
+      "summary": "After passing the stage, the men graduates leave by their exit on the south-west side towards the Building 60 car parks, and the women graduates carry on along the route to their exit in the south-east towards the Building 54 car parks. Then everyone meets their family outside the stadium.",
       "steps": [
-        "Leave through the exit gate as your college's procession ends.",
+        "Leave by your exit (stadium_exit) with your college's procession.",
         "Head to the meeting point and meet your family.",
         "Ride the bus back from the stadium point your line serves."
       ],
@@ -273,7 +273,7 @@
       "female": {
         "exit": "Women graduates' exit"
       },
-      "source": "The procession route photo (exit gate), and the approved parking and bus map"
+      "source": "The seating plan (the men's and the women's exit paths), the stadium gates map, the ceremony-day description (p. 3), and the approved parking and bus map"
     }
   ]
 }
