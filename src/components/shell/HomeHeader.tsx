@@ -1,7 +1,7 @@
 // The top of the journey: the university and the class, a greeting with the graduate's name,
 // college and degree, the progress bar and the countdown, the shows that play on a tap, and
-// three labeled tools (time machine, easy-read, edit my details) plus the judge tour.
-// Features 3, 6, 7, 34, 43 and 46.
+// the labeled tools (listen to the open station, time machine, easy-read, edit my details)
+// plus the judge tour. Features 3, 6, 7, 34, 43 and 46.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -9,6 +9,7 @@ import { OpeningShowButton } from "@/components/chapters/OpeningShowButton";
 import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton";
 import type { College, Profile } from "@/contracts/domain";
 import type { StationView } from "@/contracts/engine";
+import { ReadAloudButton } from "@/components/cards/ReadAloudButton";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
@@ -26,12 +27,15 @@ interface HomeHeaderProps {
   onSelectStation: (stationId: string) => void;
   ceremonyStartsAt: number;
   now: number;
+  /** The open station and what "listen" reads for it. */
+  stationId: string;
+  speechText: string;
   timeMachineOpen: boolean;
   onToggleTimeMachine: () => void;
 }
 
 const tool =
-  "flex h-9 items-center gap-1.5 rounded-full border border-white/25 pointer-coarse:h-10 px-3 text-xs font-medium text-on-brand transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-brand aria-expanded:bg-white aria-expanded:text-brand";
+  "flex h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 text-xs pointer-coarse:h-10 font-medium text-on-brand transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-brand aria-expanded:bg-white aria-expanded:text-brand";
 
 export function HomeHeader(props: HomeHeaderProps) {
   const { profile, personName, college } = props;
@@ -80,6 +84,7 @@ export function HomeHeader(props: HomeHeaderProps) {
       </div>
 
       <div className="flex flex-wrap gap-2">
+        <ReadAloudButton key={props.stationId} text={props.speechText} className={tool} />
         <button
           type="button"
           className={tool}

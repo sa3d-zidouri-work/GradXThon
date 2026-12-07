@@ -16,8 +16,8 @@ it says which folders your stream owns and which contracts you build against.
    stream number (`[S5] Seat view camera`) and list the feature numbers it delivers.
 4. Before a pull request: `npm run check` and `npm run build` must pass. For screens, also run
    `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run e2e` when that browser exists.
-5. Values the organizers have not confirmed carry `"estimate": true` in the data, and the
-   screen says they are estimates.
+5. Values the organizers have not confirmed carry `"estimate": true` in the data. The
+   screen shows no estimate or source notes.
 
 ## Code style (judges read the code)
 

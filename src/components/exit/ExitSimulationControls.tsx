@@ -72,7 +72,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
             return `${modeNames[each]} ${minutes === undefined ? "؟" : arabicMinutes(minutes)}`;
           })
           .join(" · ")}
-        . أرقام تقديرية.
+        .
       </p>
     </div>
   );

@@ -1,22 +1,22 @@
-// The station's place on the map: a tilted blueprint of the campus and stadium that the camera
-// flies across when the graduate moves between stations, then settles on what the station is
-// about (your lot, your bus, your gate, your seat, the stage). A small HUD reads out the
-// station, the ground coordinates, north and a scale bar. Reduced motion jumps instead.
+// The picture at the top of the stations that are about a place: a tilted drawing of the
+// campus and stadium that the camera sweeps into, then settles on what the station is about
+// (the parking lots, your gate, your seat, the stage). A title and a legend say what the
+// picture shows. Reduced motion jumps instead.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import type { Graduate, Profile, Station } from "@/contracts/domain";
+import type { Graduate, Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import { cameraBetween, flightMs, type BlueprintCamera } from "./blueprint-camera";
+import { pictureCaption, type PictureStation } from "./blueprint-caption";
 import { stationFocus } from "./blueprint-focus";
 import { buildShapes } from "./blueprint-shapes";
 import { BlueprintHud, updateHud } from "./BlueprintHud";
 import { BlueprintWorld } from "./BlueprintWorld";
 
 interface BlueprintHeroProps {
-  station: Station;
-  stationCount: number;
+  stationId: PictureStation;
   profile: Profile;
   graduate: Graduate | null;
 }
@@ -26,13 +26,14 @@ function establishing(target: BlueprintCamera): BlueprintCamera {
   return { ...target, span: target.span * 4, tilt: target.tilt + 16, spin: target.spin - 24 };
 }
 
-export function BlueprintHero({ station, stationCount, profile, graduate }: BlueprintHeroProps) {
+export function BlueprintHero({ stationId, profile, graduate }: BlueprintHeroProps) {
   const data = getJourneyData();
   const shapes = useMemo(() => buildShapes(data), [data]);
   const focus = useMemo(
-    () => stationFocus(data, profile, graduate, station.id),
-    [data, profile, graduate, station.id],
+    () => stationFocus(data, profile, graduate, stationId),
+    [data, profile, graduate, stationId],
   );
+  const caption = pictureCaption(stationId);
   const viewRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -80,28 +81,27 @@ export function BlueprintHero({ station, stationCount, profile, graduate }: Blue
   }, [focus, data.campus]);
 
   return (
-    <div
-      ref={viewRef}
-      className="bp-hero relative h-[min(44vh,330px)] overflow-hidden rounded-3xl border border-line bg-[#f3efe4] lg:h-[380px]"
-    >
-      <div ref={tiltRef} className="absolute -inset-[35%] origin-center will-change-transform">
-        <svg ref={svgRef} className="size-full" aria-hidden="true">
-          <BlueprintWorld
-            shapes={shapes}
-            focus={focus}
-            blocks={data.seating.blocks}
-            worldRef={worldRef}
-          />
-        </svg>
+    <div className="overflow-hidden rounded-3xl border border-line">
+      <div
+        ref={viewRef}
+        className="bp-hero relative h-[min(44vh,330px)] overflow-hidden bg-[#f3efe4] lg:h-[380px]"
+      >
+        <div ref={tiltRef} className="absolute -inset-[35%] origin-center will-change-transform">
+          <svg ref={svgRef} className="size-full" role="img" aria-label={caption.title}>
+            <BlueprintWorld
+              shapes={shapes}
+              focus={focus}
+              blocks={data.seating.blocks}
+              worldRef={worldRef}
+            />
+          </svg>
+        </div>
+        <div aria-hidden="true" className="bp-vignette pointer-events-none absolute inset-0" />
+        <p className="pointer-events-none absolute start-3 top-3 rounded-full bg-card/90 px-3.5 py-1.5 text-sm font-bold text-ink shadow-sm backdrop-blur sm:start-4 sm:top-4">
+          {caption.title}
+        </p>
       </div>
-      <div aria-hidden="true" className="bp-vignette pointer-events-none absolute inset-0" />
-      <BlueprintHud
-        ref={hudRef}
-        order={station.order}
-        total={stationCount}
-        phase={station.phase}
-        estimate={data.campus.estimate || data.seating.estimate}
-      />
+      <BlueprintHud ref={hudRef} legend={caption.legend} />
     </div>
   );
 }

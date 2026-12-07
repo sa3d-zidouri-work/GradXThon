@@ -29,12 +29,11 @@ interface CampusWorldProps {
   data: JourneyData;
   view: CampusView;
   stationId: string;
-  fills: Map<string, number | null>;
   collegeCode: string;
   tier: DeviceTier;
 }
 
-export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }: CampusWorldProps) {
+export function CampusWorld({ data, view, stationId, collegeCode, tier }: CampusWorldProps) {
   const overview = getCameraShot(data, "campus");
   const stops = useMemo(
     () =>
@@ -57,7 +56,7 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
     <div className="relative isolate h-full" onPointerDown={stopTour} onWheel={stopTour}>
       <WorldCanvas shot={overview} view={currentStop} tier={tier}>
         <Campus data={data} />
-        <ParkingLots data={data} yourLotId={view.yourLotId} fills={fills} />
+        <ParkingLots data={data} yourLotId={view.yourLotId} />
         <BusLines data={data} yourLineId={view.yourLineId} />
         <WalkPaths paths={view.walkPaths} pins={view.pins} />
         <Stadium data={data} highlightCollegeCode={collegeCode} />

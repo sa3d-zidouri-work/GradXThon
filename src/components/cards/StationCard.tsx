@@ -9,7 +9,8 @@ import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { getStationExtras } from "@/registry/station-extras";
 import { useDeviceTier } from "@/three/world/device-tier";
-import { BringChecklist } from "./BringChecklist";
+import { BringChecklist, bringChecklistId } from "./BringChecklist";
+import { useBringChecklist } from "./bring-checklist-store";
 import { CardActions } from "./CardActions";
 import { CardHeader } from "./CardHeader";
 import { CardTiming } from "./CardTiming";
@@ -18,9 +19,7 @@ import { FinishStation } from "./FinishStation";
 import { GuestInfo } from "./GuestInfo";
 import { PersonalFacts } from "./PersonalFacts";
 import { personalFacts } from "./personal-facts";
-import { stationSpeechText } from "./read-aloud";
 import { RulesList } from "./RulesList";
-import { SectionNav } from "./SectionNav";
 import { StationSection } from "./StationSection";
 import { sectionAnchor, stationSections, type StationSectionId } from "./station-sections";
 import { StepsList } from "./StepsList";
@@ -48,6 +47,13 @@ export function StationCard(props: StationCardProps) {
   const extras = getStationExtras(station.id);
   const sections = stationSections(station, extras.title);
   const Scene = extras.scene;
+  const Banner = extras.banner;
+  const packed = useBringChecklist((state) => state.packed[station.id]);
+  const itemsLeft = station.bring.filter((item) => !packed?.includes(item)).length;
+  const showChecklist = () =>
+    document
+      .getElementById(bringChecklistId(station.id))
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const content: Record<StationSectionId, ReactNode> = {
     todo: (
@@ -97,13 +103,12 @@ export function StationCard(props: StationCardProps) {
           statusLabel={props.statusLabel}
           personName={props.personName}
           college={props.college}
-          speechText={stationSpeechText(station, timeZone)}
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}
         />
       </div>
-      <SectionNav stationId={station.id} sections={sections} />
+      {Banner && <Banner station={station} profile={profile} graduate={graduate} now={now} />}
       {sections.map((section, index) => (
         <StationSection
           key={section.id}
@@ -120,10 +125,11 @@ export function StationCard(props: StationCardProps) {
           stationOrder={station.order}
           isCompleted={props.isCompleted}
           nextTitle={props.nextTitle}
+          itemsLeft={itemsLeft}
           onComplete={props.onComplete}
+          onShowChecklist={showChecklist}
         />
       </div>
-      <p className="text-xs text-ink-quiet">المصدر: {station.source}</p>
     </article>
   );
 }

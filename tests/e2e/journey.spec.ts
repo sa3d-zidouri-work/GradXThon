@@ -13,7 +13,9 @@ test("a graduate starts the journey and keeps it after reload", async ({ page })
   await expect(page.locator('h2[id^="station-"]').filter({ visible: true })).toBeVisible();
   const track = page.getByRole("navigation", { name: "محطات الرحلة" });
   if (!(await track.isVisible())) await page.getByRole("button", { name: "رحلتي" }).first().click();
-  await expect(track.getByRole("button")).toHaveCount(11);
+  // The station bar starts closed, showing the station you are on; open it to see them all.
+  await track.getByRole("button", { name: /كل المحطات/ }).click();
+  await expect(track.getByRole("listitem").getByRole("button")).toHaveCount(11);
   await track.getByRole("button", { name: /استلام الزي/ }).click();
   await expect(page.getByRole("heading", { level: 2, name: "استلام الزي" })).toBeVisible();
 

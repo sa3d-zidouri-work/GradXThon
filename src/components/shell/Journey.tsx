@@ -8,7 +8,9 @@
 import { AnimatePresence } from "motion/react";
 import { useEffect, useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
+import { hasPicture } from "@/components/blueprint/blueprint-caption";
 import { BlueprintHero } from "@/components/blueprint/BlueprintHero";
+import { stationSpeechText } from "@/components/cards/read-aloud";
 import { StationCard } from "@/components/cards/StationCard";
 import { useStationChanges } from "@/components/cards/use-station-changes";
 import { HelperButton } from "@/components/helper/HelperButton";
@@ -54,6 +56,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const isCompleted = journey.completedIds.includes(station.id);
   const collegeColor = { "--college": college?.color } as CSSProperties;
   const graduate = findGraduate(data, profile);
+  const speechText = stationSpeechText(station, meta.timeZone);
   const openStation = (stationId: string) => {
     journey.selectStation(stationId);
     window.scrollTo({ top: 0 });
@@ -79,6 +82,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             onSelectStation={openStation}
             ceremonyStartsAt={meta.ceremonyStartsAt}
             now={now}
+            stationId={station.id}
+            speechText={speechText}
             timeMachineOpen={timeMachineOpen}
             onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
           />
@@ -97,7 +102,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           </div>
           <StationList
             stations={stations}
-            selectedId={station.id}
+            current={station}
             completedIds={journey.completedIds}
             timeZone={meta.timeZone}
             onSelect={openStation}
@@ -115,6 +120,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           <StationTopBar
             order={station.order}
             total={stations.length}
+            speechText={speechText}
             onBack={() => {
               journey.closeStation();
               window.scrollTo({ top: 0 });
@@ -129,12 +135,9 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             surface="page"
             onSelect={openStation}
           />
-          <BlueprintHero
-            station={station}
-            stationCount={stations.length}
-            profile={profile}
-            graduate={graduate}
-          />
+          {hasPicture(station.id) && (
+            <BlueprintHero stationId={station.id} profile={profile} graduate={graduate} />
+          )}
           <StationCarousel stations={stations} station={station} onSelect={journey.selectStation}>
             <StationCard
               station={station}

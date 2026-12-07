@@ -1,12 +1,11 @@
 // The top of a station page: where it sits in the journey, its status, the station's question,
-// the graduate's name and college, the short film (played only on tap) and read-aloud.
-// Features 4, 7, 33, 43 and 48. Owner: stream 3 (app shell and cards).
+// the graduate's name and college, and the short film (played only on tap).
+// Features 4, 7, 33 and 48. Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { College } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { StationFilm } from "@/components/chapters/StationFilm";
-import { ReadAloudButton } from "./ReadAloudButton";
 import { UpdatedBadge } from "./UpdatedBadge";
 
 interface CardHeaderProps {
@@ -15,14 +14,13 @@ interface CardHeaderProps {
   statusLabel: string;
   personName: string;
   college: College | null;
-  speechText: string;
   timeZone: string;
   changes: DataChange[];
   onChangesSeen: () => void;
 }
 
 export function CardHeader(props: CardHeaderProps) {
-  const { station, stationCount, personName, college, speechText, timeZone } = props;
+  const { station, stationCount, personName, college, timeZone } = props;
   return (
     <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -57,10 +55,7 @@ export function CardHeader(props: CardHeaderProps) {
         </span>
       </p>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <StationFilm stationId={station.id} />
-        <ReadAloudButton text={speechText} />
-      </div>
+      <StationFilm stationId={station.id} />
     </header>
   );
 }

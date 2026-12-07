@@ -10,7 +10,6 @@ import { formatInZone } from "@/lib/time-zone";
 import { arabicMinutes } from "./arabic-minutes";
 import { BusCard } from "./BusCard";
 import { busCardCode, cardHolderName } from "./bus-card-code";
-import { EstimateNote } from "./EstimateNote";
 import { getPhotoWindow } from "./exit-waves";
 import { PlaceCompass } from "./PlaceCompass";
 import { findRideHome, findYourExitName } from "./your-exit";
@@ -86,9 +85,6 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
           code={busCardCode(data.meta.batch, profile, rideHome)}
           boardWords="ارجع بالحافلة من"
         />
-      )}
-      {(yourWave?.isEstimate || data.campus.estimate) && (
-        <EstimateNote>مواعيد الخروج ونقاط اللقاء تقديرية حتى يعتمدها المنظمون.</EstimateNote>
       )}
     </section>
   );

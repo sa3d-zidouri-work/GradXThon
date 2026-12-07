@@ -64,7 +64,6 @@ export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
         ))}
       </ol>
       {!exactMoment && <p className="text-sm text-ink-quiet">{texts.approximatePlace}</p>}
-      {moment.isEstimate && <p className="text-sm text-ink-quiet">{texts.estimateNote}</p>}
       <p className="text-sm">{texts.familyTip}</p>
     </section>
   );
