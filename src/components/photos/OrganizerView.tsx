@@ -39,7 +39,7 @@ export function OrganizerView() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
       <header>
-        <h1 className="text-2xl font-bold text-brand">{text.pageTitle}</h1>
+        <h1 className="font-display text-3xl font-bold text-brand">{text.pageTitle}</h1>
         <p className="text-ink-quiet">{text.pageLead}</p>
       </header>
       {organizer.failed && (
@@ -110,6 +110,7 @@ export function OrganizerView() {
             />
           </label>
         </div>
+        <p className="text-sm text-ink-quiet">{text.castOwnHint}</p>
         {references.length > 0 && (
           <p className="text-sm font-medium">{text.castReady(references.length)}</p>
         )}

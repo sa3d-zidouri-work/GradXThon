@@ -25,7 +25,8 @@ export const organizerText = {
 
   castStep: "٢. صورة واحدة لكل خريج",
   castSample: "استخدم خريجي الألبوم التجريبي",
-  castOwn: "أضف صور الخريجين (اسم الملف = الرقم الجامعي)",
+  castOwn: "أضف صور الخريجين",
+  castOwnHint: "اسم كل ملف هو الرقم الجامعي للخريج، مثل s202077581.jpg",
   castReady: (count: number) => `عدد الخريجين الجاهزين: ${count}`,
   castSkipped: (names: string) => `لم نجد وجهًا واضحًا في: ${names}`,
 

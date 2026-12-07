@@ -1,9 +1,10 @@
-// One photo full size, with "احفظ الصورة" (share sheet or download) and "ليست أنا", which
-// takes a wrong match out of your album. Feature: find all your photos.
-// Owner: stream 11 (find my photos).
+// One photo full size over a dark backdrop, with "احفظ الصورة" (share sheet or download) and
+// "ليست أنا", which takes a wrong match out of your album. Closes with its button, the
+// backdrop or Escape. Feature: find all your photos. Owner: stream 11 (find my photos).
 "use client";
 
-import { Sheet } from "@/components/shell/Sheet";
+import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
 import { shareOrDownload } from "@/components/share/save-or-share";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import { AlbumPhoto } from "./AlbumPhoto";
@@ -22,27 +23,58 @@ async function savePhoto(match: PhotoMatch) {
 }
 
 export function PhotoViewer({ match, onClose, onNotMe }: PhotoViewerProps) {
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButton.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [onClose]);
+
   return (
-    <Sheet title={match.photo.caption} onClose={onClose}>
-      <div className="flex flex-col gap-3 overflow-y-auto p-4">
+    <motion.div
+      role="dialog"
+      aria-modal
+      aria-label={match.photo.caption}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/90 p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <motion.div
+        className="w-full max-w-3xl"
+        initial={{ scale: 0.92, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 220, damping: 24 }}
+      >
         <AlbumPhoto photo={match.photo} yourFace={match.face.box} className="rounded-2xl" />
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => savePhoto(match)}
-            className="h-12 rounded-2xl bg-brand font-bold text-on-brand"
-          >
-            {photosText.savePhoto}
-          </button>
-          <button
-            type="button"
-            onClick={onNotMe}
-            className="h-12 rounded-2xl border border-line-strong bg-card font-bold"
-          >
-            {photosText.notMe}
-          </button>
-        </div>
+      </motion.div>
+      <p className="font-medium text-white">{match.photo.caption}</p>
+      <div className="grid w-full max-w-md grid-cols-3 gap-2">
+        <button
+          type="button"
+          onClick={() => savePhoto(match)}
+          className="h-12 rounded-2xl bg-brand font-bold text-on-brand"
+        >
+          {photosText.savePhoto}
+        </button>
+        <button
+          type="button"
+          onClick={onNotMe}
+          className="h-12 rounded-2xl border border-white/40 font-bold text-white hover:bg-white/10"
+        >
+          {photosText.notMe}
+        </button>
+        <button
+          ref={closeButton}
+          type="button"
+          onClick={onClose}
+          className="h-12 rounded-2xl border border-white/40 font-bold text-white hover:bg-white/10"
+        >
+          {photosText.close}
+        </button>
       </div>
-    </Sheet>
+    </motion.div>
   );
 }

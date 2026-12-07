@@ -35,7 +35,7 @@ export function MyPhotos() {
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-brand">{photosText.pageTitle}</h1>
+          <h1 className="font-display text-3xl font-bold text-brand">{photosText.pageTitle}</h1>
           <p className="text-ink-quiet">{photosText.pageLead}</p>
         </div>
         <Link href="/" className="shrink-0 rounded-full bg-card px-4 py-2 font-bold shadow-sm">

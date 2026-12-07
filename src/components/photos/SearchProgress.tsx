@@ -41,7 +41,7 @@ export function SearchProgress({ phase, selfieUrl, album, matches, onDone }: Sea
   return (
     <section
       aria-live="polite"
-      className="flex flex-col items-center gap-4 rounded-3xl bg-brand-deep p-5 text-on-brand"
+      className="flex flex-col items-center gap-4 rounded-3xl bg-brand-deep p-5 text-ink"
     >
       {selfieUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- the selfie preview made on the device
@@ -54,7 +54,7 @@ export function SearchProgress({ phase, selfieUrl, album, matches, onDone }: Sea
       <p className="text-lg font-bold">
         {phase === "reading" ? photosText.readingFace : photosText.searching(total)}
       </p>
-      {phase === "reading" && <p className="text-sm text-on-brand/75">{photosText.loadingModel}</p>}
+      {phase === "reading" && <p className="text-sm text-ink-quiet">{photosText.loadingModel}</p>}
       {phase === "scanning" && (
         <div className="grid w-full grid-cols-3 gap-1.5 sm:grid-cols-4">
           {album.photos.map((photo, i) => {

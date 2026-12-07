@@ -58,7 +58,7 @@ export function AlbumPhoto({
       {yourFace && (
         <span
           aria-hidden="true"
-          className="absolute rounded-[45%] border-[3px] border-gold shadow-[0_0_18px_4px_rgba(212,154,42,0.65)]"
+          className="absolute rounded-[45%] border-[3px] border-gold shadow-[0_0_18px_4px_color-mix(in_srgb,var(--gold)_65%,transparent)]"
           style={boxStyle(yourFace, RING_SCALE)}
         />
       )}
