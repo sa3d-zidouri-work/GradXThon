@@ -61,8 +61,8 @@ function useSteppingFeet(seated: boolean) {
     const isWalking = !seated && moved > 0.0005 && moved < longestStride;
     walking.current += (Number(isWalking) - walking.current) * (1 - Math.exp(-delta / walkEase));
     const stride = seated ? 1 : walking.current;
-    const bodyLift = stepMotion(walked.current, seated).lift * stride;
-    body.current.position.y = bodyLift - (seated ? seatedDrop : 0);
+    // The scene lifts the whole figure by this as it steps; the shoes stay on the ground.
+    const bodyLift = stepMotion(walked.current, seated).lift;
     motion.current.value = [(walked.current / figureMotion.stepLength) * Math.PI, walking.current, 0];
     for (const side of [1, -1] as const) {
       const step = footStep(walked.current, side, seated);
@@ -84,7 +84,7 @@ export function GownedFigure({
   const { body, feet, moveBody } = useSteppingFeet(seated);
   return (
     <group ref={ref} position={position}>
-      <group ref={body} rotation={[0, heading, 0]}>
+      <group ref={body} rotation={[0, heading, 0]} position={[0, seated ? -seatedDrop : 0, 0]}>
         {getFigurePieces(variant).map(({ material, geometry, foot }, slot) => {
           const shade = pieceShade(material, color);
           const glow = highlighted && material === "gown";

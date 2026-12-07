@@ -1,9 +1,11 @@
 // What the procession's buttons do to its clock: open on the right moment, jump to your
-// moment, follow the real time on ceremony night, and start the walk-with-me ride.
+// moment, follow the real time on ceremony night, and start the walk-with-me ride and pick
+// where it watches from.
 // Features 10, 14 (view) and 15. Owner: stream 6 (procession and figures).
 import { useProcessionClock } from "./procession-clock";
 import { processionLook } from "./procession-look";
 import type { ProcessionPlan } from "./procession-plan";
+import { type CameraView, directedView } from "./ride-views";
 
 /** Your place's walker, or null when the line-up has no place for this profile. */
 export function yourWalker(plan: ProcessionPlan) {
@@ -69,6 +71,13 @@ export function startWalkWithMe(plan: ProcessionPlan) {
   clock.setSpeed(processionLook.rideSpeed);
   clock.setPlaying(true);
   clock.setRiding(true);
+}
+
+/** The camera the ride watches from at this moment, or null when not riding. */
+export function rideCameraView(plan: ProcessionPlan): CameraView | null {
+  const { riding, rideView, time } = useProcessionClock.getState();
+  if (!riding) return null;
+  return rideView === "auto" ? directedView(yourCrossingAt(plan) - time) : rideView;
 }
 
 export function stopWalkWithMe() {
