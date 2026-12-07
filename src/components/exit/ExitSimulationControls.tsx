@@ -4,15 +4,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
-import { arabicMinutes } from "./arabic-minutes";
 import type { ExitMode, ExitSimulation } from "@/three/campus/exit-simulation";
 import type { SimulationClock } from "@/three/campus/simulation-clock";
+import { minutesText } from "./minutes-text";
+import { screenLocale } from "./screen-locale";
 
-const modeNames: Record<ExitMode, string> = {
-  waves: "على دفعات",
-  "all-at-once": "الكل دفعة واحدة",
-};
+const modeNames = {
+  waves: "exit.modeWaves",
+  "all-at-once": "exit.modeAllAtOnce",
+} as const satisfies Record<ExitMode, string>;
 
 interface ExitSimulationControlsProps {
   simulations: Record<ExitMode, ExitSimulation | null>;
@@ -24,6 +26,8 @@ interface ExitSimulationControlsProps {
 
 export function ExitSimulationControls(props: ExitSimulationControlsProps) {
   const { simulations, mode, onModeChange, clock, timeZone } = props;
+  const language = useLanguage();
+  const t = useT();
   const [shownMoment, setShownMoment] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   useEffect(() => {
@@ -38,7 +42,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
   return (
     <div className="absolute inset-x-2 bottom-2 z-20 flex flex-col gap-1 rounded-lg bg-page/85 p-2 text-xs">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-bold">محاكاة الخروج:</span>
+        <span className="font-bold">{t("exit.simulationTitle")}</span>
         {(Object.keys(modeNames) as ExitMode[]).map((each) => (
           <button
             key={each}
@@ -47,32 +51,36 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
             onClick={() => onModeChange(each)}
             className={`rounded-full px-2 py-1 pointer-coarse:min-h-10 pointer-coarse:px-3 ${mode === each ? "bg-brand font-bold text-on-brand" : "border border-line"}`}
           >
-            {modeNames[each]}
+            {t(modeNames[each])}
           </button>
         ))}
         <button
           type="button"
           onClick={togglePlaying}
-          aria-label={isPlaying ? "إيقاف مؤقت" : "تشغيل"}
+          aria-label={isPlaying ? t("exit.pause") : t("exit.play")}
           className="rounded-full border border-line px-2 py-1 pointer-coarse:min-h-10 pointer-coarse:px-3"
         >
           {isPlaying ? "❚❚" : "▶"}
         </button>
         {shownMoment !== null && shownMoment > 0 && (
           <span aria-live="off" className="ms-auto tabular-nums">
-            {formatInZone(shownMoment, timeZone, { timeStyle: "short" })}
+            {formatInZone(shownMoment, timeZone, { timeStyle: "short" }, screenLocale(language))}
           </span>
         )}
       </div>
       <p className="text-ink-quiet">
-        أطول انتظار للحافلة:{" "}
+        {t("exit.longestWait")}{" "}
         {(Object.keys(modeNames) as ExitMode[])
           .map((each) => {
             const minutes = simulations[each]?.longestWaitMinutes;
-            return `${modeNames[each]} ${minutes === undefined ? "؟" : arabicMinutes(minutes)}`;
+            return t("exit.waitInMode", {
+              mode: t(modeNames[each]),
+              minutes:
+                minutes === undefined ? t("exit.unknownWait") : minutesText(language, minutes),
+            });
           })
           .join(" · ")}
-        . أرقام تقديرية.
+        {t("exit.estimatedNumbers")}
       </p>
     </div>
   );

@@ -8,11 +8,12 @@ import type { StationSceneProps } from "@/contracts/scene";
 import { CampusMap } from "@/components/exit/CampusMap";
 import { estimateAllLotFills } from "@/components/exit/lot-fill";
 import { getJourneyData } from "@/data";
+import { useLanguage } from "@/i18n/use-t";
 import { getCampusView } from "./campus-view";
 import { CampusWorld } from "./CampusWorld";
 
 export function CampusScene({ station, profile, graduate, tier, now }: StationSceneProps) {
-  const data = getJourneyData();
+  const data = getJourneyData(useLanguage());
   const view = useMemo(
     () => getCampusView(data, profile, graduate, station.id),
     [data, profile, graduate, station.id],

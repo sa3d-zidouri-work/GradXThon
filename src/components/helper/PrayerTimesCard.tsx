@@ -5,10 +5,13 @@
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
+import { screenLocale } from "@/components/exit/screen-locale";
 import type { StationPanelProps } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import type { Language } from "@/i18n/language";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
-import { prayerLabels, prayerMethodLabels } from "./prayer-labels";
+import { prayerLabel, prayerMethodLabel } from "./prayer-labels";
 import { getCeremonyDayPrayers, type PrayerTime } from "./prayer-times";
 import { timeUntil } from "./relative-time";
 
@@ -16,12 +19,13 @@ import { timeUntil } from "./relative-time";
 const shownPrayers = new Set(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
 const hour = 3_600_000;
 
-/** "11:40" and "ص" apart, so five times fit side by side on a phone. */
-function clockAndPeriod(moment: number, timeZone: string): { clock: string; period: string } {
-  const parts = new Intl.DateTimeFormat("ar-SA-u-nu-latn", {
+/** "11:40" and its morning or evening mark apart, so five times fit side by side on a phone. */
+function clockAndPeriod(moment: number, timeZone: string, language: Language) {
+  const parts = new Intl.DateTimeFormat(screenLocale(language), {
     timeZone,
     hour: "numeric",
     minute: "2-digit",
+    hour12: true,
   }).formatToParts(new Date(moment));
   const valueOf = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((part) => part.type === type)?.value ?? "";
@@ -33,10 +37,11 @@ interface PrayerCellProps {
   timeZone: string;
   isOnCampus: boolean;
   isNext: boolean;
+  language: Language;
 }
 
-function PrayerCell({ prayer, timeZone, isOnCampus, isNext }: PrayerCellProps) {
-  const { clock, period } = clockAndPeriod(prayer.at, timeZone);
+function PrayerCell({ prayer, timeZone, isOnCampus, isNext, language }: PrayerCellProps) {
+  const { clock, period } = clockAndPeriod(prayer.at, timeZone, language);
   return (
     <li
       aria-current={isNext ? "time" : undefined}
@@ -44,7 +49,7 @@ function PrayerCell({ prayer, timeZone, isOnCampus, isNext }: PrayerCellProps) {
         isOnCampus ? "border-brand/70 bg-brand/10" : "border-line text-ink-quiet"
       }`}
     >
-      <span className="text-xs">{prayerLabels[prayer.name]}</span>
+      <span className="text-xs">{prayerLabel(language, prayer.name)}</span>
       <span className="font-bold tabular-nums">{clock}</span>
       <span className="text-xs">{period}</span>
     </li>
@@ -52,7 +57,9 @@ function PrayerCell({ prayer, timeZone, isOnCampus, isNext }: PrayerCellProps) {
 }
 
 export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const { timeZone, ceremonyStartsAt } = data.meta;
   const prayers = getCeremonyDayPrayers(data).filter((prayer) => shownPrayers.has(prayer.name));
   const isOnCampus = (moment: number) => moment >= station.opensAt && moment <= ceremonyStartsAt;
@@ -68,10 +75,10 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
     >
       <header className="flex flex-wrap items-baseline justify-between gap-1">
         <h3 id="prayer-title" className="font-bold">
-          الصلاة يوم الحفل
+          {t("helper.prayerTitle")}
         </h3>
         <p className="text-sm text-ink-quiet">
-          {formatInZone(ceremonyStartsAt, timeZone, { dateStyle: "full" })}
+          {formatInZone(ceremonyStartsAt, timeZone, { dateStyle: "full" }, screenLocale(language))}
         </p>
       </header>
 
@@ -83,26 +90,32 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
             timeZone={timeZone}
             isOnCampus={isOnCampus(prayer.at)}
             isNext={prayer === nextPrayer}
+            language={language}
           />
         ))}
       </ol>
 
       <p className="text-sm text-ink-quiet">
         <span className="me-1 inline-block size-2 rounded-full bg-brand" aria-hidden />
-        الوقت المظلَّل يحين وأنت في الجامعة قبل بدء الحفل.
+        {t("helper.shadedTimes")}
       </p>
 
       {nextPrayer && (
         <p className="font-bold text-brand">
-          الصلاة القادمة: {prayerLabels[nextPrayer.name]} {timeUntil(nextPrayer.at, now)}
+          {t("helper.nextPrayer", {
+            prayer: prayerLabel(language, nextPrayer.name),
+            when: timeUntil(nextPrayer.at, now, language),
+          })}
         </p>
       )}
 
       {spots.length > 0 && (
-        <section aria-label="أماكن الصلاة">
+        <section aria-label={t("helper.prayerSpots")}>
           <h4 className="text-sm font-bold">
-            أماكن الصلاة القريبة
-            {data.prayer.estimate && <span className="font-normal text-ink-quiet"> (تقديرية)</span>}
+            {t("helper.nearbySpots")}
+            {data.prayer.estimate && (
+              <span className="font-normal text-ink-quiet">{t("helper.spotsEstimateTag")}</span>
+            )}
           </h4>
           <ul className="list-disc ps-5 text-sm">
             {spots.map((spot) => (
@@ -110,13 +123,13 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
             ))}
           </ul>
           {data.prayer.estimate && (
-            <p className="text-xs text-ink-quiet">أماكن تقديرية حتى يؤكدها المنظمون.</p>
+            <p className="text-xs text-ink-quiet">{t("helper.spotsEstimate")}</p>
           )}
         </section>
       )}
 
       <p className="text-xs text-ink-quiet">
-        محسوبة لموقع الاستاد حسب {prayerMethodLabels[data.prayer.method] ?? data.prayer.method}.
+        {t("helper.calculatedFor", { method: prayerMethodLabel(language, data.prayer.method) })}
       </p>
     </section>
   );

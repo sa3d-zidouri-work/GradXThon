@@ -1,31 +1,25 @@
 // The helper's conversation state: the messages so far, the suggested questions and whether
-// an answer is on its way. Feature 31. Owner: stream 9 (helper, live mode and prayer).
+// an answer is on its way. Questions go out with the chosen language, and the suggestions
+// come from the FAQ in that language. Feature 31. Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
 import { useRef, useState } from "react";
 import type { SuggestedQuestion } from "@/app/api/ask/ask-contract";
 import { suggestQuestions } from "@/app/api/ask/suggest-questions";
 import type { Profile } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
 import { pickTodayStation } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { askHelper } from "./ask-helper";
 import type { ConversationMessage } from "./HelperMessage";
 
-const noAnswerText =
-  "لم أجد إجابة لهذا السؤال في دليل الحفل. جرّب صياغة أخرى أو اختر سؤالًا من الاقتراحات، أو افتح محطة اليوم.";
-
 export function useHelperConversation(profile: Profile, now: number) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const nextMessageId = useRef(1);
   const alreadyAsked = useRef<string[]>([]);
-  const [messages, setMessages] = useState<ConversationMessage[]>(() => [
-    {
-      id: 0,
-      from: "helper",
-      text: `أهلًا ${profile.name ?? "بك"}! اسألني عن مواعيدك وأماكنك من الزي حتى ليلة الحفل، أو اختر سؤالًا.`,
-      station: null,
-    },
-  ]);
+  const [answers, setAnswers] = useState<ConversationMessage[]>([]);
   const [suggestions, setSuggestions] = useState<SuggestedQuestion[]>(() =>
     suggestQuestions(data.faq.items, {
       gender: profile.gender,
@@ -35,10 +29,16 @@ export function useHelperConversation(profile: Profile, now: number) {
     }),
   );
   const [isWaiting, setIsWaiting] = useState(false);
+  const welcome: ConversationMessage = {
+    id: 0,
+    from: "helper",
+    text: profile.name ? t("helper.welcomeNamed", { name: profile.name }) : t("helper.welcome"),
+    station: null,
+  };
 
   function addMessage(message: Omit<ConversationMessage, "id">) {
     const id = nextMessageId.current++;
-    setMessages((previous) => [...previous, { ...message, id }]);
+    setAnswers((previous) => [...previous, { ...message, id }]);
   }
 
   /** Asks a typed question, or a tapped suggestion by its id. */
@@ -51,6 +51,7 @@ export function useHelperConversation(profile: Profile, now: number) {
       alreadyAsked: alreadyAsked.current,
       profile,
       now,
+      lang: language,
     });
     setIsWaiting(false);
     if (response.questionId) alreadyAsked.current.push(response.questionId);
@@ -62,9 +63,9 @@ export function useHelperConversation(profile: Profile, now: number) {
         : response.answer
           ? null
           : { id: today.id, title: today.title };
-    addMessage({ from: "helper", text: response.answer ?? noAnswerText, station });
+    addMessage({ from: "helper", text: response.answer ?? t("helper.noAnswer"), station });
     setSuggestions(response.suggestions);
   }
 
-  return { messages, suggestions, isWaiting, ask };
+  return { messages: [welcome, ...answers], suggestions, isWaiting, ask };
 }

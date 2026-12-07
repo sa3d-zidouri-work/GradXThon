@@ -3,6 +3,8 @@
 // Feature 45. Owner: stream 5 (3D stadium and world).
 import type { Graduate, JourneyData } from "@/contracts/domain";
 import { getYourMoment } from "@/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 
 /** Seconds before and after the stage crossing during which the screens show the name. */
 const secondsBefore = 20;
@@ -17,6 +19,10 @@ export function isYourMomentNow(data: JourneyData, graduate: Graduate | null, no
 }
 
 /** The words on the screens for a graduate's moment. */
-export function yourMomentMessage(name: string, collegeName: string | undefined) {
-  return { title: "مبروك التخرج", name, subtitle: collegeName };
+export function yourMomentMessage(
+  name: string,
+  collegeName: string | undefined,
+  language: Language = defaultLanguage,
+) {
+  return { title: translate(language, "three.congratulations"), name, subtitle: collegeName };
 }

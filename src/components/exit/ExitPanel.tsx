@@ -4,15 +4,18 @@
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
 import { getExitWindow } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
-import { arabicMinutes } from "./arabic-minutes";
+import { BoldText } from "./BoldText";
 import { BusCard } from "./BusCard";
 import { busCardCode, cardHolderName } from "./bus-card-code";
 import { EstimateNote } from "./EstimateNote";
 import { getPhotoWindow } from "./exit-waves";
+import { minutesText } from "./minutes-text";
 import { PlaceCompass } from "./PlaceCompass";
+import { screenLocale } from "./screen-locale";
 import { findRideHome, findYourExitName } from "./your-exit";
 import { findYourPlan } from "./your-plan";
 
@@ -22,9 +25,14 @@ function minutesUntil(moment: number, now: number): number | null {
   return minutes > 0 && minutes <= 180 ? minutes : null;
 }
 
+const stepNumber = "font-bold text-brand";
+
 export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
-  const data = getJourneyData();
-  const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
+  const time = (moment: number) =>
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, screenLocale(language));
   const exitName = findYourExitName(data, profile, graduate);
   const yourWave = getExitWindow(data, profile);
   const leavesIn = yourWave && minutesUntil(yourWave.leaveAt, now);
@@ -33,47 +41,43 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
   const rideHome = plan && findRideHome(data, plan, bus, lot);
   if (!exitName) return null;
 
+  const wave = yourWave
+    ? t("exit.withYourCollege", {
+        time: time(yourWave.leaveAt),
+        leavesIn: leavesIn ? t("exit.leavesIn", { minutes: minutesText(language, leavesIn) }) : "",
+      })
+    : "";
+  const photoTime = photos
+    ? t("exit.photoTime", { from: time(photos.from), to: time(photos.to) })
+    : "";
+
   return (
     <section
-      aria-label="خطة خروجك"
+      aria-label={t("exit.exitPlanTitle")}
       className="flex flex-col gap-3 rounded-lg border border-line p-3"
     >
-      <h3 className="font-bold">خطة خروجك</h3>
+      <h3 className="font-bold">{t("exit.exitPlanTitle")}</h3>
       <ol className="flex flex-col gap-2">
         <li className="flex gap-3">
-          <span className="font-bold text-brand">١</span>
+          <span className={stepNumber}>{t("exit.stepOne")}</span>
           <span>
-            تنتهي مسيرتك عند <b>بوابة الخروج</b>
-            {yourWave && (
-              <>
-                {" "}
-                مع كليتك نحو الساعة <b>{time(yourWave.leaveAt)}</b>
-                {leavesIn && <> (بعد {arabicMinutes(leavesIn)})</>}
-              </>
-            )}
-            ، ثم اسلك <b>{exitName}</b>.
+            <BoldText text={t("exit.marchEnds", { wave, exitName })} />
           </span>
         </li>
         {plan && (
           <li className="flex gap-3">
-            <span className="font-bold text-brand">٢</span>
+            <span className={stepNumber}>{t("exit.stepTwo")}</span>
             <span>
-              التقِ بأهلك عند <b>{plan.meetingPoint.name}</b>
-              {photos && (
-                <>
-                  ، ووقت التصوير لكليتك من {time(photos.from)} إلى {time(photos.to)}
-                </>
-              )}
-              .
+              <BoldText
+                text={t("exit.meetFamily", { place: plan.meetingPoint.name, photos: photoTime })}
+              />
             </span>
           </li>
         )}
         {plan && (
           <li className="flex gap-3">
-            <span className="font-bold text-brand">٣</span>
-            <span>
-              امشوا معًا عبر المسار الآمن المضاء على الخريطة إلى محطة الحافلة، ولا تمشوا على الطريق.
-            </span>
+            <span className={stepNumber}>{t("exit.stepThree")}</span>
+            <span>{t("exit.walkSafePath")}</span>
           </li>
         )}
       </ol>
@@ -82,13 +86,13 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
         <BusCard
           bus={rideHome}
           lot={lot}
-          holderName={cardHolderName(data.meta.batch, profile, graduate)}
+          holderName={cardHolderName(language, data.meta.batch, profile, graduate)}
           code={busCardCode(data.meta.batch, profile, rideHome)}
-          boardWords="ارجع بالحافلة من"
+          boardWords={t("exit.rideBackFrom")}
         />
       )}
       {(yourWave?.isEstimate || data.campus.estimate) && (
-        <EstimateNote>مواعيد الخروج ونقاط اللقاء تقديرية حتى يعتمدها المنظمون.</EstimateNote>
+        <EstimateNote>{t("exit.exitEstimate")}</EstimateNote>
       )}
     </section>
   );
