@@ -65,7 +65,7 @@ export function VoiceQuestionButton({ onHeard, disabled }: VoiceQuestionButtonPr
       aria-pressed={isListening}
       aria-label={isListening ? "إيقاف الاستماع" : "اسأل بصوتك"}
       className={`shrink-0 rounded-full border px-3 py-2 ${
-        isListening ? "animate-pulse border-gold bg-gold text-night" : "border-line text-gold"
+        isListening ? "animate-pulse border-brand bg-brand text-on-brand" : "border-line text-brand"
       }`}
     >
       🎙

@@ -71,7 +71,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 48, opacity: 0 }}
         transition={{ type: "spring", stiffness: 380, damping: 32 }}
-        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col gap-3 rounded-t-2xl border border-line bg-night-raised p-4 shadow-2xl outline-none sm:inset-x-auto sm:end-4 sm:bottom-4 sm:w-[26rem] sm:rounded-2xl ${
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col gap-3 rounded-t-2xl border border-line bg-card p-4 shadow-2xl outline-none sm:inset-x-auto sm:end-4 sm:bottom-4 sm:w-[26rem] sm:rounded-2xl ${
           easyRead ? "text-lg" : ""
         }`}
       >
@@ -80,13 +80,13 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             <h2 id="helper-title" className="text-lg font-bold">
               مساعد الخريج
             </h2>
-            <p className="text-xs text-text-quiet">إجابات من دليل الحفل وبياناتك</p>
+            <p className="text-xs text-ink-quiet">إجابات من دليل الحفل وبياناتك</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="إغلاق المساعد"
-            className="flex size-10 items-center justify-center rounded-full text-xl text-text-quiet hover:bg-night-high hover:text-text"
+            className="rounded-full px-2 text-xl text-ink-quiet hover:text-ink"
           >
             ×
           </button>
@@ -97,7 +97,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             <HelperMessage key={message.id} message={message} onOpenStation={openStation} />
           ))}
           {isWaiting && (
-            <li className="self-start animate-pulse text-text-quiet" aria-label="يكتب الإجابة">
+            <li className="self-start animate-pulse text-ink-quiet" aria-label="يكتب الإجابة">
               …
             </li>
           )}
@@ -119,13 +119,13 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
             aria-label="اكتب سؤالك"
             placeholder="مثال: وين أوقف سيارتي؟"
             maxLength={300}
-            className="min-w-0 flex-1 rounded-full border border-line bg-night px-4 py-2"
+            className="min-w-0 flex-1 rounded-full border border-line bg-page px-4 py-2"
           />
           <VoiceQuestionButton disabled={isWaiting} onHeard={(text) => void ask({ text })} />
           <button
             type="submit"
             disabled={isWaiting || draft.trim() === ""}
-            className="shrink-0 rounded-full bg-gold px-4 py-2 font-bold text-night disabled:opacity-50"
+            className="shrink-0 rounded-full bg-brand px-4 py-2 font-bold text-on-brand disabled:opacity-50"
           >
             اسأل
           </button>

@@ -19,7 +19,7 @@ interface BusCardProps {
 function CardRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs text-text-quiet">{label}</dt>
+      <dt className="text-xs text-ink-quiet">{label}</dt>
       <dd className="font-bold">{value}</dd>
     </div>
   );
@@ -30,7 +30,7 @@ export function BusCard({ bus, lot, holderName, code, boardWords = "اركب م�
   return (
     <article
       aria-label={`بطاقة الحافلة: ${line.name}`}
-      className="overflow-hidden rounded-xl border-2 bg-night"
+      className="overflow-hidden rounded-xl border-2 bg-page"
       style={{ borderColor: line.color }}
     >
       <header
@@ -49,7 +49,7 @@ export function BusCard({ bus, lot, holderName, code, boardWords = "اركب م�
         </dl>
         <Barcode text={code} label={`رمز بطاقة ${line.name}`} />
       </div>
-      <p className="px-4 pb-3 text-sm text-text-quiet">
+      <p className="px-4 pb-3 text-sm text-ink-quiet">
         أظهر هذه البطاقة للسائق عند الركوب. {line.serves}.
       </p>
     </article>

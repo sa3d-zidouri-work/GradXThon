@@ -22,11 +22,11 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <button className="rounded bg-gold px-4 py-2 font-bold text-night" onClick={saveAllDates}>
+      <button className="rounded bg-brand px-4 py-2 font-bold text-on-brand" onClick={saveAllDates}>
         أضف مواعيدي إلى التقويم ({events.length})
       </button>
       <details className="text-sm">
-        <summary className="cursor-pointer text-text-quiet">
+        <summary className="cursor-pointer text-ink-quiet">
           أو أضف موعدًا واحدًا إلى تقويم Google
         </summary>
         <ul className="mt-2 flex flex-col gap-1">
@@ -40,7 +40,7 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
               >
                 {event.title}
               </a>
-              <span className="text-text-quiet">
+              <span className="text-ink-quiet">
                 {" · "}
                 {formatInZone(event.startsAt, timeZone, {
                   dateStyle: "medium",

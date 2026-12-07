@@ -31,7 +31,7 @@ export function GraduateLookup({ graduates, onFound }: GraduateLookupProps) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor="student-id" className="text-sm font-medium text-text-quiet">
+      <label htmlFor="student-id" className="text-sm font-medium text-ink-quiet">
         الرقم الجامعي <span className="font-normal">(اختياري، نملأ الباقي عنك)</span>
       </label>
       <input
@@ -42,7 +42,7 @@ export function GraduateLookup({ graduates, onFound }: GraduateLookupProps) {
         value={typed}
         onChange={(event) => handleChange(event.target.value)}
         placeholder={example}
-        className="h-12 rounded-2xl border border-line bg-night px-4 text-end tracking-wide placeholder:text-text-quiet/50 focus:border-gold focus:outline-none"
+        className="h-12 rounded-2xl border border-line bg-page px-4 text-end tracking-wide placeholder:text-ink-quiet/50 focus:border-brand focus:outline-none"
       />
       <p aria-live="polite" className="min-h-5 text-sm">
         {found && (
@@ -52,7 +52,7 @@ export function GraduateLookup({ graduates, onFound }: GraduateLookupProps) {
           </span>
         )}
         {!found && typed.trim().length >= 6 && (
-          <span className="text-text-quiet">
+          <span className="text-ink-quiet">
             لم نجد هذا الرقم في البيانات التجريبية، اختر بالأسفل.
           </span>
         )}

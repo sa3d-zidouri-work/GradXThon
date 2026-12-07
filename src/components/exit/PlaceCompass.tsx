@@ -28,11 +28,11 @@ export function PlaceCompass({ target, name }: { target: GroundPoint; name: stri
       <button
         type="button"
         onClick={turnOn}
-        className="self-start rounded-full border border-gold px-3 py-1 text-gold pointer-coarse:min-h-11"
+        className="self-start rounded-full border border-brand px-3 py-1 text-brand"
       >
         🧭 وجّهني إلى {name}
         {isDenied && (
-          <span className="block text-xs text-text-quiet">لم يُسمح بالوصول إلى البوصلة.</span>
+          <span className="block text-xs text-ink-quiet">لم يُسمح بالوصول إلى البوصلة.</span>
         )}
       </button>
     );
@@ -41,7 +41,7 @@ export function PlaceCompass({ target, name }: { target: GroundPoint; name: stri
     <div className="flex items-center gap-3" aria-live="polite">
       <span
         aria-hidden
-        className="text-4xl text-gold transition-transform"
+        className="text-4xl text-brand transition-transform"
         style={{ transform: `rotate(${arrowTurn ?? 0}deg)`, opacity: arrowTurn === null ? 0.3 : 1 }}
       >
         ⬆

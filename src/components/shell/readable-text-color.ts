@@ -1,9 +1,10 @@
-// Picks white or night text for a colored background (a bus line) so the words
-// always pass WCAG AA contrast, whatever color the data gives. Requirement: readable on every
-// device (all-devices and UI criteria). Owner: stream 3 (app shell).
-import { nightColor } from "@/lib/theme-colors";
+// Picks white or near-black text for a colored background (a bus line) so the words always
+// pass WCAG AA contrast, whatever color the data gives. Requirement: readable on every device
+// (all-devices and UI criteria). Owner: stream 3 (app shell).
 
 const white = "#ffffff";
+/** Near-black text: the brand ink is too light for mid-tone pinks and greens. */
+const darkText = "#0b1020";
 
 function channelLight(value: number): number {
   const share = value / 255;
@@ -24,9 +25,7 @@ export function contrastRatio(first: string, second: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-/** White or night, whichever reads better on the background. */
+/** White or near-black, whichever reads better on the background. */
 export function readableTextColor(background: string): string {
-  return contrastRatio(background, white) >= contrastRatio(background, nightColor)
-    ? white
-    : nightColor;
+  return contrastRatio(background, white) >= contrastRatio(background, darkText) ? white : darkText;
 }

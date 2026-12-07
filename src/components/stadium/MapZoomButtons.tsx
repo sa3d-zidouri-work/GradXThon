@@ -10,7 +10,7 @@ interface MapZoomButtonsProps {
 }
 
 const buttonClass =
-  "min-w-9 rounded-full border border-line bg-night/80 px-2.5 py-1 text-sm font-bold backdrop-blur";
+  "min-w-9 rounded-full border border-line bg-page/80 px-2.5 py-1 text-sm font-bold backdrop-blur";
 
 export function MapZoomButtons({ onZoomIn, onZoomOut, onReset, onFindSeat }: MapZoomButtonsProps) {
   return (

@@ -28,22 +28,22 @@ export function CardTiming({ station, now, timeZone }: CardTimingProps) {
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <div className="flex gap-3 rounded-2xl bg-night p-4">
-        <ClockIcon className="mt-0.5 size-5 shrink-0 text-gold" />
+      <div className="flex gap-3 rounded-2xl bg-page p-4">
+        <ClockIcon className="mt-0.5 size-5 shrink-0 text-brand" />
         <div>
           <p className="font-semibold">{statusLine(station, now)}</p>
-          <p className="text-sm text-text-quiet">{fullDate(statusMoment)}</p>
+          <p className="text-sm text-ink-quiet">{fullDate(statusMoment)}</p>
         </div>
       </div>
       {deadline && (
-        <div className="flex gap-3 rounded-2xl bg-night p-4">
-          <CalendarIcon className="mt-0.5 size-5 shrink-0 text-gold" />
+        <div className="flex gap-3 rounded-2xl bg-page p-4">
+          <CalendarIcon className="mt-0.5 size-5 shrink-0 text-brand" />
           <div>
             <p className="font-semibold">
               {deadline.label}{" "}
-              <span className="font-normal text-gold">{relativeTime(deadline.at, now)}</span>
+              <span className="font-normal text-brand">{relativeTime(deadline.at, now)}</span>
             </p>
-            <p className="text-sm text-text-quiet">{fullDate(deadline.at)}</p>
+            <p className="text-sm text-ink-quiet">{fullDate(deadline.at)}</p>
           </div>
         </div>
       )}

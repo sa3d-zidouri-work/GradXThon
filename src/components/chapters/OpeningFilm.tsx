@@ -103,7 +103,7 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
       role="dialog"
       aria-modal
       aria-label={opening.caption}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black text-white"
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
     >

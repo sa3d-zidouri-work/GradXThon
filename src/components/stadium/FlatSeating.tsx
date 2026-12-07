@@ -19,7 +19,7 @@ interface FlatSeatingProps {
 }
 
 const tabClass = (isOn: boolean) =>
-  `rounded-full px-3 py-1 text-sm font-bold ${isOn ? "bg-gold text-night" : "border border-line"}`;
+  `rounded-full px-3 py-1 text-sm font-bold ${isOn ? "bg-brand text-on-brand" : "border border-line"}`;
 
 export function FlatSeating({ data, profile, graduate }: FlatSeatingProps) {
   const { blocks } = data.seating;

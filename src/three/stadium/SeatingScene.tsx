@@ -33,7 +33,7 @@ export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps
 
   const scene = (
     <div
-      className={expanded ? "fixed inset-0 z-50 bg-night" : "relative h-full w-full"}
+      className={expanded ? "fixed inset-0 z-50 bg-page" : "relative h-full w-full"}
       role="region"
       aria-label="الاستاد ثلاثي الأبعاد"
       data-stadium-scene

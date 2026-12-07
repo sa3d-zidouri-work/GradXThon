@@ -37,7 +37,7 @@ export function DoneStamp({ station }: { station: StationView }) {
       animate={{ scale: 1, opacity: 1, rotate: -14 }}
       transition={{ type: "spring", stiffness: 520, damping: 20, delay: landsAfterSeconds }}
     >
-      <div className="flex size-20 flex-col items-center justify-center rounded-full border-[3px] border-double border-green bg-night/70 text-green shadow-lg shadow-black/30 backdrop-blur-sm sm:size-24">
+      <div className="flex size-20 flex-col items-center justify-center rounded-full border-[3px] border-double border-green bg-card/85 text-green-800 shadow-lg shadow-black/15 backdrop-blur-sm sm:size-24">
         <span className="text-[0.6rem] leading-none font-medium">الدفعة {batch}</span>
         <span className="flex items-center gap-0.5 text-lg leading-tight font-bold sm:text-xl">
           <CheckIcon className="size-4" />

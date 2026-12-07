@@ -30,7 +30,7 @@ export function GraduationPassDialog({ content, onClose }: GraduationPassDialogP
       role="dialog"
       aria-modal
       aria-label="بطاقة الخريج"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-night-deep bg-[radial-gradient(circle_at_50%_40%,rgb(245_197_66/0.12),transparent_60%)] p-4"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-black text-white bg-[radial-gradient(circle_at_50%_40%,rgb(245_197_66/0.12),transparent_60%)] p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -45,10 +45,10 @@ export function GraduationPassDialog({ content, onClose }: GraduationPassDialogP
       >
         <GraduationPass content={content} tilt={tilt} />
       </motion.div>
-      <p className="text-sm text-text-quiet">حرّك جوالك أو الفأرة، وشاهد البريق يتحرك</p>
+      <p className="text-sm text-white/70">حرّك جوالك أو الفأرة، وشاهد البريق يتحرك</p>
       <button
         ref={closeButton}
-        className="rounded-full border border-line-strong px-6 py-2 font-bold hover:bg-night-high"
+        className="rounded-full border border-white/40 px-6 py-2 font-bold hover:bg-white/10"
         onClick={onClose}
       >
         إغلاق

@@ -25,18 +25,18 @@ export function ParkingPanel({ profile, now }: StationPanelProps) {
     <section aria-label="مواقفك" className="flex flex-col gap-3 rounded-lg border border-line p-3">
       {lot && (
         <div className="flex items-center gap-3">
-          <span className="rounded-lg bg-gold px-3 py-1 text-2xl font-bold text-night">
+          <span className="rounded-lg bg-brand px-3 py-1 text-2xl font-bold text-on-brand">
             {lot.id}
           </span>
           <div>
             <p className="font-bold">موقفك: {lot.name}</p>
-            {yourCategory && <p className="text-sm text-text-quiet">{yourCategory.name}</p>}
+            {yourCategory && <p className="text-sm text-ink-quiet">{yourCategory.name}</p>}
           </div>
         </div>
       )}
       <div>
         <h3 className="font-bold">ترتيب امتلاء المواقف</h3>
-        <p className="text-sm text-text-quiet">
+        <p className="text-sm text-ink-quiet">
           {isCeremonyDay(data, now)
             ? `الامتلاء المتوقع الساعة ${atTime}. إذا امتلأ موقف فانتقل إلى التالي.`
             : "تمتلئ المواقف يوم الحفل بهذا الترتيب. إذا امتلأ موقف فانتقل إلى التالي."}

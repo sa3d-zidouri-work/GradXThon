@@ -45,7 +45,7 @@ export function StoryCardButton({ profile, now }: { profile: Profile; now: numbe
 
   return (
     <button
-      className="rounded border border-gold px-4 py-2 text-gold disabled:opacity-60"
+      className="rounded border border-brand px-4 py-2 text-brand disabled:opacity-60"
       onClick={shareStoryCard}
       disabled={isDrawing}
     >

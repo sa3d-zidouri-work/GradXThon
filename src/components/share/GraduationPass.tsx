@@ -6,7 +6,7 @@
 
 import { motion, useMotionTemplate, useTransform, type MotionValue } from "motion/react";
 import { CapIcon } from "@/components/shell/icons";
-import { nightColor } from "@/lib/theme-colors";
+import { brandColor } from "@/lib/theme-colors";
 import type { PassContent } from "./pass-content";
 import { useQrImage } from "./use-qr-image";
 
@@ -25,7 +25,7 @@ interface GraduationPassProps {
 }
 
 export function GraduationPass({ content, tilt }: GraduationPassProps) {
-  const qrImage = useQrImage(`/family?${content.familyQuery}`, nightColor, "#f7f3e6");
+  const qrImage = useQrImage(`/family?${content.familyQuery}`, brandColor, "#f7f3e6");
   const rotateY = useTransform(tilt.x, (lean) => lean * maxTurn);
   const rotateX = useTransform(tilt.y, (lean) => -lean * maxTurn);
   const foilX = useTransform(tilt.x, (lean) => 50 + lean * 50);
@@ -90,7 +90,7 @@ export function GraduationPass({ content, tilt }: GraduationPassProps) {
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute end-5 top-16 flex size-12 items-center justify-center rounded-full text-night shadow-[0_0_18px_rgb(255_255_255/0.25)]"
+        className="pointer-events-none absolute end-5 top-16 flex size-12 items-center justify-center rounded-full text-ink shadow-[0_0_18px_rgb(255_255_255/0.25)]"
         style={{ background: seal }}
       >
         <CapIcon className="size-6" />

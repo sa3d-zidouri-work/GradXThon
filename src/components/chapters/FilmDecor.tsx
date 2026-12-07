@@ -27,7 +27,7 @@ export function ProgressLine({ seconds }: { seconds: number }) {
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-0 bottom-0 h-0.5 origin-right bg-gold"
+      className="absolute inset-x-0 bottom-0 h-0.5 origin-right bg-brand"
       initial={{ scaleX: 0 }}
       animate={{ scaleX: 1 }}
       transition={{ duration: seconds, ease: "linear" }}
@@ -37,7 +37,7 @@ export function ProgressLine({ seconds }: { seconds: number }) {
 
 export function AiMadeLabel() {
   return (
-    <p className="absolute start-3 top-3 rounded bg-black/50 px-2 py-0.5 text-xs text-text-quiet">
+    <p className="absolute start-3 top-3 rounded bg-black/50 px-2 py-0.5 text-xs text-ink-quiet">
       مشهد مُولَّد بالذكاء الاصطناعي
     </p>
   );
@@ -52,7 +52,7 @@ export function FilmCaption({ kicker, caption }: { kicker?: string; caption: str
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
     >
-      {kicker && <p className="text-sm text-gold">{kicker}</p>}
+      {kicker && <p className="text-sm text-brand">{kicker}</p>}
       <p className="text-2xl font-bold drop-shadow-lg sm:text-4xl">{caption}</p>
     </motion.div>
   );

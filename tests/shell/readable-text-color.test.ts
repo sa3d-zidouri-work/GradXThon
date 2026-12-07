@@ -5,8 +5,8 @@ import { getJourneyData } from "@/data";
 import { contrastRatio, readableTextColor } from "@/components/shell/readable-text-color";
 
 describe("readableTextColor", () => {
-  it("keeps white on dark colors and night on light ones", () => {
-    expect(readableTextColor("#0b1020")).toBe("#ffffff");
+  it("keeps white on dark colors and near-black on light ones", () => {
+    expect(readableTextColor("#2c5e65")).toBe("#ffffff");
     expect(readableTextColor("#f5c542")).toBe("#0b1020");
   });
 

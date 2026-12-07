@@ -29,5 +29,5 @@ export function celebrationWords({
   if (size === "big") {
     return { headline: `اليوم يومك${toYou}!`, detail: `محطة «${stationTitle}»` };
   }
-  return { headline: `أحسنت${toYou}!`, detail: `وصلت إلى محطة «${stationTitle}»` };
+  return { headline: `أحسنت${toYou}!`, detail: `أنهيت محطة «${stationTitle}»` };
 }

@@ -93,7 +93,7 @@ export function ShowCaption({
         >
           <div className="flex flex-wrap justify-center gap-2">
             <button
-              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-night shadow-lg shadow-gold/30"
+              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-ink shadow-lg shadow-gold/30"
               onClick={leaveBy(onLeave)}
             >
               إلى رحلتي

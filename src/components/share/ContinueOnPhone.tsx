@@ -3,12 +3,12 @@
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
-import { nightColor } from "@/lib/theme-colors";
+import { brandColor } from "@/lib/theme-colors";
 import { type JourneyLink, journeyLinkQuery } from "./share-link";
 import { useQrImage } from "./use-qr-image";
 
 export function ContinueOnPhone({ link }: { link: JourneyLink }) {
-  const qrImage = useQrImage(`/?${journeyLinkQuery(link)}`, nightColor, "#f3f1ea");
+  const qrImage = useQrImage(`/?${journeyLinkQuery(link)}`, brandColor, "#ffffff");
 
   return (
     <div className="hidden items-center gap-4 rounded-lg border border-line p-3 md:flex">
@@ -19,7 +19,7 @@ export function ContinueOnPhone({ link }: { link: JourneyLink }) {
       )}
       <div>
         <p className="font-bold">أكمل رحلتك على جوالك</p>
-        <p className="text-sm text-text-quiet">
+        <p className="text-sm text-ink-quiet">
           امسح الرمز بكاميرا الجوال، فتفتح رحلتك على المحطة نفسها دون أن نسألك من جديد.
         </p>
       </div>

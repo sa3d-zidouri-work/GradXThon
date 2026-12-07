@@ -24,7 +24,7 @@ export function DetailTiles({ details, location }: DetailTilesProps) {
             Array.isArray(value) || key === "dress_code" ? "sm:col-span-2" : ""
           }`}
         >
-          <dt className="flex items-center gap-1.5 text-sm text-text-quiet">
+          <dt className="flex items-center gap-1.5 text-sm text-ink-quiet">
             {key === "location" && <PinIcon className="size-4" />}
             {Array.isArray(value) && <WarningIcon className="size-4 text-red" />}
             {detailLabels[key] ?? key}
@@ -33,7 +33,7 @@ export function DetailTiles({ details, location }: DetailTilesProps) {
             {Array.isArray(value) ? (
               <ul className="flex flex-wrap gap-2">
                 {value.map((item) => (
-                  <li key={item} className="rounded-full bg-red/15 px-3 py-1 text-sm text-red-300">
+                  <li key={item} className="rounded-full bg-red/15 px-3 py-1 text-sm text-red">
                     {item}
                   </li>
                 ))}
