@@ -20,15 +20,15 @@ import { useSeatViewLink } from "./use-seat-view-link";
 import { isYourMomentNow, yourMomentMessage } from "./your-moment-screens";
 
 export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps) {
-  const data = getJourneyData();
   const [expanded, setExpanded] = useState(false);
   const namePreview = useStadiumView((state) => state.namePreview);
   const name = profile.name ?? graduate?.name;
   const language = useLanguage();
   const t = useT();
-  const collegeName = getJourneyData(language).colleges.find(
-    (college) => college.code === profile.collegeCode,
-  )?.name;
+  // The chosen language's data, the same language as the graduate's own record, so names
+  // (gate, march group) match; seats and times are the same in both languages.
+  const data = getJourneyData(language);
+  const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
   const showName = Boolean(name) && (namePreview || isYourMomentNow(data, graduate, now));
   const screenMessage =
     showName && name ? yourMomentMessage(name, collegeName, language) : undefined;

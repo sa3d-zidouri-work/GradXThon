@@ -29,16 +29,16 @@ import { YouInProcession } from "./YouInProcession";
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ProcessionScene({ profile, graduate, tier, now }: StationSceneProps) {
-  const data = getJourneyData();
+  const language = useLanguage();
+  // The chosen language's data, the same language as the graduate's own record, so the march
+  // group names match; times and places are the same in both languages.
+  const data = getJourneyData(language);
   const plan = getProcessionPlan(data, profile, graduate);
   const shot = getCameraShot(data, "procession");
 
   const onStage = useProcessionClock((clock) => isYourMomentOnStage(plan, clock.time, clock.speed));
   const name = profile.name ?? graduate?.name;
-  const language = useLanguage();
-  const collegeName = getJourneyData(language).colleges.find(
-    (college) => college.code === profile.collegeCode,
-  )?.name;
+  const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
   const screenMessage =
     onStage && name ? yourMomentMessage(name, collegeName, language) : undefined;
 
