@@ -31,10 +31,19 @@ export function makeLogoScreenTexture(): CanvasTexture {
   context.fillStyle = brandDeep;
   context.fillRect(0, 0, canvas.width, canvas.height);
   loadBrandImage(brandFiles.lockup, (image) => {
-    const scale = Math.min((canvas.width * 0.82) / image.width, (canvas.height * 0.6) / image.height);
+    const scale = Math.min(
+      (canvas.width * 0.82) / image.width,
+      (canvas.height * 0.6) / image.height,
+    );
     const width = image.width * scale;
     const height = image.height * scale;
-    context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+    context.drawImage(
+      image,
+      (canvas.width - width) / 2,
+      (canvas.height - height) / 2,
+      width,
+      height,
+    );
     texture.needsUpdate = true;
   });
   return texture;

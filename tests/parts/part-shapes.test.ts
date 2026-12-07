@@ -68,19 +68,29 @@ describe("stadium gate", () => {
 describe("stage set", () => {
   const { depth, width } = getJourneyData().seating.stage;
 
-  it("keeps the deck at deck height and inside the CAD stage", () => {
-    const deck = stageDeckShape(depth, width);
-    const size = bounds(deck.deck, deck.skirt);
+  it("keeps the deck and its steps at deck height and inside the CAD stage", () => {
+    const deck = stageDeckShape();
+    const size = bounds(deck.deck);
     expect(size.max.y).toBeCloseTo(deckHeight);
-    expect(size.max.z).toBeLessThanOrEqual(width / 2);
+    expect(size.min.y).toBeCloseTo(0);
+    // The plan's lines and the data's rounded size agree to within a few centimeters.
+    expect(size.max.x - size.min.x).toBeCloseTo(depth, 0);
+    expect(size.max.z).toBeLessThanOrEqual(width / 2 + 0.05);
   });
 
-  it("fits every screen and column on the LED wall's backing", () => {
-    const wall = ledWallShape(depth, width);
+  it("puts the guest chairs and lectern on the deck", () => {
+    const deck = stageDeckShape();
+    expect(bounds(deck.chairs).min.y).toBeCloseTo(deckHeight);
+    expect(bounds(deck.lectern).min.y).toBeCloseTo(deckHeight);
+  });
+
+  it("fits every screen and column on the LED wall's backing, wings included", () => {
+    const wall = ledWallShape();
     const backing = bounds(wall.pieces.backing);
     for (const panel of [wall.center, ...wall.sides, ...wall.columns]) {
       const [, y, z] = panel.center;
-      expect(Math.abs(z) + panel.width / 2).toBeLessThanOrEqual(backing.max.z);
+      const reachZ = (panel.width / 2) * Math.abs(Math.cos(panel.turn));
+      expect(Math.abs(z) + reachZ).toBeLessThanOrEqual(backing.max.z);
       expect(y + panel.height / 2).toBeLessThanOrEqual(backing.max.y);
     }
   });
