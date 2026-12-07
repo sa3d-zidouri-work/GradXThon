@@ -1,11 +1,12 @@
-// The journey screen. Phones show one thing at a time: the journey home (greeting, progress,
-// today's station, every station as a numbered list), or one station page. Wide screens keep
-// the list beside the open station. A labeled bar opens maps, family sharing and the helper.
+// The journey screen. Phones show one thing at a time: today's station page when the journey
+// opens, or the journey home (greeting, progress, today's card, every station as a numbered
+// list). Wide screens keep the list beside the open station. A labeled bar opens maps, family
+// sharing and the helper.
 // Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
 "use client";
 
 import { AnimatePresence } from "motion/react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
 import { BlueprintHero } from "@/components/blueprint/BlueprintHero";
 import { StationCard } from "@/components/cards/StationCard";
@@ -37,6 +38,11 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const { meta } = data;
   const journey = useJourneyStore();
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
+
+  // The journey opens on today's station (organizers' brief); "رحلتي" goes back to the list.
+  useEffect(() => {
+    useJourneyStore.setState({ selectedStationId: null, stationOpen: true });
+  }, []);
   const { changesByStation, markSeen } = useStationChanges(data.stations);
 
   const stations = getStationViews(data, profile, now);
