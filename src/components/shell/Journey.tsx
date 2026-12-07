@@ -1,10 +1,13 @@
 // The journey screen. Phones get one column: who you are, the whole night alive and the two
 // shows, the running track with the countdown, then the station card. Desktops keep the
-// track beside the card; the column rises in on arrival. Opens on today's station.
-// Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
+// track beside the card; the column rises in on arrival. Opens on today's station. Choosing
+// a station keeps its title clear of the prev/next bar, and the page ends with room for the
+// bar and the floating buttons. Features 2 to 7 and 28 (layout).
+// Owner: stream 3 (app shell and cards).
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { useRef, useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
 import { StationCard } from "@/components/cards/StationCard";
 import { useStationChanges } from "@/components/cards/use-station-changes";
@@ -26,6 +29,7 @@ import { JourneyHeader } from "./JourneyHeader";
 import { RunningTrack } from "./RunningTrack";
 import { displayName } from "./shell-text";
 import { StationCarousel } from "./StationCarousel";
+import { revealCardHeader } from "./card-header-reveal";
 import { bringStationIntoView, isOneColumn, stationViewId } from "./station-view";
 import { TimeMachine } from "./TimeMachine";
 import { TimeMachineBanner } from "./TimeMachineBanner";
@@ -38,6 +42,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const selectStation = useJourneyStore((state) => state.selectStation);
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
   const { changesByStation, markSeen } = useStationChanges(data.stations);
+  const isCalm = useReducedMotionConfig() ?? false;
+  const journeyEnd = useRef<HTMLDivElement>(null);
 
   const stations = getStationViews(data, profile, now);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
@@ -57,11 +63,19 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
     bringStationIntoView();
   };
 
+  const chooseStation = (stationId: string | null) => {
+    selectStation(stationId);
+    revealCardHeader(stationId ?? today.id, isCalm);
+  };
+
+  const showJourneyEnd = () =>
+    journeyEnd.current?.scrollIntoView({ behavior: isCalm ? "instant" : "smooth", block: "start" });
+
   return (
     <div style={collegeColor} className="min-h-dvh">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
         <aside className="flex min-w-0 stagger-rise flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
           <JourneyHeader
             profile={profile}
@@ -80,7 +94,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             stations={stations}
             selectedId={station.id}
             updatedIds={new Set(changesByStation.keys())}
-            onSelect={selectStation}
+            onSelect={chooseStation}
           >
             <CeremonyCountdown
               startsAt={meta.ceremonyStartsAt}
@@ -92,13 +106,18 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           <TodayCaption
             today={today}
             selectedId={station.id}
-            onBackToToday={() => selectStation(null)}
+            onBackToToday={() => chooseStation(null)}
           />
         </aside>
 
         <main id={stationViewId} className="flex min-w-0 scroll-mt-16 flex-col gap-4">
           <ChapterPlayer stationId={station.id} />
-          <StationCarousel stations={stations} station={station} onSelect={selectStation}>
+          <StationCarousel
+            stations={stations}
+            station={station}
+            onSelect={selectStation}
+            onFinish={showJourneyEnd}
+          >
             <StationCard
               station={station}
               stationCount={stations.length}
@@ -114,7 +133,9 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           </StationCarousel>
           <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
           <ShakeToToss />
-          <ShareMenu />
+          <div ref={journeyEnd} className="scroll-mt-16 empty:hidden">
+            <ShareMenu />
+          </div>
         </main>
       </div>
       <HelperButton />

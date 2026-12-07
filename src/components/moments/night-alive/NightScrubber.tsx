@@ -1,5 +1,6 @@
 // The night's clock as a scrubber: a track from the first arrivals to the last bus, with the
-// engine's moments marked on it (the graduate's own moment in gold), a play and pause
+// engine's moments marked on it (the graduate's own moment in gold), their names taking turns
+// below and above the track so neighbors never run into each other, a play and pause
 // button, and a range input on top so a finger, a mouse or the keyboard can move through
 // the night. The fill is moved by the playback loop through a ref. Right to left, like the
 // rest of the Arabic page. Part of "the whole night, alive". Owner: stream 4 (moments).
@@ -35,24 +36,25 @@ function PauseIcon() {
 export function NightScrubber(props: NightScrubberProps) {
   const { window, isPlaying, fillRef, inputRef, onSeek, onPlayPause } = props;
   return (
-    <div className="flex items-start gap-3">
+    <div className="flex items-center gap-3">
       <button
         type="button"
         onClick={onPlayPause}
         aria-label={isPlaying ? text.pause : text.play}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-brand-deep shadow-[0_0_24px] shadow-gold/50 transition hover:brightness-110 active:scale-95"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-on-brand shadow-[0_0_24px] shadow-gold/50 transition hover:brightness-110 active:scale-95"
       >
         {isPlaying ? <PauseIcon /> : <PlayIcon className="size-4" />}
       </button>
-      <div className="relative min-w-0 flex-1 pt-4 pb-6">
+      <div className="relative min-w-0 flex-1 py-6">
         <div className="relative h-2 rounded-full bg-white/15">
           <div
             ref={fillRef}
             className="absolute inset-y-0 start-0 rounded-full bg-linear-to-l from-gold to-[#ff9f6b]"
             style={{ width: "0%" }}
           />
-          {window.marks.map((mark) => {
+          {window.marks.map((mark, index) => {
             const isYours = mark.id === "your-moment";
+            const isAbove = index % 2 === 1;
             const share = shareOfNight(window, mark.at);
             return (
               <div
@@ -68,9 +70,11 @@ export function NightScrubber(props: NightScrubberProps) {
                   }
                 />
                 <span
-                  className={`absolute top-4 text-[11px] whitespace-nowrap ${
-                    isYours ? "font-bold text-gold" : "text-white/70"
-                  } ${namedOnPhones.has(mark.id) ? "" : "hidden sm:block"}`}
+                  className={`absolute text-xs leading-none whitespace-nowrap [text-shadow:0_1px_4px_rgb(0_0_0/0.9)] sm:text-[13px] ${
+                    isAbove ? "bottom-4" : "top-4"
+                  } ${isYours ? "font-bold text-gold" : "font-semibold text-white/90"} ${
+                    namedOnPhones.has(mark.id) ? "" : "hidden sm:block"
+                  }`}
                 >
                   {text.marks[mark.id]}
                 </span>
@@ -86,7 +90,7 @@ export function NightScrubber(props: NightScrubberProps) {
           defaultValue={0}
           aria-label={text.scrubber}
           onChange={(event) => onSeek(Number(event.target.value) / steps)}
-          className="absolute inset-x-0 top-1 h-8 w-full cursor-pointer opacity-0"
+          className="absolute inset-x-0 top-3 h-8 w-full cursor-pointer opacity-0"
         />
       </div>
     </div>

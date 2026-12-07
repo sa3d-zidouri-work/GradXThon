@@ -1,5 +1,6 @@
-// Who this journey belongs to (name, college, degree) and the tools: time machine, easy-read
-// and "edit my details". Features 3, 7 and 43. Owner: stream 3 (app shell and cards).
+// Who this journey belongs to (name, college, degree, wrapping to a second line rather than
+// cut off) and the tools: time machine, easy-read and "edit my details".
+// Features 3, 7 and 43. Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { College, Profile } from "@/contracts/domain";
@@ -7,6 +8,7 @@ import { useJourneyStore } from "@/state/journey-store";
 import { EasyReadToggle } from "./EasyReadToggle";
 import { IconButton } from "./IconButton";
 import { ClockIcon, PencilIcon } from "./icons";
+import { readableTextColor } from "./readable-text-color";
 import { degreeLabels, initialOf } from "./shell-text";
 
 interface JourneyHeaderProps {
@@ -25,8 +27,11 @@ export function JourneyHeader(props: JourneyHeaderProps) {
     <header className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg ring-2 ring-white/30 shadow-black/30 [text-shadow:0_1px_2px_rgb(0_0_0/0.4)]"
-        style={{ background: college?.color ?? "var(--gold)" }}
+        className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold shadow-lg ring-2 ring-ink/30 shadow-black/30"
+        style={{
+          background: college?.color ?? "var(--gold)",
+          color: college ? readableTextColor(college.color) : "var(--on-brand)",
+        }}
       >
         {initialOf(personName)}
       </span>
@@ -35,7 +40,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
           <span className="sr-only">رحلة تخرج </span>
           {personName}
         </h1>
-        <p className="truncate text-sm text-ink-quiet">
+        <p className="line-clamp-2 text-sm text-pretty text-ink-quiet">
           {college?.name} · {degreeLabels[profile.degree]}
         </p>
       </div>

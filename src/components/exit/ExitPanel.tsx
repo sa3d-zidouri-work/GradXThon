@@ -40,7 +40,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
       <h3 className="font-bold">خطة خروجك</h3>
       <ol className="flex flex-col gap-2">
         <li className="flex gap-3">
-          <span className="font-bold text-brand">١</span>
+          <span className="font-bold text-brand tabular-nums">1</span>
           <span>
             تخرج من <b>{exitName}</b>
             {yourWave && (
@@ -55,7 +55,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
         </li>
         {plan && (
           <li className="flex gap-3">
-            <span className="font-bold text-brand">٢</span>
+            <span className="font-bold text-brand tabular-nums">2</span>
             <span>
               التقِ بأهلك عند <b>{plan.meetingPoint.name}</b>
               {photos && (
@@ -69,10 +69,8 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
         )}
         {plan && (
           <li className="flex gap-3">
-            <span className="font-bold text-brand">٣</span>
-            <span>
-              امشوا معًا على المسار المرسوم في الخريطة إلى محطة الحافلة.
-            </span>
+            <span className="font-bold text-brand tabular-nums">3</span>
+            <span>امشوا معًا على المسار المرسوم في الخريطة إلى محطة الحافلة.</span>
           </li>
         )}
       </ol>

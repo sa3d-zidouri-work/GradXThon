@@ -11,7 +11,6 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { findYourPlan } from "@/components/exit/your-plan";
 import type { Graduate, Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
-import { formatInZone } from "@/lib/time-zone";
 import { LabelBoard } from "@/three/campus/label-board";
 import { isYourMomentNow, yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { useDeviceTier } from "@/three/world/device-tier";
@@ -26,6 +25,7 @@ import { NightAliveHud } from "./NightAliveHud";
 import { NightCaption } from "./NightCaption";
 import { NightLabelLayer } from "./NightLabels";
 import { scrubberSteps } from "./NightScrubber";
+import { writeShowClock } from "./ShowClock";
 import { NightWorld } from "./NightWorld";
 import { useNightLoop } from "./use-night-loop";
 import { newYourSpot, placeYou } from "./your-spot";
@@ -78,10 +78,7 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
     const minute = Math.floor(moment / 60_000);
     if (clockFace.current && minute !== shownMinute.current) {
       shownMinute.current = minute;
-      clockFace.current.textContent = formatInZone(moment, timeZone, {
-        hour: "numeric",
-        minute: "2-digit",
-      });
+      writeShowClock(clockFace.current, moment, timeZone);
     }
   });
 
@@ -167,6 +164,22 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
           />
         )}
       </div>
+      <NightAliveHud
+        window={night.window}
+        counts={counts}
+        yourLine={yourLine}
+        firstName={firstName}
+        isPlaying={shown.isPlaying}
+        isFilming={isFilming}
+        clockRef={clockFace}
+        fillRef={fill}
+        inputRef={scrubber}
+        onSeek={seek}
+        onPlayPause={playPause}
+        onFilm={() => setIsFilming(true)}
+        onClose={onClose}
+      />
+      {/* Tags draw over the HUD's fades, kept clear of its panels, so none reads dimmed. */}
       <NightLabelLayer
         labels={labels.filter((label) => label.range === "far")}
         board={boards.far}
@@ -182,21 +195,6 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
         clock={clock}
         moment={shown.moment}
         firstName={firstName}
-      />
-      <NightAliveHud
-        window={night.window}
-        counts={counts}
-        yourLine={yourLine}
-        firstName={firstName}
-        isPlaying={shown.isPlaying}
-        isFilming={isFilming}
-        clockRef={clockFace}
-        fillRef={fill}
-        inputRef={scrubber}
-        onSeek={seek}
-        onPlayPause={playPause}
-        onFilm={() => setIsFilming(true)}
-        onClose={onClose}
       />
     </motion.div>
   );

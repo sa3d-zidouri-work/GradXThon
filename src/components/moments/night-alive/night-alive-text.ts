@@ -10,7 +10,6 @@ const number = (value: number) => value.toLocaleString("ar-SA-u-nu-latn");
 export const nightAliveText = {
   name: "الليلة كاملة، حيّة",
   launchDetail: "الحرم والاستاد في عالم واحد",
-  estimate: "محاكاة تقديرية",
   close: "إغلاق",
   play: "تشغيل",
   pause: "إيقاف مؤقت",

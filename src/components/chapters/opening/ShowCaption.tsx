@@ -1,6 +1,7 @@
 // The words over the opening: the class title in the dark, "the light is looking for your
 // seat" during the sweep, then the graduate's name in gold with their row and seat, and the
-// way on to the journey. Feature 34. Owner: stream 8 (chapters and card objects).
+// way on to the journey, fading in within a second over a dark fade across the bottom third.
+// Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
@@ -50,12 +51,12 @@ export function ShowCaption({
   const isSearching = !isFound && moment >= openingCues.sweepStart;
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex min-h-64 flex-col items-center justify-end gap-4 bg-linear-to-t from-black/90 via-black/50 to-transparent px-5 pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex min-h-[36dvh] flex-col items-center justify-end gap-4 bg-linear-to-t from-black/95 via-black/70 to-transparent px-5 pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">
       <AnimatePresence mode="wait">
         {isFound ? (
           <motion.div key="found" className="flex flex-col items-center gap-2" {...rise}>
             <motion.p
-              className="rounded-2xl bg-black/65 px-5 py-1 text-4xl font-bold text-gold shadow-[0_0_40px_rgb(0_0_0/0.8)] sm:text-6xl"
+              className="rounded-2xl bg-black/65 px-5 pt-1 pb-3 text-4xl leading-[1.3] font-bold text-gold shadow-[0_0_40px_rgb(0_0_0/0.8)] sm:text-6xl"
               initial={{ scale: 0.85, filter: "blur(8px)" }}
               animate={{ scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 0.7, ease: "easeOut" }}
@@ -92,11 +93,11 @@ export function ShowCaption({
           className="pointer-events-auto flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 0.5 }}
+          transition={{ delay: 0.6, duration: 0.4 }}
         >
           <div className="flex flex-wrap justify-center gap-2">
             <button
-              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-ink shadow-lg shadow-gold/30"
+              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-on-brand shadow-lg shadow-gold/30"
               onClick={leaveBy(onLeave)}
             >
               إلى رحلتي
@@ -108,7 +109,7 @@ export function ShowCaption({
               عِش ليلة الحفل الآن
             </button>
           </div>
-          {!isExploring && <p className="text-sm text-white/75">أو اسحب لتدوير الملعب</p>}
+          {!isExploring && <p className="text-sm text-white/90">أو اسحب لتدوير الملعب</p>}
           {canShake && (
             <p className="text-sm text-gold">
               سرّ صغير: هزّ جوالك في أي وقت {isFemale ? "لترمي قبعتك" : "لتحتفل"}

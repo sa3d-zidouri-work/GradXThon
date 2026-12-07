@@ -24,12 +24,20 @@ interface ObjectStageProps {
   children: ReactNode;
 }
 
-const modelCenter: Vec3 = [0, 0.75, 0];
-const cardCamera: Vec3 = [0, 1.6, 4.6];
+/**
+ * Every card miniature stands within the plinth's radius (1.12) and below the highest firework
+ * (2.1). Aimed at this point from this spot, the camera keeps that whole space, sway included,
+ * inside the square box with about 8% to spare, so all eleven models are framed alike and none
+ * touches the box's edge.
+ */
+const cardTarget: Vec3 = [0, 0.82, 0];
+const cardCamera: Vec3 = [0, 1.86, 5.6];
 /** The hero frame aims below the model, so it sits high and leaves room for the caption. */
 const heroTarget: Vec3 = [0, 0.35, 0];
 const heroCameraFrom: Vec3 = [2.2, 0.6, 9];
 const heroCameraTo: Vec3 = [0.5, 1.0, 4.3];
+/** Size the drawing from the box's own layout size, so a moving or tilted box never crops it. */
+const layoutSize = { offsetSize: true };
 
 export function ObjectStage({
   variant,
@@ -48,6 +56,7 @@ export function ObjectStage({
       dpr={tier === "full" ? [1, 2] : 1}
       gl={{ alpha: true, antialias: tier === "full", powerPreference: "low-power" }}
       camera={{ position: cameraStart, fov: isHero ? 34 : 30 }}
+      resize={layoutSize}
     >
       <NightLights />
       <Plinth />
@@ -60,7 +69,7 @@ export function ObjectStage({
           seconds={heroSeconds}
         />
       ) : (
-        <CameraAim target={isHero ? heroTarget : modelCenter} />
+        <CameraAim target={isHero ? heroTarget : cardTarget} />
       )}
       {isHero && tier === "full" && (
         <Sparkles

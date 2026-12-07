@@ -1,6 +1,7 @@
 // The top of a station card: where it sits in the journey, its status, the station's question,
-// the graduate's name and college, the 3D object (floating in depth as the page scrolls) and
-// the read-aloud button. Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
+// the graduate's name and college, the 3D object and the read-aloud button. The object has its
+// own box at the card's end edge; the text flows beside it and then under it, so nothing ever
+// sits on top of the object. Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { motion, type MotionValue } from "motion/react";
@@ -13,7 +14,7 @@ import { UpdatedBadge } from "./UpdatedBadge";
 
 const statusStyles: Record<StationView["status"], string> = {
   done: "bg-green/15 text-green",
-  open: "bg-gold text-page",
+  open: "bg-gold text-on-brand",
   upcoming: "bg-subtle text-ink-quiet",
 };
 
@@ -26,15 +27,17 @@ interface CardHeaderProps {
   timeZone: string;
   changes: DataChange[];
   onChangesSeen: () => void;
-  /** How far the 3D object floats and turns with the page's scroll (use-card-parallax.ts). */
-  objectDepth: { objectY: MotionValue<number>; objectTurn: MotionValue<number> };
+  /** False on devices without WebGL, where no object is drawn and no box is kept for it. */
+  hasObject: boolean;
+  /** How far the 3D object floats inside its box with the page's scroll (use-card-parallax.ts). */
+  objectY: MotionValue<number>;
 }
 
 export function CardHeader(props: CardHeaderProps) {
   const { station, stationCount, personName, college, speechText, timeZone } = props;
   return (
-    <header className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+    <header className="flow-root">
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-ink-quiet tabular-nums">
           المحطة {station.order} من {stationCount} · {station.phase}
         </span>
@@ -51,33 +54,32 @@ export function CardHeader(props: CardHeaderProps) {
         <UpdatedBadge changes={props.changes} timeZone={timeZone} onSeen={props.onChangesSeen} />
       </div>
 
-      <div className="flex items-start gap-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <h2 id={`station-${station.id}`} className="text-3xl leading-tight font-bold sm:text-4xl">
-            {station.title}
-          </h2>
-          <p className="text-lg text-ink-quiet">{station.question}</p>
+      {props.hasObject && (
+        <div className="float-end ms-3 mb-2 size-28 sm:ms-6 sm:size-36 lg:size-40">
+          <motion.div style={{ y: props.objectY }} className="size-full">
+            <CardObject stationId={station.id} />
+          </motion.div>
         </div>
-        <motion.div
-          style={{ y: props.objectDepth.objectY, rotate: props.objectDepth.objectTurn }}
-          className="size-28 shrink-0 empty:hidden sm:size-36"
-        >
-          <CardObject stationId={station.id} />
-        </motion.div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex min-w-0 items-center gap-2 text-sm">
-          <span
-            aria-hidden="true"
-            className="size-2.5 shrink-0 rounded-full ring-1 ring-white/60"
-            style={{ background: college?.color ?? "var(--gold)" }}
-          />
-          <span className="truncate">
-            <span className="font-semibold">{personName}</span>
-            {college && <span className="text-ink-quiet"> · {college.name}</span>}
-          </span>
-        </p>
+      )}
+      <h2
+        id={`station-${station.id}`}
+        className="text-3xl leading-tight font-bold text-pretty sm:text-4xl"
+      >
+        {station.title}
+      </h2>
+      <p className="mt-1.5 text-lg text-pretty text-ink-quiet">{station.question}</p>
+      <p className="mt-3 flex items-center gap-2 text-sm">
+        <span
+          aria-hidden="true"
+          className="size-2.5 shrink-0 rounded-full ring-1 ring-ink/40"
+          style={{ background: college?.color ?? "var(--gold)" }}
+        />
+        <span>
+          <span className="font-semibold">{personName}</span>
+          {college && <span className="text-ink-quiet"> · {college.name}</span>}
+        </span>
+      </p>
+      <div className="mt-3 flex">
         <ReadAloudButton text={speechText} />
       </div>
     </header>

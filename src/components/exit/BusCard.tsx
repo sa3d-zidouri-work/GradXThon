@@ -1,5 +1,6 @@
 // The digital bus card: the line's color and name, where to board, where it drops you, your
-// lot and a code to show the driver, like the color-coded paper cards used today.
+// lot, who the line serves and a code to show the driver, like the color-coded paper cards
+// used today.
 // Feature 20. Owner: stream 7 (campus, buses and exit).
 import { readableTextColor } from "@/components/shell/readable-text-color";
 import { Barcode } from "./Barcode";
@@ -45,13 +46,12 @@ export function BusCard({ bus, lot, holderName, code, boardWords = "اركب م�
           <CardRow label={boardWords} value={pickup.name} />
           <CardRow label="تنزل عند" value={dropOff.name} />
           {lot && <CardRow label="موقفك" value={lot.name} />}
+          <CardRow label="يخدم هذا الخط" value={line.serves} />
           <CardRow label="صاحب البطاقة" value={holderName} />
         </dl>
         <Barcode text={code} label={`رمز بطاقة ${line.name}`} />
       </div>
-      <p className="px-4 pb-3 text-sm text-ink-quiet">
-        أظهر هذه البطاقة للسائق عند الركوب. {line.serves}.
-      </p>
+      <p className="px-4 pb-3 text-sm text-ink-quiet">أظهر هذه البطاقة للسائق عند الركوب.</p>
     </article>
   );
 }

@@ -67,7 +67,8 @@ export function StationCard(props: StationCardProps) {
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}
-          objectDepth={depth}
+          hasObject={tier !== "flat"}
+          objectY={depth.objectY}
         />
         {Banner && <Banner station={station} profile={profile} graduate={graduate} now={now} />}
         <Reveal>
