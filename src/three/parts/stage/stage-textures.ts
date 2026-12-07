@@ -1,6 +1,6 @@
 // Canvas textures for the stage set: the mosaic LED columns (blue and teal tiles, like the
-// Class 55 stage) and the end towers' lit faces with the class title and a crest ring. The
-// title text comes from the caller (data). Detailed 3D landmark parts (feature 17).
+// Class 55 stage) and the end towers' lit faces with the KFUPM mark and the class title. The
+// title text comes from the caller (data), the mark from the KFUPM logo files. Detailed 3D landmark parts (feature 17).
 // Owner: landmark parts (src/three/parts).
 import { CanvasTexture, SRGBColorSpace } from "three";
 
@@ -38,7 +38,7 @@ export function makeMosaicTexture(): CanvasTexture {
   return finish(canvas);
 }
 
-/** A tower face: blue light wash, a crest ring at the top and the title in stacked lines. */
+/** A tower face: blue light wash, the KFUPM mark at the top and the title in stacked lines. */
 export function makeTowerTexture(titleLines: string[]): CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -48,8 +48,8 @@ export function makeTowerTexture(titleLines: string[]): CanvasTexture {
   return texture;
 }
 
-/** Paints (or repaints, once the Arabic web font has loaded) a tower face. */
-export function paintTower(texture: CanvasTexture, titleLines: string[]) {
+/** Paints (or repaints, once the Arabic web font and the mark have loaded) a tower face. */
+export function paintTower(texture: CanvasTexture, titleLines: string[], mark?: HTMLImageElement) {
   const canvas = texture.image as HTMLCanvasElement;
   const context = canvas.getContext("2d");
   if (!context) return;
@@ -59,13 +59,7 @@ export function paintTower(texture: CanvasTexture, titleLines: string[]) {
   wash.addColorStop(1, "#173c9e");
   context.fillStyle = wash;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = "rgba(255,255,255,0.85)";
-  context.lineWidth = 8;
-  for (const radius of [70, 50]) {
-    context.beginPath();
-    context.arc(128, 170, radius, 0, Math.PI * 2);
-    context.stroke();
-  }
+  if (mark) context.drawImage(mark, 48, 90, 160, 160);
   context.fillStyle = "#ffffff";
   context.textAlign = "center";
   context.textBaseline = "middle";

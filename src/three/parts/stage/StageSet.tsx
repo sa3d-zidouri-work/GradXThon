@@ -1,7 +1,8 @@
 // The ceremony stage set, assembled from its parts like the Class 55 stage: the deck with
 // stairs, lectern and guest chairs (stage-deck-shape), the LED wall with three framed screens,
 // mosaic columns and lit end towers (led-wall-shape), and the bulb-lined lighting truss
-// (stage-truss-shape). The screens show the live screen feed. Faces +x. On the first visit
+// (stage-truss-shape). The center screen shows the live screen feed, the side screens and
+// towers the KFUPM logo files (brand-textures). Faces +x. On the first visit
 // the four sub-assemblies glide into place one after another (AssembleIn).
 // Detailed 3D landmark parts (features 11, 17). Owner: landmark parts (src/three/parts).
 "use client";
@@ -9,6 +10,7 @@
 import { useEffect, useMemo } from "react";
 import type { BufferGeometry, Texture } from "three";
 import { AssembleIn } from "../AssembleIn";
+import { brandFiles, loadBrandImage, makeLogoScreenTexture } from "./brand-textures";
 import { ledWallShape, type WallPanel } from "./led-wall-shape";
 import { lecternSpot, stageDeckShape } from "./stage-deck-shape";
 import { stageTrussShape } from "./stage-truss-shape";
@@ -36,7 +38,11 @@ export function StageSet({ depth, width, screenTexture, showLevel, titleLines }:
     };
   }, [depth, width]);
   const textures = useMemo(
-    () => ({ mosaic: makeMosaicTexture(), tower: makeTowerTexture(titleLines) }),
+    () => ({
+      mosaic: makeMosaicTexture(),
+      tower: makeTowerTexture(titleLines),
+      logo: makeLogoScreenTexture(),
+    }),
     [titleLines],
   );
   useEffect(
@@ -47,7 +53,13 @@ export function StageSet({ depth, width, screenTexture, showLevel, titleLines }:
     [parts],
   );
   useEffect(() => {
-    document.fonts?.ready.then(() => paintTower(textures.tower, titleLines));
+    let mark: HTMLImageElement | undefined;
+    const repaint = () => paintTower(textures.tower, titleLines, mark);
+    loadBrandImage(brandFiles.mark, (image) => {
+      mark = image;
+      repaint();
+    });
+    document.fonts?.ready.then(repaint);
     return () => Object.values(textures).forEach((texture) => texture.dispose());
   }, [textures, titleLines]);
 
@@ -92,8 +104,9 @@ export function StageSet({ depth, width, screenTexture, showLevel, titleLines }:
           <meshStandardMaterial color="#0b0f1a" roughness={0.7} />
         </mesh>
         <Glow geometry={wall.pieces.frame} color="#38e07b" intensity={glow} />
-        {[wall.center, ...wall.sides].map((panel) => (
-          <Panel key={panel.center.join()} panel={panel} map={screenTexture} tint={tint} />
+        <Panel panel={wall.center} map={screenTexture} tint={tint} />
+        {wall.sides.map((panel) => (
+          <Panel key={panel.center.join()} panel={panel} map={textures.logo} tint={tint} />
         ))}
         {wall.columns.map((panel) => (
           <Panel key={panel.center.join()} panel={panel} map={textures.mosaic} tint={tint} />

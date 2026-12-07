@@ -1,6 +1,6 @@
 // The parts showroom (/parts): each detailed landmark part on its own, on a lit turntable at
 // ceremony night, with its name and what it is made of, so judges and the team can inspect a
-// part before seeing it in the stadium. Detailed 3D landmark parts (features 11, 16, 17, 24).
+// part before seeing it in the stadium; the seats and the whole stadium show in place. Detailed 3D landmark parts (features 11, 16, 17, 24).
 // Owner: landmark parts (src/three/parts).
 "use client";
 
@@ -11,6 +11,7 @@ import type { Group } from "three";
 import { getJourneyData } from "@/data";
 import type { DeviceTier } from "@/contracts/scene";
 import { useDeviceTier } from "@/three/world/device-tier";
+import { Stadium } from "@/three/stadium/Stadium";
 import { useScreenFeed } from "@/three/stadium/use-screen-feed";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { ceremonyNight } from "@/three/world/world-settings";
@@ -56,6 +57,9 @@ function PartModel({ id }: { id: PartId }) {
       return <GateHouse gateNumber={1} bandColor="#f5c542" bandGlow={2.4} nightGlow={1} />;
     case "bus":
       return <ShuttleBus lineColor={lineColor} />;
+    case "seats":
+    case "stadium":
+      return <Stadium data={getJourneyData()} />;
   }
 }
 
@@ -75,11 +79,13 @@ export function PartsShowroom({ partId, spin, tierAsked }: PartsShowroomProps) {
     <main className="relative h-dvh bg-[#0b1020] text-white">
       {tier === "flat" ? null : (
         <WorldCanvas key={part.id} shot={part.shot} tier={tier} lighting={ceremonyNight}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-            <circleGeometry args={[60, 64]} />
-            <meshStandardMaterial color="#2a2f3d" roughness={0.9} />
-          </mesh>
-          <Turntable spin={spin}>
+          {!part.inStadium && (
+            <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+              <circleGeometry args={[60, 64]} />
+              <meshStandardMaterial color="#2a2f3d" roughness={0.9} />
+            </mesh>
+          )}
+          <Turntable spin={spin && !part.inStadium}>
             <PartModel id={part.id} />
           </Turntable>
         </WorldCanvas>
