@@ -62,7 +62,8 @@ export function getLiveStatus(
       if (now < moment.startsAt - getReadyMinutes * minute) {
         return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
       }
-      if (now < moment.startsAt) return `اقترب دورك! تمر بالمنصة ${timeUntil(moment.startsAt, now)}.`;
+      if (now < moment.startsAt)
+        return `اقترب دورك! تمر بالمنصة ${timeUntil(moment.startsAt, now)}.`;
       if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن: أنت تمر بالمنصة!";
       return "مبروك التخرج! واصل السير حتى مخرجك، ثم إلى نقطة اللقاء بأهلك.";
     }

@@ -32,7 +32,7 @@ export function GraduateLookup({ graduates, onFound }: GraduateLookupProps) {
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor="student-id" className="text-sm font-medium text-ink-quiet">
-        الرقم الجامعي <span className="font-normal">(اختياري، نملأ الباقي عنك)</span>
+        الرقم الجامعي <span className="font-normal">(اختياري، ونُكمل الباقي عنك)</span>
       </label>
       <input
         id="student-id"
@@ -53,7 +53,7 @@ export function GraduateLookup({ graduates, onFound }: GraduateLookupProps) {
         )}
         {!found && typed.trim().length >= 6 && (
           <span className="text-ink-quiet">
-            لم نجد هذا الرقم في البيانات التجريبية، اختر بالأسفل.
+            لم نجد هذا الرقم في البيانات التجريبية، فاختر بياناتك أدناه.
           </span>
         )}
       </p>
