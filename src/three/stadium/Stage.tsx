@@ -7,6 +7,7 @@
 import { useMemo } from "react";
 import type { Texture } from "three";
 import type { SeatingLayoutFile } from "@/contracts/data-files";
+import { useT } from "@/i18n/use-t";
 import { StageSet } from "@/three/parts/stage/StageSet";
 
 interface StageProps {
@@ -20,7 +21,9 @@ interface StageProps {
 
 export function Stage({ stage, screenTexture, showLevel, batch }: StageProps) {
   const [centerX, centerZ] = stage.center;
-  const titleLines = useMemo(() => ["حفل", "تخرج", "الدفعة", String(batch)], [batch]);
+  const t = useT();
+  const tower = t("three.stageTower");
+  const titleLines = useMemo(() => [...tower.split(" "), String(batch)], [tower, batch]);
   return (
     <group position={[centerX, 0, centerZ]}>
       <StageSet

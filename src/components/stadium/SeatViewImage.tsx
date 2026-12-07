@@ -5,6 +5,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useT } from "@/i18n/use-t";
 import { zoneOf } from "@/three/stadium/seat-layout";
 import { seatViewImageSize, seatViewImageUrl } from "@/three/stadium/seat-view-images";
 
@@ -15,6 +16,7 @@ interface SeatViewImageProps {
 
 export function SeatViewImage({ blockId, caption }: SeatViewImageProps) {
   const zone = zoneOf(blockId);
+  const t = useT();
   const [missingZone, setMissingZone] = useState<string | null>(null);
   if (missingZone === zone) return null;
 
@@ -22,7 +24,7 @@ export function SeatViewImage({ blockId, caption }: SeatViewImageProps) {
     <figure className="grid gap-1">
       <Image
         src={seatViewImageUrl(zone)}
-        alt={`المنظر نحو المنصة من ${caption}`}
+        alt={t("stadium.seatViewAlt", { place: caption })}
         width={seatViewImageSize.width}
         height={seatViewImageSize.height}
         className="h-auto w-full rounded-lg"
@@ -30,7 +32,7 @@ export function SeatViewImage({ blockId, caption }: SeatViewImageProps) {
         unoptimized
       />
       <figcaption className="text-xs text-ink-quiet">
-        المنظر من {caption} ليلة الحفل، صورة ثابتة من النموذج ثلاثي الأبعاد.
+        {t("stadium.seatViewCaption", { place: caption })}
       </figcaption>
     </figure>
   );

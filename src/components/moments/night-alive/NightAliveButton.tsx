@@ -7,11 +7,12 @@
 import { AnimatePresence } from "motion/react";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { getJourneyData } from "@/data";
 import { findGraduate } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { ShowLaunchButton } from "../ShowLaunchButton";
-import { nightAliveText as text } from "./night-alive-text";
+import { nightAliveWords } from "./night-alive-text";
 import { NightAlive } from "./NightAlive";
 
 const noChanges = () => () => {};
@@ -19,6 +20,8 @@ const noChanges = () => () => {};
 export function NightAliveButton() {
   const profile = useJourneyStore((state) => state.profile);
   const [isOpen, setIsOpen] = useState(false);
+  const data = useJourneyData();
+  const text = nightAliveWords(useLanguage());
   // The world opens over the whole page, which only exists in the browser.
   const isInBrowser = useSyncExternalStore(
     noChanges,
@@ -26,7 +29,7 @@ export function NightAliveButton() {
     () => false,
   );
   if (!profile) return null;
-  const graduate = findGraduate(getJourneyData(), profile);
+  const graduate = findGraduate(data, profile);
   const open = () => setIsOpen(true);
 
   return (

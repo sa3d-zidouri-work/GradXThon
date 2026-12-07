@@ -1,4 +1,4 @@
-// The Arabic name tags of the living night, all read from the data: from high up, the
+// The name tags of the living night, all read from the data: from high up, the
 // stadium, the bus points and the graduate's own lot; close to the stadium, its gates (the
 // graduate's own in gold) and the meeting plazas. Plain TypeScript, no React and no 3D code.
 // Part of "the whole night, alive" (features 16, 18, 22). Owner: stream 4 (moments).

@@ -10,6 +10,7 @@ import { type ReactNode, useRef } from "react";
 import type { Group } from "three";
 import { getJourneyData } from "@/data";
 import type { DeviceTier } from "@/contracts/scene";
+import { useT } from "@/i18n/use-t";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { Stadium } from "@/three/stadium/Stadium";
 import { Surroundings } from "@/three/stadium/Surroundings";
@@ -22,8 +23,6 @@ import { GateHouse } from "./gate/GateHouse";
 import { type PartId, partsCatalog } from "./parts-catalog";
 import { StageSet } from "./stage/StageSet";
 
-const stageTitle = ["حفل", "تخرج", "الدفعة"];
-
 function Turntable({ children, spin }: { children: ReactNode; spin: boolean }) {
   const table = useRef<Group>(null);
   useFrame((_, delta) => {
@@ -34,15 +33,16 @@ function Turntable({ children, spin }: { children: ReactNode; spin: boolean }) {
 
 function StagePart() {
   const data = getJourneyData();
+  const t = useT();
   const { width, depth } = data.seating.stage;
-  const feed = useScreenFeed({ title: `حفل تخرج الدفعة ${data.meta.batch}` }, true);
+  const feed = useScreenFeed({ title: t("three.classCeremony", { batch: data.meta.batch }) }, true);
   return (
     <StageSet
       depth={depth}
       width={width}
       screenTexture={feed}
       showLevel={1}
-      titleLines={[...stageTitle, String(data.meta.batch)]}
+      titleLines={[...t("three.stageTower").split(" "), String(data.meta.batch)]}
     />
   );
 }
@@ -80,6 +80,7 @@ interface PartsShowroomProps {
 export function PartsShowroom({ partId, spin, tierAsked }: PartsShowroomProps) {
   const part = partsCatalog.find((candidate) => candidate.id === partId) ?? partsCatalog[0];
   const detectedTier = useDeviceTier();
+  const t = useT();
   const tier = tierAsked ?? detectedTier;
   return (
     <main className="relative h-dvh bg-[#0b1020] text-white">
@@ -97,8 +98,8 @@ export function PartsShowroom({ partId, spin, tierAsked }: PartsShowroomProps) {
         </WorldCanvas>
       )}
       <div className="absolute inset-x-0 top-0 p-4">
-        <h1 className="text-2xl font-bold">{part.name}</h1>
-        <p className="text-sm opacity-80">{part.note}</p>
+        <h1 className="text-2xl font-bold">{t(part.name)}</h1>
+        <p className="text-sm opacity-80">{t(part.note)}</p>
       </div>
       <nav className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-2 p-4">
         {partsCatalog.map((option) => (
@@ -107,7 +108,7 @@ export function PartsShowroom({ partId, spin, tierAsked }: PartsShowroomProps) {
             href={`/parts?part=${option.id}`}
             className={`rounded-full px-4 py-2 text-sm ${option.id === part.id ? "bg-[#d49a2a] text-black" : "bg-white/15"}`}
           >
-            {option.name}
+            {t(option.name)}
           </Link>
         ))}
       </nav>
