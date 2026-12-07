@@ -2,9 +2,10 @@
 // page a guest opens. Feature: guest tickets (invitations station). Owner: stream 4.
 
 export const ticketTexts = {
-  panelTitle: "ادعُ ضيوفك مجانًا",
+  panelTitle: "ادعُ ضيوفك",
   panelIntro: (count: string) =>
-    `لك ${count} مجانية لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.`,
+    `لك ${count} لحضور الحفل. اكتب اسم كل ضيف فتصدر له تذكرة برمز دخول، وكل تذكرة لشخص واحد فقط.`,
+  freeAndExtra: "لكل خريج تذكرتان مجانيتان، ومن يحتاج أكثر يشتري تذاكر إضافية من الجامعة.",
   ticketCount: (count: number) => (count === 2 ? "تذكرتان" : `${count} تذاكر`),
   issued: (issued: number, total: number) => `أصدرت ${issued} من ${total}`,
   guestLabel: (slot: number) => `اسم الضيف ${slot}`,
@@ -17,7 +18,7 @@ export const ticketTexts = {
   open: "اعرض التذكرة",
   cancel: "ألغِ التذكرة",
   whatsAppMessage: (guest: string, graduate: string, link: string) =>
-    `${guest}، يسعدني حضورك حفل تخرجي. هذه تذكرتك المجانية، اعرضها عند البوابة:\n${link}\n${graduate}`,
+    `${guest}، يسعدني حضورك حفل تخرجي. هذه تذكرتك، اعرضها عند بوابة الجامعة:\n${link}\n${graduate}`,
   rehearsalBonus: "احضر البروفة لتحصل على دعوة إضافية مجانية.",
   demoNote: "تذاكر تجريبية لأغراض الهاكاثون؛ في البوابة الحقيقية تصدرها الجامعة وتتحقق منها.",
   pageTitle: "تذكرة حفل التخرج",
@@ -31,7 +32,7 @@ export const ticketTexts = {
   parkingText: (lots: string, line: string | null, dropOff: string | null) =>
     `مواقف العوائل بالترتيب: ${lots}${line && dropOff ? `، ثم ${line} إلى ${dropOff}` : ""}.`,
   rules: "قبل الحضور",
-  showAtGate: "اعرض هذا الرمز عند بوابة الاستاد",
+  showAtGate: "اعرض هذا الرمز عند بوابة الجامعة، حيث يُمسح لتسجيل دخولك",
   familyGuide: "دليل العائلة كاملًا",
   brokenTitle: "لم نتعرف على هذه التذكرة",
   brokenText: "اطلب من الخريج إرسال رابط التذكرة مرة أخرى.",

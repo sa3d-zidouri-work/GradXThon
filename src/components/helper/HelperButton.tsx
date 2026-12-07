@@ -1,6 +1,7 @@
-// The Arabic helper's sheet: scripted answers from data/faq.json, each linked to its station
-// (feature 31). It opens from "اسأل" in the journey's bottom bar, so no button floats over
-// the page. Owner: stream 9 (helper, live mode and prayer).
+// The Arabic helper's floating button: opens a chat sheet with scripted answers from
+// data/faq.json, each linked to its station (feature 31). A round icon in the corner the
+// shell leaves free; the label shows once the screen is wide.
+// Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
 import { AnimatePresence, MotionConfig } from "motion/react";
@@ -19,6 +20,16 @@ export function HelperButton() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <button
+        type="button"
+        onClick={() => openSheet("helper")}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        className="fixed end-4 bottom-4 z-30 flex size-14 items-center justify-center gap-2 rounded-full bg-gold text-xl font-bold text-on-brand shadow-lg shadow-black/40 xl:size-auto xl:px-4 xl:py-2.5 xl:text-sm"
+      >
+        <span aria-hidden>💬</span>
+        <span className="sr-only xl:not-sr-only">اسأل المساعد</span>
+      </button>
       <AnimatePresence>
         {isOpen && <HelperPanel key="helper" profile={profile} now={now} onClose={close} />}
       </AnimatePresence>

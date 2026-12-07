@@ -15,7 +15,8 @@ export {
 } from "./line-up";
 export { getLivePhase } from "./live";
 export { getCollegeMoment, getYourMoment } from "./moment";
-export { lineSpacingMeters } from "./procession-route";
+export { getGroupExitPosition } from "./exit-plan";
+export { type ExitWalk, getExitWalk, lineSpacingMeters } from "./procession-route";
 export { findCollege, findGraduate, profileFromGraduate } from "./profile";
 export {
   getStationStatus,

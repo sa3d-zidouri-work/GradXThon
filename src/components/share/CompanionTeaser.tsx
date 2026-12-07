@@ -17,8 +17,8 @@ export function CompanionTeaser({ who, isFemale, onPreview }: CompanionTeaserPro
     >
       <h2 className="text-lg font-bold text-brand">ليلة الحفل: تابعوا {who} مباشرة</h2>
       <p>
-        في ليلة الحفل تخبركم هذه الصفحة أين {who} الآن، وتنبهكم قبيل {isFemale ? "صعودها" : "صعوده"}{" "}
-        إلى المنصة لتجهزوا الكاميرا.
+        في ليلة الحفل تخبركم هذه الصفحة أين {who} الآن، وتنبهكم قبيل {isFemale ? "مرورها" : "مروره"}{" "}
+        بالمنصة لتجهزوا الكاميرا.
       </p>
       <p className="text-sm text-ink-quiet">أبقوا الصفحة مفتوحة تلك الليلة ليصلكم التنبيه.</p>
       {onPreview && (

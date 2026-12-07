@@ -1,7 +1,7 @@
 // Seating station scene: the stadium at ceremony night with the graduate's college glowing,
 // their light pillar, tap-any-seat views and a full-screen mode. Your name reaches the
 // screens at your moment; without 3D, the 2D map and still views. Features 9, 11 to 13,
-// 29 and 45.
+// 29 and 45. On a phone-wide view the controls sit in a strip under the stadium.
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
@@ -33,19 +33,21 @@ export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps
 
   const scene = (
     <div
-      className={expanded ? "fixed inset-0 z-50 bg-page" : "relative h-full w-full"}
+      className={`@container flex flex-col ${expanded ? "fixed inset-0 z-50 bg-page" : "relative h-full w-full"}`}
       role="region"
       aria-label="الاستاد ثلاثي الأبعاد"
       data-stadium-scene
     >
-      <SeatingWorld
-        data={data}
-        tier={tier}
-        collegeCode={profile.collegeCode}
-        gateId={gateIdFor(data.meta.gates, graduate?.stadiumGate)}
-        mySeat={mySeat}
-        screenMessage={screenMessage}
-      />
+      <div className="relative min-h-0 flex-1">
+        <SeatingWorld
+          data={data}
+          tier={tier}
+          collegeCode={profile.collegeCode}
+          gateId={gateIdFor(data.meta.gates, graduate?.stadiumGate)}
+          mySeat={mySeat}
+          screenMessage={screenMessage}
+        />
+      </div>
       <SeatViewControls
         data={data}
         mySeat={mySeat}

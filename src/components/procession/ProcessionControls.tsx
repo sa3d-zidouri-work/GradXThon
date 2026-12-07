@@ -1,6 +1,8 @@
 // The procession's controls over the scene: the clock, live and estimate tags, your moment,
 // play and pause, a scrubber across the whole procession, playback speed, and the
-// walk-with-me ride. Features 10, 14 (view) and 15. Owner: stream 6.
+// walk-with-me ride. On a phone-wide scene (the controls are a @container) the chips and the
+// bar shrink to one slim row each, so the walker the ride follows stays in view.
+// Features 10, 14 (view) and 15. Owner: stream 6.
 "use client";
 
 import { getJourneyData } from "@/data";
@@ -28,14 +30,14 @@ interface ProcessionControlsProps {
   canRide: boolean;
 }
 
-const chip = "rounded bg-page/85 px-2 py-1";
+const chip = "rounded bg-page/85 px-2 py-1 @max-md:px-1.5 @max-md:py-0.5";
 
-/** The next playback speed in the cycle ×1, ×10, ×60, ×300, ×1... */
+/** The next playback speed in the cycle ×1, ×2, ×1... */
 function nextSpeed(speed: number): number {
   return playbackSpeeds.find((option) => option > speed) ?? playbackSpeeds[0];
 }
 const button =
-  "rounded px-2 py-1 font-bold border border-line bg-card pointer-coarse:min-h-10 pointer-coarse:min-w-10 aria-pressed:bg-brand aria-pressed:text-on-brand";
+  "shrink-0 whitespace-nowrap rounded px-2 py-1 font-bold border border-line bg-card pointer-coarse:min-h-10 pointer-coarse:min-w-10 aria-pressed:bg-brand aria-pressed:text-on-brand @max-md:px-1.5";
 
 export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionControlsProps) {
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
@@ -51,10 +53,14 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
   const collegeOnStage = placeOnStage && findCollege(data, placeOnStage.collegeCode);
 
   return (
-    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-2 p-2 text-sm">
-      <div className="flex flex-wrap items-start gap-2">
+    <div className="@container pointer-events-none absolute inset-0 flex flex-col justify-between gap-2 p-2 text-sm">
+      <div className="flex flex-wrap items-start gap-2 @max-md:gap-1 @max-md:text-xs">
         <span className={`${chip} font-bold tabular-nums`}>{clockTime(time)}</span>
-        {live && <span className="rounded bg-red-700 px-2 py-1 font-bold">● {texts.live}</span>}
+        {live && (
+          <span className="rounded bg-red-700 px-2 py-1 font-bold @max-md:px-1.5 @max-md:py-0.5">
+            ● {texts.live}
+          </span>
+        )}
         {plan.yourPlace && (
           <span className={`${chip} text-brand`}>
             {plan.yourPlace.exact ? texts.yourCrossing : texts.collegeCrossing}{" "}
@@ -78,7 +84,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         </p>
       )}
 
-      <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg bg-page/85 p-1.5">
+      <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg bg-page/85 p-1.5 @max-md:p-1 @max-md:text-xs">
         <button
           type="button"
           className={button}
@@ -89,7 +95,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         </button>
         <input
           type="range"
-          className="h-6 min-w-32 flex-1 cursor-pointer accent-brand pointer-coarse:h-10"
+          className="h-6 min-w-32 flex-1 cursor-pointer accent-brand pointer-coarse:h-10 @max-md:min-w-14"
           aria-label={texts.timeline}
           min={from}
           max={to}

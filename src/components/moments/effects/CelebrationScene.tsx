@@ -28,7 +28,7 @@ export function CelebrationScene({ budget, tier, seed, colors }: CelebrationScen
       <ambientLight intensity={1.1} />
       <directionalLight position={[6, 12, 14]} intensity={2.2} color="#fff3d6" />
       {budget.confetti > 0 && <Confetti count={budget.confetti} seed={seed} colors={colors} />}
-      {budget.caps > 0 && <CapToss count={budget.caps} seed={seed} tasselColors={colors} />}
+      {budget.caps > 0 && <CapToss count={budget.caps} seed={seed} />}
       {budget.fireworks > 0 && <Fireworks shells={budget.fireworks} seed={seed} colors={colors} />}
     </Canvas>
   );

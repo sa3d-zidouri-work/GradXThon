@@ -6,6 +6,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useSyncExternalStore } from "react";
 import { askToSenseShake, canSenseShake } from "@/components/moments/motion-permission";
+import { useJourneyStore } from "@/state/journey-store";
 import { openingCues } from "./opening-script";
 import type { WelcomeWords } from "./opening-words";
 
@@ -40,6 +41,8 @@ export function ShowCaption({
 }: ShowCaptionProps) {
   const isFound = moment >= openingCues.seatFound;
   const canShake = useSyncExternalStore(neverChanges, canSenseShake, () => false);
+  // Only women wear the mortarboard at KFUPM; men celebrate without one.
+  const isFemale = useJourneyStore((state) => state.profile?.gender === "female");
   const leaveBy = (way: () => void) => () => {
     void askToSenseShake();
     way();
@@ -52,7 +55,7 @@ export function ShowCaption({
         {isFound ? (
           <motion.div key="found" className="flex flex-col items-center gap-2" {...rise}>
             <motion.p
-              className="text-4xl font-bold text-gold drop-shadow-[0_0_24px_rgb(245_197_66/0.55)] sm:text-6xl"
+              className="rounded-2xl bg-black/65 px-5 py-1 text-4xl font-bold text-gold shadow-[0_0_40px_rgb(0_0_0/0.8)] sm:text-6xl"
               initial={{ scale: 0.85, filter: "blur(8px)" }}
               animate={{ scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 0.7, ease: "easeOut" }}
@@ -106,7 +109,11 @@ export function ShowCaption({
             </button>
           </div>
           {!isExploring && <p className="text-sm text-white/75">أو اسحب لتدوير الملعب</p>}
-          {canShake && <p className="text-sm text-gold">سرّ صغير: هزّ جوالك في أي وقت لترمي قبعتك</p>}
+          {canShake && (
+            <p className="text-sm text-gold">
+              سرّ صغير: هزّ جوالك في أي وقت {isFemale ? "لترمي قبعتك" : "لتحتفل"}
+            </p>
+          )}
         </motion.div>
       )}
     </div>

@@ -62,7 +62,9 @@ export function NightFilmHud(props: NightFilmHudProps) {
             <AnimatePresence mode="wait">
               {shotIndex < 0 && (
                 <motion.div key="intro" {...fade} className="flex flex-col gap-1">
-                  <p className="text-3xl font-bold text-gold sm:text-4xl lg:text-5xl">{props.introTitle}</p>
+                  <p className="text-3xl font-bold text-gold sm:text-4xl lg:text-5xl">
+                    {props.introTitle}
+                  </p>
                   <p className="text-base text-white/85">{props.introLine}</p>
                 </motion.div>
               )}
@@ -72,7 +74,9 @@ export function NightFilmHud(props: NightFilmHudProps) {
                     {shotIndex + 1} / {shots.length}
                   </p>
                   <p className="text-3xl font-bold sm:text-4xl lg:text-5xl">{shot.title}</p>
-                  <p className="text-base leading-relaxed text-white/90 sm:text-lg lg:text-xl">{shot.line}</p>
+                  <p className="text-base leading-relaxed text-white/90 sm:text-lg lg:text-xl">
+                    {shot.line}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>

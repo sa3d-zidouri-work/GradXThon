@@ -1,5 +1,5 @@
-// Walk with me: the camera walks just behind you. It rises from your seat, follows the line
-// around the track and over the stage, and out of the exit gate; then the stadium's camera
+// Walk with me: the camera walks just behind you. It joins your walk just before the stage,
+// passes it with the line and follows the track out of the exit gate; then the stadium's camera
 // controls fly it back to the station's view. On a narrow (portrait) screen it steps further
 // back and widens its lens, so you and the path ahead stay in the frame. Feature 15.
 // Owner: stream 6.

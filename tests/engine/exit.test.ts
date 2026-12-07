@@ -1,11 +1,14 @@
-// Exit windows: each college leaves by the procession's exit gate as its march ends, in
-// walking order, and heads for its own exit's meeting point. Features 22 and 23.
+// Exit windows: each college leaves by its group's exit gate as its march ends, in walking
+// order: men west just south of the stage, women by the south-east tunnel at the route's end
+// (organizers' seating CAD). Features 22 and 23.
 import { describe, expect, it } from "vitest";
 import { getJourneyData } from "@/data";
 import {
   getCeremonyNight,
   getExitGateAt,
+  getExitWalk,
   getExitWindow,
+  getGroupExitPosition,
   getProcessionLineUp,
   getStageCrossingAt,
   profileFromGraduate,
@@ -70,5 +73,26 @@ describe("exit waves", () => {
     expect(
       getExitWindow(data, { gender: "male", collegeCode: "XYZ", degree: "bachelor" }),
     ).toBeNull();
+  });
+});
+
+describe("each group's exit gate", () => {
+  const walkOf = (groupId: string) =>
+    getExitWalk(data.procession, getGroupExitPosition(data, groupId));
+
+  it("sends the men off the west side just south of the stage", () => {
+    const men = walkOf("men");
+    const [stageX, stageZ] = data.procession.stageCrossing;
+    expect(men.leavePoint[0]).toBeCloseTo(stageX);
+    expect(men.leavePoint[1]).toBeGreaterThan(stageZ);
+    expect(men.exitPosition[0]).toBeLessThan(stageX);
+  });
+
+  it("walks the women on to the south-east tunnel at the route's end", () => {
+    for (const groupId of ["women-graduate", "women-bachelor"]) {
+      const women = walkOf(groupId);
+      expect(women.exitPosition).toEqual(data.procession.route.at(-1));
+      expect(women.offRouteMeters).toBe(0);
+    }
   });
 });
