@@ -1,19 +1,21 @@
-// The journey screen. Phones show one thing at a time: the journey home (greeting, progress,
-// today's station, every station as a numbered list), or one station page. Wide screens keep
-// the list beside the open station. A labeled bar opens maps, family sharing and the helper.
+// The journey screen. Phones show one thing at a time: today's station page when the journey
+// opens, or the journey home (greeting, progress, today's card, every station as a numbered
+// list). Wide screens keep the list beside the open station. A labeled bar opens maps, family
+// sharing and the helper.
 // Features 2 to 7 and 28 (layout). Owner: stream 3 (app shell and cards).
 "use client";
 
 import { AnimatePresence } from "motion/react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import type { Profile } from "@/contracts/domain";
-import { hasPicture } from "@/components/blueprint/blueprint-focus";
+import { hasPicture } from "@/components/blueprint/blueprint-caption";
 import { BlueprintHero } from "@/components/blueprint/BlueprintHero";
 import { stationSpeechText } from "@/components/cards/read-aloud";
 import { StationCard } from "@/components/cards/StationCard";
 import { useStationChanges } from "@/components/cards/use-station-changes";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
+import { ShakeToToss } from "@/components/moments/ShakeToToss";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { FamilySheet } from "@/components/share/FamilySheet";
 import { getJourneyData } from "@/data";
@@ -38,6 +40,11 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const { meta } = data;
   const journey = useJourneyStore();
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
+
+  // The journey opens on today's station (organizers' brief); "رحلتي" goes back to the list.
+  useEffect(() => {
+    useJourneyStore.setState({ selectedStationId: null, stationOpen: true });
+  }, []);
   const { changesByStation, markSeen } = useStationChanges(data.stations);
 
   const stations = getStationViews(data, profile, now);
@@ -59,7 +66,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
     <div style={collegeColor} className="min-h-dvh pb-24 lg:pb-10">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:grid lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] lg:gap-8 lg:pt-8">
+      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:grid lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] lg:gap-8 lg:pt-8">
+        <h1 className="sr-only">رحلة تخرج {personName}</h1>
         <aside
           className={`${journey.stationOpen ? "hidden" : "flex"} min-w-0 flex-col gap-5 lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:pb-4`}
         >
@@ -104,8 +112,9 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           </div>
         </aside>
 
-        <main
+        <section
           id={stationViewId}
+          aria-label={station.title}
           className={`${journey.stationOpen ? "flex" : "hidden"} min-w-0 flex-col gap-4 lg:flex`}
         >
           <StationTopBar
@@ -147,8 +156,9 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
               onComplete={() => journey.completeStation(station.id)}
             />
           </StationCarousel>
-        </main>
-      </div>
+          <ShakeToToss />
+        </section>
+      </main>
 
       <div className="lg:hidden">
         <AppNav />

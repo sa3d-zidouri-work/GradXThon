@@ -32,7 +32,7 @@ export function TierSwitch() {
             role="radio"
             aria-checked={isChosen}
             onClick={() => setTierOverride(tier)}
-            className={`px-2.5 py-1 font-bold ${isChosen ? "bg-brand text-on-brand" : "text-ink"}`}
+            className={`px-2.5 py-1 font-bold pointer-coarse:min-h-10 pointer-coarse:px-3.5 ${isChosen ? "bg-brand text-on-brand" : "text-ink"}`}
           >
             {label}
           </button>

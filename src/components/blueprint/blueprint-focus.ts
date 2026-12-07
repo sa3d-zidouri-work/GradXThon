@@ -1,7 +1,7 @@
-// What the picture at the top of a station shows: where the camera rests, what lights up
-// (your lot, your walk, your seat, the stage and the march), its title and its legend. Only
-// the stations about a place have a picture. The campus stations reuse the campus scene's own
-// plan, so the picture and the 3D view always agree.
+// What the blueprint shows for each station: where the camera rests and what lights up (your
+// lot, your bus line, your walk, your seat, the stage and the march). The station pictures
+// and the night film both read it. The campus stations reuse the campus scene's own plan, so
+// the picture and the 3D view always agree.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
@@ -17,18 +17,8 @@ export interface BlueprintPin {
   name: string;
 }
 
-/** The drawing styles the legend can explain. */
-export type LegendMark = "you" | "lot" | "stadium" | "walk" | "march" | "seats";
-
-export interface LegendItem {
-  mark: LegendMark;
-  label: string;
-}
-
 export interface BlueprintFocus {
   camera: BlueprintCamera;
-  title: string;
-  legend: LegendItem[];
   lotId: string | null;
   /** Lots of this parking category carry a full label; the rest only their number. */
   lotCategoryId: string | null;
@@ -40,14 +30,17 @@ export interface BlueprintFocus {
   showsStage: boolean;
 }
 
-/** The stations that have a picture, with how far each drawing leans back, in degrees. */
-const tilts = { rehearsal: 38, parking: 26, gate: 34, seating: 44, after: 32 };
-
-export type PictureStation = keyof typeof tilts;
-
-export function hasPicture(stationId: string): stationId is PictureStation {
-  return stationId in tilts;
-}
+/** How far each station's drawing leans back, in degrees. Labels stay level: no turn. */
+const tilts: Record<string, number> = {
+  rehearsal: 38,
+  parking: 26,
+  buses: 30,
+  gate: 34,
+  seating: 44,
+  procession: 48,
+  after: 32,
+};
+const usualTilt = 32;
 
 const none = {
   lotId: null,
@@ -68,20 +61,13 @@ function fieldCorners(data: JourneyData): GroundPoint[] {
   ];
 }
 
-function rehearsalFocus(data: JourneyData, tilt: number): BlueprintFocus {
-  return {
-    ...none,
-    camera: frameGround(fieldCorners(data), { tilt, padding: 0.5 }),
-    title: "ملعب البروفة والحفل",
-    legend: [
-      { mark: "you", label: "المنصة" },
-      { mark: "march", label: "مسار المسيرة" },
-      { mark: "seats", label: "مقاعد الخريجين" },
-    ],
-    pins: [{ at: data.seating.stage.center, name: "المنصة" }],
-    showsMarch: true,
-    showsStage: true,
-  };
+function stageCorners(data: JourneyData): GroundPoint[] {
+  const { center, width, depth } = data.seating.stage;
+  // The stage's long side runs north-south along the field's west end.
+  return [
+    [center[0] - depth / 2, center[1] - width / 2],
+    [center[0] + depth / 2, center[1] + width / 2],
+  ];
 }
 
 function parkingFocus(data: JourneyData, profile: Profile, tilt: number): BlueprintFocus {
@@ -90,12 +76,6 @@ function parkingFocus(data: JourneyData, profile: Profile, tilt: number): Bluepr
   return {
     ...none,
     camera: frameGround([...everyLot, ...fieldCorners(data)], { tilt, padding: 0.12 }),
-    title: "مواقف الحفل حول الاستاد",
-    legend: [
-      ...(lot ? [{ mark: "you" as const, label: "موقفك" }] : []),
-      { mark: "lot", label: "مواقف الحفل" },
-      { mark: "stadium", label: "الاستاد" },
-    ],
     lotId: lot?.id ?? null,
     lotCategoryId: lot?.categoryId ?? null,
     pins: lot ? [{ at: centerOf(lot.polygon), name: `موقفك ${lotLabel(data, lot.id)}` }] : [],
@@ -109,20 +89,14 @@ function seatingFocus(
   tilt: number,
 ): BlueprintFocus {
   const seat = seatForProfile(data.seating.blocks, profile, graduate);
-  const title = "مقعدك في الملعب";
-  if (!seat)
-    return { ...none, camera: frameGround(fieldCorners(data), { tilt }), title, legend: [] };
+  if (!seat) return { ...none, camera: frameGround(fieldCorners(data), { tilt }) };
   const at: GroundPoint = [seat.x, seat.z];
+  const name = graduate ? `صف ${seat.row} · مقعد ${seat.number}` : "منطقة كليتك";
   return {
     ...none,
     camera: frameGround([at], { tilt, minSpan: 48 }),
-    title,
-    legend: [
-      { mark: "you", label: graduate ? "مقعدك" : "منطقة كليتك" },
-      { mark: "seats", label: "مقاعد كليتك" },
-    ],
     blockId: seat.blockId,
-    pins: [{ at, name: graduate ? `صف ${seat.row} · مقعد ${seat.number}` : "منطقة كليتك" }],
+    pins: [{ at, name }],
   };
 }
 
@@ -130,24 +104,36 @@ export function stationFocus(
   data: JourneyData,
   profile: Profile,
   graduate: Graduate | null,
-  stationId: PictureStation,
+  stationId: string,
 ): BlueprintFocus {
-  const tilt = tilts[stationId];
-  if (stationId === "rehearsal") return rehearsalFocus(data, tilt);
+  const tilt = tilts[stationId] ?? usualTilt;
   if (stationId === "parking") return parkingFocus(data, profile, tilt);
   if (stationId === "seating") return seatingFocus(data, profile, graduate, tilt);
-
+  if (stationId === "rehearsal") {
+    return {
+      ...none,
+      camera: frameGround(fieldCorners(data), { tilt, padding: 0.5 }),
+      pins: [{ at: data.seating.stage.center, name: "المنصة" }],
+      showsMarch: true,
+      showsStage: true,
+    };
+  }
+  if (stationId === "procession") {
+    const points = [...stageCorners(data), data.procession.stageCrossing];
+    return {
+      ...none,
+      camera: frameGround(points, { tilt, minSpan: 90, padding: 0.6 }),
+      pins: [{ at: data.procession.stageCrossing, name: "مرورك بالمنصة" }],
+      showsMarch: true,
+      showsStage: true,
+    };
+  }
+  // The campus stations (buses, gate, after); any other station sees the stadium from afar.
   const view = getCampusView(data, profile, graduate, stationId);
-  const isGate = stationId === "gate";
   return {
     ...none,
     camera: frameGround(view.mapFocus, { tilt, minSpan: 160, padding: 0.5 }),
-    title: isGate ? "طريقك من مبنى التجمع إلى بوابتك" : "طرق الخروج ونقطة اللقاء",
-    legend: [
-      { mark: "you", label: isGate ? "مبنى التجمع وبوابتك" : "نقطة اللقاء" },
-      { mark: "walk", label: isGate ? "طريق المشي" : "طرق الخروج" },
-    ],
-    lineId: isGate ? null : view.yourLineId,
+    lineId: stationId === "buses" || stationId === "after" ? view.yourLineId : null,
     paths: view.walkPaths,
     pins: view.pins,
   };

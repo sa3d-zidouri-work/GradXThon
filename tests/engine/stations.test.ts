@@ -38,7 +38,7 @@ describe("today's station on the organizer data (Riyadh time)", () => {
     ["2027-04-15T13:00", "buses", "buses run until the gathering time"],
     ["2027-04-15T18:00", "gate", "walking to the gate"],
     ["2027-04-15T19:30", "seating", "seated: parking is behind you"],
-    ["2027-04-15T20:30", "certificate", "the ceremony"],
+    ["2027-04-15T20:30", "procession", "the ceremony"],
     ["2027-04-15T22:45", "after", "the ceremony is over: seating is behind you"],
     ["2027-05-10T10:00", "after", "after everything closes: the last station"],
   ])("at %s it is %s (%s)", (local, expected) => {

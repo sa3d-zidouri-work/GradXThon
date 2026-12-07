@@ -33,7 +33,7 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
           {events.map((event) => (
             <li key={event.id}>
               <a
-                className="underline"
+                className="inline-block py-1.5 underline"
                 href={googleCalendarLink(event, timeZone)}
                 target="_blank"
                 rel="noreferrer"

@@ -1,5 +1,5 @@
-// Words of congratulation at the top of the certificate station: the graduate's name, their
-// class, and a few lines for the night they cross the stage. Feature 14 (view).
+// Words of congratulation at the top of the procession station: the graduate's name, their
+// class, and a few lines for the night they pass the stage. Feature 14 (view).
 // Owner: stream 6 (procession and figures).
 import type { StationPanelProps } from "@/contracts/scene";
 import { CapIcon } from "@/components/shell/icons";

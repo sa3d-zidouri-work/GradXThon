@@ -42,7 +42,7 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
             <span className="text-2xl leading-none font-bold">
               {String(countdown[unit]).padStart(2, "0")}
             </span>
-            <span className="mt-1 text-[0.65rem] text-white/75">{countdownUnitLabels[unit]}</span>
+            <span className="mt-1 text-xs text-white/80">{countdownUnitLabels[unit]}</span>
           </div>
         ))}
       </div>

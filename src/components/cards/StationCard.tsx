@@ -122,6 +122,7 @@ export function StationCard(props: StationCardProps) {
       ))}
       <div data-r style={{ "--r": sections.length + 1 } as CSSProperties}>
         <FinishStation
+          stationOrder={station.order}
           isCompleted={props.isCompleted}
           nextTitle={props.nextTitle}
           itemsLeft={itemsLeft}

@@ -1,6 +1,6 @@
 // One graduate in a gown and mortarboard, with the stole and tassel in the college color.
 // Used for single figures: the graduate's own (highlighted, with a gold beacon), flag
-// bearers, the presenter on stage. Large groups use GownedCrowd, which draws the same shape.
+// bearers. Large groups use GownedCrowd, which draws the same shape.
 // The gowned figure used everywhere; feature 10. Owner: stream 6 (procession and figures).
 "use client";
 
@@ -24,8 +24,6 @@ interface GownedFigureProps {
   /** Turn around the vertical axis, in radians; 0 faces +z. */
   heading?: number;
   seated?: boolean;
-  /** Gown color, for figures that are not graduates (the presenter on stage). */
-  gownColor?: string;
 }
 
 export function GownedFigure({
@@ -36,7 +34,6 @@ export function GownedFigure({
   variant = "male",
   heading = 0,
   seated = false,
-  gownColor = figureLook.gown,
 }: GownedFigureProps) {
   const parts = getFigureParts();
   const stoleColor = highlighted ? figureLook.highlight : color;
@@ -45,7 +42,7 @@ export function GownedFigure({
       <group rotation={[0, heading, 0]} position={[0, seated ? -seatedDrop : 0, 0]}>
         <mesh geometry={parts.gown} castShadow>
           <meshStandardMaterial
-            color={gownColor}
+            color={figureLook.gown}
             roughness={0.85}
             emissive={highlighted ? figureLook.highlight : "#000000"}
             emissiveIntensity={highlighted ? 0.15 : 0}

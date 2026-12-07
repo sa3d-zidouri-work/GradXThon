@@ -1,6 +1,7 @@
 // The flag bearers: one walks a few steps ahead of each section of the line, carrying the
 // college flag (men, one per block) or the group flag (women, one per group), as in the
-// organizers' line-up charts. They rise at the start of the route and bow out at its end.
+// organizers' line-up charts. They rise at the start of the route and bow out where their
+// group leaves it for its exit gate.
 // Feature 10. Owner: stream 6 (procession and figures).
 "use client";
 
@@ -13,7 +14,7 @@ import { useProcessionClock } from "./procession-clock";
 import { processionLook } from "./procession-look";
 import type { ProcessionPlan } from "./procession-plan";
 
-/** Meters over which a bearer grows in at the route start and shrinks out at its end. */
+/** Meters over which a bearer grows in at the route start and shrinks out where it leaves. */
 const fadeLength = 2;
 
 function Flag({ color }: { color: string }) {
@@ -53,7 +54,8 @@ export function FlagBearers({ plan }: { plan: ProcessionPlan }) {
       const bearer = bearers.current[index];
       if (!bearer || !leader) return;
       const along = timeline.routeDistanceAt(leader, time) + processionLook.flagLead;
-      const size = Math.min(1, along / fadeLength, (route.length - along) / fadeLength);
+      const leavesAt = route.stageDistance + leader.exit.routeMeters;
+      const size = Math.min(1, along / fadeLength, (leavesAt - along) / fadeLength);
       bearer.visible = size > 0;
       if (!bearer.visible) return;
       const point = route.pointAt(along);

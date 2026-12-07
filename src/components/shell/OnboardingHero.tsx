@@ -45,8 +45,7 @@ export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
         رحلة الخريج
       </h1>
       <p className="max-w-md animate-rise text-lg leading-relaxed text-ink-quiet [animation-delay:120ms]">
-        من تأكيد تخرجك حتى لحظة استلام شهادتك: {stations.length} محطة، نريك منها ما يخصك فقط، وفي
-        وقته.
+        من تأكيد تخرجك حتى مسيرتك مع دفعتك: {stations.length} محطة، نريك منها ما يخصك فقط، وفي وقته.
       </p>
       <div className="relative w-full max-w-md animate-rise [animation-delay:180ms]">
         <TrackShape className="w-full drop-shadow-[0_20px_40px_rgb(0_0_0/0.45)]">

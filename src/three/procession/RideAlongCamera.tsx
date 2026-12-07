@@ -1,5 +1,5 @@
-// Walk with me: the camera walks just behind you. It rises from your seat, follows the line
-// around the track and over the stage, and back to your seat; then the stadium's camera
+// Walk with me: the camera walks just behind you. It joins your walk just before the stage,
+// passes it with the line and follows the track out of the exit gate; then the stadium's camera
 // controls fly it back to the station's view. On a narrow (portrait) screen it steps further
 // back and widens its lens, so you and the path ahead stay in the frame. Feature 15.
 // Owner: stream 6.
@@ -99,7 +99,7 @@ export function RideAlongCamera({ plan, shot }: RideAlongCameraProps) {
     const [x, y, z] = state.position.toArray();
     const [lookX, lookY, lookZ] = state.look.toArray();
     controls.setLookAt(x, y, z, lookX, lookY, lookZ, false);
-    if (time >= plan.timeline.backInSeatAt(walker)) stopWalkWithMe();
+    if (time >= plan.timeline.throughExitGateAt(walker)) stopWalkWithMe();
   });
 
   return null;

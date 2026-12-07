@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef } from "react";
 import type { Graduate, Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import { cameraBetween, flightMs, type BlueprintCamera } from "./blueprint-camera";
-import { stationFocus, type PictureStation } from "./blueprint-focus";
+import { pictureCaption, type PictureStation } from "./blueprint-caption";
+import { stationFocus } from "./blueprint-focus";
 import { buildShapes } from "./blueprint-shapes";
 import { BlueprintHud, updateHud } from "./BlueprintHud";
 import { BlueprintWorld } from "./BlueprintWorld";
@@ -32,6 +33,7 @@ export function BlueprintHero({ stationId, profile, graduate }: BlueprintHeroPro
     () => stationFocus(data, profile, graduate, stationId),
     [data, profile, graduate, stationId],
   );
+  const caption = pictureCaption(stationId);
   const viewRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -85,7 +87,7 @@ export function BlueprintHero({ stationId, profile, graduate }: BlueprintHeroPro
         className="bp-hero relative h-[min(44vh,330px)] overflow-hidden bg-[#f3efe4] lg:h-[380px]"
       >
         <div ref={tiltRef} className="absolute -inset-[35%] origin-center will-change-transform">
-          <svg ref={svgRef} className="size-full" role="img" aria-label={focus.title}>
+          <svg ref={svgRef} className="size-full" role="img" aria-label={caption.title}>
             <BlueprintWorld
               shapes={shapes}
               focus={focus}
@@ -96,10 +98,10 @@ export function BlueprintHero({ stationId, profile, graduate }: BlueprintHeroPro
         </div>
         <div aria-hidden="true" className="bp-vignette pointer-events-none absolute inset-0" />
         <p className="pointer-events-none absolute start-3 top-3 rounded-full bg-card/90 px-3.5 py-1.5 text-sm font-bold text-ink shadow-sm backdrop-blur sm:start-4 sm:top-4">
-          {focus.title}
+          {caption.title}
         </p>
       </div>
-      <BlueprintHud ref={hudRef} legend={focus.legend} />
+      <BlueprintHud ref={hudRef} legend={caption.legend} />
     </div>
   );
 }

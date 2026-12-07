@@ -1,9 +1,12 @@
-// Where each graduate of the line is at any moment of ceremony night: seated, walking to the
-// start of the route, on the route and over the stage, walking back, then seated again.
+// Where each graduate of the line is at any moment of ceremony night, by the organizers' rule:
+// seated through the program, then lining up at the start of the route, walking it past the
+// stage without stopping, leaving it for their group's exit gate (the engine's exit walk) and
+// gone once through it.
 // The line moves at the stage pace: place p crosses the stage at the engine's time for p,
-// and everyone walks at walkerSpacing / pace, so the line never bunches or breaks.
+// and everyone walks at the engine's line spacing / pace, so the line never bunches or breaks.
 // Feature 10. Owner: stream 6 (procession and figures).
 import type { GroundPoint } from "@/contracts/data-files";
+import type { ExitWalk } from "@/engine";
 import { type FigurePose, headingToward } from "@/three/figures/figure-pose";
 import type { RoutePath } from "./route-path";
 
@@ -11,6 +14,8 @@ export interface Walker {
   /** Place in line; 0 crosses the stage first. */
   position: number;
   seat: GroundPoint;
+  /** Where this walker's group leaves the route and the exit gate it walks to. */
+  exit: ExitWalk;
 }
 
 export interface TimelineInput {
@@ -21,13 +26,12 @@ export interface TimelineInput {
   speed: number;
   /** Seated figures face this point: the stage. */
   facing: GroundPoint;
-  /** Height of the ground at (x, z), e.g. the stage deck. */
-  groundHeight: (x: number, z: number) => number;
 }
 
 export interface ProcessionTimeline {
   leavesSeatAt(walker: Walker): number;
-  backInSeatAt(walker: Walker): number;
+  /** When the walker goes out of its group's exit gate. */
+  throughExitGateAt(walker: Walker): number;
   /** Meters along the route at `time`: negative before reaching it, past its length after. */
   routeDistanceAt(walker: Walker, time: number): number;
   /** Writes where the walker is at `time` into `pose`. */
@@ -37,10 +41,8 @@ export interface ProcessionTimeline {
 const gap = (a: GroundPoint, b: GroundPoint) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
 export function createProcessionTimeline(input: TimelineInput): ProcessionTimeline {
-  const { route, crossingAt, speed, facing, groundHeight } = input;
+  const { route, crossingAt, speed, facing } = input;
   const toStart = (walker: Walker) => gap(walker.seat, route.start);
-  const fromEnd = (walker: Walker) => gap(route.end, walker.seat);
-  const tripLength = (walker: Walker) => toStart(walker) + route.length + fromEnd(walker);
   const seconds = (meters: number) => (meters / speed) * 1000;
 
   const routeDistanceAt = (walker: Walker, time: number) =>
@@ -55,29 +57,31 @@ export function createProcessionTimeline(input: TimelineInput): ProcessionTimeli
   const poseAt = (walker: Walker, time: number, pose: FigurePose) => {
     const trip = toStart(walker) + routeDistanceAt(walker, time);
     const beforeRoute = toStart(walker);
-    const afterRoute = beforeRoute + route.length;
-    const seated = trip <= 0 || trip >= tripLength(walker);
+    const { routeMeters, offRouteMeters, leavePoint, exitPosition } = walker.exit;
+    const leavesRoute = beforeRoute + route.stageDistance + routeMeters;
+    const seated = trip <= 0;
     pose.seated = seated;
+    pose.visible = trip <= leavesRoute + offRouteMeters;
     pose.walked = seated ? 0 : trip;
     if (seated) {
       [pose.x, pose.z] = walker.seat;
       pose.heading = headingToward(...walker.seat, ...facing);
     } else if (trip < beforeRoute) {
       moveBetween(walker.seat, route.start, trip / beforeRoute, pose);
-    } else if (trip <= afterRoute) {
+    } else if (trip <= leavesRoute || offRouteMeters === 0) {
       const point = route.pointAt(trip - beforeRoute);
       [pose.x, pose.z, pose.heading] = [point.x, point.z, point.heading];
     } else {
-      moveBetween(route.end, walker.seat, (trip - afterRoute) / fromEnd(walker), pose);
+      moveBetween(leavePoint, exitPosition, Math.min(1, (trip - leavesRoute) / offRouteMeters), pose);
     }
-    pose.y = seated ? 0 : groundHeight(pose.x, pose.z);
+    pose.y = 0;
   };
 
   return {
     leavesSeatAt: (walker) =>
       crossingAt(walker.position) - seconds(toStart(walker) + route.stageDistance),
-    backInSeatAt: (walker) =>
-      crossingAt(walker.position) + seconds(route.length - route.stageDistance + fromEnd(walker)),
+    throughExitGateAt: (walker) =>
+      crossingAt(walker.position) + seconds(walker.exit.routeMeters + walker.exit.offRouteMeters),
     routeDistanceAt,
     poseAt,
   };

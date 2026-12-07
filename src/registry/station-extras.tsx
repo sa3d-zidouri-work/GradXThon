@@ -12,9 +12,10 @@ import { ExitPanel } from "@/components/exit/ExitPanel";
 import { GatePanel } from "@/components/exit/GatePanel";
 import { ParkingPanel } from "@/components/exit/ParkingPanel";
 import { PrayerSpots } from "@/components/helper/PrayerSpots";
-import { CertificatePanel } from "@/components/procession/CertificatePanel";
 import { GraduationWishes } from "@/components/procession/GraduationWishes";
+import { ProcessionPanel } from "@/components/procession/ProcessionPanel";
 import { SeatingPanel } from "@/components/stadium/SeatingPanel";
+import { GuestTicketsPanel } from "@/components/tickets/GuestTicketsPanel";
 
 // 3D scenes load only in the browser and only when their station is on screen.
 const SeatingScene = dynamic(
@@ -42,13 +43,14 @@ export interface StationExtras {
 const noExtras: StationExtras = { title: "", panels: [], scene: null };
 
 const extrasByStationId: Record<string, StationExtras> = {
+  invitations: { title: "ادعُ ضيوفك", panels: [GuestTicketsPanel], scene: null },
   parking: { title: "موقفك على الخريطة", panels: [ParkingPanel], scene: CampusScene },
   buses: { title: "حافلتك وخطها", panels: [BusPanel], scene: CampusScene },
   gate: { title: "طريقك إلى البوابة", panels: [GatePanel, PrayerSpots], scene: CampusScene },
   seating: { title: "شاهد مقعدك", panels: [SeatingPanel], scene: SeatingScene },
-  certificate: {
+  procession: {
     title: "عِش لحظة المسيرة",
-    panels: [CertificatePanel],
+    panels: [ProcessionPanel],
     scene: ProcessionScene,
     banner: GraduationWishes,
   },

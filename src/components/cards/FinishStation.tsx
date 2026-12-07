@@ -1,11 +1,16 @@
-// The end of a station page: "أنهيت هذه المحطة" marks it done (the progress bar fills and a
-// celebration plays), then names the next station. A station with a "bring" checklist stays
-// locked until every item is ticked; the locked button leads back to the checklist.
-// Requirement: a celebration on finishing each station; features 8 and 41.
-// Owner: stream 3 (app shell and cards).
+// The end of a station page: "أنهيت هذه المحطة" marks it done (the progress bar fills, a
+// celebration plays and the station's stamp slams down), then names the next station. A
+// station with a "bring" checklist stays locked until every item is ticked; the locked button
+// leads back to the checklist. Requirement: a celebration on finishing each station;
+// features 8 and 41. Owner: stream 3 (app shell and cards); the stamp comes from stream 4.
+"use client";
+
+import { useState } from "react";
+import { DoneStamp } from "@/components/moments/DoneStamp";
 import { CheckIcon, LockIcon } from "@/components/shell/icons";
 
 interface FinishStationProps {
+  stationOrder: number;
   isCompleted: boolean;
   nextTitle: string | null;
   /** Items of the "bring" checklist not ticked yet. */
@@ -19,17 +24,23 @@ const button =
 
 export function FinishStation(props: FinishStationProps) {
   const { isCompleted, nextTitle, itemsLeft } = props;
+  // Each station page mounts afresh, so this tells "finished just now" from "finished before".
+  const [finishedBefore] = useState(isCompleted);
+
   if (isCompleted) {
     return (
-      <p
+      <div
         role="status"
-        className="flex items-center gap-3 rounded-3xl border border-green/30 bg-green-soft p-5 font-semibold text-green"
+        className="flex items-center justify-between gap-3 rounded-3xl border border-green/30 bg-green-soft p-5 font-semibold text-green"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-green text-white">
-          <CheckIcon className="size-5" />
-        </span>
-        أنجزت هذه المحطة{nextTitle ? `. التالية: ${nextTitle}` : ". مبروك، أكملت الرحلة!"}
-      </p>
+        <p className="flex items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-green text-white">
+            <CheckIcon className="size-5" />
+          </span>
+          أنجزت هذه المحطة{nextTitle ? `. التالية: ${nextTitle}` : ". مبروك، أكملت الرحلة!"}
+        </p>
+        <DoneStamp stationOrder={props.stationOrder} justFinished={!finishedBefore} />
+      </div>
     );
   }
   const isLocked = itemsLeft > 0;

@@ -25,7 +25,8 @@
   --brand-deep: #1f454a;
   --brand-soft: #e3eef0;
   --on-brand: #ffffff;
-  --green: #49906d;
+  /* Deep enough for AA text on white, cream and green-soft. */
+  --green: #377656;
   --green-soft: #e4f1ea;
   /* "You are here": your lot, your seat, the current station. */
   --gold: #d49a2a;

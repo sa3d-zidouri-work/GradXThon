@@ -2,7 +2,8 @@
 // photos at the meeting point, waiting in the queue at the bus stop, or gone on a bus.
 // Feature 23. Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
-import { minute, photoMinutes, walkingMetersPerSecond, type ExitWalker } from "./exit-simulation";
+import { photoMinutes } from "@/components/exit/exit-waves";
+import { minute, walkingMetersPerSecond, type ExitWalker } from "./exit-simulation";
 import { pointAlongPath } from "./ground-geometry";
 
 export type WalkerState = "inside" | "walking" | "waiting" | "gone";

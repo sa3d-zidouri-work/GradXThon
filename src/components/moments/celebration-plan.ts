@@ -10,7 +10,7 @@ export type CelebrationSize = "small" | "big" | "finale";
 
 /**
  * A station celebrates once it has opened. On ceremony day every station celebrates big,
- * and the stations that start with the ceremony itself (the certificate and after) get the
+ * and the stations that start with the ceremony itself (the procession and after) get the
  * finale. Upcoming stations do not celebrate: null.
  */
 export function pickCelebrationSize(

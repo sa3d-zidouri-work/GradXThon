@@ -14,7 +14,7 @@
       "fov": 40
     },
     {
-      "id": "certificate",
+      "id": "procession",
       "position": [-10, 25, 55],
       "target": [-55, 0, 0],
       "fov": 45

@@ -11,16 +11,25 @@ async function startAsKnownGraduate(page: Page) {
   await page.getByLabel(/الرقم الجامعي/).fill(knownStudentId);
   await expect(page.getByText(`أهلًا ${knownName}`)).toBeVisible();
   await page.getByRole("button", { name: "ابدأ رحلتي" }).click();
-  await expect(page.getByRole("navigation", { name: "محطات الرحلة" })).toBeVisible();
+  await expect(cardTitle(page)).toBeVisible();
 }
 
 /** The title of the station card on screen (each card title has the id station-<id>). */
 const cardTitle = (page: Page) =>
   page.locator('h2[id^="station-"]').filter({ visible: true }).first();
 
-/** Phones and tablets start on the journey list; wide screens already show today's station. */
+/** The journey opens on today's station; phones and tablets go back to the list with "رحلتي". */
+async function showJourneyList(page: Page) {
+  const list = page.getByRole("navigation", { name: "محطات الرحلة" });
+  if (!(await list.isVisible())) await page.getByRole("button", { name: "رحلتي" }).first().click();
+  await expect(list).toBeVisible();
+}
+
+/** Opens today's station from the list when the list is on screen. */
 async function openTodayStation(page: Page) {
   const open = page.getByRole("button", { name: "افتح المحطة" });
+  // Wait for the page to draw either the list (phones) or the open station (wide screens).
+  await expect(open.or(cardTitle(page)).first()).toBeVisible();
   if (await open.isVisible()) await open.click();
   await expect(cardTitle(page)).toBeVisible();
 }
@@ -31,6 +40,7 @@ const todayTitle = (page: Page) =>
 
 test("a student ID fills the profile and the header greets the graduate", async ({ page }) => {
   await startAsKnownGraduate(page);
+  await showJourneyList(page);
   await expect(page.locator("header").getByText(knownName).first()).toBeVisible();
 });
 
@@ -47,6 +57,7 @@ test("arrow keys move between stations", async ({ page }) => {
 test("the time machine jumps to a station's day and back to now", async ({ page }) => {
   await startAsKnownGraduate(page);
   const today = await todayTitle(page).textContent();
+  await showJourneyList(page);
   await page.getByRole("button", { name: /آلة الزمن/ }).click();
   await page.getByRole("button", { name: /يوم المحطة 8:/ }).click();
   await expect(cardTitle(page)).toHaveText("الطريق إلى البوابة");
@@ -56,6 +67,7 @@ test("the time machine jumps to a station's day and back to now", async ({ page 
 
 test("the bring checklist stays ticked after reload", async ({ page }) => {
   await startAsKnownGraduate(page);
+  await showJourneyList(page);
   await page.getByRole("button", { name: /آلة الزمن/ }).click();
   await page.getByRole("button", { name: /يوم المحطة 8:/ }).click();
   const gown = page.getByRole("checkbox", { name: /زي التخرج كاملًا/ });
@@ -67,6 +79,7 @@ test("the bring checklist stays ticked after reload", async ({ page }) => {
 
 test("easy-read mode switches on", async ({ page }) => {
   await startAsKnownGraduate(page);
+  await showJourneyList(page);
   await page.getByRole("button", { name: /قراءة أسهل/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-easy-read", /.*/);
 });

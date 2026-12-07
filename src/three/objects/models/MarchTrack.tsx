@@ -1,5 +1,6 @@
-// Station 10 (certificate): a rolled diploma tied with a ribbon in your college's color, and
-// a graduation cap turning in the air above it. Feature 40.
+// Station 10 (procession): a strip of running track with a lane in your college's color,
+// and a graduation cap turning in the air above it. The organizers hand out no certificates
+// at the ceremony; the march is the moment. Feature 40.
 // Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -12,7 +13,7 @@ import type { ModelProps } from "./model-props";
 
 const capHeight = 0.9;
 
-export function Diploma({ accent }: ModelProps) {
+export function MarchTrack({ accent }: ModelProps) {
   const capRef = useRef<Group>(null);
   useFrame(({ clock }) => {
     const cap = capRef.current;
@@ -23,27 +24,15 @@ export function Diploma({ accent }: ModelProps) {
 
   return (
     <group>
-      <group position={[0.05, 0.14, 0.3]} rotation={[0, 0.35, 0]}>
-        <mesh rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.13, 0.13, 1.15, 24]} />
-          <ClayMaterial color={objectPalette.paper} />
+      <group position={[0, 0.04, 0.2]} rotation={[0, 0.35, 0]}>
+        <mesh>
+          <boxGeometry args={[1.5, 0.08, 0.5]} />
+          <ClayMaterial color={objectPalette.track} />
         </mesh>
-        {[-0.575, 0.575].map((x) => (
-          <mesh key={x} position={[x, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.135, 0.135, 0.02, 24]} />
-            <ClayMaterial color={objectPalette.paperShade} />
-          </mesh>
-        ))}
-        <mesh rotation={[0, Math.PI / 2, 0]}>
-          <torusGeometry args={[0.135, 0.03, 12, 32]} />
+        <mesh position={[0, 0.045, 0]}>
+          <boxGeometry args={[1.5, 0.01, 0.12]} />
           <ClayMaterial color={accent} />
         </mesh>
-        {[-1, 1].map((side) => (
-          <mesh key={side} position={[side * 0.05, -0.16, 0.12]} rotation={[0.3, 0, side * 0.35]}>
-            <boxGeometry args={[0.06, 0.22, 0.012]} />
-            <ClayMaterial color={accent} />
-          </mesh>
-        ))}
       </group>
       <group ref={capRef} position={[-0.05, capHeight, 0]} scale={1.3}>
         <GraduationCap />

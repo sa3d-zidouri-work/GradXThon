@@ -5,7 +5,7 @@
 import type { Ref } from "react";
 import type { CampusFile } from "@/contracts/data-files";
 import { scaleBarMeters, type BlueprintCamera } from "./blueprint-camera";
-import type { LegendItem, LegendMark } from "./blueprint-focus";
+import type { LegendItem, LegendMark } from "./blueprint-caption";
 
 /** The scale bar aims for about this many screen pixels. */
 const barTargetPx = 72;

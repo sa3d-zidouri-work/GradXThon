@@ -1,8 +1,9 @@
-// Each station's picture rests on what the station is about: every parking lot around the
-// stadium, your seat close up, the stage with the march, your walk to the gate. Stations that
-// are not about a place have no picture. Owner: stream 3 (app shell and cards).
+// Each station's blueprint view rests on what the station is about: every parking lot around
+// the stadium, your seat close up, the stage with the march, your walk to the gate. Only the
+// stations about a place open with the picture; the night film reads the rest. Owner: stream 3 (app shell and cards).
 import { describe, expect, it } from "vitest";
-import { hasPicture, stationFocus } from "@/components/blueprint/blueprint-focus";
+import { hasPicture } from "@/components/blueprint/blueprint-caption";
+import { stationFocus } from "@/components/blueprint/blueprint-focus";
 import { buildShapes } from "@/components/blueprint/blueprint-shapes";
 import { getJourneyData } from "@/data";
 import { findGraduate } from "@/engine";
@@ -34,6 +35,14 @@ describe("blueprint focus", () => {
     expect(focus.lotId).not.toBeNull();
     expect(focus.camera.span).toBeGreaterThan(1500);
     expect(focus.pins[0].name).toContain(focus.lotId);
+  });
+
+  it("lights up your bus line and the march for the night film", () => {
+    expect(stationFocus(data, profile, graduate, "buses").lineId).not.toBeNull();
+    expect(stationFocus(data, profile, graduate, "procession")).toMatchObject({
+      showsStage: true,
+      showsMarch: true,
+    });
   });
 
   it("draws the walk to your gate", () => {
