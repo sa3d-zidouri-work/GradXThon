@@ -6,7 +6,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Object3D, type InstancedMesh } from "three";
 import type { CampusFile, GroundPoint } from "@/contracts/data-files";
-import { pathLength, pointAlongPath } from "./ground-geometry";
+import { pathLength, pointAlongPath } from "./ground-points";
 
 const metersBetweenLamps = 36;
 const lampHeight = 7;

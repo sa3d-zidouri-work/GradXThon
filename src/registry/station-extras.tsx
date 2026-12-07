@@ -4,7 +4,6 @@
 // Owner: integration.
 "use client";
 
-import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import type { StationPanelProps, StationSceneProps } from "@/contracts/scene";
 import { BusPanel } from "@/components/exit/BusPanel";
@@ -15,19 +14,17 @@ import { PrayerTimesCard } from "@/components/helper/PrayerTimesCard";
 import { ProcessionPanel } from "@/components/procession/ProcessionPanel";
 import { SeatingPanel } from "@/components/stadium/SeatingPanel";
 import { GuestTicketsPanel } from "@/components/tickets/GuestTicketsPanel";
+import { lazyStationScene } from "@/three/world/lazy-station-scene";
 
-// 3D scenes load only in the browser and only when their station is on screen.
-const SeatingScene = dynamic(
-  () => import("@/three/stadium/SeatingScene").then((module) => module.SeatingScene),
-  { ssr: false },
+// 3D scenes load only in the browser, and only when the station's map step comes near.
+const SeatingScene = lazyStationScene(() =>
+  import("@/three/stadium/SeatingScene").then((module) => module.SeatingScene),
 );
-const ProcessionScene = dynamic(
-  () => import("@/three/procession/ProcessionScene").then((module) => module.ProcessionScene),
-  { ssr: false },
+const ProcessionScene = lazyStationScene(() =>
+  import("@/three/procession/ProcessionScene").then((module) => module.ProcessionScene),
 );
-const CampusScene = dynamic(
-  () => import("@/three/campus/CampusScene").then((module) => module.CampusScene),
-  { ssr: false },
+const CampusScene = lazyStationScene(() =>
+  import("@/three/campus/CampusScene").then((module) => module.CampusScene),
 );
 
 export interface StationExtras {

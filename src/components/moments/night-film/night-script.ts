@@ -15,7 +15,7 @@ import {
   getExitGateAt,
   getYourMoment,
 } from "@/engine";
-import { centerOf } from "@/three/campus/ground-geometry";
+import { centerOf } from "@/three/campus/ground-points";
 import { seatForProfile } from "@/three/stadium/seat-layout";
 import { nightFilmText as text } from "./night-film-text";
 import { pathBetween, pathLength, tidyPath } from "./night-path";
