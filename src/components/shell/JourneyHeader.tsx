@@ -1,0 +1,58 @@
+// Who this journey belongs to (name, college, degree) and the tools: time machine, easy-read
+// and "edit my details". Features 3, 7 and 43. Owner: stream 3 (app shell and cards).
+"use client";
+
+import type { College, Profile } from "@/contracts/domain";
+import { useJourneyStore } from "@/state/journey-store";
+import { EasyReadToggle } from "./EasyReadToggle";
+import { IconButton } from "./IconButton";
+import { ClockIcon, PencilIcon } from "./icons";
+import { degreeLabels, initialOf } from "./shell-text";
+
+interface JourneyHeaderProps {
+  profile: Profile;
+  personName: string;
+  college: College | null;
+  timeMachineOpen: boolean;
+  onToggleTimeMachine: () => void;
+}
+
+export function JourneyHeader(props: JourneyHeaderProps) {
+  const { profile, personName, college, timeMachineOpen, onToggleTimeMachine } = props;
+  const setProfile = useJourneyStore((state) => state.setProfile);
+
+  return (
+    <header className="flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg shadow-black/30 [text-shadow:0_1px_2px_rgb(0_0_0/0.4)]"
+        style={{ background: college?.color ?? "var(--gold)" }}
+      >
+        {initialOf(personName)}
+      </span>
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-lg leading-tight font-bold">
+          <span className="sr-only">رحلة تخرج </span>
+          {personName}
+        </h1>
+        <p className="truncate text-sm text-ink-quiet">
+          {college?.name} · {degreeLabels[profile.degree]}
+        </p>
+      </div>
+      <div className="flex shrink-0 gap-1.5">
+        <IconButton
+          label="آلة الزمن"
+          aria-expanded={timeMachineOpen}
+          aria-controls="time-machine"
+          onClick={onToggleTimeMachine}
+        >
+          <ClockIcon className="size-5" />
+        </IconButton>
+        <EasyReadToggle />
+        <IconButton label="تعديل بياناتي" onClick={() => setProfile(null)}>
+          <PencilIcon className="size-5" />
+        </IconButton>
+      </div>
+    </header>
+  );
+}

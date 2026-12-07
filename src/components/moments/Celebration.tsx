@@ -16,12 +16,9 @@ import { useFirstTime } from "./use-first-time";
 export function Celebration({
   stationId,
   isCeremonyDay,
-  finishedByGraduate = false,
 }: {
   stationId: string;
   isCeremonyDay: boolean;
-  /** The graduate finished it themselves, so it celebrates even before it opens. */
-  finishedByGraduate?: boolean;
 }) {
   const now = useNow();
   const profile = useJourneyStore((state) => state.profile);
@@ -29,8 +26,7 @@ export function Celebration({
   const station = data.stations.find((candidate) => candidate.id === stationId);
   const size =
     station && now !== null
-      ? (pickCelebrationSize(station, now, data.meta.ceremonyStartsAt, isCeremonyDay) ??
-        (finishedByGraduate ? "small" : null))
+      ? pickCelebrationSize(station, now, data.meta.ceremonyStartsAt, isCeremonyDay)
       : null;
   const key = `${stationId}:${size}`;
   const isFirstTime = useFirstTime(key);
