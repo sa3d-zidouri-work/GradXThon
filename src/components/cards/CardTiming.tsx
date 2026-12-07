@@ -1,6 +1,6 @@
 // "When": is the station open now, when does it open or close, and the next appointment, each
-// with how far away it is. Requirement: next appointment. Feature 4.
-// Owner: stream 3 (app shell and cards).
+// with how far away it is (kept on one line, so "يومًا" never wraps alone). A lone tile takes
+// the whole row. Requirement: next appointment. Feature 4. Owner: stream 3 (app shell and cards).
 import type { StationView } from "@/contracts/engine";
 import { CalendarIcon, ClockIcon } from "@/components/shell/icons";
 import { formatInZone } from "@/lib/time-zone";
@@ -12,10 +12,15 @@ interface CardTimingProps {
   timeZone: string;
 }
 
-function statusLine(station: StationView, now: number): string {
-  if (station.status === "open") return `مفتوحة الآن، تُغلق ${relativeTime(station.closesAt, now)}`;
-  if (station.status === "upcoming") return `تفتح ${relativeTime(station.opensAt, now)}`;
-  return `انتهت ${relativeTime(station.closesAt, now)}`;
+const statusWords: Record<StationView["status"], string> = {
+  open: "مفتوحة الآن، تُغلق",
+  upcoming: "تفتح",
+  done: "انتهت",
+};
+
+/** "خلال 115 يومًا" as one unbreakable phrase. */
+function Distance({ at, now, className = "" }: { at: number; now: number; className?: string }) {
+  return <span className={`whitespace-nowrap ${className}`}>{relativeTime(at, now)}</span>;
 }
 
 export function CardTiming({ station, now, timeZone }: CardTimingProps) {
@@ -27,11 +32,13 @@ export function CardTiming({ station, now, timeZone }: CardTimingProps) {
   const deadline = station.nextDeadline;
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className={`grid gap-3 ${deadline ? "sm:grid-cols-2" : ""}`}>
       <div className="flex gap-3 rounded-2xl bg-page p-4">
         <ClockIcon className="mt-0.5 size-5 shrink-0 text-brand" />
         <div>
-          <p className="font-semibold">{statusLine(station, now)}</p>
+          <p className="font-semibold">
+            {statusWords[station.status]} <Distance at={statusMoment} now={now} />
+          </p>
           <p className="text-sm text-ink-quiet">{fullDate(statusMoment)}</p>
         </div>
       </div>
@@ -41,7 +48,7 @@ export function CardTiming({ station, now, timeZone }: CardTimingProps) {
           <div>
             <p className="font-semibold">
               {deadline.label}{" "}
-              <span className="font-normal text-brand">{relativeTime(deadline.at, now)}</span>
+              <Distance at={deadline.at} now={now} className="font-normal text-brand" />
             </p>
             <p className="text-sm text-ink-quiet">{fullDate(deadline.at)}</p>
           </div>

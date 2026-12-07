@@ -61,7 +61,7 @@ export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
             </circle>
           )}
         </TrackShape>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white">
           <p className="text-xs text-white/80">حفل التخرج</p>
           <p className="text-sm font-bold sm:text-base">{ceremonyDate}</p>
           <p className="text-xs text-white/80">

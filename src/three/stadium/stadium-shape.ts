@@ -1,4 +1,4 @@
-// The built shape of the KFUPM stadium (Building 36): track, stands, main stand and masts,
+// The built shape of the KFUPM stadium (Building 36): track, stands and masts,
 // in meters in the stadium frame (contracts/scene.ts). These are architecture, not ceremony
 // data: the field, stage, screens, gates and seat blocks still come from
 // data/seating-layout.json. Feature 11. Owner: stream 5 (3D stadium and world).
@@ -6,8 +6,9 @@
 // Sources: the organizers' CAD seating plan draws the stadium as concentric rings around
 // two curve centers 72.4 m apart, at 54.8, 64.7, 74.8 and 84.8 m (measured at 9.74 points
 // per meter, the plan's own scale). Reval's Google Earth screenshots and the Class 55 photo
-// give the rest: one continuous bowl, a covered main stand on the south straight, "KFUPM"
-// spelled in light seats on the north straight and floodlight masts at the corners.
+// give the rest: one continuous bowl, a main stand on the south straight (its open upper
+// tier is a part, src/three/parts/main-stand), "KFUPM" spelled in light seats on the north
+// straight and floodlight masts at the corners.
 
 /** Every ring shares two curve centers, at x = ±halfStraight (CAD). */
 export const halfStraight = 36.2;
@@ -41,17 +42,6 @@ export const standsTopHeight = stands.frontWallHeight + stands.rows * stands.row
 
 /** The outer fence with the four gates (CAD ring 4). */
 export const perimeterRadius = 84.8;
-
-/** The covered main stand on the south straight (+z), built on the bank behind the rows. */
-export const mainStand = {
-  halfLength: 34,
-  roofHeight: 15,
-  /** How far the roof reaches over the seats, measured from the building's front. */
-  roofOverhang: 12,
-  buildingDepth: 8,
-  buildingHeight: 11,
-  vipBoxHalfLength: 8,
-};
 
 /** The word spelled in light seats on the north straight, read from the field. */
 export const seatLetters = { word: "KFUPM", halfLength: 32 };

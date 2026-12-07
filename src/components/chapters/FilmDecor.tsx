@@ -1,10 +1,12 @@
-// The small pieces that make a frame feel like a film: letterbox bars that slide in, a gold
-// progress line, and the label every AI-made clip carries. Features 33 and 34.
+// The small pieces that make a frame feel like a film: letterbox bars in the page's deep night
+// color that slide in, a gold progress line, the label every AI-made clip carries and the skip
+// button, both inside the picture below the top bar. Features 33 and 34.
 // Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { motion } from "motion/react";
 
+/** Each bar takes 8% of the frame; the skip button and the label start just below that. */
 export function Letterbox() {
   return (
     <>
@@ -12,7 +14,7 @@ export function Letterbox() {
         <motion.div
           key={edge}
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 ${edge} bg-black`}
+          className={`pointer-events-none absolute inset-x-0 ${edge} bg-page-deep`}
           initial={{ height: "0%" }}
           animate={{ height: "8%" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -37,9 +39,21 @@ export function ProgressLine({ seconds }: { seconds: number }) {
 
 export function AiMadeLabel() {
   return (
-    <p className="absolute start-3 top-3 rounded bg-black/50 px-2 py-0.5 text-xs text-ink-quiet">
+    <p className="absolute start-3 top-[calc(8%+1rem)] rounded bg-page-deep/70 px-2 py-0.5 text-xs text-ink-quiet">
       مشهد مُولَّد بالذكاء الاصطناعي
     </p>
+  );
+}
+
+/** A 44 px tap target, fully inside the picture, never on the letterbox bar. */
+export function SkipButton({ onSkip }: { onSkip: () => void }) {
+  return (
+    <button
+      className="absolute end-2 top-[calc(8%+0.25rem)] flex min-h-11 min-w-11 items-center justify-center rounded-full bg-page-deep/70 px-4 text-sm text-ink hover:bg-page-deep/90"
+      onClick={onSkip}
+    >
+      تخطي
+    </button>
   );
 }
 

@@ -1,7 +1,8 @@
 // The living clock: turns a moment into how the 3D world looks. The sky color and sunlight
 // follow the real sun over the stadium; the show (stage, beams) runs during the ceremony and
-// dimly at the rehearsal; the stands fill from gate opening to the start. Plain functions,
-// no React. Feature 44. Owner: stream 5 (3D stadium and world).
+// dimly at the rehearsal; the stands fill from gate opening to the start. Light mode uses the
+// daylight look: the ceremony day's afternoon sun with the show and stands as they are now.
+// Plain functions, no React. Feature 44. Owner: stream 5 (3D stadium and world).
 import { Color } from "three";
 import type { JourneyMeta } from "@/contracts/domain";
 import { directionInFrame, sunPosition } from "./sun-position";
@@ -28,6 +29,8 @@ const minute = 60_000;
 /** Gates open three hours before the start (5 PM for an 8 PM ceremony). */
 const gatesOpenMinutes = 180;
 const ceremonyMinutes = 150;
+/** Light mode's sun: five hours before the start (3 PM for an 8 PM ceremony). */
+const daylightLeadMinutes = 300;
 
 const palettes = {
   day: { zenith: "#3d7bd1", horizon: "#bcd6ee", fog: "#a9c3dc" },
@@ -60,6 +63,15 @@ export function livingLook(now: number, meta: JourneyMeta, place: Place): Living
     ambient: 0.55 + 2.2 * (1 - night),
     groundBounce: `#${new Color("#a89878").lerp(new Color("#1d1a2e"), night).getHexString()}`,
   };
+}
+
+/** Light mode's look: the ceremony day's afternoon sun and sky, with the stage show and the
+ *  stands as they are at `now`, so the ceremony stays set up in clear daylight. */
+export function daylightLook(now: number, meta: JourneyMeta, place: Place): LivingLook {
+  const afternoon = meta.ceremonyStartsAt - daylightLeadMinutes * minute;
+  const look = livingLook(afternoon, meta, place);
+  const { show, crowd } = livingLook(now, meta, place).lighting;
+  return { ...look, lighting: { night: 0, show, crowd } };
 }
 
 /** 1 while the ceremony runs, half at the rehearsal, with 20-minute fades. */

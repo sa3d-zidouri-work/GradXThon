@@ -4,6 +4,7 @@
 "use client";
 
 import { useState } from "react";
+import { secondaryButton } from "@/components/cards/button-styles";
 import type { Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import { findCollege, getCountdown } from "@/engine";
@@ -44,11 +45,7 @@ export function StoryCardButton({ profile, now }: { profile: Profile; now: numbe
   };
 
   return (
-    <button
-      className="rounded border border-brand px-4 py-2 text-brand disabled:opacity-60"
-      onClick={shareStoryCard}
-      disabled={isDrawing}
-    >
+    <button type="button" className={secondaryButton} onClick={shareStoryCard} disabled={isDrawing}>
       {isDrawing ? "نجهّز بطاقتك..." : "شارك بطاقة قصتي (سناب وحالة واتساب)"}
     </button>
   );

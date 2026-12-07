@@ -1,5 +1,5 @@
 // The KFUPM stadium (Building 36) as a miniature model: track and field, the oval bowl with
-// "KFUPM" in its seats and guests filling it, the covered main stand, floodlights, the stage
+// "KFUPM" in its seats and guests filling it, the main stand, floodlights, the stage
 // with its screens and beams, the twelve field screens, the gates and every graduate chair.
 // Field, stage, screens, gates and seat blocks come from data/seating-layout.json, the VIP and
 // faculty chairs from data/official-seats.json; how bright and full it is comes from the
@@ -9,12 +9,12 @@
 
 import type { Vector3 } from "three";
 import type { JourneyData } from "@/contracts/domain";
+import { MainStand } from "@/three/parts/main-stand/MainStand";
 import { useWorldSettings } from "@/three/world/world-settings";
 import { FieldAndTrack } from "./FieldAndTrack";
 import { FieldScreens } from "./FieldScreens";
 import { Floodlights } from "./Floodlights";
 import { Gates } from "./Gates";
-import { MainStand } from "./MainStand";
 import { OfficialSeats } from "./OfficialSeats";
 import type { ScreenMessage } from "./screen-feed";
 import { SeatBlocks } from "./SeatBlocks";

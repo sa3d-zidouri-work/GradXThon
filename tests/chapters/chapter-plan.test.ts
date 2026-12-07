@@ -1,5 +1,6 @@
-// Tests for when chapters play (features 33 and 34) and for data/chapters.json itself:
-// every station has a chapter, and a new clip only needs its paths in the JSON.
+// Tests for when chapters play and how they fold away (features 33 and 34), and for
+// data/chapters.json itself: every station has a chapter, and a new clip only needs its paths
+// in the JSON.
 // Owner: stream 8 (chapters and card objects).
 import { describe, expect, it } from "vitest";
 import chaptersJson from "../../data/chapters.json";
@@ -8,6 +9,7 @@ import {
   filmTimeLimitMs,
   findChapter,
   initialChapterMode,
+  planBandChange,
   planOpening,
 } from "@/components/chapters/chapter-plan";
 import { chaptersFileSchema } from "@/contracts/data-files";
@@ -86,5 +88,21 @@ describe("planOpening", () => {
 describe("filmTimeLimitMs", () => {
   it("waits a few seconds past the clip's length before moving on", () => {
     expect(filmTimeLimitMs({ ...opening, durationSeconds: 6 })).toBe(10_000);
+  });
+});
+
+describe("planBandChange", () => {
+  it("glides the film into its chip while the reader can see the band's top", () => {
+    expect(planBandChange({ bandTop: 0, isCalm: false })).toBe("glide");
+    expect(planBandChange({ bandTop: 480, isCalm: false })).toBe("glide");
+  });
+
+  it("holds the page still once the reader has scrolled past the band's top", () => {
+    expect(planBandChange({ bandTop: -1, isCalm: false })).toBe("hold-page");
+    expect(planBandChange({ bandTop: -600, isCalm: true })).toBe("hold-page");
+  });
+
+  it("changes at once, without a glide, with reduced motion or easy-read", () => {
+    expect(planBandChange({ bandTop: 120, isCalm: true })).toBe("instant");
   });
 });

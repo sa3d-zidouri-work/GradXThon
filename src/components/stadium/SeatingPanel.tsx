@@ -1,6 +1,5 @@
 // Seating station panel: your row and column in large figures, your block and gate, and a
-// switch that previews
-// your name on the stadium screens. Features 12, 13 and 45.
+// gold check box that previews your name on the stadium screens. Features 12, 13 and 45.
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
@@ -40,9 +39,10 @@ export function SeatingPanel({ profile, graduate }: StationPanelProps) {
         العمود الذهبي في الاستاد يحدد مقعدك، وتراه عائلتك من المدرجات.
       </p>
       {hasName && (
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-page px-4 py-3 transition-colors has-checked:border-brand has-checked:bg-brand/10">
           <input
             type="checkbox"
+            className="size-5 shrink-0 accent-gold"
             checked={namePreview}
             onChange={(event) => setNamePreview(event.target.checked)}
           />
@@ -59,7 +59,7 @@ function SeatFact({ label, value, isMain }: { label: string; value: string; isMa
     <div
       className={`flex flex-col gap-0.5 rounded-2xl px-4 py-3 ${isMain ? "bg-brand text-on-brand" : "bg-page"}`}
     >
-      <dt className={`text-xs ${isMain ? "text-white/85" : "text-ink-quiet"}`}>{label}</dt>
+      <dt className={`text-xs ${isMain ? "text-on-brand/80" : "text-ink-quiet"}`}>{label}</dt>
       <dd className={`font-bold tabular-nums ${isMain ? "text-4xl leading-none" : "text-lg"}`}>
         {value}
       </dd>

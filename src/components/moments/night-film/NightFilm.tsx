@@ -15,6 +15,7 @@ import { getJourneyData } from "@/data";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
 import { useDeviceTier } from "@/three/world/device-tier";
+import { writeShowClock } from "../night-alive/ShowClock";
 import { walkedShare } from "./night-film-draw";
 import { playFinale, playShotCue } from "./night-film-sound";
 import { nightFilmText as text } from "./night-film-text";
@@ -61,10 +62,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
     const minute = Math.floor(frame.clock / 60_000);
     if (clock.current && minute !== shownMinute.current) {
       shownMinute.current = minute;
-      clock.current.textContent = formatInZone(frame.clock, timeZone, {
-        hour: "numeric",
-        minute: "2-digit",
-      });
+      writeShowClock(clock.current, frame.clock, timeZone);
     }
     bar.current?.querySelectorAll<HTMLElement>("[data-fill]").forEach((fill, index) => {
       fill.style.transform = `scaleX(${walkedShare(index, frame)})`;

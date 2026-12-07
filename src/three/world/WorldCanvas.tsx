@@ -1,5 +1,6 @@
 // The shared 3D canvas every station scene draws into: the camera rig (opening shot and
-// smooth flights), the living sky and its light, and quality set by the device tier. It stops
+// smooth flights), the living sky and its light (daylight when the page is in light mode,
+// unless the scene asks for its own lighting), and quality set by the device tier. It stops
 // animating while scrolled off screen, loads the full tier's effects only on that tier, and on
 // the lite tier lowers the pixel ratio if the frame rate still drops.
 // Features 17, 28 and 44. Owner: stream 5 (3D stadium and world).
@@ -16,6 +17,7 @@ import { KeyLight } from "./KeyLight";
 import { SkyDome } from "./SkyDome";
 import { useLivingLook } from "./use-living-look";
 import { useOnScreen } from "./use-on-screen";
+import { usePageTheme } from "./use-page-theme";
 import { WorldSettingsProvider, type WorldLighting } from "./world-settings";
 
 interface WorldCanvasProps {
@@ -41,7 +43,8 @@ const litePixelRatio = { normal: 1, struggling: 0.75 };
 
 export function WorldCanvas(props: WorldCanvasProps) {
   const { shot, tier, view, lighting, isPaused = false, children } = props;
-  const look = useLivingLook();
+  const isLightPage = usePageTheme() === "light";
+  const look = useLivingLook(isLightPage && !lighting);
   const levels = lighting ?? look.lighting;
   const isFull = tier === "full";
   const isLifeSize = isLifeSizeShot(view);
@@ -73,7 +76,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
         <CameraRig shot={shot} view={view} />
         {isFull && (
           <Suspense fallback={null}>
-            <MiniatureEffects tiltShift={!isLifeSize} />
+            <MiniatureEffects tiltShift={!isLifeSize} night={levels.night} />
           </Suspense>
         )}
         <PerformanceMonitor onDecline={isFull ? stepDownTier : () => setIsLiteStruggling(true)} />
