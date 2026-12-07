@@ -6,6 +6,7 @@
 import type { College } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { StationFilm } from "@/components/chapters/StationFilm";
+import { useT } from "@/i18n/use-t";
 import { ReadAloudButton } from "./ReadAloudButton";
 import { UpdatedBadge } from "./UpdatedBadge";
 
@@ -23,11 +24,16 @@ interface CardHeaderProps {
 
 export function CardHeader(props: CardHeaderProps) {
   const { station, stationCount, personName, college, speechText, timeZone } = props;
+  const t = useT();
   return (
     <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-ink-quiet tabular-nums">
-          المحطة {station.order} من {stationCount} · {station.phase}
+          {t("cards.stationOfTotal", {
+            order: station.order,
+            total: stationCount,
+            phase: station.phase,
+          })}
         </span>
         <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand">
           {props.statusLabel}

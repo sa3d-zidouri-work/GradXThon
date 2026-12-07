@@ -2,7 +2,11 @@
 // needed now, open, opening on a date, or over. Requirement: show progress clearly; feature 4.
 // Owner: stream 3 (app shell and cards).
 import type { StationView } from "@/contracts/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import type { MessageKey } from "@/i18n/messages";
+import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
+import { dateLocale } from "./date-locale";
 
 export type StationTone = "done" | "now" | "open" | "later" | "over";
 
@@ -16,21 +20,33 @@ export function describeStation(
   station: StationView,
   isCompleted: boolean,
   timeZone: string,
+  language: Language = defaultLanguage,
 ): StationStatusLine {
-  if (isCompleted) return { tone: "done", label: "أنجزتها" };
-  if (station.isToday && station.status === "open") return { tone: "now", label: "مطلوبة الآن" };
-  if (station.isToday)
-    return { tone: "now", label: `التالية · ${shortDay(station.opensAt, timeZone)}` };
-  if (station.status === "open") return { tone: "open", label: "مفتوحة الآن" };
-  if (station.status === "upcoming") {
-    return { tone: "later", label: `تفتح ${shortDay(station.opensAt, timeZone)}` };
+  const say = (key: MessageKey, day?: number) =>
+    translate(
+      language,
+      key,
+      day === undefined ? undefined : { day: shortDay(day, timeZone, language) },
+    );
+  if (isCompleted) return { tone: "done", label: say("shell.statusDone") };
+  if (station.isToday && station.status === "open") {
+    return { tone: "now", label: say("shell.statusNeededNow") };
   }
-  return { tone: "over", label: "انتهت" };
+  if (station.isToday) return { tone: "now", label: say("shell.statusNextOn", station.opensAt) };
+  if (station.status === "open") return { tone: "open", label: say("shell.statusOpenNow") };
+  if (station.status === "upcoming") {
+    return { tone: "later", label: say("shell.statusOpensOn", station.opensAt) };
+  }
+  return { tone: "over", label: say("shell.statusOver") };
 }
 
-/** "21 مارس": the day only, which is all a list row needs. */
-export function shortDay(moment: number, timeZone: string): string {
-  return formatInZone(moment, timeZone, { day: "numeric", month: "long" });
+/** "21 March": the day only, which is all a list row needs. */
+export function shortDay(
+  moment: number,
+  timeZone: string,
+  language: Language = defaultLanguage,
+): string {
+  return formatInZone(moment, timeZone, { day: "numeric", month: "long" }, dateLocale(language));
 }
 
 /** How many of the stations the graduate has finished, for the progress bar. */
@@ -38,7 +54,7 @@ export function countCompleted(stations: StationView[], completedIds: string[]):
   return stations.filter((station) => completedIds.includes(station.id)).length;
 }
 
-/** The stations grouped by phase, in journey order ("قبل الحفل", "البروفة والوصول", ...). */
+/** The stations grouped by phase, in journey order ("Before the ceremony", ...). */
 export function groupByPhase(
   stations: StationView[],
 ): { phase: string; stations: StationView[] }[] {

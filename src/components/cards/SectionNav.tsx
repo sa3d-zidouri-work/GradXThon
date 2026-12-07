@@ -4,6 +4,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/i18n/use-t";
 import { sectionAnchor, type StationSection } from "./station-sections";
 
 interface SectionNavProps {
@@ -14,6 +15,7 @@ interface SectionNavProps {
 export function SectionNav({ stationId, sections }: SectionNavProps) {
   const [currentId, setCurrentId] = useState(sections[0]?.id);
   const navRef = useRef<HTMLElement>(null);
+  const t = useT();
 
   // The step on screen is the last one whose top has passed the upper third of the window.
   useEffect(() => {
@@ -56,7 +58,7 @@ export function SectionNav({ stationId, sections }: SectionNavProps) {
   return (
     <nav
       ref={navRef}
-      aria-label="خطوات المحطة"
+      aria-label={t("cards.stepsLabel")}
       className="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-page/95 px-4 py-2.5 backdrop-blur sm:-mx-0 sm:rounded-2xl sm:px-2"
     >
       {sections.map((section, index) => (

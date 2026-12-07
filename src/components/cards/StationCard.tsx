@@ -1,12 +1,15 @@
 // One station page, walked in numbered steps: (1) what to do, with the one clear action,
 // (2) when and where, with what is yours, (3) the station's map or 3D step when it has one,
-// (4) what to prepare, then "أنهيت هذه المحطة". Requirement: each station shows do now, bring
-// and next appointment, step by step. Features 4 and 7. Owner: stream 3 (app shell and cards).
+// (4) what to prepare, then "I've finished this station". Requirement: each station shows do
+// now, bring and next appointment, step by step. Features 4 and 7.
+// Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
 import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
+import type { MessageKey } from "@/i18n/messages";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { getStationExtras } from "@/registry/station-extras";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { BringChecklist } from "./BringChecklist";
@@ -45,8 +48,12 @@ interface StationCardProps {
 export function StationCard(props: StationCardProps) {
   const { station, profile, graduate, now, timeZone } = props;
   const tier = useDeviceTier();
+  const t = useT();
+  const language = useLanguage();
   const extras = getStationExtras(station.id);
-  const sections = stationSections(station, extras.title);
+  // The registry names its map step by a registry message key.
+  const seeTitle = extras.title && t(extras.title as MessageKey);
+  const sections = stationSections(station, seeTitle, language);
   const Scene = extras.scene;
 
   const content: Record<StationSectionId, ReactNode> = {
@@ -60,7 +67,7 @@ export function StationCard(props: StationCardProps) {
     when: (
       <>
         <CardTiming station={station} now={now} timeZone={timeZone} />
-        <PersonalFacts facts={personalFacts(station.id, graduate, timeZone)} />
+        <PersonalFacts facts={personalFacts(station.id, graduate, timeZone, language)} />
         <DetailTiles details={station.details} location={station.location} />
         <GuestInfo guests={station.guests} />
       </>
@@ -97,7 +104,7 @@ export function StationCard(props: StationCardProps) {
           statusLabel={props.statusLabel}
           personName={props.personName}
           college={props.college}
-          speechText={stationSpeechText(station, timeZone)}
+          speechText={stationSpeechText(station, timeZone, language)}
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}
@@ -123,7 +130,7 @@ export function StationCard(props: StationCardProps) {
           onComplete={props.onComplete}
         />
       </div>
-      <p className="text-xs text-ink-quiet">المصدر: {station.source}</p>
+      <p className="text-xs text-ink-quiet">{t("cards.source", { source: station.source })}</p>
     </article>
   );
 }

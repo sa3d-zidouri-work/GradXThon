@@ -93,3 +93,16 @@ describe("the organizer data stays as received", () => {
     expect(personalizeStation(station, data.graduates[0], timeZone).summary).toBe("موعدك قريب.");
   });
 });
+
+describe("personal text in English", () => {
+  it("names the seat in English words and writes the day as an English date", () => {
+    const graduate = data.graduates[0];
+    const station: Station = {
+      ...data.stations[0],
+      summary: "Your seat (seat_row and seat_number), on (gown_pickup_date).",
+    };
+    const summary = personalizeStation(station, graduate, timeZone, "en").summary;
+    expect(summary).toContain(`(row ${graduate.seat.row} and seat ${graduate.seat.number})`);
+    expect(summary).toMatch(/\((Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) /);
+  });
+});

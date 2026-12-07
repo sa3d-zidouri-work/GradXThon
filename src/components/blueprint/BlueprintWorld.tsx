@@ -1,7 +1,8 @@
 // The blueprint drawing: one SVG of the campus and stadium in meters, drawn in the
 // university's colors like the organizers' gates schematic. The camera (BlueprintHero) moves
 // the "world" group; lines keep their screen width at any zoom, and labels keep their screen
-// size through the --u variable (screen pixels per meter, inverted). Feature 28.
+// size through the --u variable (screen pixels per meter, inverted). On the dark theme the same
+// drawing becomes a night plan: dark paper and lit lines. Feature 28.
 // Owner: stream 3 (app shell and cards).
 import { memo, type Ref } from "react";
 import { seatPosition } from "@/three/stadium/seat-layout";
@@ -43,7 +44,7 @@ function Stadium({ shapes, focus }: { shapes: BlueprintShapes; focus: BlueprintF
         width={track.width}
         height={track.height}
         rx={track.radius}
-        className="fill-[#e3b7a2] stroke-[#b98a74]"
+        className="fill-[#e3b7a2] stroke-[#b98a74] dark:fill-[#5a3a2e] dark:stroke-[#7d5443]"
         style={thin}
       />
       <rect
@@ -51,12 +52,16 @@ function Stadium({ shapes, focus }: { shapes: BlueprintShapes; focus: BlueprintF
         y={-field.width / 2}
         width={field.length}
         height={field.width}
-        className="fill-[#cfe3d2] stroke-white"
+        className="fill-[#cfe3d2] stroke-white dark:fill-[#1f3a2b] dark:stroke-white/50"
         strokeWidth={1.5}
         style={thin}
       />
-      <path d={`M0 ${-field.width / 2}V${field.width / 2}`} className="stroke-white" style={thin} />
-      <circle r={9.15} fill="none" className="stroke-white" style={thin} />
+      <path
+        d={`M0 ${-field.width / 2}V${field.width / 2}`}
+        className="stroke-white dark:stroke-white/50"
+        style={thin}
+      />
+      <circle r={9.15} fill="none" className="stroke-white dark:stroke-white/50" style={thin} />
       <rect
         {...stage}
         rx={1.5}
@@ -88,7 +93,12 @@ function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWor
     <g ref={worldRef}>
       <Grid />
       <rect x={-3000} y={-3000} width={6000} height={6000} fill="url(#bp-grid)" />
-      <g className="stroke-[#e9e2d2]" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <g
+        className="stroke-[#e9e2d2] dark:stroke-[#1f3236]"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         {shapes.roads.map((road) => (
           <path key={road.id} d={road.d} strokeWidth={road.width} />
         ))}
@@ -106,15 +116,23 @@ function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWor
           className={
             lot.id === focus.lotId
               ? "bp-pulse-fill fill-gold/40 stroke-gold"
-              : "fill-[#dfe9ef] stroke-[#9db4c2]"
+              : "fill-[#dfe9ef] stroke-[#9db4c2] dark:fill-[#1a2c36] dark:stroke-[#4d6b7e]"
           }
           strokeWidth={lot.id === focus.lotId ? 2.5 : 1}
         />
       ))}
       {shapes.buildings.map((building) => (
         <g key={building.id}>
-          <path d={building.d} transform="translate(3 4)" className="fill-ink/10" />
-          <path d={building.d} className="fill-[#d7dcd6] stroke-brand/60" style={thin} />
+          <path
+            d={building.d}
+            transform="translate(3 4)"
+            className="fill-ink/10 dark:fill-black/30"
+          />
+          <path
+            d={building.d}
+            className="fill-[#d7dcd6] stroke-brand/60 dark:fill-[#23302f]"
+            style={thin}
+          />
         </g>
       ))}
       <Stadium shapes={shapes} focus={focus} />
@@ -146,7 +164,7 @@ function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWor
         <path
           d={shapes.march}
           fill="none"
-          className="bp-march stroke-[#6b4fa8]"
+          className="bp-march stroke-[#6b4fa8] dark:stroke-[#a48ae0]"
           strokeWidth={4}
           style={thin}
         />

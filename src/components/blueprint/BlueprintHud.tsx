@@ -2,8 +2,13 @@
 // the ground coordinates under the camera, a north arrow and a scale bar. The camera updates
 // the live parts straight in the DOM each frame (updateHud), so React does not re-render.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
+"use client";
+
 import type { Ref } from "react";
 import type { CampusFile } from "@/contracts/data-files";
+import type { Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
+import { useT } from "@/i18n/use-t";
 import { scaleBarMeters, type BlueprintCamera } from "./blueprint-camera";
 
 const metersPerDegree = 111_320;
@@ -27,6 +32,7 @@ export function updateHud(
   camera: BlueprintCamera,
   scale: number,
   campus: CampusFile,
+  language: Language,
 ) {
   const [lat, long] = groundToLatLong(camera.x, camera.y, campus);
   const coords = hud.querySelector<HTMLElement>("[data-hud=coords]");
@@ -35,7 +41,12 @@ export function updateHud(
   const bar = hud.querySelector<HTMLElement>("[data-hud=bar]");
   if (bar) bar.style.width = `${Math.round(meters * scale)}px`;
   const barLabel = hud.querySelector<HTMLElement>("[data-hud=bar-label]");
-  if (barLabel) barLabel.textContent = meters >= 1000 ? `${meters / 1000} كم` : `${meters} م`;
+  if (barLabel) {
+    barLabel.textContent =
+      meters >= 1000
+        ? translate(language, "blueprint.kilometers", { value: meters / 1000 })
+        : translate(language, "blueprint.meters", { value: meters });
+  }
   const north = hud.querySelector<HTMLElement>("[data-hud=north]");
   if (north) north.style.transform = `rotate(${(campus.frameBearingDeg ?? 0) + camera.spin}deg)`;
 }
@@ -51,6 +62,7 @@ interface BlueprintHudProps {
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export function BlueprintHud({ ref, order, total, phase, estimate }: BlueprintHudProps) {
+  const t = useT();
   return (
     <div
       ref={ref}
@@ -99,7 +111,7 @@ export function BlueprintHud({ ref, order, total, phase, estimate }: BlueprintHu
         </div>
         {estimate && (
           <p className="rounded-full bg-card/80 px-2.5 py-1 text-xs text-ink-quiet backdrop-blur">
-            مخطط تقريبي من خرائط المنظمين
+            {t("blueprint.estimatePlan")}
           </p>
         )}
       </div>

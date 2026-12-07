@@ -6,6 +6,8 @@ import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { getCampusView } from "@/three/campus/campus-view";
 import { seatForProfile } from "@/three/stadium/seat-layout";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { frameGround, type BlueprintCamera } from "./blueprint-camera";
 
 export interface BlueprintPin {
@@ -77,11 +79,13 @@ const angles: Record<string, { tilt: number; spin: number }> = {
   after: { tilt: 36, spin: -6 },
 };
 
+/** What the blueprint shows for the station, with its pins named in the language. */
 export function stationFocus(
   data: JourneyData,
   profile: Profile,
   graduate: Graduate | null,
   stationId: string,
+  language: Language = defaultLanguage,
 ): BlueprintFocus {
   const angle = angles[stationId] ?? { tilt: 32, spin: 0 };
   const seat = seatForProfile(data.seating.blocks, profile, graduate);
@@ -93,7 +97,7 @@ export function stationFocus(
       camera: frameGround([seatPoint], { ...angle, minSpan: 34 }),
       seat: seatPoint,
       blockId: seat?.blockId ?? null,
-      pins: [{ at: seatPoint, name: "مقعدك" }],
+      pins: [{ at: seatPoint, name: translate(language, "blueprint.yourSeat") }],
     };
   }
   if (stationId === "procession") {
@@ -104,7 +108,12 @@ export function stationFocus(
       seat: seatPoint,
       showsMarch: true,
       showsStage: true,
-      pins: [{ at: data.procession.stageCrossing, name: "مرورك بالمنصة" }],
+      pins: [
+        {
+          at: data.procession.stageCrossing,
+          name: translate(language, "blueprint.yourStageCrossing"),
+        },
+      ],
     };
   }
   if (stationId === "rehearsal") {

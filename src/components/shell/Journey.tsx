@@ -18,6 +18,7 @@ import { JourneyProgress } from "@/components/progress/JourneyProgress";
 import { FamilySheet } from "@/components/share/FamilySheet";
 import { getJourneyData } from "@/data";
 import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
 import { useJourneyStore } from "@/state/journey-store";
 import { AppNav } from "./AppNav";
@@ -39,20 +40,22 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const { meta } = data;
   const journey = useJourneyStore();
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
+  const t = useT();
+  const language = useLanguage();
 
-  // The journey opens on today's station (organizers' brief); "رحلتي" goes back to the list.
+  // The journey opens on today's station (organizers' brief); "My journey" goes back to the list.
   useEffect(() => {
     useJourneyStore.setState({ selectedStationId: null, stationOpen: true });
   }, []);
   // "Updated" badges compare the Arabic source, so switching language never counts as a change.
   const { changesByStation, markSeen } = useStationChanges(getJourneyData().stations);
 
-  const stations = getStationViews(data, profile, now);
+  const stations = getStationViews(data, profile, now, language);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
   const station = stations.find((candidate) => candidate.id === journey.selectedStationId) ?? today;
   const next = stations.find((candidate) => candidate.order === station.order + 1) ?? null;
   const college = findCollege(data, profile.collegeCode);
-  const personName = displayName(profile, meta.batch);
+  const personName = displayName(profile, meta.batch, language);
   const isCompleted = journey.completedIds.includes(station.id);
   const collegeColor = { "--college": college?.color } as CSSProperties;
   const graduate = findGraduate(data, profile);
@@ -66,7 +69,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
       <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:grid lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] lg:gap-8 lg:pt-8">
-        <h1 className="sr-only">رحلة تخرج {personName}</h1>
+        <h1 className="sr-only">{t("shell.journeyHeading", { name: personName })}</h1>
         <aside
           className={`${journey.stationOpen ? "hidden" : "flex"} min-w-0 flex-col gap-5 lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:pb-4`}
         >
@@ -141,7 +144,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             <StationCard
               station={station}
               stationCount={stations.length}
-              statusLabel={describeStation(station, isCompleted, meta.timeZone).label}
+              statusLabel={describeStation(station, isCompleted, meta.timeZone, language).label}
               profile={profile}
               graduate={graduate}
               college={college}

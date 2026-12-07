@@ -1,9 +1,12 @@
 // The station's details for this graduate's gender (time window, place, dress code, what is not
 // allowed) and its general place, as labeled tiles. Requirement: show only relevant info.
 // Feature 4. Owner: stream 3 (app shell and cards).
+"use client";
+
 import type { GenderDetails } from "@/contracts/domain";
 import { PinIcon, WarningIcon } from "@/components/shell/icons";
-import { detailLabels } from "./detail-labels";
+import { useLanguage } from "@/i18n/use-t";
+import { detailLabel } from "./detail-labels";
 
 interface DetailTilesProps {
   details: GenderDetails | null;
@@ -11,6 +14,7 @@ interface DetailTilesProps {
 }
 
 export function DetailTiles({ details, location }: DetailTilesProps) {
+  const language = useLanguage();
   const entries = Object.entries(details ?? {});
   if (location && !details?.location) entries.unshift(["location", location]);
   if (entries.length === 0) return null;
@@ -27,7 +31,7 @@ export function DetailTiles({ details, location }: DetailTilesProps) {
           <dt className="flex items-center gap-1.5 text-sm text-ink-quiet">
             {key === "location" && <PinIcon className="size-4" />}
             {Array.isArray(value) && <WarningIcon className="size-4 text-red" />}
-            {detailLabels[key] ?? key}
+            {detailLabel(key, language) ?? key}
           </dt>
           <dd>
             {Array.isArray(value) ? (

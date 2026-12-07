@@ -1,5 +1,5 @@
-// The end of a station page: "أنهيت هذه المحطة" marks it done (the progress bar fills, a
-// celebration plays and the station's stamp slams down), then offers the next station.
+// The end of a station page: "I've finished this station" marks it done (the progress bar
+// fills, a celebration plays and the station's stamp slams down), then offers the next station.
 // Requirement: a celebration on finishing each station; feature 8. Owner: stream 3 (app shell
 // and cards); the stamp comes from stream 4.
 "use client";
@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { DoneStamp } from "@/components/moments/DoneStamp";
 import { CheckIcon } from "@/components/shell/icons";
+import { useT } from "@/i18n/use-t";
 
 interface FinishStationProps {
   stationOrder: number;
@@ -21,6 +22,7 @@ export function FinishStation({
   nextTitle,
   onComplete,
 }: FinishStationProps) {
+  const t = useT();
   // Each station page mounts afresh, so this tells "finished just now" from "finished before".
   const [finishedBefore] = useState(isCompleted);
 
@@ -32,7 +34,7 @@ export function FinishStation({
       >
         <p className="flex items-center gap-2">
           <CheckIcon className="size-5 shrink-0" />
-          أنجزت هذه المحطة{nextTitle ? `. التالية: ${nextTitle}` : ". مبروك، أكملت الرحلة!"}
+          {nextTitle ? t("cards.finishedNext", { next: nextTitle }) : t("cards.finishedAll")}
         </p>
         <DoneStamp stationOrder={stationOrder} justFinished={!finishedBefore} />
       </div>
@@ -42,10 +44,10 @@ export function FinishStation({
     <button
       type="button"
       onClick={onComplete}
-      className="flex h-14 items-center justify-center gap-2 rounded-3xl border-2 border-green bg-card text-lg font-bold text-green transition hover:bg-green hover:text-white active:scale-[0.98]"
+      className="flex h-14 items-center justify-center gap-2 rounded-3xl border-2 border-green bg-card text-lg font-bold text-green transition hover:bg-green hover:text-on-brand active:scale-[0.98]"
     >
       <CheckIcon className="size-5" />
-      أنهيت هذه المحطة
+      {t("cards.finishStation")}
     </button>
   );
 }

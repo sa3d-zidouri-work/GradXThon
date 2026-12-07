@@ -30,10 +30,14 @@ function Chip({ text, tone }: { text: string; tone: "brand" | "lot" | "gold" }) 
   const width = text.length * 6.4 + 16;
   const fill = {
     brand: "fill-card stroke-brand",
-    lot: "fill-card stroke-[#5b7f99]",
+    lot: "fill-card stroke-[#5b7f99] dark:stroke-[#7fa3bd]",
     gold: "fill-gold stroke-gold",
   }[tone];
-  const ink = { brand: "fill-brand", lot: "fill-[#2f5670]", gold: "fill-ink" }[tone];
+  const ink = {
+    brand: "fill-brand",
+    lot: "fill-[#2f5670] dark:fill-[#a9c6da]",
+    gold: "fill-ink dark:fill-on-brand",
+  }[tone];
   return (
     <>
       <rect

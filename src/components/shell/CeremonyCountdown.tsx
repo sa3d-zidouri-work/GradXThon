@@ -1,9 +1,12 @@
 // The countdown to the ceremony in the journey header: days, hours, minutes and seconds,
 // ticking with the real clock or the time machine, then a congratulation once it starts.
 // Requirement: countdown to the ceremony. Feature 6. Owner: stream 3 (app shell and cards).
+"use client";
+
 import type { Gender } from "@/contracts/domain";
 import { getCountdown } from "@/engine";
-import { countdownUnitLabels, genderLabels } from "./shell-text";
+import { useLanguage, useT } from "@/i18n/use-t";
+import { classGraduate, countdownUnitKeys } from "./shell-text";
 
 interface CeremonyCountdownProps {
   startsAt: number;
@@ -15,12 +18,14 @@ interface CeremonyCountdownProps {
 const units = ["days", "hours", "minutes", "seconds"] as const;
 
 export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCountdownProps) {
+  const t = useT();
+  const language = useLanguage();
   const countdown = getCountdown(startsAt, now);
 
   if (countdown.isOver) {
     return (
       <p className="text-center text-lg font-bold">
-        ألف مبروك يا {genderLabels[gender]} الدفعة {batch}
+        {t("shell.congratulations", { name: classGraduate(gender, batch, language) })}
       </p>
     );
   }
@@ -28,13 +33,13 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
   return (
     <div
       role="timer"
-      aria-label="العد التنازلي للحفل"
+      aria-label={t("shell.countdownLabel")}
       className="flex items-center justify-between gap-3"
     >
-      <p className="text-sm leading-tight text-white/85">
-        باقي على
+      <p className="text-sm leading-tight text-on-brand/85">
+        {t("shell.countdownLeadTop")}
         <br />
-        ليلة الحفل
+        {t("shell.countdownLeadBottom")}
       </p>
       <div className="flex gap-3 tabular-nums sm:gap-4">
         {units.map((unit) => (
@@ -42,7 +47,7 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
             <span className="text-2xl leading-none font-bold">
               {String(countdown[unit]).padStart(2, "0")}
             </span>
-            <span className="mt-1 text-xs text-white/80">{countdownUnitLabels[unit]}</span>
+            <span className="mt-1 text-xs text-on-brand/80">{t(countdownUnitKeys[unit])}</span>
           </div>
         ))}
       </div>

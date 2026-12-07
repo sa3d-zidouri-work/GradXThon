@@ -1,5 +1,6 @@
-// The cards' Arabic wording rules: relative times, invitation counts, changed fields in words,
-// the graduate's own facts and the read-aloud text. Owner: stream 3 (app shell and cards).
+// The cards' wording rules in Arabic and English: relative times, invitation counts, changed
+// fields in words, the graduate's own facts and the read-aloud text.
+// Owner: stream 3 (app shell and cards).
 import { describe, expect, it } from "vitest";
 import { invitationCount } from "@/components/cards/card-text";
 import { describeChange } from "@/components/cards/describe-change";
@@ -78,5 +79,32 @@ describe("personalFacts and read-aloud", () => {
     expect(text).toContain(pickup.title);
     for (const step of pickup.steps) expect(text).toContain(step);
     expect(text).toContain(pickup.bring[0]);
+  });
+});
+
+describe("the cards in English", () => {
+  const now = Date.UTC(2027, 3, 1, 9);
+  const timeZone = "Asia/Riyadh";
+
+  it("says how far away a moment is in English", () => {
+    expect(relativeTime(now + 3 * DAY, now, "en")).toBe("in 3 days");
+    expect(relativeTime(now - 2 * HOUR, now, "en")).toBe("2 hours ago");
+  });
+
+  it("counts invitations the English way", () => {
+    expect(invitationCount(1, "en")).toBe("One invitation");
+    expect(invitationCount(2, "en")).toBe("2 invitations");
+    expect(invitationCount(11, "en")).toBe("11 invitations");
+  });
+
+  it("names a changed field and writes its dates in English", () => {
+    const at = String(Date.UTC(2027, 3, 15, 17));
+    const words = describeChange(
+      { stationId: "x", field: "closesAt", before: at, after: at },
+      timeZone,
+      "en",
+    );
+    expect(words.label).toBe("Closing time");
+    expect(words.after).toContain("Apr");
   });
 });
