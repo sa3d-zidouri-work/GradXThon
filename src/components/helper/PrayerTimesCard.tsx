@@ -89,7 +89,7 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
 
       <p className="text-sm text-ink-quiet">
         <span className="me-1 inline-block size-2 rounded-full bg-brand" aria-hidden />
-        المظلل يحين وأنت في الجامعة قبل بدء الحفل.
+        الوقت المظلَّل يحين وأنت في الجامعة قبل بدء الحفل.
       </p>
 
       {nextPrayer && (
