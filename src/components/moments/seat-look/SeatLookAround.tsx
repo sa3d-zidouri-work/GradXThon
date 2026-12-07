@@ -1,19 +1,20 @@
 // "Look around from your seat": the whole screen becomes the graduate's own chair on ceremony
 // night. On a phone they hold it up and turn to look around (the class seated beside them,
-// the guests in the stands, their name on the big screens); anywhere else they drag.
+// the guests in the stands, their name on the big screens); anywhere else they drag. A tap
+// on any chair or the stands moves them there (sit anywhere, see anyone, seat-spots.ts).
 // Built on features 12 and 13 (the view from your seat). Owner: stream 4 (moments).
 "use client";
 
 import { motion } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { CloseIcon } from "@/components/shell/icons";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
-import { chairViewShot } from "@/three/stadium/seat-view";
 import { seatLookText as text } from "./seat-look-text";
+import { chairSpot, type SittingSpot, standSpot } from "./seat-spots";
 import { useSeatGaze } from "./use-seat-gaze";
 
 const SeatLookStadium = dynamic(
@@ -31,8 +32,17 @@ interface SeatLookAroundProps {
 
 export function SeatLookAround(props: SeatLookAroundProps) {
   const { profile, graduate, seat, tier, onClose } = props;
-  const shot = chairViewShot(seat, getJourneyData().seating.stage);
-  const { gaze, followsPhone, lookAtStage, dragHandlers } = useSeatGaze(shot.position, shot.target);
+  const data = getJourneyData();
+  const [yours] = useState(() => chairSpot(data, seat, seat, graduate !== null));
+  const [spot, setSpot] = useState<SittingSpot>(yours);
+  const { gaze, followsPhone, lookAtStage, faceFrom, dragHandlers } = useSeatGaze(
+    yours.shot.position,
+    yours.shot.target,
+  );
+  const sitAt = (next: SittingSpot) => {
+    setSpot(next);
+    faceFrom(next.shot.position, next.shot.target);
+  };
 
   const closeOnEscape = useEffectEvent((event: KeyboardEvent) => {
     if (event.key === "Escape") onClose();
@@ -42,7 +52,6 @@ export function SeatLookAround(props: SeatLookAroundProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
 
-  const place = graduate ? text.seat(seat.row, seat.number) : text.collegeArea;
   return (
     <motion.div
       role="dialog"
@@ -61,14 +70,17 @@ export function SeatLookAround(props: SeatLookAroundProps) {
           profile={profile}
           graduate={graduate}
           tier={tier}
-          shot={shot}
+          shot={yours.shot}
+          eye={spot.shot.position}
           gaze={gaze}
+          onSeatTap={(tapped) => sitAt(chairSpot(data, tapped, seat, graduate !== null))}
+          onStandTap={(point) => sitAt(standSpot(data, [point.x, point.y, point.z]))}
         />
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-linear-to-b from-black/70 to-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-12">
         <div>
           <p className="text-xl font-bold text-gold">{text.name}</p>
-          <p className="text-sm text-white/85">{place}</p>
+          <p className="text-sm text-white/85">{spot.caption}</p>
         </div>
         <button
           type="button"
@@ -84,13 +96,24 @@ export function SeatLookAround(props: SeatLookAroundProps) {
         <p className="text-center text-sm text-white/90">
           {followsPhone ? text.turnThePhone : text.drag}
         </p>
-        <button
-          type="button"
-          onClick={lookAtStage}
-          className="pointer-events-auto h-11 rounded-full bg-gold px-5 text-sm font-bold text-brand-deep"
-        >
-          {text.lookAtStage}
-        </button>
+        <div className="flex flex-wrap justify-center gap-2">
+          {!spot.isYours && (
+            <button
+              type="button"
+              onClick={() => sitAt(yours)}
+              className="pointer-events-auto h-11 rounded-full bg-white/15 px-5 text-sm font-bold backdrop-blur hover:bg-white/25"
+            >
+              {text.backToYourSeat}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={lookAtStage}
+            className="pointer-events-auto h-11 rounded-full bg-gold px-5 text-sm font-bold text-brand-deep"
+          >
+            {text.lookAtStage}
+          </button>
+        </div>
       </div>
     </motion.div>
   );
