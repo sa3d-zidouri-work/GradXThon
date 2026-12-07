@@ -26,7 +26,7 @@ export function LiveBanner({ now }: { now: number }) {
       aria-label="الحفل مباشر"
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col gap-2 rounded-lg border border-brand/50 bg-card p-3 shadow-lg shadow-black/40"
+      className="flex flex-col gap-2 rounded-lg border border-brand/50 bg-card p-3 shadow-lg shadow-brand-deep/10"
     >
       <div className="flex items-center gap-2">
         <span className="relative flex size-2.5" aria-hidden>

@@ -18,7 +18,7 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
     <div
       role="region"
       aria-label="جولة المحكّمين"
-      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-black/50 backdrop-blur"
+      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-brand-deep/10 backdrop-blur"
     >
       <p className="text-sm">
         <span className="font-bold text-brand">

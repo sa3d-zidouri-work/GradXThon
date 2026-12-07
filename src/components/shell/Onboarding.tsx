@@ -71,7 +71,7 @@ export function Onboarding() {
 
       <form
         onSubmit={start}
-        className="flex animate-rise flex-col gap-6 rounded-3xl border border-line bg-card/80 p-5 shadow-2xl shadow-black/40 [animation-delay:240ms] sm:p-7"
+        className="flex animate-rise flex-col gap-6 rounded-3xl border border-line bg-card p-5 shadow-xl shadow-brand-deep/10 [animation-delay:240ms] sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
           <div>

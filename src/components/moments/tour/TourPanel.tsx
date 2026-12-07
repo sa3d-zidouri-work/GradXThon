@@ -28,7 +28,7 @@ export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
     <div
       role="dialog"
       aria-label="جولة المحكّمين"
-      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-3 rounded-xl border border-brand/50 bg-card p-4 shadow-lg shadow-black/50"
+      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-3 rounded-xl border border-brand/50 bg-card p-4 shadow-lg shadow-brand-deep/10"
     >
       <h2 className="text-lg font-bold text-brand">جولة المحكّمين</h2>
       <p className="text-sm text-ink-quiet">
