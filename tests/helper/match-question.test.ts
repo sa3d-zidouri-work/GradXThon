@@ -26,6 +26,17 @@ describe("findBestItem", () => {
     ["وين اركب الباص", "bus-where"],
     ["متى يبدأ الحفل", "ceremony-when"],
     ["وش الممنوع في اللبس", "dress-not-allowed"],
+    ["متى أستلم الزي؟", "gown-when"],
+    ["وين ألاقي الروب", "gown-where"],
+    ["كم ضيف أقدر أجيب؟", "invites-count"],
+    ["كم شخص أقدر أعزم؟", "invites-count"],
+    ["كم عدد المدعوين؟", "invites-count"],
+    ["وين الحفل؟", "ceremony-when"],
+    ["متى ينتهي الحفل", "ceremony-end"],
+    ["كم مدة الحفل", "ceremony-end"],
+    ["وين أقعد؟", "seat-where"],
+    ["هل في مواقف لذوي الإعاقة؟", "accessibility"],
+    ["نسيت وين وقفت سيارتي", "bus-card"],
   ])("understands %s", (question, expectedId) => {
     expect(findBestItem(items, question, asMan)?.id).toBe(expectedId);
   });

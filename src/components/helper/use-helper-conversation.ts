@@ -12,7 +12,7 @@ import { askHelper } from "./ask-helper";
 import type { ConversationMessage } from "./HelperMessage";
 
 const noAnswerText =
-  "لم أجد إجابة لهذا السؤال في دليل الحفل. جرّب صياغة أخرى أو اختر سؤالًا من الاقتراحات.";
+  "لم أجد إجابة لهذا السؤال في دليل الحفل. جرّب صياغة أخرى أو اختر سؤالًا من الاقتراحات، أو افتح محطة اليوم.";
 
 export function useHelperConversation(profile: Profile, now: number) {
   const data = getJourneyData();
@@ -54,10 +54,14 @@ export function useHelperConversation(profile: Profile, now: number) {
     });
     setIsWaiting(false);
     if (response.questionId) alreadyAsked.current.push(response.questionId);
+    // With no answer, today's station is still one tap away, so no question is a dead end.
+    const today = pickTodayStation(data.stations, now);
     const station =
       response.stationId && response.stationTitle
         ? { id: response.stationId, title: response.stationTitle }
-        : null;
+        : response.answer
+          ? null
+          : { id: today.id, title: today.title };
     addMessage({ from: "helper", text: response.answer ?? noAnswerText, station });
     setSuggestions(response.suggestions);
   }
