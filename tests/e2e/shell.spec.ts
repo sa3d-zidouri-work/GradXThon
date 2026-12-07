@@ -21,6 +21,8 @@ const cardTitle = (page: Page) =>
 /** Phones and tablets start on the journey list; wide screens already show today's station. */
 async function openTodayStation(page: Page) {
   const open = page.getByRole("button", { name: "افتح المحطة" });
+  // Wait for the page to draw either the list (phones) or the open station (wide screens).
+  await expect(open.or(cardTitle(page)).first()).toBeVisible();
   if (await open.isVisible()) await open.click();
   await expect(cardTitle(page)).toBeVisible();
 }
