@@ -8,7 +8,8 @@
 import { useEffect } from "react";
 import { CelebrationBurst } from "@/components/moments/CelebrationBurst";
 import type { Graduate, Profile } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { soundCameraAlert } from "./camera-alert";
 import { CompanionSteps } from "./CompanionSteps";
@@ -17,6 +18,7 @@ import { getFamilyCompanion, getFamilyTurn } from "./family-companion";
 import { companionWords, minutesAndSeconds } from "./family-companion-text";
 import type { NightPreview } from "./use-night-preview";
 import { useScreenAwake } from "./use-screen-awake";
+import { zoneLocale } from "./zone-locale";
 
 /** The celebration may start this long after the turn, for a family that looks up late. */
 const CELEBRATION_WINDOW_MS = 60_000;
@@ -34,7 +36,9 @@ interface FamilyCompanionProps {
 
 export function FamilyCompanion(props: FamilyCompanionProps) {
   const { profile, graduate, who, time, preview, collegeColor } = props;
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
   const { timeZone, batch } = data.meta;
   const isFemale = profile.gender === "female";
   const companion = getFamilyCompanion(data, profile, graduate, time);
@@ -56,7 +60,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
     );
   }
 
-  const words = companionWords(data, companion, { who, isFemale, graduate });
+  const words = companionWords(data, companion, { who, isFemale, graduate }, language);
   const { turn, placesAhead } = companion;
   const isUrgent = stage === "get-ready" || stage === "on-stage";
   const isCelebrating =
@@ -65,7 +69,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
 
   return (
     <section
-      aria-label="متابعة الخريج مباشرة"
+      aria-label={t("share.liveLabel")}
       className="relative flex flex-col gap-3 rounded-lg border border-brand bg-card p-4 shadow-lg shadow-brand-deep/10"
     >
       {stage === "get-ready" && (
@@ -76,16 +80,18 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
       )}
       <div className="flex items-center gap-2 text-sm">
         {preview.isPlaying ? (
-          <span className="rounded-full bg-brand px-2 py-0.5 font-bold text-on-brand">معاينة</span>
+          <span className="rounded-full bg-brand px-2 py-0.5 font-bold text-on-brand">
+            {t("share.preview")}
+          </span>
         ) : (
           <span className="flex items-center gap-1.5 font-bold text-red">
             <span aria-hidden className="size-2.5 rounded-full bg-red" />
-            مباشر
+            {t("share.live")}
           </span>
         )}
-        <span className="text-ink-quiet">أين {who} الآن؟</span>
+        <span className="text-ink-quiet">{t("share.whereNow", { who })}</span>
         <span className="ms-auto text-ink-quiet tabular-nums">
-          {formatInZone(time, timeZone, { timeStyle: "short" })}
+          {formatInZone(time, timeZone, { timeStyle: "short" }, zoneLocale(language))}
         </span>
       </div>
 
@@ -103,8 +109,16 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
       {turn && placesAhead !== null && placesAhead > 0 && (
         <div className="flex flex-col gap-1">
           <p className="text-sm">
-            {turn.isOwn ? (isFemale ? "قبلها" : "قبله") : isFemale ? "قبل كليتها" : "قبل كليته"} في
-            المسيرة: <strong className="text-lg tabular-nums">{placesAhead}</strong>
+            {t(
+              turn.isOwn
+                ? isFemale
+                  ? "share.aheadOfHer"
+                  : "share.aheadOfHim"
+                : isFemale
+                  ? "share.aheadOfHerCollege"
+                  : "share.aheadOfHisCollege",
+            )}{" "}
+            <strong className="text-lg tabular-nums">{placesAhead}</strong>
           </p>
           <div className="h-2 overflow-hidden rounded-full bg-subtle">
             <div className="h-full rounded-full bg-gold" style={{ width: `${lineDone * 100}%` }} />
@@ -113,19 +127,21 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
       )}
 
       {companion.onStageCollege && stage === "in-line" && (
-        <p className="text-sm text-brand">على المنصة الآن: {companion.onStageCollege}</p>
+        <p className="text-sm text-brand">
+          {t("share.onStageNow", { college: companion.onStageCollege })}
+        </p>
       )}
 
-      <CompanionSteps steps={companion.steps} timeZone={timeZone} />
+      <CompanionSteps steps={companion.steps} timeZone={timeZone} locale={zoneLocale(language)} />
 
       <div className="flex flex-wrap items-center gap-3 text-sm text-ink-quiet">
-        <p className="min-w-0 flex-1">الأوقات تقديرية وتتبع برنامج الحفل. أبقوا الصفحة مفتوحة.</p>
+        <p className="min-w-0 flex-1">{t("share.companionNote")}</p>
         <button
           type="button"
           onClick={preview.isPlaying ? preview.stop : soundCameraAlert}
           className="min-h-11 rounded-full border border-brand px-4 text-brand"
         >
-          {preview.isPlaying ? "أنهوا المعاينة" : "جرّبوا صوت التنبيه"}
+          {preview.isPlaying ? t("share.endPreview") : t("share.tryAlert")}
         </button>
       </div>
 
@@ -133,7 +149,10 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
         <CelebrationBurst
           key={turn.startsAt}
           size="finale"
-          words={{ headline: "مبروك التخرج!", detail: `${who} · دفعة ${batch}` }}
+          words={{
+            headline: t("share.celebrationHeadline"),
+            detail: t("share.celebrationDetail", { who, batch }),
+          }}
           collegeColor={collegeColor}
           seed={turn.positionInLine}
         />

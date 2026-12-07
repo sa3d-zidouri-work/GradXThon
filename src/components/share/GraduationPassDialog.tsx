@@ -5,6 +5,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { useT } from "@/i18n/use-t";
 import { GraduationPass } from "./GraduationPass";
 import type { PassContent } from "./pass-content";
 import { useTilt } from "./use-tilt";
@@ -17,6 +18,7 @@ interface GraduationPassDialogProps {
 export function GraduationPassDialog({ content, onClose }: GraduationPassDialogProps) {
   const tilt = useTilt();
   const closeButton = useRef<HTMLButtonElement>(null);
+  const t = useT();
 
   useEffect(() => {
     closeButton.current?.focus();
@@ -29,7 +31,7 @@ export function GraduationPassDialog({ content, onClose }: GraduationPassDialogP
     <motion.div
       role="dialog"
       aria-modal
-      aria-label="بطاقة الخريج"
+      aria-label={t("share.passTitle")}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-black text-white bg-[radial-gradient(circle_at_50%_40%,rgb(245_197_66/0.12),transparent_60%)] p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -45,13 +47,13 @@ export function GraduationPassDialog({ content, onClose }: GraduationPassDialogP
       >
         <GraduationPass content={content} tilt={tilt} />
       </motion.div>
-      <p className="text-sm text-white/70">حرّك جوالك أو الفأرة، وشاهد البريق يتحرك</p>
+      <p className="text-sm text-white/70">{t("share.passHint")}</p>
       <button
         ref={closeButton}
         className="rounded-full border border-white/40 px-6 py-2 font-bold hover:bg-white/10"
         onClick={onClose}
       >
-        إغلاق
+        {t("share.close")}
       </button>
     </motion.div>
   );
