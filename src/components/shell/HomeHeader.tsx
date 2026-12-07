@@ -1,9 +1,11 @@
 // The top of the journey: the university and the class, a greeting with the graduate's name,
-// college and degree, the progress bar and the countdown, and three labeled tools (time
-// machine, easy-read, edit my details) plus the judge tour. Features 3, 6, 7, 43 and 46.
+// college and degree, the progress bar and the countdown, the shows that play on a tap, and
+// three labeled tools (time machine, easy-read, edit my details) plus the judge tour.
+// Features 3, 6, 7, 34, 43 and 46.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
+import { OpeningShowButton } from "@/components/chapters/OpeningShowButton";
 import type { College, Profile } from "@/contracts/domain";
 import type { StationView } from "@/contracts/engine";
 import { JourneyProgress } from "@/components/progress/JourneyProgress";
@@ -69,6 +71,10 @@ export function HomeHeader(props: HomeHeaderProps) {
           gender={profile.gender}
           batch={props.batch}
         />
+      </div>
+
+      <div className="flex gap-2 *:flex-1 *:basis-0">
+        <OpeningShowButton />
       </div>
 
       <div className="flex flex-wrap gap-2">
