@@ -23,6 +23,7 @@ import { nightLabels } from "./night-labels";
 import { nightRates } from "./night-rates";
 import { momentAtShare, shareOfNight } from "./night-window";
 import { NightAliveHud } from "./NightAliveHud";
+import { NightCaption } from "./NightCaption";
 import { NightLabelLayer } from "./NightLabels";
 import { scrubberSteps } from "./NightScrubber";
 import { NightWorld } from "./NightWorld";
@@ -62,10 +63,6 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
   const [boards] = useState(() => ({ far: new LabelBoard(), near: new LabelBoard() }));
   const farLayer = useRef<HTMLDivElement>(null);
   const nearLayer = useRef<HTMLDivElement>(null);
-  const labels = useMemo(
-    () => nightLabels(data, plan.lot?.id ?? null, plan.arrival?.gateId ?? null),
-    [data, plan],
-  );
 
   const clockFace = useRef<HTMLSpanElement>(null);
   const fill = useRef<HTMLDivElement>(null);
@@ -89,6 +86,12 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
   });
 
   const counts = countNight(night, data, shown.moment);
+  const labels = nightLabels(
+    data,
+    plan.lot?.id ?? null,
+    plan.arrival?.gateId ?? null,
+    night.lots.fillsAt(shown.moment),
+  );
   const yourLine = useMemo(() => {
     if (!night.you) return null;
     return text.activity(
@@ -97,6 +100,7 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
     );
   }, [night, shown.moment]);
   const name = profile.name ?? graduate?.name ?? null;
+  const firstName = name?.trim().split(/\s+/)[0] ?? null;
   const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
   const onStage = name !== null && isYourMomentNow(data, graduate, shown.moment);
 
@@ -173,11 +177,17 @@ export function NightAlive({ profile, graduate, onClose }: NightAliveProps) {
         board={boards.near}
         layerRef={nearLayer}
       />
+      <NightCaption
+        window={night.window}
+        clock={clock}
+        moment={shown.moment}
+        firstName={firstName}
+      />
       <NightAliveHud
         window={night.window}
         counts={counts}
         yourLine={yourLine}
-        firstName={name?.trim().split(/\s+/)[0] ?? null}
+        firstName={firstName}
         isPlaying={shown.isPlaying}
         isFilming={isFilming}
         clockRef={clockFace}

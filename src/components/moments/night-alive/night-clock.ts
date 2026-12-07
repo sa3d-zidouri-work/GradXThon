@@ -1,5 +1,5 @@
 // The living night's playback clock: a moment on ceremony night that moves on with real
-// time, fast enough to play the whole night in about a minute and a half, slowing down
+// time, fast enough to play the whole night in about two minutes, slowing down
 // around the graduate's own moment on stage so they can watch themselves cross it. The
 // scrubber sets it; the 3D world and the clock face read it every frame.
 // Plain TypeScript, no React and no 3D code. Part of "the whole night, alive".
@@ -7,7 +7,7 @@
 import type { NightWindow } from "./night-window";
 
 /** Real seconds the whole night takes at full speed. */
-const nightSeconds = 95;
+const nightSeconds = 80;
 /** Around your moment the night slows to this many seconds per real second... */
 const yourMomentSpeed = 6;
 /** ...for this long either side of it (simulated), easing back over the ramp. */

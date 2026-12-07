@@ -27,6 +27,19 @@ export const nightAliveText = {
     exit: "الخروج",
     "last-bus": "آخر حافلة",
   } satisfies Record<NightMarkId, string>,
+  /** The caption the night shows as its clock passes each mark. */
+  captions: {
+    "gates-open": () => "البوابات تفتح والمواقف تبدأ تمتلئ",
+    seated: () => "آخر الواصلين يأخذون مقاعدهم",
+    start: () => "يبدأ الحفل",
+    procession: () => "تبدأ المسيرة بألوان الكليات",
+    "your-moment": (firstName: string | null) =>
+      firstName ? `${firstName} على المنصة` : "لحظتك على المنصة",
+    exit: () => "الخروج واللقاء في الساحات",
+    "last-bus": () => "آخر حافلة تغادر الحرم",
+  } satisfies Record<NightMarkId, (firstName: string | null) => string>,
+  lotFill: (lot: string, share: number) =>
+    share < 0.02 ? lot : `${lot} · ${number(Math.round(share * 100))}٪`,
   counts: {
     cars: (cars: number) => `${number(cars)} سيارة في المواقف`,
     stands: (share: number) => `المدرجات ${number(Math.round(share * 100))}٪`,
