@@ -1,11 +1,13 @@
-// Families and guests in the stands: thousands of small seated figures (white thobes, black
-// abayas, a few colors) that fill the rows in a scattered order as the gates open, following
-// the living clock's crowd level. One instanced draw call.
+// Families and guests in the stands (the bowl and the main stand's upper tier): thousands of
+// small seated figures (white thobes, black abayas, a few colors) that fill the rows in a
+// scattered order as the gates open, following the living clock's crowd level. One instanced
+// draw call.
 // Feature 44 (living clock). Owner: stream 5 (3D stadium and world).
 "use client";
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Color, type InstancedMesh, Object3D } from "three";
+import { upperTierSeats } from "@/three/parts/main-stand/main-stand-shape";
 import { pointsAlongOval } from "./oval-path";
 import { halfStraight, stands } from "./stadium-shape";
 import { rowSeat } from "./stand-geometry";
@@ -50,9 +52,12 @@ export function StandCrowd({ level, spacing }: StandCrowdProps) {
   );
 }
 
-/** Every spectator spot, row by row, shuffled so a partial crowd looks scattered. */
+/**
+ * Every spectator spot, row by row in the bowl and then the main stand's upper tier, shuffled
+ * so a partial crowd looks scattered.
+ */
 function crowdSeats(spacing: number): [number, number, number][] {
-  const seats: [number, number, number][] = [];
+  const seats: [number, number, number][] = upperTierSeats(spacing);
   for (let row = 0; row < stands.rows; row += 1) {
     const { out, height } = rowSeat(stands, row);
     const radius = stands.frontRadius + out;

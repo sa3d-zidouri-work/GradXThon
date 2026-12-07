@@ -7,6 +7,7 @@ import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { lotsNamedByYourStops } from "@/three/campus/campus-labels";
 import type { CampusView } from "@/three/campus/campus-view";
+import { lotColorOf, lotColorsByLine } from "@/three/campus/lot-colors";
 import { boxAround, northUpProjection, toSvgPoints } from "./map-projection";
 
 const smallestMapSide = 280;
@@ -22,6 +23,7 @@ export function CampusMap({ data, view }: CampusMapProps) {
   const box = boxAround(view.mapFocus.map(project), smallestMapSide);
   const textSize = box.width / 26;
   const namedByStop = lotsNamedByYourStops(data, view);
+  const lotColors = lotColorsByLine(data);
   const { length, width } = data.seating.field;
   const field: GroundPoint[] = [
     [-length / 2, -width / 2],
@@ -83,7 +85,8 @@ export function CampusMap({ data, view }: CampusMapProps) {
           <polygon
             key={lot.id}
             points={points(lot.polygon)}
-            fill={lot.id === view.yourLotId ? "#f5c542" : "#4f86c6"}
+            fill={lot.id === view.yourLotId ? "#f5c542" : lotColorOf(lotColors, lot.id)}
+            fillOpacity={lot.id === view.yourLotId ? 1 : 0.7}
             stroke={lot.id === view.yourLotId ? "#f5c542" : "#e8e4da"}
             strokeWidth={lot.id === view.yourLotId ? 4 : 1}
           />
