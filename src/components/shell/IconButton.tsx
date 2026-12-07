@@ -14,7 +14,7 @@ export function IconButton({ label, children, ...buttonProps }: IconButtonProps)
     <button
       type="button"
       title={label}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-night-raised text-text transition-colors hover:border-line-strong aria-expanded:border-gold aria-expanded:bg-gold aria-expanded:text-night aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-night"
+      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:border-line-strong aria-expanded:border-brand aria-expanded:bg-brand aria-expanded:text-on-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
       {...buttonProps}
     >
       {children}

@@ -23,7 +23,9 @@ export function BusPanel({ profile, graduate }: StationPanelProps) {
         code={busCardCode(data.meta.batch, profile, bus)}
       />
       {data.busLines.estimate && (
-        <EstimateNote>مسارات الحافلات ومحطاتها تقديرية من خطة الدفعة السابقة.</EstimateNote>
+        <EstimateNote>
+          مسارات الحافلات من خريطة المواقف المعتمدة، ومواضع المحطات تقديرية.
+        </EstimateNote>
       )}
     </section>
   );

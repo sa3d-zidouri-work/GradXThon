@@ -24,7 +24,7 @@ export function PersonaPicker() {
       <label className="flex flex-col gap-1 text-sm">
         جرّب الرحلة بعين أي خريج أو خريجة ({graduates.length})
         <select
-          className="rounded border border-line bg-night p-2 text-base"
+          className="rounded border border-line bg-page p-2 text-base"
           value={profile?.graduateId ?? ""}
           onChange={(event) => becomeGraduate(event.target.value)}
         >
@@ -44,7 +44,7 @@ export function PersonaPicker() {
           ))}
         </select>
       </label>
-      <button className="self-start text-sm text-gold underline" onClick={becomeRandomGraduate}>
+      <button className="self-start text-sm text-brand underline" onClick={becomeRandomGraduate}>
         اختر لي خريجًا عشوائيًا
       </button>
     </div>

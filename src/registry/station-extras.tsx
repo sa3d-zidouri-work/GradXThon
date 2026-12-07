@@ -1,6 +1,6 @@
-// The slot registry: which extra panels and which 3D scene each station shows. Each slot
-// lives in the folder of the stream that owns it, so streams fill their own files and this
-// map never needs to change. Station ids come from data/stations.json.
+// The slot registry: which extra panels and which 3D scene each station shows, and the title of
+// the station's "see it" step that holds them. Each slot lives in the folder of the stream that
+// owns it. Station ids come from data/stations.json.
 // Owner: integration.
 "use client";
 
@@ -12,8 +12,9 @@ import { ExitPanel } from "@/components/exit/ExitPanel";
 import { GatePanel } from "@/components/exit/GatePanel";
 import { ParkingPanel } from "@/components/exit/ParkingPanel";
 import { PrayerTimesCard } from "@/components/helper/PrayerTimesCard";
-import { CertificatePanel } from "@/components/procession/CertificatePanel";
+import { ProcessionPanel } from "@/components/procession/ProcessionPanel";
 import { SeatingPanel } from "@/components/stadium/SeatingPanel";
+import { GuestTicketsPanel } from "@/components/tickets/GuestTicketsPanel";
 
 // 3D scenes load only in the browser and only when their station is on screen.
 const SeatingScene = dynamic(
@@ -30,21 +31,31 @@ const CampusScene = dynamic(
 );
 
 export interface StationExtras {
+  /** The heading of the station's map step, such as "شاهد مقعدك". */
+  title: string;
   panels: ComponentType<StationPanelProps>[];
   scene: ComponentType<StationSceneProps> | null;
 }
 
-const noExtras: StationExtras = { panels: [], scene: null };
+const noExtras: StationExtras = { title: "", panels: [], scene: null };
 
 const extrasByStationId: Record<string, StationExtras> = {
-  parking: { panels: [ParkingPanel], scene: CampusScene },
-  buses: { panels: [BusPanel], scene: CampusScene },
-  gate: { panels: [GatePanel, PrayerTimesCard], scene: CampusScene },
-  seating: { panels: [SeatingPanel], scene: SeatingScene },
-  certificate: { panels: [CertificatePanel], scene: ProcessionScene },
-  after: { panels: [ExitPanel], scene: CampusScene },
+  invitations: { title: "ادعُ ضيوفك", panels: [GuestTicketsPanel], scene: null },
+  parking: { title: "موقفك على الخريطة", panels: [ParkingPanel], scene: CampusScene },
+  buses: { title: "حافلتك وخطها", panels: [BusPanel], scene: CampusScene },
+  gate: { title: "طريقك إلى البوابة", panels: [GatePanel, PrayerTimesCard], scene: CampusScene },
+  seating: { title: "شاهد مقعدك", panels: [SeatingPanel], scene: SeatingScene },
+  procession: { title: "عِش لحظة المسيرة", panels: [ProcessionPanel], scene: ProcessionScene },
+  after: { title: "خطة خروجك", panels: [ExitPanel], scene: CampusScene },
 };
 
 export function getStationExtras(stationId: string): StationExtras {
   return extrasByStationId[stationId] ?? noExtras;
+}
+
+/** The stations that have a map step, in journey order, for the maps sheet. */
+export function stationsWithMaps(stationIds: string[]): { id: string; title: string }[] {
+  return stationIds
+    .filter((id) => extrasByStationId[id])
+    .map((id) => ({ id, title: extrasByStationId[id].title }));
 }

@@ -16,7 +16,7 @@
     "check": "npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
-    "@fontsource-variable/readex-pro": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",

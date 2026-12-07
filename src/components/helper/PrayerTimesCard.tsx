@@ -41,7 +41,7 @@ function PrayerCell({ prayer, timeZone, isOnCampus, isNext }: PrayerCellProps) {
     <li
       aria-current={isNext ? "time" : undefined}
       className={`flex flex-col rounded-md border px-1 py-2 ${
-        isOnCampus ? "border-gold/70 bg-gold/10" : "border-line text-text-quiet"
+        isOnCampus ? "border-brand/70 bg-brand/10" : "border-line text-ink-quiet"
       }`}
     >
       <span className="text-xs">{prayerLabels[prayer.name]}</span>
@@ -70,7 +70,7 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
         <h3 id="prayer-title" className="font-bold">
           الصلاة يوم الحفل
         </h3>
-        <p className="text-sm text-text-quiet">
+        <p className="text-sm text-ink-quiet">
           {formatInZone(ceremonyStartsAt, timeZone, { dateStyle: "full" })}
         </p>
       </header>
@@ -87,13 +87,13 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
         ))}
       </ol>
 
-      <p className="text-sm text-text-quiet">
-        <span className="me-1 inline-block size-2 rounded-full bg-gold" aria-hidden />
+      <p className="text-sm text-ink-quiet">
+        <span className="me-1 inline-block size-2 rounded-full bg-brand" aria-hidden />
         المظلل يحين وأنت في الجامعة قبل بدء الحفل.
       </p>
 
       {nextPrayer && (
-        <p className="font-bold text-gold">
+        <p className="font-bold text-brand">
           الصلاة القادمة: {prayerLabels[nextPrayer.name]} {timeUntil(nextPrayer.at, now)}
         </p>
       )}
@@ -102,9 +102,7 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
         <section aria-label="أماكن الصلاة">
           <h4 className="text-sm font-bold">
             أماكن الصلاة القريبة
-            {data.prayer.estimate && (
-              <span className="font-normal text-text-quiet"> (تقديرية)</span>
-            )}
+            {data.prayer.estimate && <span className="font-normal text-ink-quiet"> (تقديرية)</span>}
           </h4>
           <ul className="list-disc ps-5 text-sm">
             {spots.map((spot) => (
@@ -112,12 +110,12 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
             ))}
           </ul>
           {data.prayer.estimate && (
-            <p className="text-xs text-text-quiet">أماكن تقديرية حتى يؤكدها المنظمون.</p>
+            <p className="text-xs text-ink-quiet">أماكن تقديرية حتى يؤكدها المنظمون.</p>
           )}
         </section>
       )}
 
-      <p className="text-xs text-text-quiet">
+      <p className="text-xs text-ink-quiet">
         محسوبة لموقع الاستاد حسب {prayerMethodLabels[data.prayer.method] ?? data.prayer.method}.
       </p>
     </section>

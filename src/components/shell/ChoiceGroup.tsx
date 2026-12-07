@@ -35,12 +35,12 @@ export function ChoiceGroup<Value extends string>({
 }: ChoiceGroupProps<Value>) {
   return (
     <fieldset className="flex flex-col">
-      <legend className="mb-2 text-sm font-medium text-text-quiet">{legend}</legend>
+      <legend className="mb-2 text-sm font-medium text-ink-quiet">{legend}</legend>
       <div className={`grid gap-2 ${columns}`}>
         {choices.map((choice) => (
           <label
             key={choice.value}
-            className={`group relative flex min-h-13 cursor-pointer items-center gap-2.5 ${compact ? "justify-center" : ""} rounded-2xl border border-line bg-night px-3.5 py-3 transition-colors duration-200 hover:border-line-strong has-checked:border-gold has-checked:bg-night-high`}
+            className={`group relative flex min-h-13 cursor-pointer items-center gap-2.5 ${compact ? "justify-center" : ""} rounded-2xl border border-line bg-page px-3.5 py-3 transition-colors duration-200 hover:border-line-strong has-checked:border-brand has-checked:bg-subtle`}
           >
             <input
               type="radio"
@@ -59,7 +59,7 @@ export function ChoiceGroup<Value extends string>({
             )}
             <span className="text-sm leading-snug font-semibold sm:text-base">{choice.label}</span>
             {!compact && (
-              <CheckIcon className="ms-auto size-5 shrink-0 text-gold opacity-0 transition-opacity group-has-checked:opacity-100" />
+              <CheckIcon className="ms-auto size-5 shrink-0 text-brand opacity-0 transition-opacity group-has-checked:opacity-100" />
             )}
           </label>
         ))}

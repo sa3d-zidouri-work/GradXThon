@@ -1,8 +1,10 @@
 // The buttons over the stadium view: what the view shows, jump to your seat or to your
-// family's view, back to the overview, full screen and the 3D level. Features 12, 13, 28.
+// family's view, sit in your seat on ceremony night (stream 4's "look around from your
+// seat"), back to the overview, full screen and the 3D level. Features 12, 13, 28.
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { SeatLookButton } from "@/components/moments/seat-look/SeatLookButton";
 import type { JourneyData } from "@/contracts/domain";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { chairViewShot, familyViewShot } from "@/three/stadium/seat-view";
@@ -18,8 +20,8 @@ interface SeatViewControlsProps {
 }
 
 const buttonClass =
-  "rounded-full bg-night/80 px-3 py-1.5 text-sm font-bold text-text backdrop-blur " +
-  "border border-line hover:border-gold focus-visible:outline-2 focus-visible:outline-gold";
+  "rounded-full bg-page/80 px-3 py-1.5 text-sm font-bold text-ink backdrop-blur pointer-coarse:min-h-11 " +
+  "border border-line hover:border-brand focus-visible:outline-2 focus-visible:outline-brand";
 
 export function SeatViewControls({
   data,
@@ -45,7 +47,7 @@ export function SeatViewControls({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p
-          className="pointer-events-auto rounded-lg bg-night/75 px-3 py-1 text-sm backdrop-blur"
+          className="pointer-events-auto rounded-lg bg-page/75 px-3 py-1 text-sm backdrop-blur"
           aria-live="polite"
         >
           {placeCaption(place, blocks, data.colleges)}
@@ -55,6 +57,7 @@ export function SeatViewControls({
         </div>
       </div>
       <div className="pointer-events-auto flex flex-wrap gap-2">
+        {mySeat && <SeatLookButton seat={mySeat} />}
         {mySeat && (
           <button type="button" className={buttonClass} onClick={openMySeat}>
             المنظر من مقعدي

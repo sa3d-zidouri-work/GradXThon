@@ -8,12 +8,14 @@ export { getExitWindow } from "./exit";
 export {
   findCollegeStart,
   findPlaceInLine,
+  getExitGateAt,
   getPlaceOnStage,
   getProcessionLineUp,
   getStageCrossingAt,
 } from "./line-up";
 export { getLivePhase } from "./live";
 export { getCollegeMoment, getYourMoment } from "./moment";
+export { lineSpacingMeters } from "./procession-route";
 export { findCollege, findGraduate, profileFromGraduate } from "./profile";
 export {
   getStationStatus,

@@ -54,10 +54,10 @@ describe("procession plan", () => {
     }
   });
 
-  it("opens its time window before the first walker leaves and closes after the last sits", () => {
+  it("opens its time window before the first walker leaves and closes after the last is out", () => {
     for (const walker of [plan.walkers[0], plan.walkers[plan.walkers.length - 1]]) {
       expect(plan.window.from).toBeLessThan(plan.timeline.leavesSeatAt(walker));
-      expect(plan.window.to).toBeGreaterThan(plan.timeline.backInSeatAt(walker));
+      expect(plan.window.to).toBeGreaterThan(plan.timeline.throughExitGateAt(walker));
     }
   });
 });

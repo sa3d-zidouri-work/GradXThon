@@ -1,6 +1,7 @@
 // The digital bus card: the line's color and name, where to board, where it drops you, your
 // lot and a code to show the driver, like the color-coded paper cards used today.
 // Feature 20. Owner: stream 7 (campus, buses and exit).
+import { readableTextColor } from "@/components/shell/readable-text-color";
 import { Barcode } from "./Barcode";
 import type { ParkingLot } from "./plan-types";
 import type { YourBus } from "./your-bus";
@@ -18,7 +19,7 @@ interface BusCardProps {
 function CardRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs text-text-quiet">{label}</dt>
+      <dt className="text-xs text-ink-quiet">{label}</dt>
       <dd className="font-bold">{value}</dd>
     </div>
   );
@@ -29,12 +30,12 @@ export function BusCard({ bus, lot, holderName, code, boardWords = "اركب م�
   return (
     <article
       aria-label={`بطاقة الحافلة: ${line.name}`}
-      className="overflow-hidden rounded-xl border-2 bg-night"
+      className="overflow-hidden rounded-xl border-2 bg-page"
       style={{ borderColor: line.color }}
     >
       <header
-        className="flex items-center justify-between px-4 py-2 font-bold text-white"
-        style={{ background: line.color }}
+        className="flex items-center justify-between px-4 py-2 font-bold"
+        style={{ background: line.color, color: readableTextColor(line.color) }}
       >
         <span>بطاقة الحافلة</span>
         <span>{line.name}</span>
@@ -48,7 +49,7 @@ export function BusCard({ bus, lot, holderName, code, boardWords = "اركب م�
         </dl>
         <Barcode text={code} label={`رمز بطاقة ${line.name}`} />
       </div>
-      <p className="px-4 pb-3 text-sm text-text-quiet">
+      <p className="px-4 pb-3 text-sm text-ink-quiet">
         أظهر هذه البطاقة للسائق عند الركوب. {line.serves}.
       </p>
     </article>

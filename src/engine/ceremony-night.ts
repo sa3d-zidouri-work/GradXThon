@@ -16,7 +16,7 @@ export function onCeremonyDay(data: JourneyData, localTime: string): EpochMs {
 }
 
 /**
- * The ceremony station is the one that opens when the ceremony starts (the certificate
+ * The ceremony station is the one that opens when the ceremony starts (the procession
  * station in stations.json); its closing time is when the ceremony ends.
  */
 function ceremonyStationClosesAt(data: JourneyData): EpochMs | null {

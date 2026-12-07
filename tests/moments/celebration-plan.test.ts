@@ -34,7 +34,7 @@ describe("celebration size", () => {
   });
 
   it("throws the finale for the stations that start with the ceremony", () => {
-    expect(sizeOf("certificate", "2027-04-15T21:00", true)).toBe("finale");
+    expect(sizeOf("procession", "2027-04-15T21:00", true)).toBe("finale");
     expect(sizeOf("after", "2027-04-15T22:30", true)).toBe("finale");
   });
 

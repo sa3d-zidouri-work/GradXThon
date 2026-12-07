@@ -56,15 +56,15 @@ export function ArrivalCurve({ slots, options, advisedIndex, timeZone }: Arrival
               width={barWidth}
               height={height}
               rx={4}
-              fill={isAdvised ? "var(--gold)" : "var(--text-quiet)"}
+              fill={isAdvised ? "var(--brand)" : "var(--ink-quiet)"}
               opacity={isAdvised ? 1 : 0.55}
             />
             <text
               x={x + barWidth / 2}
               y={plotHeight + 15}
-              fontSize={10}
+              fontSize={11}
               textAnchor="middle"
-              fill="var(--text-quiet)"
+              fill="var(--ink-quiet)"
             >
               {slot.time}
             </text>

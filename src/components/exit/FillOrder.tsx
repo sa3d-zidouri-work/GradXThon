@@ -26,7 +26,7 @@ export function FillOrder({ name, fills, isYours }: FillOrderProps) {
         {fills.map((fill, index) => (
           <li key={fill.lotId} className="flex items-center gap-1">
             {index > 0 && (
-              <span aria-hidden className="text-text-quiet">
+              <span aria-hidden className="text-ink-quiet">
                 ←
               </span>
             )}
@@ -40,7 +40,7 @@ export function FillOrder({ name, fills, isYours }: FillOrderProps) {
                       style={{ width: `${fill.share * 100}%`, background: fillColor(fill.share) }}
                     />
                   </span>
-                  <span className="text-[10px] text-text-quiet">{fillWords(fill.share)}</span>
+                  <span className="text-xs text-ink-quiet">{fillWords(fill.share)}</span>
                 </>
               )}
             </span>

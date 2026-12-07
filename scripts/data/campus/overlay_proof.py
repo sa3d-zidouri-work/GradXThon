@@ -1,7 +1,8 @@
 # Proof that data/campus.json, data/parking.json and data/bus-lines.json match the organizers'
-# bus plan: converts every lot, building, road, stop, bus path and walk back to map pixels and
-# draws it over the plan. Shapes sitting on the plan's own lots and lines prove the tracing.
-# Usage: python3 scripts/data/campus/overlay_proof.py "<bus plan PDF path>" [output.png]
+# approved parking and bus map: converts every lot, building, road, stop, bus path and walk back
+# to map pixels and draws it over the map. Shapes sitting on the map's own lots and lines prove
+# the tracing.
+# Usage: python3 scripts/data/campus/overlay_proof.py "<approved map image path>" [output.png]
 # Serves the campus, parking and bus features (16, 18, 20 to 24). Owner: stream 1 (data).
 import json
 import sys
@@ -9,21 +10,20 @@ from pathlib import Path
 
 from PIL import ImageDraw, ImageFont
 
-from map_frame import render_bus_plan, to_pixel
+from map_frame import open_map, to_pixel
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_OUTPUT = Path(__file__).with_name("campus-overlay.png")
-# The part of the plan that holds the campus, in map pixels: left, top, right, bottom.
-VIEW = (230, 720, 2110, 2760)
-OUTPUT_SCALE = 0.6
+# The whole map, in map pixels: left, top, right, bottom.
+VIEW = (0, 0, 2450, 2560)
+OUTPUT_SCALE = 0.4
 CATEGORY_COLORS = {
     "family": "#1f5fd1",
-    "singles": "#1e8a3c",
+    "students": "#1e8a3c",
     "vip": "#0f7f7a",
     "male-students": "#8b5a2b",
     "female-students": "#c2186b",
     "faculty": "#e08a1e",
-    "staff": "#b07a00",
     "overflow": "#555555",
 }
 
@@ -36,9 +36,9 @@ def pixels(points: list) -> list:
     return [to_pixel(point) for point in points]
 
 
-def draw_proof(pdf_path: str, output_path: Path) -> None:
+def draw_proof(image_path: str, output_path: Path) -> None:
     campus, parking, bus_lines = read("campus.json"), read("parking.json"), read("bus-lines.json")
-    canvas = render_bus_plan(pdf_path)
+    canvas = open_map(image_path)
     pen = ImageDraw.Draw(canvas)
     font = ImageFont.load_default(size=22)
     color_of_category = {category["id"]: CATEGORY_COLORS[category["id"]] for category in parking["categories"]}
@@ -73,5 +73,5 @@ def draw_proof(pdf_path: str, output_path: Path) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3):
-        sys.exit('Usage: python3 scripts/data/campus/overlay_proof.py "<bus plan PDF path>" [output.png]')
+        sys.exit('Usage: python3 scripts/data/campus/overlay_proof.py "<approved map image path>" [output.png]')
     draw_proof(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) == 3 else DEFAULT_OUTPUT)

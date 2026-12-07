@@ -8,8 +8,8 @@ import type { LiveTimelineStep } from "./live-status";
 import { livePhaseShortLabels } from "./live-phase-labels";
 
 const stepStyles: Record<LiveTimelineStep["state"], string> = {
-  done: "border-line text-text-quiet",
-  now: "border-gold bg-gold text-night font-bold",
+  done: "border-line text-ink-quiet",
+  now: "border-brand bg-brand text-on-brand font-bold",
   next: "border-line",
 };
 

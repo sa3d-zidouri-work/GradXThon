@@ -43,7 +43,7 @@ export interface ProcessionPlan {
   timeline: ProcessionTimeline;
   /** When a place in line crosses the stage, epoch ms (the engine's estimate). */
   crossingAt: (position: number) => number;
-  /** From the first graduate leaving a seat to the last one back, epoch ms. */
+  /** From the first graduate leaving a seat to the last one out of the exit gate, epoch ms. */
   window: { from: number; to: number };
   isEstimate: boolean;
 }
@@ -117,7 +117,7 @@ export function buildProcessionPlan(
   });
 
   const leaves = walkers.map((walker) => timeline.leavesSeatAt(walker));
-  const returns = walkers.map((walker) => timeline.backInSeatAt(walker));
+  const exits = walkers.map((walker) => timeline.throughExitGateAt(walker));
   return {
     walkers,
     sections,
@@ -127,7 +127,7 @@ export function buildProcessionPlan(
     crossingAt,
     window: {
       from: Math.min(...leaves) - windowMarginMs,
-      to: Math.max(...returns) + windowMarginMs,
+      to: Math.max(...exits) + windowMarginMs,
     },
     isEstimate: procession.estimate,
   };

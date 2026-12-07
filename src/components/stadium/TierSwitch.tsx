@@ -21,7 +21,7 @@ export function TierSwitch() {
     <div
       role="radiogroup"
       aria-label="مستوى العرض"
-      className="inline-flex overflow-hidden rounded-full border border-line bg-night/80 text-xs backdrop-blur"
+      className="inline-flex overflow-hidden rounded-full border border-line bg-page/80 text-xs backdrop-blur"
     >
       {choices.map(({ tier, label }) => {
         const isChosen = tier === tierOverride;
@@ -32,7 +32,7 @@ export function TierSwitch() {
             role="radio"
             aria-checked={isChosen}
             onClick={() => setTierOverride(tier)}
-            className={`px-2.5 py-1 font-bold ${isChosen ? "bg-gold text-night" : "text-text"}`}
+            className={`px-2.5 py-1 font-bold pointer-coarse:min-h-10 pointer-coarse:px-3.5 ${isChosen ? "bg-brand text-on-brand" : "text-ink"}`}
           >
             {label}
           </button>

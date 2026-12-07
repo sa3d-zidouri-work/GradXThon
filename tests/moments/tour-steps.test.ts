@@ -28,10 +28,10 @@ describe("judge tour steps", () => {
   });
 
   it("gives the ceremony finale more time than an ordinary station", () => {
-    const certificate = steps.find((step) => step.stationId === "certificate")!;
+    const procession = steps.find((step) => step.stationId === "procession")!;
     const gownPickup = steps.find((step) => step.stationId === "gown-pickup")!;
-    expect(certificate.seconds).toBeGreaterThan(gownPickup.seconds);
-    expect(isSameDay(certificate.moment, data.meta.ceremonyStartsAt, data.meta.timeZone)).toBe(
+    expect(procession.seconds).toBeGreaterThan(gownPickup.seconds);
+    expect(isSameDay(procession.moment, data.meta.ceremonyStartsAt, data.meta.timeZone)).toBe(
       true,
     );
   });

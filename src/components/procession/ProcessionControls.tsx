@@ -28,14 +28,14 @@ interface ProcessionControlsProps {
   canRide: boolean;
 }
 
-const chip = "rounded bg-night/85 px-2 py-1";
+const chip = "rounded bg-page/85 px-2 py-1";
 
 /** The next playback speed in the cycle ×1, ×10, ×60, ×300, ×1... */
 function nextSpeed(speed: number): number {
   return playbackSpeeds.find((option) => option > speed) ?? playbackSpeeds[0];
 }
 const button =
-  "rounded px-2 py-1 font-bold border border-line bg-night-raised aria-pressed:bg-gold aria-pressed:text-night";
+  "rounded px-2 py-1 font-bold border border-line bg-card pointer-coarse:min-h-10 pointer-coarse:min-w-10 aria-pressed:bg-brand aria-pressed:text-on-brand";
 
 export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionControlsProps) {
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
@@ -56,7 +56,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         <span className={`${chip} font-bold tabular-nums`}>{clockTime(time)}</span>
         {live && <span className="rounded bg-red-700 px-2 py-1 font-bold">● {texts.live}</span>}
         {plan.yourPlace && (
-          <span className={`${chip} text-gold`}>
+          <span className={`${chip} text-brand`}>
             {plan.yourPlace.exact ? texts.yourCrossing : texts.collegeCrossing}{" "}
             {clockTime(crossing)}
           </span>
@@ -66,19 +66,19 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
             {texts.nowOnStage} {collegeOnStage.name}
           </span>
         )}
-        {plan.isEstimate && <span className={`${chip} text-text-quiet`}>{texts.estimate}</span>}
+        {plan.isEstimate && <span className={`${chip} text-ink-quiet`}>{texts.estimate}</span>}
       </div>
 
       {onStage && (
         <p
           role="status"
-          className="self-center rounded-full bg-gold px-4 py-1 font-bold text-night"
+          className="self-center rounded-full bg-brand px-4 py-1 font-bold text-on-brand"
         >
           {texts.onStage}
         </p>
       )}
 
-      <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg bg-night/85 p-1.5">
+      <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg bg-page/85 p-1.5">
         <button
           type="button"
           className={button}
@@ -89,7 +89,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         </button>
         <input
           type="range"
-          className="min-w-32 flex-1 accent-gold"
+          className="h-6 min-w-32 flex-1 cursor-pointer accent-brand pointer-coarse:h-10"
           aria-label={texts.timeline}
           min={from}
           max={to}

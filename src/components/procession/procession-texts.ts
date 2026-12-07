@@ -1,4 +1,4 @@
-// Arabic screen texts for the procession scene, its controls and the certificate panel,
+// Arabic screen texts for the procession scene, its controls and the procession panel,
 // kept in one place so they read as one voice. Features 10, 14 and 15. Owner: stream 6.
 
 export const processionTexts = {
@@ -12,17 +12,17 @@ export const processionTexts = {
   live: "مباشر",
   followNow: "الآن",
   estimate: "الأوقات تقديرية",
-  onStage: "لحظتك على المنصة",
-  nowOnStage: "على المنصة:",
+  onStage: "مرورك بالمنصة",
+  nowOnStage: "يمر بالمنصة:",
   yourCrossing: "لحظتك",
   collegeCrossing: "دور كليتك",
   mapLabel: "خريطة المسيرة من الأعلى: كل نقطة خريج بلون كليته، والنقطة الذهبية أنت",
   panelTitle: "مكانك في المسيرة",
   placeInLine: (place: string, total: string) => `ترتيبك في المسيرة ${place} من ${total}`,
   collegeTurn: (order: number, colleges: number) => `كليتك رقم ${order} من ${colleges} في مجموعتك`,
-  leaveSeat: "تقوم من مقعدك",
-  crossStage: "تعبر المنصة",
-  backInSeat: "تعود إلى مقعدك",
+  leaveSeat: "تقوم وتصطف",
+  passStage: "تمر بالمنصة",
+  throughExitGate: "تخرج من بوابة الخروج",
   approximatePlace: "هذا وقت أول خريج من كليتك؛ وقتك الدقيق يظهر عند ربط بياناتك.",
   estimateNote: "الأوقات تقديرية حتى تعتمد اللجنة المنظمة سرعة المسيرة.",
   familyTip: "شارك وقت لحظتك مع أهلك ليستعدوا للتصوير.",

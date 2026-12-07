@@ -33,10 +33,10 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
   if (mode === "resting") {
     return (
       <button
-        className="flex items-center gap-2 self-start rounded-full border border-line px-4 py-1.5 text-sm text-text-quiet hover:border-gold hover:text-text"
+        className="flex items-center gap-2 self-start rounded-full border border-line px-4 py-1.5 text-sm pointer-coarse:min-h-11 text-ink-quiet hover:border-brand hover:text-ink"
         onClick={() => setMode("playing")}
       >
-        <span aria-hidden className="text-gold">
+        <span aria-hidden className="text-brand">
           ▶
         </span>
         {hasSeen ? "إعادة المشهد" : "مشاهدة المشهد"}: {chapter.caption}
@@ -47,7 +47,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
   return (
     <motion.section
       aria-label={`مشهد المحطة: ${chapter.caption}`}
-      className="relative aspect-video overflow-hidden rounded-lg border border-line bg-[radial-gradient(ellipse_at_center,var(--night-raised)_0%,var(--night)_75%)]"
+      className="relative aspect-video overflow-hidden rounded-lg border border-line bg-[radial-gradient(ellipse_at_center,var(--card)_0%,var(--page)_75%)]"
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4 }}
@@ -60,7 +60,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
       />
       {chapter.video && <AiMadeLabel />}
       <button
-        className="absolute end-3 top-3 rounded-full bg-black/50 px-3 py-1 text-sm hover:bg-black/70"
+        className="absolute end-3 top-3 rounded-full bg-black/50 px-3 py-1 text-sm pointer-coarse:min-h-10 hover:bg-black/70"
         onClick={finish}
       >
         تخطي

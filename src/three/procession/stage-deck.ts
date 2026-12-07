@@ -1,5 +1,5 @@
 // The stage as the walkers feel it: inside its footprint (data/seating-layout.json) they
-// climb a short flight of steps onto the deck to take their certificate.
+// climb a short flight of steps onto the deck as the march passes over it.
 // Feature 10. Owner: stream 6 (procession and figures).
 import type { SeatingLayoutFile } from "@/contracts/data-files";
 import { processionLook } from "./procession-look";

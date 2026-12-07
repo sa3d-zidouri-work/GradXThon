@@ -8,14 +8,14 @@ import { hasTouchedPage } from "./user-activation";
 let audio: AudioContext | null = null;
 
 /** Sound only plays after the person has touched the page (browsers block it otherwise). */
-function readyAudio(): AudioContext | null {
+export function readyAudio(): AudioContext | null {
   if (typeof AudioContext === "undefined" || !hasTouchedPage()) return null;
   audio ??= new AudioContext();
   if (audio.state === "suspended") void audio.resume();
   return audio;
 }
 
-function tone(
+export function tone(
   context: AudioContext,
   frequency: number,
   at: number,
@@ -35,7 +35,7 @@ function tone(
 }
 
 /** Filtered noise: a low boom, a high crackle or a rising whoosh. */
-function noise(
+export function noise(
   context: AudioContext,
   at: number,
   length: number,

@@ -1,6 +1,6 @@
-// After station: the graduate's way out in three steps (leave by your exit at your wave's
-// time, meet your family and take photos, walk the safe path to the bus) and the bus card
-// for the ride home. Features 22 (and 20 for the ride home). Owner: stream 7.
+// After station: the graduate's way out in three steps (the march ends at the exit gate at
+// your college's time, then your exit path to your family for photos, then the safe path to
+// the bus) and the bus card for the ride home. Features 22 (and 20 for the ride home). Owner: stream 7.
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
@@ -41,22 +41,22 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
       <h3 className="font-bold">خطة خروجك</h3>
       <ol className="flex flex-col gap-2">
         <li className="flex gap-3">
-          <span className="font-bold text-gold">١</span>
+          <span className="font-bold text-brand">١</span>
           <span>
-            اخرج من <b>{exitName}</b>
+            تنتهي مسيرتك عند <b>بوابة الخروج</b>
             {yourWave && (
               <>
                 {" "}
-                مع كليتك الساعة <b>{time(yourWave.leaveAt)}</b>
+                مع كليتك نحو الساعة <b>{time(yourWave.leaveAt)}</b>
                 {leavesIn && <> (بعد {arabicMinutes(leavesIn)})</>}
               </>
             )}
-            .
+            ، ثم اسلك <b>{exitName}</b>.
           </span>
         </li>
         {plan && (
           <li className="flex gap-3">
-            <span className="font-bold text-gold">٢</span>
+            <span className="font-bold text-brand">٢</span>
             <span>
               التقِ بأهلك عند <b>{plan.meetingPoint.name}</b>
               {photos && (
@@ -70,7 +70,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
         )}
         {plan && (
           <li className="flex gap-3">
-            <span className="font-bold text-gold">٣</span>
+            <span className="font-bold text-brand">٣</span>
             <span>
               امشوا معًا عبر المسار الآمن المضاء على الخريطة إلى محطة الحافلة، ولا تمشوا على الطريق.
             </span>

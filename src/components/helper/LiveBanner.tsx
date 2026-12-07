@@ -26,7 +26,7 @@ export function LiveBanner({ now }: { now: number }) {
       aria-label="الحفل مباشر"
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col gap-2 rounded-lg border border-gold/50 bg-night-raised p-3 shadow-lg shadow-black/40"
+      className="flex flex-col gap-2 rounded-lg border border-brand/50 bg-card p-3 shadow-lg shadow-brand-deep/10"
     >
       <div className="flex items-center gap-2">
         <span className="relative flex size-2.5" aria-hidden>
@@ -35,12 +35,12 @@ export function LiveBanner({ now }: { now: number }) {
         </span>
         <span className="text-sm font-bold text-red-400">مباشر</span>
         <h2 className="font-bold">{livePhaseLabels[status.phase]}</h2>
-        <span className="ms-auto text-sm text-text-quiet tabular-nums">
+        <span className="ms-auto text-sm text-ink-quiet tabular-nums">
           {formatInZone(now, timeZone, { timeStyle: "short" })}
         </span>
       </div>
       <p aria-live="polite">{status.personalLine}</p>
-      {status.onStageNow && <p className="text-sm text-gold">{status.onStageNow}</p>}
+      {status.onStageNow && <p className="text-sm text-brand">{status.onStageNow}</p>}
       <LiveTimeline steps={status.timeline} timeZone={timeZone} />
     </motion.aside>
   );

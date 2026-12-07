@@ -77,7 +77,7 @@ export function CampusWorld({ data, view, stationId, fills, collegeCode, tier }:
           type="button"
           onPointerDown={(event) => event.stopPropagation()}
           onClick={isWalking ? stopTour : startWalk}
-          className="absolute start-2 top-2 z-20 rounded-full bg-night/85 px-3 py-1 text-sm text-gold"
+          className="absolute start-2 top-2 z-20 rounded-full bg-page/85 px-3 py-1 text-sm text-brand pointer-coarse:min-h-10"
         >
           {isWalking ? "أوقف المشي" : "🚶 امشِ معي إلى مقعدي"}
         </button>
