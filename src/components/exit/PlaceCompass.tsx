@@ -28,7 +28,7 @@ export function PlaceCompass({ target, name }: { target: GroundPoint; name: stri
       <button
         type="button"
         onClick={turnOn}
-        className="self-start rounded-full border border-brand px-3 py-1 text-brand"
+        className="self-start rounded-full border border-brand px-3 py-1 text-brand pointer-coarse:min-h-11"
       >
         🧭 وجّهني إلى {name}
         {isDenied && (

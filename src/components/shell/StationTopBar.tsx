@@ -1,6 +1,7 @@
-// The bar above a station page on phones: back to the journey list, and which station of the
-// journey this is. Wide screens show the list beside the page instead.
-// Feature 5. Owner: stream 3 (app shell and cards).
+// The bar above a station page on phones: back to the journey list, "your night in a minute"
+// (stream 4) one tap away, and which station of the journey this is. Wide screens show the
+// list beside the page instead. Feature 5. Owner: stream 3 (app shell and cards).
+import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton";
 import { ArrowStartIcon } from "./icons";
 
 interface StationTopBarProps {
@@ -20,6 +21,7 @@ export function StationTopBar({ order, total, onBack }: StationTopBarProps) {
         <ArrowStartIcon className="size-5" />
         رحلتي
       </button>
+      <NightFilmButton look="chip" />
       <span className="font-mono text-xs text-ink-quiet" dir="ltr">
         {String(order).padStart(2, "0")} / {String(total).padStart(2, "0")}
       </span>

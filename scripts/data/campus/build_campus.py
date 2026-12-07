@@ -1,5 +1,5 @@
-# Turns the points traced on the organizers' bus plan (traced-bus-plan.json, in map pixels)
-# into meters in the stadium frame and writes them into data/campus.json, data/parking.json
+# Turns the points traced on the organizers' approved parking and bus map
+# (traced-official-map.json, in map pixels) into meters in the stadium frame and writes them into data/campus.json, data/parking.json
 # and data/bus-lines.json. Names, categories and stop lists in those files are edited by hand;
 # this script only fills in the geometry, matched by id.
 # Usage: python3 scripts/data/campus/build_campus.py
@@ -11,7 +11,7 @@ from pathlib import Path
 from map_frame import to_frame
 
 ROOT = Path(__file__).resolve().parents[3]
-TRACED_PATH = Path(__file__).with_name("traced-bus-plan.json")
+TRACED_PATH = Path(__file__).with_name("traced-official-map.json")
 # The stadium's outer wall from the CAD seating plan: two straight sides 72.4 m long joined by
 # half circles of 84.8 m radius, centered on the field.
 STADIUM_STRAIGHT_HALF_LENGTH = 36.2

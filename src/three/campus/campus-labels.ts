@@ -3,6 +3,7 @@
 // Features 16, 21, 24. Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
+import { lotLabel } from "@/components/exit/lot-label";
 import type { CampusView } from "./campus-view";
 import { centerOf } from "./ground-geometry";
 
@@ -30,7 +31,7 @@ export function getCampusLabels(data: JourneyData, view: CampusView): CampusLabe
         id: `lot-${lot.id}`,
         at: centerOf(lot.polygon),
         height: lotHeight,
-        text: isYours ? lot.name : lot.id,
+        text: isYours ? lot.name : lotLabel(data, lot.id),
         isYours,
       };
     });

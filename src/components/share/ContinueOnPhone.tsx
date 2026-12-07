@@ -3,28 +3,12 @@
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
-import QRCode from "qrcode";
-import { useEffect, useState } from "react";
 import { brandColor } from "@/lib/theme-colors";
 import { type JourneyLink, journeyLinkQuery } from "./share-link";
+import { useQrImage } from "./use-qr-image";
 
 export function ContinueOnPhone({ link }: { link: JourneyLink }) {
-  const query = journeyLinkQuery(link);
-  const [qrImage, setQrImage] = useState<string | null>(null);
-
-  useEffect(() => {
-    let isCurrent = true;
-    QRCode.toString(`${window.location.origin}/?${query}`, {
-      type: "svg",
-      margin: 1,
-      color: { dark: brandColor, light: "#ffffff" },
-    }).then((svg) => {
-      if (isCurrent) setQrImage(`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`);
-    });
-    return () => {
-      isCurrent = false;
-    };
-  }, [query]);
+  const qrImage = useQrImage(`/?${journeyLinkQuery(link)}`, brandColor, "#ffffff");
 
   return (
     <div className="hidden items-center gap-4 rounded-lg border border-line p-3 md:flex">

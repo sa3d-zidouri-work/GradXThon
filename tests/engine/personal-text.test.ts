@@ -41,7 +41,7 @@ describe("personal station text for every mock graduate", () => {
       const { zone, row, number } = graduate.seat;
       expect(stepOf(views, "seating", 0)).toContain(`(المنطقة ${zone})`);
       expect(stepOf(views, "seating", 1)).toContain(`(الصف ${row} والمقعد ${number})`);
-      expect(stepOf(views, "certificate", 0)).toContain(
+      expect(stepOf(views, "procession", 0)).toContain(
         `(الكلية رقم ${graduate.collegeOrderInMarch})`,
       );
     },

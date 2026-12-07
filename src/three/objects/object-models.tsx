@@ -3,12 +3,12 @@
 // Owner: stream 8 (chapters and card objects).
 import type { ComponentType, ReactElement } from "react";
 import { DeskCalendar } from "./models/DeskCalendar";
-import { Diploma } from "./models/Diploma";
 import { Envelope } from "./models/Envelope";
 import { Fireworks } from "./models/Fireworks";
 import { Floodlight } from "./models/Floodlight";
 import { GownOnHanger } from "./models/GownOnHanger";
 import { GraduateList } from "./models/GraduateList";
+import { MarchTrack } from "./models/MarchTrack";
 import type { ModelProps } from "./models/model-props";
 import { ParkedCar } from "./models/ParkedCar";
 import { SeatRows } from "./models/SeatRows";
@@ -25,7 +25,7 @@ const modelByStationId: Record<string, ComponentType<ModelProps>> = {
   buses: ShuttleBus,
   gate: StadiumGate,
   seating: SeatRows,
-  certificate: Diploma,
+  procession: MarchTrack,
   after: Fireworks,
 };
 

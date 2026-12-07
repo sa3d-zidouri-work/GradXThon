@@ -41,7 +41,7 @@ export function StationList({
     <nav aria-label="محطات الرحلة" className="flex flex-col gap-5">
       {groupByPhase(stations).map((group) => (
         <section key={group.phase} className="flex flex-col gap-1">
-          <h3 className="px-1 text-sm font-semibold text-ink-quiet">{group.phase}</h3>
+          <h2 className="px-1 text-sm font-semibold text-ink-quiet">{group.phase}</h2>
           <ol className="overflow-hidden rounded-2xl border border-line bg-card">
             {group.stations.map((station) => {
               const status = describeStation(station, completedIds.includes(station.id), timeZone);

@@ -24,10 +24,13 @@ interface WorldCanvasProps {
   view?: CameraShot | null;
   /** Optional: overrides the living clock's light levels (night, show, crowd). */
   lighting?: WorldLighting;
+  /** Optional: holds the last frame, for example while the canvas fades away. */
+  isPaused?: boolean;
   children: ReactNode;
 }
 
-export function WorldCanvas({ shot, tier, view, lighting, children }: WorldCanvasProps) {
+export function WorldCanvas(props: WorldCanvasProps) {
+  const { shot, tier, view, lighting, isPaused = false, children } = props;
   const look = useLivingLook();
   const levels = lighting ?? look.lighting;
   const isFull = tier === "full";
@@ -35,6 +38,7 @@ export function WorldCanvas({ shot, tier, view, lighting, children }: WorldCanva
 
   return (
     <Canvas
+      frameloop={isPaused ? "never" : "always"}
       dpr={isFull ? [1, 2] : [0.75, 1]}
       shadows={isFull}
       gl={{ antialias: !isFull, powerPreference: "high-performance" }}

@@ -22,8 +22,9 @@ Node 22 or newer. `npm run build && npm run start` serves the production build, 
 1. Type the sample student ID `s202077581`, or pick gender, college and degree.
 2. The journey opens on today's station. Swipe, use the arrow keys, or tap the running track.
 3. Tap the clock (آلة الزمن) to jump to any station's day, for example ceremony night.
-4. On ceremony night: station 9 (tap a seat to see its view), 10 (the procession and your
-   moment on stage) and 11 (the exit simulation and your bus).
+4. On ceremony night: station 9 (tap a seat to see its view), 10 (the procession: no
+   certificates are handed out, so the march past the stage is your moment) and 11 (the exit
+   simulation and your bus).
 5. "جولة المحكّمين" plays a guided tour through all of it.
 
 ## How it is built
@@ -55,18 +56,20 @@ data/*.json  ->  src/data (checks and normalizes)  ->  src/engine (journey logic
 
 ## Requirements map
 
-| Organizers' requirement                                | Where to see it                              | In the code                                                             |
-| ------------------------------------------------------ | -------------------------------------------- | ----------------------------------------------------------------------- |
-| Ask once: gender, college, degree                      | First screen                                 | `src/components/shell/Onboarding.tsx`, `src/state/journey-store.ts`     |
-| Show only what applies to this graduate                | Every card; seat, row and gown day filled in | `src/engine/stations.ts`, `src/engine/personal-text.ts`                 |
-| Open on today's station, with a date-change tool       | Clock button                                 | `src/engine/stations.ts`, `src/components/shell/TimeMachine.tsx`        |
-| What to do now, what to bring, next appointment        | Every card                                   | `src/components/cards`                                                  |
-| Swipe or scroll, tap to jump                           | Cards and running track                      | `src/components/shell/StationCarousel.tsx`, `RunningTrack.tsx`          |
-| Progress, countdown, name and college on every station | Header and track                             | `src/components/shell`, `src/components/cards/CardHeader.tsx`           |
-| Stadium map: zoom and rotate to the college's seats    | Station 9                                    | `src/three/stadium`, `src/components/stadium`                           |
-| Route gate -> procession start -> seat                 | Stations 8 and 9                             | `src/three/campus/WalkPaths.tsx`, `src/components/exit/GatePanel.tsx`   |
-| Procession showing the graduate's place                | Station 10                                   | `src/three/procession`, `src/engine/line-up.ts`, `src/engine/moment.ts` |
-| Celebration per station, biggest on graduation day     | Every station                                | `src/components/moments`                                                |
-| Parking, buses and the exit                            | Stations 6, 7 and 11                         | `src/components/exit`, `src/three/campus`, `src/engine/exit.ts`         |
-| Three.js 3D, Arabic, all devices                       | Everywhere                                   | `src/three`, `src/app/layout.tsx`, `playwright.config.ts`               |
-| Nothing hardcoded                                      | Edit any file in `data/`                     | `data/`, `src/data`, `src/contracts/data-files.ts`                      |
+| Organizers' requirement                                | Where to see it                              | In the code                                                                    |
+| ------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------ |
+| Ask once: gender, college, degree                      | First screen                                 | `src/components/shell/Onboarding.tsx`, `src/state/journey-store.ts`            |
+| Show only what applies to this graduate                | Every card; seat, row and gown day filled in | `src/engine/stations.ts`, `src/engine/personal-text.ts`                        |
+| Open on today's station, with a date-change tool       | Clock button                                 | `src/engine/stations.ts`, `src/components/shell/TimeMachine.tsx`               |
+| What to do now, what to bring, next appointment        | Every card                                   | `src/components/cards`                                                         |
+| Swipe or scroll, tap to jump                           | Cards and running track                      | `src/components/shell/StationCarousel.tsx`, `RunningTrack.tsx`                 |
+| Progress, countdown, name and college on every station | Header and track                             | `src/components/shell`, `src/components/cards/CardHeader.tsx`                  |
+| Stadium map: zoom and rotate to the college's seats    | Station 9                                    | `src/three/stadium`, `src/components/stadium`                                  |
+| Route gate -> procession start -> seat                 | Stations 8 and 9                             | `src/three/campus/WalkPaths.tsx`, `src/components/exit/GatePanel.tsx`          |
+| Procession showing the graduate's place                | Station 10                                   | `src/three/procession`, `src/engine/line-up.ts`, `src/engine/moment.ts`        |
+| March order: seat, program, line up, walk to exit gate | Stations 9 to 11                             | `src/engine/procession-route.ts`, `src/engine/exit.ts`, `data/procession.json` |
+| Invite two guests free (tickets)                       | Station 4, `/ticket` page                    | `src/components/tickets`, `src/app/ticket/page.tsx`                            |
+| Celebration per station, biggest on graduation day     | Every station                                | `src/components/moments`                                                       |
+| Parking, buses and the exit                            | Stations 6, 7 and 11                         | `src/components/exit`, `src/three/campus`, `src/engine/exit.ts`                |
+| Three.js 3D, Arabic, all devices                       | Everywhere                                   | `src/three`, `src/app/layout.tsx`, `playwright.config.ts`                      |
+| Nothing hardcoded                                      | Edit any file in `data/`                     | `data/`, `src/data`, `src/contracts/data-files.ts`                             |

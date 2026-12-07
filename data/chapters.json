@@ -70,11 +70,11 @@
       "caption": "مقعدك في الملعب"
     },
     {
-      "stationId": "certificate",
+      "stationId": "procession",
       "video": null,
       "poster": null,
       "durationSeconds": 5,
-      "caption": "لحظتك على المنصة"
+      "caption": "مسيرتك مع دفعتك"
     },
     {
       "stationId": "after",
