@@ -43,7 +43,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
         <li className="flex gap-3">
           <span className="font-bold text-brand">١</span>
           <span>
-            تنتهي مسيرتك عند <b>بوابة الخروج</b>
+            تخرج من <b>{exitName}</b>
             {yourWave && (
               <>
                 {" "}
@@ -51,7 +51,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
                 {leavesIn && <> (بعد {arabicMinutes(leavesIn)})</>}
               </>
             )}
-            ، ثم اسلك <b>{exitName}</b>.
+            .
           </span>
         </li>
         {plan && (
@@ -72,7 +72,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
           <li className="flex gap-3">
             <span className="font-bold text-brand">٣</span>
             <span>
-              امشوا معًا عبر المسار الآمن المضاء على الخريطة إلى محطة الحافلة، ولا تمشوا على الطريق.
+              امشوا معًا على المسار المرسوم في الخريطة إلى محطة الحافلة.
             </span>
           </li>
         )}

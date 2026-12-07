@@ -1,5 +1,5 @@
 // Every graduate of the class as a gowned figure in their college color: seated in their
-// block, rising in line order, walking the track and over the stage, and out of the exit
+// block, rising in line order, walking the track past the stage, and out of the exit
 // gate. Your own figure is drawn apart, highlighted. Weak devices draw every third one.
 // Feature 10. Owner: stream 6 (procession and figures).
 "use client";

@@ -58,20 +58,20 @@ export function getLiveStatus(
       return `تبدأ المسيرة ${timeUntil(night.processionStartsAt, now)}${yourTurn}.`;
     }
     if (phase === "procession") {
-      if (!moment) return "المسيرة جارية، والمنظمون ينادون كل كلية حين يحين دورها.";
+      if (!moment) return "المسيرة جارية، والكليات تسير بترتيب المسيرة المعتمد.";
       if (now < moment.startsAt - getReadyMinutes * minute) {
         return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}${estimate}.`;
       }
       if (now < moment.startsAt) return `اقترب دورك! تمر بالمنصة ${timeUntil(moment.startsAt, now)}.`;
       if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن: أنت تمر بالمنصة!";
-      return "مبروك التخرج! واصل السير على المسار حتى بوابة الخروج، ثم إلى نقطة اللقاء بأهلك.";
+      return "مبروك التخرج! واصل السير حتى مخرجك، ثم إلى نقطة اللقاء بأهلك.";
     }
     const exit = getExitWindow(data, profile);
-    if (!exit) return "تنتهي مسيرتك عند بوابة الخروج، ثم اللقاء بالأهل.";
+    if (!exit) return "تنتهي مسيرتك عند مخرجك، ثم اللقاء بالأهل.";
     if (now < exit.leaveAt) {
-      return `تخرج من بوابة الخروج ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)} (تقديري)، ثم ${exit.exitName}.`;
+      return `تخرج من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)} (تقديري).`;
     }
-    return `بعد بوابة الخروج اسلك ${exit.exitName} إلى نقطة اللقاء بأهلك، ثم توجهوا إلى الحافلة.`;
+    return `بعد ${exit.exitName} اتجه إلى نقطة اللقاء بأهلك، ثم توجهوا إلى الحافلة.`;
   }
 
   function onStageNow(): string | null {

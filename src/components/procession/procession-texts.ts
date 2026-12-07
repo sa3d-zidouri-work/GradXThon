@@ -22,7 +22,7 @@ export const processionTexts = {
   collegeTurn: (order: number, colleges: number) => `كليتك رقم ${order} من ${colleges} في مجموعتك`,
   leaveSeat: "تقوم وتصطف",
   passStage: "تمر بالمنصة",
-  throughExitGate: "تخرج من بوابة الخروج",
+  throughExitGate: "تخرج من مخرجك",
   approximatePlace: "هذا وقت أول خريج من كليتك؛ وقتك الدقيق يظهر عند ربط بياناتك.",
   estimateNote: "الأوقات تقديرية حتى تعتمد اللجنة المنظمة سرعة المسيرة.",
   familyTip: "شارك وقت لحظتك مع أهلك ليستعدوا للتصوير.",

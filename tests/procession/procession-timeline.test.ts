@@ -1,4 +1,4 @@
-// Each graduate sits, walks to the route, crosses the stage at the engine's time and leaves
+// Each graduate sits, walks to the route, passes the stage at the engine's time and leaves
 // by the exit gate at the route's end, and the moving line keeps an even spacing.
 // Feature 10. Owner: stream 6.
 import { describe, expect, it } from "vitest";
@@ -19,9 +19,15 @@ const timeline = createProcessionTimeline({
   crossingAt: (position) => 100_000 + position * paceMs,
   speed: 1,
   facing: [-20, 0],
-  groundHeight: (x) => (x < -5 ? 1.5 : 0),
 });
-const walker: Walker = { position: 0, seat: [10, 6] };
+/** Leaves by the route's end, 4 m after the stage. */
+const byRouteEnd = {
+  routeMeters: 4,
+  leavePoint: [-10, 0] as [number, number],
+  exitPosition: [-10, 0] as [number, number],
+  offRouteMeters: 0,
+};
+const walker: Walker = { position: 0, seat: [10, 6], exit: byRouteEnd };
 const pose = createFigurePose();
 const poseAt = (who: Walker, time: number) => {
   timeline.poseAt(who, time, pose);
@@ -36,8 +42,11 @@ describe("procession timeline", () => {
     expect(atCrossing.seated).toBe(false);
   });
 
-  it("climbs onto the stage deck", () => {
-    expect(poseAt(walker, 100_000).y).toBe(1.5);
+  it("walks past the stage on the ground without stopping", () => {
+    const [before, at, after] = [99_000, 100_000, 101_000].map((time) => poseAt(walker, time));
+    expect(at.y).toBe(0);
+    expect(at.walked - before.walked).toBeCloseTo(1);
+    expect(after.walked - at.walked).toBeCloseTo(1);
   });
 
   it("sits facing the stage before leaving and is gone after the exit gate", () => {
@@ -58,9 +67,24 @@ describe("procession timeline", () => {
   });
 
   it("keeps the moving line evenly spaced at speed times pace", () => {
-    const next: Walker = { position: 1, seat: [10, 6] };
+    const next: Walker = { position: 1, seat: [10, 6], exit: byRouteEnd };
     const time = 99_000;
     const gap = timeline.routeDistanceAt(walker, time) - timeline.routeDistanceAt(next, time);
     expect(gap).toBeCloseTo(2);
+  });
+
+  it("leaves the route for its own exit gate and walks straight to it", () => {
+    const sideExit = {
+      routeMeters: 2,
+      leavePoint: [-8, 0] as [number, number],
+      exitPosition: [-8, 5] as [number, number],
+      offRouteMeters: 5,
+    };
+    const leaver: Walker = { position: 0, seat: [10, 6], exit: sideExit };
+    expect(timeline.throughExitGateAt(leaver)).toBe(100_000 + 7_000);
+    const offRoute = poseAt(leaver, 100_000 + 4_500);
+    expect(offRoute.x).toBeCloseTo(-8);
+    expect(offRoute.z).toBeCloseTo(2.5);
+    expect(poseAt(leaver, 100_000 + 7_001).visible).toBe(false);
   });
 });

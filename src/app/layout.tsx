@@ -3,7 +3,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { getJourneyData } from "@/data";
-import { brandColor } from "@/lib/theme-colors";
+import { pageColor } from "@/lib/theme-colors";
 import { ServiceWorkerRegistration } from "@/pwa/ServiceWorkerRegistration";
 import "./globals.css";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: brandColor,
+  themeColor: pageColor,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

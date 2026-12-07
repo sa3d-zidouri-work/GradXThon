@@ -1,6 +1,6 @@
 {
   "estimate": true,
-  "note": "Traced from the organizers' approved parking and bus map for Class 57 (a north-up satellite image, 0.83 m per pixel) by scripts/data/campus. Same frame as the seating layout (meters, origin at the field center). frameBearingDeg is the compass bearing of +x. The stadium outline is the CAD plan's outer ring. The two stadium points (1 and 2) are where buses drop riders off and pick them up; vehicle gates 1 to 3 are the campus entrances on the map (the briefing gives gate 1 to families, 2 to single visitors and 3 to VIPs). Gathering buildings: men 54, women 60. After the procession every graduate leaves the stadium by the procession's exit gate (south-east), then men walk to the Parking 60 plaza and women to the Building 54 plaza. Estimates: the bearing (60), building footprints and heights, road paths, and the walks, which were traced on the Class 56 plan and moved onto this map.",
+  "note": "Traced from the organizers' approved parking and bus map for Class 57 (a north-up satellite image, 0.83 m per pixel) by scripts/data/campus. Same frame as the seating layout (meters, origin at the field center). frameBearingDeg is the compass bearing of +x. The stadium outline is the CAD plan's outer ring. The two stadium points (1 and 2) are where buses drop riders off and pick them up; vehicle gates 1 to 3 are the campus entrances on the map (the briefing gives gate 1 to families, 2 to single visitors and 3 to VIPs). Gathering buildings: men 54, women 60. After passing the stage the men leave the march by their own exit and the women walk on to theirs, as the organizers' seating CAD draws them (\"مسار خروج الطلاب\" leaves the west side 27.8 m south of the field's axis heading west; \"مسار خروج الطالبات\" leaves by the south-east tunnel) and as the gate map (Male Exit south-west, Female Exit east) and the ceremony doc (p. 3: men toward Parking 60, women toward the parking by Building 54) say. The men's exit is that CAD line carried west to the stadium's outer wall (estimate); the women's is the south-east tunnel. Estimates: the bearing (60), building footprints and heights, road paths, and the walks, which were traced on the Class 56 plan and moved onto this map.",
   "origin": {
     "latitude": 26.3077,
     "longitude": 50.1517
@@ -273,14 +273,14 @@
   "exitPlans": [
     {
       "exitName": "مخرج الخريجين",
-      "exitPosition": [109.8, 41.9],
+      "exitPosition": [-116.3, 27.8],
       "meetingPoint": {
         "name": "ساحة موقف 60",
         "position": [-16.7, 116.9]
       },
       "walkPath": [
-        [109.8, 41.9],
-        [104.0, 80.0],
+        [-116.3, 27.8],
+        [-106.9, 70.7],
         [-16.7, 116.9],
         [70.0, 170.0],
         [83.8, 208.4]
