@@ -1,11 +1,14 @@
 // The miniature campus around the stadium: the ground, the roads with their street lamps and
-// the buildings from data/campus.json. The stadium's own building is left to the Stadium model.
-// Feature 16. Owner: stream 7 (campus, buses and exit).
+// the buildings from data/campus.json (in the KFUPM facade part). The stadium's own building is
+// left to the Stadium model.
+// Feature 16. Owner: stream 7 (campus, buses and exit); the building part: src/three/parts.
 "use client";
 
 import { useMemo } from "react";
 import type { CampusFile } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
+import { CampusBuilding } from "@/three/parts/building/CampusBuilding";
+import { useWorldSettings } from "@/three/world/world-settings";
 import { groundShape, ribbonGeometry } from "./ground-geometry";
 import { isInside } from "./ground-points";
 import { StreetLamps } from "./StreetLamps";
@@ -24,17 +27,13 @@ function RoadStrip({ road }: { road: Road }) {
   );
 }
 
-function BuildingBlock({ building }: { building: Building }) {
+function BuildingBlock({ building, nightGlow }: { building: Building; nightGlow: number }) {
   const shape = useMemo(() => groundShape(building.footprint), [building]);
-  return (
-    <mesh rotation={groundRotation} castShadow receiveShadow>
-      <extrudeGeometry args={[shape, { depth: building.height, bevelEnabled: false }]} />
-      <meshStandardMaterial color="#efe9dc" emissive="#ffcf8a" emissiveIntensity={0.08} />
-    </mesh>
-  );
+  return <CampusBuilding shape={shape} height={building.height} nightGlow={nightGlow} />;
 }
 
 export function Campus({ data }: { data: JourneyData }) {
+  const { lighting } = useWorldSettings();
   // The frame's origin is the field center, so the building around it is the stadium itself.
   const buildings = data.campus.buildings.filter(
     (building) => building.footprint.length >= 3 && !isInside([0, 0], building.footprint),
@@ -51,7 +50,7 @@ export function Campus({ data }: { data: JourneyData }) {
       ))}
       <StreetLamps roads={roads} />
       {buildings.map((building) => (
-        <BuildingBlock key={building.id} building={building} />
+        <BuildingBlock key={building.id} building={building} nightGlow={lighting.night} />
       ))}
     </group>
   );

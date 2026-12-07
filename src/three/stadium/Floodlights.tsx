@@ -1,10 +1,13 @@
-// The four floodlight masts at the corners. Their lamp panels glow at night, and on the full
+// The four floodlight masts at the corners, each one the detailed mast part (lattice, ladder,
+// platform and a 24-lamp head aimed at the field). The lamps glow at night, and on the full
 // tier each mast also casts a real spotlight onto the field. Feature 17 (ceremony-night
-// lighting). Owner: stream 5 (3D stadium and world).
+// lighting). Owner: stream 5 (3D stadium and world); the mast part: src/three/parts.
 "use client";
 
 import { useMemo } from "react";
 import { Object3D } from "three";
+import { AssembleIn } from "@/three/parts/AssembleIn";
+import { FloodlightMast } from "@/three/parts/floodlight/FloodlightMast";
 import { floodlightMasts, halfStraight } from "./stadium-shape";
 
 interface FloodlightsProps {
@@ -31,29 +34,14 @@ export function Floodlights({ brightness, castLight }: FloodlightsProps) {
   return (
     <group>
       <primitive object={fieldCenter} />
-      {corners.map(([signX, signZ]) => {
+      {corners.map(([signX, signZ], index) => {
         const x = signX * cornerX;
         const z = signZ * cornerZ;
         return (
           <group key={`${signX}${signZ}`}>
-            <mesh position={[x, height / 2, z]} castShadow>
-              <cylinderGeometry args={[0.35, 0.8, height, 8]} />
-              <meshStandardMaterial color="#9ea4b0" roughness={0.6} metalness={0.4} />
-            </mesh>
-            <group position={[x, height, z]} ref={(head) => head?.lookAt(0, 0, 0)}>
-              <mesh>
-                <boxGeometry args={[6, 3.6, 0.5]} />
-                <meshStandardMaterial color="#5b6170" roughness={0.5} metalness={0.5} />
-              </mesh>
-              <mesh position={[0, 0, 0.3]}>
-                <planeGeometry args={[5.4, 3]} />
-                <meshStandardMaterial
-                  color="#fffaf0"
-                  emissive="#fff6e0"
-                  emissiveIntensity={0.05 + brightness * 4}
-                />
-              </mesh>
-            </group>
+            <AssembleIn partKey={`mast-${signX}${signZ}`} from={[0, -45, 0]} delay={index * 0.25}>
+              <FloodlightMast position={[x, 0, z]} aimAt={[0, 0, 0]} brightness={brightness} />
+            </AssembleIn>
             {castLight && brightness > 0 && (
               <spotLight
                 position={[x, height, z]}
