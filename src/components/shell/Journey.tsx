@@ -11,6 +11,7 @@ import { ChapterPlayer } from "@/components/chapters/ChapterPlayer";
 import { HelperButton } from "@/components/helper/HelperButton";
 import { LiveBanner } from "@/components/helper/LiveBanner";
 import { Celebration } from "@/components/moments/Celebration";
+import { ShakeToToss } from "@/components/moments/ShakeToToss";
 import { ShareMenu } from "@/components/share/ShareMenu";
 import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
@@ -103,6 +104,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             />
           </StationCarousel>
           <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
+          <ShakeToToss />
           <ShareMenu />
         </main>
       </div>

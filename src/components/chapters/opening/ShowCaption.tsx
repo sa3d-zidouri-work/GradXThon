@@ -4,6 +4,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { useSyncExternalStore } from "react";
+import { askToSenseShake, canSenseShake } from "@/components/moments/motion-permission";
 import { openingCues } from "./opening-script";
 import type { WelcomeWords } from "./opening-words";
 
@@ -15,6 +17,8 @@ interface ShowCaptionProps {
   isExploring: boolean;
   onLeave: () => void;
 }
+
+const neverChanges = () => () => {};
 
 const rise = {
   initial: { opacity: 0, y: 14 },
@@ -32,6 +36,11 @@ export function ShowCaption({
   onLeave,
 }: ShowCaptionProps) {
   const isFound = moment >= openingCues.seatFound;
+  const canShake = useSyncExternalStore(neverChanges, canSenseShake, () => false);
+  const leave = () => {
+    void askToSenseShake();
+    onLeave();
+  };
   const isSearching = !isFound && moment >= openingCues.sweepStart;
 
   return (
@@ -81,11 +90,12 @@ export function ShowCaption({
         >
           <button
             className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-night shadow-lg shadow-gold/30"
-            onClick={onLeave}
+            onClick={leave}
           >
             إلى رحلتي
           </button>
           {!isExploring && <p className="text-sm text-white/75">أو اسحب لتدوير الملعب</p>}
+          {canShake && <p className="text-sm text-gold">سرّ صغير: هزّ جوالك في أي وقت لترمي قبعتك</p>}
         </motion.div>
       )}
     </div>

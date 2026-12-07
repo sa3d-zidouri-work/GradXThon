@@ -5,6 +5,7 @@
 
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DoneStamp } from "@/components/moments/DoneStamp";
 import type { StationView } from "@/contracts/engine";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
 
@@ -82,9 +83,10 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           dragSnapToOrigin
           dragElastic={0.25}
           onDragEnd={handleDragEnd}
-          className="touch-pan-y"
+          className="relative touch-pan-y"
         >
           {children}
+          <DoneStamp station={station} />
         </motion.div>
       </AnimatePresence>
 

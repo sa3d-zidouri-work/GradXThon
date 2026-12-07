@@ -6,6 +6,7 @@
 
 import { motion, useReducedMotionConfig, useSpring, useTransform } from "motion/react";
 import { useEffect, type ReactNode } from "react";
+import { StrideTrail } from "@/components/moments/StrideTrail";
 import type { StationView } from "@/contracts/engine";
 import { CapIcon } from "./icons";
 import { TrackMarker } from "./TrackMarker";
@@ -53,6 +54,10 @@ export function RunningTrack(props: RunningTrackProps) {
           strokeWidth={5}
           strokeLinecap="round"
           style={{ pathLength: lapDone }}
+        />
+        <StrideTrail
+          selectedIndex={stations.findIndex((station) => station.id === selectedId)}
+          count={stations.length}
         />
       </TrackShape>
 
