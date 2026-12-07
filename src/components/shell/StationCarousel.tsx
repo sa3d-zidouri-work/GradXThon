@@ -89,8 +89,8 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
       </AnimatePresence>
 
       {/* Both corners stay clear until the page is wide: the judge tour button sits at the
-          start, the helper's button at the end. On phones "previous" is just an arrow, so the
-          next station's name has room. */}
+          start, the helper's button at the end. On phones "previous" is just an arrow and "next"
+          is the station's name on up to two lines, so the name is never cut. */}
       <div className="sticky bottom-3 z-10 mx-[4.5rem] grid grid-cols-[3rem_minmax(0,1fr)] gap-2 rounded-2xl xl:mx-0 border border-line bg-night-deep/85 p-2 shadow-xl shadow-black/40 backdrop-blur-md sm:grid-cols-2">
         <button
           type="button"
@@ -109,11 +109,14 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           type="button"
           disabled={!next}
           onClick={() => goTo(next)}
+          aria-label={`التالية: ${next?.title ?? "نهاية الرحلة"}`}
           className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-night transition hover:brightness-105 disabled:bg-night-high disabled:text-text-quiet sm:gap-2 sm:px-3"
         >
           <span className="flex min-w-0 flex-1 flex-col text-end">
-            <span className="text-xs opacity-75">التالية</span>
-            <span className="truncate text-sm">{next?.title ?? "نهاية الرحلة"}</span>
+            <span className="hidden text-xs opacity-75 sm:block">التالية</span>
+            <span className="line-clamp-2 text-sm leading-tight sm:truncate">
+              {next?.title ?? "نهاية الرحلة"}
+            </span>
           </span>
           <ArrowEndIcon className="size-5 shrink-0" />
         </button>

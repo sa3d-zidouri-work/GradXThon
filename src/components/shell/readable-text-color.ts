@@ -12,7 +12,9 @@ function channelLight(value: number): number {
 
 /** Relative luminance of a "#rrggbb" color, from 0 (black) to 1 (white). */
 function luminance(hex: string): number {
-  const [red, green, blue] = [1, 3, 5].map((start) => channelLight(parseInt(hex.slice(start, start + 2), 16)));
+  const [red, green, blue] = [1, 3, 5].map((start) =>
+    channelLight(parseInt(hex.slice(start, start + 2), 16)),
+  );
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
@@ -24,5 +26,7 @@ export function contrastRatio(first: string, second: string): number {
 
 /** White or night, whichever reads better on the background. */
 export function readableTextColor(background: string): string {
-  return contrastRatio(background, white) >= contrastRatio(background, nightColor) ? white : nightColor;
+  return contrastRatio(background, white) >= contrastRatio(background, nightColor)
+    ? white
+    : nightColor;
 }

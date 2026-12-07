@@ -46,7 +46,11 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
             className="flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-sm"
             style={{ borderColor: college.color }}
           >
-            <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: college.color }} />
+            <span
+              aria-hidden="true"
+              className="size-2.5 rounded-full"
+              style={{ background: college.color }}
+            />
             {college.name}
           </p>
         )}
