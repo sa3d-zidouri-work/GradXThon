@@ -28,7 +28,7 @@ export function GraduationPassButton({ profile, graduate }: GraduationPassButton
   return (
     <>
       <button
-        className="flex items-center justify-center gap-2 rounded-lg bg-linear-to-l from-gold via-[#ffe8a3] to-gold px-4 py-3 font-bold text-ink shadow-lg shadow-gold/20 transition hover:brightness-105 active:scale-[0.98]"
+        className="flex items-center justify-center gap-2 rounded-lg bg-linear-to-l from-gold via-[#ffe8a3] to-gold px-4 py-3 font-bold text-brand-deep shadow-lg shadow-gold/20 transition hover:brightness-105 active:scale-[0.98]"
         onClick={open}
       >
         <CapIcon className="size-5" />
