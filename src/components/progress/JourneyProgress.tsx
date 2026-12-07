@@ -1,9 +1,12 @@
 // The journey progress bar: the 11 stations as segments grouped by phase, finished ones
 // filled, the station on screen glowing gold, and a "today" playhead moving along with the
-// dates. Each segment opens its station. Sits in the teal home header and atop each station.
+// dates. Each segment opens its station, and a streak of light runs from the old station to the
+// new one (StrideTrail). Sits in the teal home header and atop each station.
 // Requirement: show progress clearly; features 4 and 28. Owner: stream 3 (app shell and cards).
 "use client";
 
+import { useRef } from "react";
+import { StrideTrail, strideSegmentProps } from "@/components/moments/StrideTrail";
 import type { StationView } from "@/contracts/engine";
 import type { StationTone } from "@/components/shell/station-status";
 import { progressPhases, todayAlongJourney } from "./journey-progress";
@@ -48,6 +51,8 @@ export function JourneyProgress(props: JourneyProgressProps) {
   const percent = Math.round((done / total) * 100);
   const today = todayAlongJourney(stations, now) * total;
   const todayIndex = Math.min(total - 1, Math.floor(today));
+  const currentIndex = stations.findIndex((station) => station.id === currentId);
+  const segmentRow = useRef<HTMLDivElement>(null);
 
   return (
     <nav aria-label="تقدمك في الرحلة" className="flex flex-col gap-2.5">
@@ -60,7 +65,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
           {percent}%
         </span>
       </div>
-      <div className="flex gap-2">
+      <div ref={segmentRow} className="relative flex gap-2">
         {phases.map(({ phase, segments }) => (
           <div
             key={phase}
@@ -76,6 +81,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
                   aria-label={`المحطة ${segment.order}: ${segment.title}`}
                   aria-current={segment.isCurrent ? "step" : undefined}
                   title={segment.title}
+                  {...strideSegmentProps}
                   className="group relative flex h-8 flex-1 items-center"
                 >
                   <span
@@ -104,6 +110,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
             <span className={`truncate text-xs ${quiet[surface]}`}>{phase}</span>
           </div>
         ))}
+        <StrideTrail rowRef={segmentRow} currentIndex={currentIndex} />
       </div>
     </nav>
   );
