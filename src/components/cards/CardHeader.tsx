@@ -1,14 +1,16 @@
 // The top of a station card: where it sits in the journey, its status, the station's question,
-// the graduate's name and college, the 3D object and the read-aloud button. The object has its
-// own box at the card's end edge; the text flows beside it and then under it, so nothing ever
-// sits on top of the object. Features 4, 7, 40 (slot), 43 and 48. Owner: stream 3 (app shell and cards).
+// the graduate's name and college, the 3D object and the read-aloud button, in Arabic and
+// English. The object has its own box at the card's end edge; the text flows beside it and
+// then under it, so nothing ever sits on top of the object. Features 4, 7, 40 (slot), 43 and
+// 48. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { motion, type MotionValue } from "motion/react";
 import type { College } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { CardObject } from "@/three/objects/CardObject";
-import { statusLabels } from "./card-text";
+import { statusLabel } from "./card-text";
 import { ReadAloudButton } from "./ReadAloudButton";
 import { UpdatedBadge } from "./UpdatedBadge";
 
@@ -35,20 +37,26 @@ interface CardHeaderProps {
 
 export function CardHeader(props: CardHeaderProps) {
   const { station, stationCount, personName, college, speechText, timeZone } = props;
+  const t = useT();
+  const language = useLanguage();
   return (
     <header className="flow-root">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-ink-quiet tabular-nums">
-          المحطة {station.order} من {stationCount} · {station.phase}
+          {t("cards.stationOfTotal", {
+            order: station.order,
+            total: stationCount,
+            phase: station.phase,
+          })}
         </span>
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${statusStyles[station.status]}`}
         >
-          {statusLabels[station.status]}
+          {statusLabel(station.status, language)}
         </span>
         {station.isToday && (
           <span className="rounded-full border border-gold/60 bg-gold/10 px-2.5 py-0.5 text-xs font-bold text-gold-ink">
-            محطة اليوم
+            {t("cards.todayStation")}
           </span>
         )}
         <UpdatedBadge changes={props.changes} timeZone={timeZone} onSeen={props.onChangesSeen} />

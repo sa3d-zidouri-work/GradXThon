@@ -1,10 +1,13 @@
 // The welcome side of the start screen: the KFUPM lockup, the countdown to the ceremony, the
 // journey's promise, the ceremony date from the data, and the running track with a runner
-// already on the lap. Features 1 and 6. Owner: stream 3 (app shell and cards).
+// already on the lap, in Arabic and English. Features 1 and 6. Owner: stream 3 (app shell and
+// cards).
 "use client";
 
 import { useReducedMotionConfig } from "motion/react";
 import type { Gender, JourneyData } from "@/contracts/domain";
+import { localeOf } from "@/i18n/language";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { KfupmLockup } from "./KfupmLockup";
 import { CeremonyCountdown } from "./CeremonyCountdown";
@@ -20,14 +23,21 @@ interface OnboardingHeroProps {
 
 export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
   const reduceMotion = useReducedMotionConfig();
+  const t = useT();
+  const locale = localeOf(useLanguage());
   const { meta, stations } = data;
-  const ceremonyDate = formatInZone(meta.ceremonyStartsAt, meta.timeZone, {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const ceremonyTime = formatInZone(meta.ceremonyStartsAt, meta.timeZone, { timeStyle: "short" });
+  const ceremonyDate = formatInZone(
+    meta.ceremonyStartsAt,
+    meta.timeZone,
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" },
+    locale,
+  );
+  const ceremonyTime = formatInZone(
+    meta.ceremonyStartsAt,
+    meta.timeZone,
+    { timeStyle: "short" },
+    locale,
+  );
 
   return (
     <section className="flex flex-col gap-5">
@@ -41,13 +51,13 @@ export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
         />
       </div>
       <p className="w-fit animate-rise rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-sm font-medium text-brand">
-        الدفعة {meta.batch}
+        {t("shell.classBadge", { batch: meta.batch })}
       </p>
       <h1 className="animate-rise text-4xl leading-tight font-bold [animation-delay:60ms] sm:text-5xl">
-        رحلة الخريج
+        {t("shell.appName")}
       </h1>
       <p className="max-w-md animate-rise text-lg leading-relaxed text-ink-quiet [animation-delay:120ms]">
-        من تأكيد تخرجك حتى مسيرتك مع دفعتك: {stations.length} محطة، نريك منها ما يخصك فقط، وفي وقته.
+        {t("shell.heroPromise", { count: stations.length })}
       </p>
       <div className="relative w-full max-w-md animate-rise [animation-delay:180ms]">
         <TrackShape className="w-full drop-shadow-[0_20px_40px_rgb(0_0_0/0.45)]">
@@ -62,7 +72,7 @@ export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
           )}
         </TrackShape>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white">
-          <p className="text-xs text-white/80">حفل التخرج</p>
+          <p className="text-xs text-white/80">{t("shell.graduationCeremony")}</p>
           <p className="text-sm font-bold sm:text-base">{ceremonyDate}</p>
           <p className="text-xs text-white/80">
             {ceremonyTime} · {meta.venue}

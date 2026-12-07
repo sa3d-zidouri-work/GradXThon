@@ -1,13 +1,15 @@
 // A station's cinematic chapter above its card: it plays once by itself, can be skipped,
 // then folds calmly into a slim replay chip. In sight, the frame fades and glides down to the
 // chip's height; scrolled past, it fades where it stands while the page holds still; with
-// reduced motion it simply swaps (see use-steady-band). Feature 33.
+// reduced motion it simply swaps (see use-steady-band). Its words are in Arabic or English.
+// Feature 33.
 // Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { motion, useReducedMotionConfig } from "motion/react";
 import { useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
+import { useT } from "@/i18n/use-t";
 import { hasSeenChapter, useChapterMemory } from "./chapter-memory";
 import { initialChapterMode, type Chapter, type ChapterMode } from "./chapter-plan";
 import { ChapterReplayChip } from "./ChapterReplayChip";
@@ -40,6 +42,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
   /** Counts replays, so each replay starts the film afresh even mid-fold. */
   const [playCount, setPlayCount] = useState(0);
   const isCalm = useReducedMotionConfig() ?? false;
+  const t = useT();
   const bandRef = useRef<HTMLDivElement>(null);
   const prepareChange = useSteadyBand(bandRef, isCalm);
   const markSeen = useChapterMemory((memory) => memory.markSeen);
@@ -71,7 +74,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
       {mode !== "resting" && (
         <motion.section
           key={playCount}
-          aria-label={`مشهد المحطة: ${chapter.caption}`}
+          aria-label={t("chapters.sceneLabel", { caption: chapter.caption })}
           inert={isFolding}
           // A film is always shown on a night screen, whatever the page look.
           data-theme="dark"
@@ -86,7 +89,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
           <ChapterScreen chapter={chapter} tier={tier} onEnded={finish} />
           <Letterbox />
           <FilmCaption
-            kicker={stationOrder ? `المحطة ${stationOrder}` : undefined}
+            kicker={stationOrder ? t("chapters.stationKicker", { order: stationOrder }) : undefined}
             caption={chapter.caption}
           />
           {chapter.video && <AiMadeLabel />}

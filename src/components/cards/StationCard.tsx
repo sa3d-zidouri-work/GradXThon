@@ -9,6 +9,7 @@ import { motion } from "motion/react";
 import { useRef } from "react";
 import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
+import { useLanguage } from "@/i18n/use-t";
 import { getStationExtras } from "@/registry/station-extras";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { BringChecklist } from "./BringChecklist";
@@ -41,6 +42,7 @@ interface StationCardProps {
 export function StationCard(props: StationCardProps) {
   const { station, profile, graduate, now, timeZone } = props;
   const tier = useDeviceTier();
+  const language = useLanguage();
   const { panels, scene: Scene, banner: Banner } = getStationExtras(station.id);
   const card = useRef<HTMLElement>(null);
   const depth = useCardParallax(card);
@@ -63,7 +65,7 @@ export function StationCard(props: StationCardProps) {
           stationCount={props.stationCount}
           personName={props.personName}
           college={props.college}
-          speechText={stationSpeechText(station, timeZone)}
+          speechText={stationSpeechText(station, timeZone, language)}
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}
@@ -81,7 +83,7 @@ export function StationCard(props: StationCardProps) {
           <StepsList steps={station.steps} />
         </Reveal>
         <Reveal>
-          <PersonalFacts facts={personalFacts(station.id, graduate, timeZone)} />
+          <PersonalFacts facts={personalFacts(station.id, graduate, timeZone, language)} />
         </Reveal>
 
         {panels.map((Panel, index) => (

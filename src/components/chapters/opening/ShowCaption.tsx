@@ -1,12 +1,14 @@
 // The words over the opening: the class title in the dark, "the light is looking for your
 // seat" during the sweep, then the graduate's name in gold with their row and seat, and the
 // way on to the journey, fading in within a second over a dark fade across the bottom third.
+// In Arabic or English.
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
 import { useSyncExternalStore } from "react";
 import { askToSenseShake, canSenseShake } from "@/components/moments/motion-permission";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { openingCues } from "./opening-script";
 import type { WelcomeWords } from "./opening-words";
@@ -41,6 +43,7 @@ export function ShowCaption({
   onLiveTheNight,
 }: ShowCaptionProps) {
   const isFound = moment >= openingCues.seatFound;
+  const t = useT();
   const canShake = useSyncExternalStore(neverChanges, canSenseShake, () => false);
   // Only women wear the mortarboard at KFUPM; men celebrate without one.
   const isFemale = useJourneyStore((state) => state.profile?.gender === "female");
@@ -100,19 +103,19 @@ export function ShowCaption({
               className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-on-gold shadow-lg shadow-gold/30"
               onClick={leaveBy(onLeave)}
             >
-              إلى رحلتي
+              {t("chapters.toMyJourney")}
             </button>
             <button
               className="rounded-full border border-gold/70 bg-black/40 px-6 py-3 text-lg font-bold text-gold"
               onClick={leaveBy(onLiveTheNight)}
             >
-              عِش ليلة الحفل الآن
+              {t("chapters.liveTheNight")}
             </button>
           </div>
-          {!isExploring && <p className="text-sm text-white/90">أو اسحب لتدوير الملعب</p>}
+          {!isExploring && <p className="text-sm text-white/90">{t("chapters.dragToTurn")}</p>}
           {canShake && (
             <p className="text-sm text-gold">
-              سرّ صغير: هزّ جوالك في أي وقت {isFemale ? "لترمي قبعتك" : "لتحتفل"}
+              {t(isFemale ? "chapters.shakeToTossCap" : "chapters.shakeToCelebrate")}
             </p>
           )}
         </motion.div>

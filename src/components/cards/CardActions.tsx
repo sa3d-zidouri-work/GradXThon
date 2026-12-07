@@ -16,7 +16,7 @@ export function CardActions({ links }: { links: Station["links"] }) {
         className={`group text-lg ${primaryButton}`}
       >
         {primary.label}
-        <ArrowEndIcon className="size-5 transition-transform group-hover:-translate-x-1" />
+        <ArrowEndIcon className="size-5 transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
       </a>
       {others.map((link) => (
         <a
