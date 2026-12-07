@@ -7,7 +7,7 @@ import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { lotLabel } from "@/components/exit/lot-label";
 import type { CampusView } from "./campus-view";
-import { centerOf } from "./ground-geometry";
+import { centerOf } from "./ground-points";
 
 export interface CampusLabel {
   id: string;

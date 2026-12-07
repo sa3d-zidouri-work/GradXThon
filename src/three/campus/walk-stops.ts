@@ -9,7 +9,7 @@
 import type { GroundPoint } from "@/contracts/data-files";
 import type { CameraShot } from "@/contracts/scene";
 import { standsTopHeight } from "@/three/stadium/stadium-shape";
-import { pathLength, pointAlongPath } from "./ground-geometry";
+import { pathLength, pointAlongPath } from "./ground-points";
 import { stadiumGroundHeight } from "./stadium-ground";
 
 type Point3 = [number, number, number];
