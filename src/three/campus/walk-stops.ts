@@ -3,7 +3,7 @@
 // Feature 18. Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { CameraShot } from "@/contracts/scene";
-import { pathLength, pointAlongPath } from "./ground-geometry";
+import { pathLength, pointAlongPath } from "./ground-points";
 
 const eyeHeight = 1.7;
 const metersBetweenStops = 18;

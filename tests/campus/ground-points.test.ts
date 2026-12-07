@@ -2,7 +2,7 @@
 // turning the stadium frame into a north-up map. Feature 16. Owner: stream 7.
 import { describe, expect, it } from "vitest";
 import { northUpProjection } from "@/components/exit/map-projection";
-import { isInside, pathLength, pathPieces, pointAlongPath } from "@/three/campus/ground-geometry";
+import { isInside, pathLength, pathPieces, pointAlongPath } from "@/three/campus/ground-points";
 
 const path: [number, number][] = [
   [0, 0],

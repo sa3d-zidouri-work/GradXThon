@@ -8,8 +8,8 @@ import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { journeyCalendarEvents } from "./calendar-events";
-import { calendarFile, googleCalendarLink } from "./calendar-file";
 import { downloadFile } from "./download-file";
+import { googleCalendarLink } from "./google-calendar-link";
 import { localeOf } from "@/i18n/language";
 
 export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
@@ -19,7 +19,9 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
   const { timeZone, batch } = data.meta;
   const events = journeyCalendarEvents(data, graduate, language);
 
-  const saveAllDates = () => {
+  const saveAllDates = async () => {
+    // The ics library loads on this tap, not with the page.
+    const { calendarFile } = await import("./calendar-file");
     const text = calendarFile(events, timeZone, window.location.origin, language);
     downloadFile(new File([text], `class-${batch}-dates.ics`, { type: "text/calendar" }));
   };

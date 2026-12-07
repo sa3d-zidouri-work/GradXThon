@@ -6,7 +6,7 @@ import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
 import { getExitWaves, photoMinutes, type ExitWave } from "@/components/exit/exit-waves";
 import type { ExitPlan } from "@/components/exit/plan-types";
-import { pathLength } from "./ground-geometry";
+import { pathLength } from "./ground-points";
 
 export type ExitMode = "waves" | "all-at-once";
 
