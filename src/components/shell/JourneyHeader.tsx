@@ -10,6 +10,7 @@ import { IconButton } from "./IconButton";
 import { ClockIcon, PencilIcon } from "./icons";
 import { readableTextColor } from "./readable-text-color";
 import { degreeLabels, initialOf } from "./shell-text";
+import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface JourneyHeaderProps {
@@ -55,6 +56,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
         >
           <ClockIcon className="size-5" />
         </IconButton>
+        <LanguageToggle />
         <ThemeToggle />
         <EasyReadToggle />
         <IconButton label="تعديل بياناتي" onClick={() => setProfile(null)}>

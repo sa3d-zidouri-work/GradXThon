@@ -1,0 +1,7 @@
+{
+  "groups": [
+    { "id": "men", "name": "Men graduates" },
+    { "id": "women-bachelor", "name": "Women graduates, bachelor's" },
+    { "id": "women-graduate", "name": "Women graduates, postgraduate" }
+  ]
+}

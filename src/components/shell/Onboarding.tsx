@@ -12,6 +12,7 @@ import { GraduateLookup } from "./GraduateLookup";
 import { ArrowEndIcon } from "./icons";
 import { OnboardingHero } from "./OnboardingHero";
 import { degreeLabels, genderLabels } from "./shell-text";
+import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const genderChoices: Choice<Gender>[] = [
@@ -65,6 +66,7 @@ export function Onboarding({ now }: { now: number }) {
     <main className="mx-auto grid min-h-dvh max-w-6xl grid-cols-[minmax(0,1fr)] content-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
       <div className="flex flex-col gap-6">
         <div className="flex justify-end gap-1.5 lg:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <EasyReadToggle />
         </div>
@@ -81,6 +83,7 @@ export function Onboarding({ now }: { now: number }) {
             <p className="mt-1 text-sm text-ink-quiet">نحفظ إجاباتك على جهازك، ولا نسألك مجددًا.</p>
           </div>
           <div className="hidden gap-1.5 lg:flex">
+            <LanguageToggle />
             <ThemeToggle />
             <EasyReadToggle />
           </div>

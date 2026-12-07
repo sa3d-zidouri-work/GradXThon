@@ -1,0 +1,1361 @@
+[
+  {
+    "graduate_id": "G57-0001",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0002",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0003",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0004",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0005",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0006",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0007",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0008",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0009",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0010",
+    "college": "College of Chemicals and Materials",
+    "major": "Materials Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0011",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0012",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0013",
+    "college": "KFUPM Business School",
+    "major": "Management Information Systems",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0014",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Petroleum Engineering",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0015",
+    "college": "College of Design and Built Environment",
+    "major": "Urban Planning",
+    "march_group": "Women graduates, bachelor's",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0016",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0017",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0018",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0019",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0020",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0021",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0022",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0023",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0024",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0025",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0026",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0027",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0028",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0029",
+    "college": "KFUPM Business School",
+    "major": "Business Administration",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0030",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0031",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0032",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Earth Sciences",
+    "march_group": "Women graduates, postgraduate",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Women graduates' exit",
+    "gown_pickup_location": "Building 68, Room 1-002"
+  },
+  {
+    "graduate_id": "G57-0033",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0034",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0035",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0036",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0037",
+    "college": "College of Engineering and Physics",
+    "major": "Civil Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0038",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0039",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0040",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0041",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0042",
+    "college": "College of Engineering and Physics",
+    "major": "Civil Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0043",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0044",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0045",
+    "college": "College of Engineering and Physics",
+    "major": "Civil Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0046",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0047",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0048",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0049",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0050",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0051",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0052",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0053",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0054",
+    "college": "College of Engineering and Physics",
+    "major": "Physics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0055",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0056",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0057",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0058",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0059",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0060",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0061",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0062",
+    "college": "College of Engineering and Physics",
+    "major": "Mechanical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0063",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0064",
+    "college": "College of Engineering and Physics",
+    "major": "Electrical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0065",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0066",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0067",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0068",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0069",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0070",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0071",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0072",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0073",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0074",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0075",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0076",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0077",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0078",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0079",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0080",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0081",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0082",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0083",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0084",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0085",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0086",
+    "college": "College of Computing and Mathematics",
+    "major": "Software Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0087",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0088",
+    "college": "College of Computing and Mathematics",
+    "major": "Mathematics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0089",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0090",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0091",
+    "college": "College of Computing and Mathematics",
+    "major": "Artificial Intelligence",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0092",
+    "college": "College of Computing and Mathematics",
+    "major": "Artificial Intelligence",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0093",
+    "college": "College of Computing and Mathematics",
+    "major": "Artificial Intelligence",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0094",
+    "college": "College of Computing and Mathematics",
+    "major": "Computer Science",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0095",
+    "college": "College of Computing and Mathematics",
+    "major": "Artificial Intelligence",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0096",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0097",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0098",
+    "college": "KFUPM Business School",
+    "major": "Management Information Systems",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0099",
+    "college": "KFUPM Business School",
+    "major": "Management Information Systems",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0100",
+    "college": "KFUPM Business School",
+    "major": "Management Information Systems",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0101",
+    "college": "KFUPM Business School",
+    "major": "Management Information Systems",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0102",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0103",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0104",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0105",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0106",
+    "college": "KFUPM Business School",
+    "major": "Business Administration",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0107",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0108",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0109",
+    "college": "KFUPM Business School",
+    "major": "Business Administration",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0110",
+    "college": "KFUPM Business School",
+    "major": "Finance",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0111",
+    "college": "KFUPM Business School",
+    "major": "Business Administration",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0112",
+    "college": "KFUPM Business School",
+    "major": "Business Administration",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0113",
+    "college": "College of Design and Built Environment",
+    "major": "Urban Planning",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0114",
+    "college": "College of Design and Built Environment",
+    "major": "Urban Planning",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0115",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0116",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0117",
+    "college": "College of Design and Built Environment",
+    "major": "Architecture",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0118",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0119",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0120",
+    "college": "College of Design and Built Environment",
+    "major": "Architecture",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0121",
+    "college": "College of Design and Built Environment",
+    "major": "Architecture",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0122",
+    "college": "College of Design and Built Environment",
+    "major": "Architecture",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0123",
+    "college": "College of Design and Built Environment",
+    "major": "Architecture",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0124",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0125",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0126",
+    "college": "College of Design and Built Environment",
+    "major": "Architecture",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0127",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0128",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0129",
+    "college": "College of Design and Built Environment",
+    "major": "Engineering Project Management",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0130",
+    "college": "College of Chemicals and Materials",
+    "major": "Materials Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0131",
+    "college": "College of Chemicals and Materials",
+    "major": "Materials Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0132",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0133",
+    "college": "College of Chemicals and Materials",
+    "major": "Materials Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0134",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0135",
+    "college": "College of Chemicals and Materials",
+    "major": "Materials Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0136",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0137",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0138",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0139",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0140",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0141",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0142",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemistry",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0143",
+    "college": "College of Chemicals and Materials",
+    "major": "Chemical Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0144",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Petroleum Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0145",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Geophysics",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0146",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Geology",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0147",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Geology",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0148",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Geology",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0149",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Earth Sciences",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0150",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Earth Sciences",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  },
+  {
+    "graduate_id": "G57-0151",
+    "college": "College of Petroleum Engineering and Geosciences",
+    "major": "Petroleum Engineering",
+    "march_group": "Men graduates",
+    "stadium_gate": "East Gate (3)",
+    "stadium_exit": "Men graduates' exit",
+    "gown_pickup_location": "Building 54, Room 004"
+  }
+]
