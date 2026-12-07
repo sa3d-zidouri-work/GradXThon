@@ -1,7 +1,9 @@
 // The countdown to the ceremony, drawn on the field inside the running track and on the start
 // screen's gold card: days, hours, minutes and seconds, ticking with the real clock or the time
-// machine. Its labels take the color of the surface it sits on, so they read on both.
+// machine, each digit rolling as it changes. Its labels take the color of the surface it sits
+// on, so they read on both.
 // Requirement: countdown to the ceremony. Feature 6. Owner: stream 3 (app shell and cards).
+import { RollingDigits } from "@/components/motion/RollingDigits";
 import type { Gender } from "@/contracts/domain";
 import { getCountdown } from "@/engine";
 import { countdownUnitLabels, genderLabels } from "./shell-text";
@@ -39,7 +41,7 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
         {units.map((unit) => (
           <div key={unit} className="flex min-w-8 flex-col items-center">
             <span className="text-xl leading-none font-bold sm:text-2xl">
-              {String(countdown[unit]).padStart(2, "0")}
+              <RollingDigits value={String(countdown[unit]).padStart(2, "0")} />
             </span>
             <span className="mt-1 text-xs opacity-80">{countdownUnitLabels[unit]}</span>
           </div>

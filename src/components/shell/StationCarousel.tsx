@@ -1,15 +1,17 @@
 // Swipe between station cards: drag sideways on a phone, use the arrow keys on a computer, or
 // the previous/next bar under the card. In Arabic the next station waits on the left, so
 // pulling the card to the right brings it in. Cards turn in depth as they swap, like pages of
-// a book, and a band of gold light sweeps across the new one. The bar is a solid strip pinned
-// to the screen's bottom edge (full width on one-column screens) that hides while a show or
-// dialog is open; on the last station its gold button leads on to "share and save".
+// a book, and thin lines of gold light race across the new one (the presentation's context
+// switch). The bar is a solid strip pinned to the screen's bottom edge (full width on
+// one-column screens) that hides while a show or dialog is open; on the last station its gold
+// button leads on to "share and save".
 // Feature 5. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { AnimatePresence, motion, type PanInfo, useReducedMotionConfig } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoneStamp } from "@/components/moments/DoneStamp";
+import { SwitchStreaks } from "@/components/motion/SwitchStreaks";
 import type { StationView } from "@/contracts/engine";
 import { revealCardHeader, stationBarId, stationCardsId } from "./card-header-reveal";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
@@ -35,19 +37,6 @@ const slide = {
     scale: 0.9,
   }),
 };
-
-/** The band of gold light that crosses a card as it arrives, in the travel direction. */
-function ArrivalSweep({ direction }: { direction: number }) {
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 z-10 w-2/3 bg-linear-to-r from-transparent via-gold/25 to-transparent"
-      initial={{ x: direction > 0 ? "-120%" : "170%", opacity: 0 }}
-      animate={{ x: direction > 0 ? "170%" : "-120%", opacity: [0, 1, 0] }}
-      transition={{ duration: 1.1, ease: "easeOut", delay: 0.15 }}
-    />
-  );
-}
 
 interface StationCarouselProps {
   stations: StationView[];
@@ -124,7 +113,7 @@ export function StationCarousel(props: StationCarouselProps) {
             className="relative touch-pan-y overflow-hidden rounded-[2rem]"
           >
             {children}
-            {!isCalm && direction !== 0 && <ArrivalSweep direction={direction} />}
+            {!isCalm && direction !== 0 && <SwitchStreaks direction={direction} />}
             <DoneStamp station={station} />
           </motion.div>
         </AnimatePresence>

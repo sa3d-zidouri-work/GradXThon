@@ -1,6 +1,7 @@
 // The ticket page a guest opens from the graduate's link (/ticket?...): their name, who invited
 // them, when and where, the gate code to show, and what to know on the night (arrival, gates,
-// parking and bus, rules), all from the data. Mounted by src/app/ticket/page.tsx.
+// parking and bus, rules), all from the data; its parts arrive one after another, like the lines
+// of a presentation slide. Mounted by src/app/ticket/page.tsx.
 // Feature: guest tickets. Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -64,7 +65,7 @@ export function GuestTicketView() {
   });
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-5 p-5">
+    <main className="mx-auto flex max-w-md stagger-rise flex-col gap-5 p-5">
       <section className="flex flex-col gap-4 rounded-3xl border border-brand/40 bg-card p-5">
         <h1 className="text-center text-xl font-bold text-brand">{texts.pageTitle}</h1>
         <dl className="grid grid-cols-2 gap-3">

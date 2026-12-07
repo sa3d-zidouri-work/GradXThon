@@ -1,6 +1,7 @@
 // The family page's content: the live companion for ceremony night, the countdown, the date
 // and place, the guest gates, where the graduate sits (with the live 3D stadium), their
-// moment on stage, and where to meet after.
+// moment on stage, and where to meet after. Its sections arrive one after another, like the
+// lines of a presentation slide.
 // Feature 25 (family share link). Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -44,7 +45,7 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
     formatInZone(moment, meta.timeZone, { dateStyle: "full", timeStyle: "short" });
 
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4">
+    <main className="mx-auto flex max-w-3xl stagger-rise flex-col gap-4 p-4">
       <header className="flex flex-col gap-1">
         <p className="text-brand">دليل العائلة · حفل تخرج الدفعة {meta.batch}</p>
         <h1 className="text-2xl font-bold">{profile.name ?? who}</h1>

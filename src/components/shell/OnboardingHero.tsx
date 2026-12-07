@@ -1,9 +1,11 @@
 // The welcome side of the start screen: the KFUPM lockup, the countdown to the ceremony, the
 // journey's promise, the ceremony date from the data, and the running track with a runner
-// already on the lap. Features 1 and 6. Owner: stream 3 (app shell and cards).
+// already on the lap; the title rises out of a mask like the presentation's title slide.
+// Features 1 and 6. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useReducedMotionConfig } from "motion/react";
+import { MaskTitle } from "@/components/motion/MaskTitle";
 import type { Gender, JourneyData } from "@/contracts/domain";
 import { formatInZone } from "@/lib/time-zone";
 import { KfupmLockup } from "./KfupmLockup";
@@ -43,8 +45,8 @@ export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
       <p className="w-fit animate-rise rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-sm font-medium text-brand">
         الدفعة {meta.batch}
       </p>
-      <h1 className="animate-rise text-4xl leading-tight font-bold [animation-delay:60ms] sm:text-5xl">
-        رحلة الخريج
+      <h1 className="text-4xl leading-tight font-bold sm:text-5xl">
+        <MaskTitle text="رحلة الخريج" delay={0.15} />
       </h1>
       <p className="max-w-md animate-rise text-lg leading-relaxed text-ink-quiet [animation-delay:120ms]">
         من تأكيد تخرجك حتى مسيرتك مع دفعتك: {stations.length} محطة، نريك منها ما يخصك فقط، وفي وقته.
