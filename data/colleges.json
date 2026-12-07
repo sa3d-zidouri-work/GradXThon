@@ -1,45 +1,45 @@
 {
-  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are KFUPM's official college colors from the brand files Reval shared (LOGOS - Colleges & Departments, the CollegeColor logos); the organizers' line-up charts (3 المسيرة/اصطفاف الخريجين.jpg and اصطفاف الخريجات.jpg) show the same hues as the college flags, and graduates wear them as the satin of the gown. Computing and Mathematics stays silver-gray, the satin seen in graduates' photos and the grey of the line-up charts (its brand color is teal #4EABB1); names follow the tech guide's Arabic table.",
+  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are the college flag colors from the organizers' line-up charts (3 المسيرة/اصطفاف الخريجين.jpg and اصطفاف الخريجات.jpg); names follow the tech guide's Arabic table.",
   "colleges": [
     {
       "code": "CPG",
       "name": "كلية البترول وعلوم الأرض",
-      "color": "#A32034",
+      "color": "#952524",
       "menFieldOrder": 1,
       "graduateCount": 208
     },
     {
       "code": "CCH",
       "name": "كلية الكيمياء والمواد",
-      "color": "#D69A2D",
+      "color": "#DF9B43",
       "menFieldOrder": 2,
       "graduateCount": 407
     },
     {
       "code": "CDB",
       "name": "كلية التصميم والبيئة المبنية",
-      "color": "#8E5135",
+      "color": "#3F2012",
       "menFieldOrder": 3,
       "graduateCount": 408
     },
     {
       "code": "KBS",
       "name": "كلية إدارة الأعمال",
-      "color": "#004A81",
+      "color": "#0C1987",
       "menFieldOrder": 4,
       "graduateCount": 424
     },
     {
       "code": "CCM",
       "name": "كلية الحوسبة والرياضيات",
-      "color": "#A7AFB8",
+      "color": "#4A4F53",
       "menFieldOrder": 5,
       "graduateCount": 809
     },
     {
       "code": "CEP",
       "name": "كلية الهندسة والفيزياء",
-      "color": "#F08223",
+      "color": "#E4522C",
       "menFieldOrder": 6,
       "graduateCount": 730
     }
