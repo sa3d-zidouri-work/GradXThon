@@ -1,12 +1,14 @@
 // The ceremony stage set, assembled from its parts like the Class 55 stage: the deck with
 // stairs, lectern and guest chairs (stage-deck-shape), the LED wall with three framed screens,
 // mosaic columns and lit end towers (led-wall-shape), and the bulb-lined lighting truss
-// (stage-truss-shape). The screens show the live screen feed. Faces +x.
+// (stage-truss-shape). The screens show the live screen feed. Faces +x. On the first visit
+// the four sub-assemblies glide into place one after another (AssembleIn).
 // Detailed 3D landmark parts (features 11, 17). Owner: landmark parts (src/three/parts).
 "use client";
 
 import { useEffect, useMemo } from "react";
 import type { BufferGeometry, Texture } from "three";
+import { AssembleIn } from "../AssembleIn";
 import { ledWallShape, type WallPanel } from "./led-wall-shape";
 import { lecternSpot, stageDeckShape } from "./stage-deck-shape";
 import { stageTrussShape } from "./stage-truss-shape";
@@ -56,62 +58,71 @@ export function StageSet({ depth, width, screenTexture, showLevel, titleLines }:
 
   return (
     <group>
-      <mesh geometry={deck.deck} castShadow receiveShadow>
-        <meshStandardMaterial color="#1b2238" roughness={0.45} />
-      </mesh>
-      <mesh geometry={deck.skirt}>
-        <meshStandardMaterial color="#0c0f1a" roughness={0.8} />
-      </mesh>
-      <Glow geometry={deck.lip} color="#3fa0ff" intensity={glow} />
-      <mesh geometry={deck.carpet} receiveShadow>
-        <meshStandardMaterial color="#0d6b4a" roughness={0.95} />
-      </mesh>
-      <mesh geometry={deck.lectern} castShadow>
-        <meshStandardMaterial color="#e9e3d5" roughness={0.5} />
-      </mesh>
-      <mesh position={[lecternX + 0.41, deckTop + 0.65, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.32, 0.32, 0.03, 8]} />
-        <meshStandardMaterial
-          color="#d49a2a"
-          metalness={0.6}
-          roughness={0.3}
-          emissive="#d49a2a"
-          emissiveIntensity={0.25}
-        />
-      </mesh>
-      <mesh geometry={deck.chairs} castShadow>
-        <meshStandardMaterial color="#f1ece0" roughness={0.6} />
-      </mesh>
+      <AssembleIn partKey="stage-deck" from={[0, -6, 0]} delay={0.2}>
+        <mesh geometry={deck.deck} castShadow receiveShadow>
+          <meshStandardMaterial color="#1b2238" roughness={0.45} />
+        </mesh>
+        <mesh geometry={deck.skirt}>
+          <meshStandardMaterial color="#0c0f1a" roughness={0.8} />
+        </mesh>
+        <Glow geometry={deck.lip} color="#3fa0ff" intensity={glow} />
+        <mesh geometry={deck.carpet} receiveShadow>
+          <meshStandardMaterial color="#0d6b4a" roughness={0.95} />
+        </mesh>
+        <mesh geometry={deck.lectern} castShadow>
+          <meshStandardMaterial color="#e9e3d5" roughness={0.5} />
+        </mesh>
+        <mesh position={[lecternX + 0.41, deckTop + 0.65, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.32, 0.32, 0.03, 8]} />
+          <meshStandardMaterial
+            color="#d49a2a"
+            metalness={0.6}
+            roughness={0.3}
+            emissive="#d49a2a"
+            emissiveIntensity={0.25}
+          />
+        </mesh>
+        <mesh geometry={deck.chairs} castShadow>
+          <meshStandardMaterial color="#f1ece0" roughness={0.6} />
+        </mesh>
+      </AssembleIn>
 
-      <mesh geometry={wall.pieces.backing} castShadow>
-        <meshStandardMaterial color="#0b0f1a" roughness={0.7} />
-      </mesh>
-      <Glow geometry={wall.pieces.frame} color="#38e07b" intensity={glow} />
-      <mesh geometry={wall.pieces.cladding} castShadow>
-        <meshStandardMaterial
-          color="#cfd6e4"
-          roughness={0.6}
-          emissive="#2f6bff"
-          emissiveIntensity={0.1 + showLevel * 0.5}
-        />
-      </mesh>
-      {[wall.center, ...wall.sides].map((panel) => (
-        <Panel key={panel.center.join()} panel={panel} map={screenTexture} tint={tint} />
-      ))}
-      {wall.columns.map((panel) => (
-        <Panel key={panel.center.join()} panel={panel} map={textures.mosaic} tint={tint} />
-      ))}
-      {wall.towers.map((panel) => (
-        <Panel key={panel.center.join()} panel={panel} map={textures.tower} tint={tint} />
-      ))}
+      <AssembleIn partKey="stage-wall" from={[-30, 0, 0]} delay={0.6}>
+        <mesh geometry={wall.pieces.backing} castShadow>
+          <meshStandardMaterial color="#0b0f1a" roughness={0.7} />
+        </mesh>
+        <Glow geometry={wall.pieces.frame} color="#38e07b" intensity={glow} />
+        {[wall.center, ...wall.sides].map((panel) => (
+          <Panel key={panel.center.join()} panel={panel} map={screenTexture} tint={tint} />
+        ))}
+        {wall.columns.map((panel) => (
+          <Panel key={panel.center.join()} panel={panel} map={textures.mosaic} tint={tint} />
+        ))}
+      </AssembleIn>
 
-      <mesh geometry={truss.steel} castShadow>
-        <meshStandardMaterial color="#c9ccd6" metalness={0.75} roughness={0.3} />
-      </mesh>
-      <Glow geometry={truss.bulb} color="#fff1cf" intensity={0.3 + showLevel * 3.5} />
-      <mesh geometry={truss.fixture}>
-        <meshStandardMaterial color="#1d212b" roughness={0.5} metalness={0.5} />
-      </mesh>
+      <AssembleIn partKey="stage-towers" from={[0, -18, 0]} delay={1.1}>
+        <mesh geometry={wall.pieces.cladding} castShadow>
+          <meshStandardMaterial
+            color="#cfd6e4"
+            roughness={0.6}
+            emissive="#2f6bff"
+            emissiveIntensity={0.1 + showLevel * 0.5}
+          />
+        </mesh>
+        {wall.towers.map((panel) => (
+          <Panel key={panel.center.join()} panel={panel} map={textures.tower} tint={tint} />
+        ))}
+      </AssembleIn>
+
+      <AssembleIn partKey="stage-truss" from={[0, 25, 0]} delay={1.6}>
+        <mesh geometry={truss.steel} castShadow>
+          <meshStandardMaterial color="#c9ccd6" metalness={0.75} roughness={0.3} />
+        </mesh>
+        <Glow geometry={truss.bulb} color="#fff1cf" intensity={0.3 + showLevel * 3.5} />
+        <mesh geometry={truss.fixture}>
+          <meshStandardMaterial color="#1d212b" roughness={0.5} metalness={0.5} />
+        </mesh>
+      </AssembleIn>
     </group>
   );
 }

@@ -6,6 +6,7 @@
 
 import { useMemo } from "react";
 import { Object3D } from "three";
+import { AssembleIn } from "@/three/parts/AssembleIn";
 import { FloodlightMast } from "@/three/parts/floodlight/FloodlightMast";
 import { floodlightMasts, halfStraight } from "./stadium-shape";
 
@@ -33,12 +34,14 @@ export function Floodlights({ brightness, castLight }: FloodlightsProps) {
   return (
     <group>
       <primitive object={fieldCenter} />
-      {corners.map(([signX, signZ]) => {
+      {corners.map(([signX, signZ], index) => {
         const x = signX * cornerX;
         const z = signZ * cornerZ;
         return (
           <group key={`${signX}${signZ}`}>
-            <FloodlightMast position={[x, 0, z]} aimAt={[0, 0, 0]} brightness={brightness} />
+            <AssembleIn partKey={`mast-${signX}${signZ}`} from={[0, -45, 0]} delay={index * 0.25}>
+              <FloodlightMast position={[x, 0, z]} aimAt={[0, 0, 0]} brightness={brightness} />
+            </AssembleIn>
             {castLight && brightness > 0 && (
               <spotLight
                 position={[x, height, z]}

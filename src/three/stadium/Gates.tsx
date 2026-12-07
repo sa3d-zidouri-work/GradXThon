@@ -5,6 +5,7 @@
 "use client";
 
 import type { SeatingLayoutFile } from "@/contracts/data-files";
+import { AssembleIn } from "@/three/parts/AssembleIn";
 import { GateHouse } from "@/three/parts/gate/GateHouse";
 
 interface GatesProps {
@@ -24,12 +25,14 @@ export function Gates({ gates, highlightGateId, nightGlow }: GatesProps) {
         const color = isYours ? "#f5c542" : "#3fae6a";
         return (
           <group key={gate.id} position={[x, 0, z]} rotation={[0, facing, 0]}>
-            <GateHouse
-              gateNumber={gate.id}
-              bandColor={color}
-              bandGlow={0.3 + nightGlow * (isYours ? 2.2 : 1)}
-              nightGlow={nightGlow}
-            />
+            <AssembleIn partKey={`gate-${gate.id}`} from={[0, 20, 0]} delay={1 + gate.id * 0.2}>
+              <GateHouse
+                gateNumber={gate.id}
+                bandColor={color}
+                bandGlow={0.3 + nightGlow * (isYours ? 2.2 : 1)}
+                nightGlow={nightGlow}
+              />
+            </AssembleIn>
           </group>
         );
       })}
