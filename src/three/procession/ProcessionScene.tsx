@@ -21,6 +21,7 @@ import { processionLook } from "./procession-look";
 import { getProcessionPlan } from "./procession-plan";
 import { ProcessionCrowd } from "./ProcessionCrowd";
 import { RideAlongCamera } from "./RideAlongCamera";
+import { RouteCarpet } from "./RouteCarpet";
 import { StageMoment } from "./StageMoment";
 import { useClockTicker } from "./use-clock-ticker";
 import { YouInProcession } from "./YouInProcession";
@@ -52,6 +53,7 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
             highlightCollegeCode={profile.collegeCode}
             screenMessage={screenMessage}
           />
+          <RouteCarpet route={data.procession.route} />
           <ProcessionCrowd plan={plan} stride={tier === "lite" ? processionLook.liteStride : 1} />
           <FlagBearers plan={plan} />
           <YouInProcession plan={plan} />

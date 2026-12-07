@@ -8,6 +8,10 @@ export const processionLook = {
   /** Meters between two graduates in the moving line, the engine's spacing, so the exit
    *  times on the cards match the walk. With the stage pace it sets the walking speed. */
   walkerSpacing: lineSpacingMeters,
+  /** The carpet laid along the route: width in meters and its color, sampled from the
+   *  organizers' photos of the real march. */
+  carpetWidth: 3,
+  carpetColor: "#8c265f",
   /** How far a flag bearer walks ahead of the first graduate of its section. */
   flagLead: 2.5,
   /** On weak devices only every third graduate is drawn. */
