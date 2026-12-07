@@ -1,7 +1,8 @@
 // The opening, the first time the journey opens. With a clip, a 16:9 film plays first and
 // hands off to the live 3D stadium in the same frame; without one, the live show fills the
 // screen at once: the stadium lights up, a follow spot finds the graduate's own chair, and
-// their name appears with a cheer. Then it steps aside for the journey ("تخطي" at any time).
+// their name appears with a cheer. Then it steps aside for the journey, or for ceremony night
+// on the time machine, where the stadium stations come alive ("تخطي" at any time).
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -9,6 +10,8 @@ import { motion, useIsPresent } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
+import { getJourneyData } from "@/data";
+import { useJourneyStore } from "@/state/journey-store";
 import { filmTimeLimitMs, type OpeningChapter, type OpeningPlan } from "./chapter-plan";
 import { AiMadeLabel, FilmCaption, Letterbox } from "./FilmDecor";
 import { openingCues } from "./opening/opening-script";
@@ -47,6 +50,11 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
   const guest = useOpeningGuest();
   const { moment, secondsNow } = useShowMoment(startedAt, offset);
   const startSound = useOpeningAudio(guest?.words.spoken ?? "");
+  const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
+  const liveTheNight = () => {
+    setSimulatedNow(getJourneyData().meta.ceremonyStartsAt);
+    onClose();
+  };
 
   const startShow = () => {
     if (startedAt !== null) return;
@@ -143,6 +151,7 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
           words={guest.words}
           isExploring={isExploring}
           onLeave={onClose}
+          onLiveTheNight={liveTheNight}
         />
       )}
       <button

@@ -16,6 +16,8 @@ interface ShowCaptionProps {
   words: WelcomeWords;
   isExploring: boolean;
   onLeave: () => void;
+  /** Leaves for the journey set to ceremony night, where the stadium stations come alive. */
+  onLiveTheNight: () => void;
 }
 
 const neverChanges = () => () => {};
@@ -34,12 +36,13 @@ export function ShowCaption({
   words,
   isExploring,
   onLeave,
+  onLiveTheNight,
 }: ShowCaptionProps) {
   const isFound = moment >= openingCues.seatFound;
   const canShake = useSyncExternalStore(neverChanges, canSenseShake, () => false);
-  const leave = () => {
+  const leaveBy = (way: () => void) => () => {
     void askToSenseShake();
-    onLeave();
+    way();
   };
   const isSearching = !isFound && moment >= openingCues.sweepStart;
 
@@ -88,12 +91,20 @@ export function ShowCaption({
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4, duration: 0.5 }}
         >
-          <button
-            className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-night shadow-lg shadow-gold/30"
-            onClick={leave}
-          >
-            إلى رحلتي
-          </button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <button
+              className="rounded-full bg-gold px-8 py-3 text-lg font-bold text-night shadow-lg shadow-gold/30"
+              onClick={leaveBy(onLeave)}
+            >
+              إلى رحلتي
+            </button>
+            <button
+              className="rounded-full border border-gold/70 bg-black/40 px-6 py-3 text-lg font-bold text-gold"
+              onClick={leaveBy(onLiveTheNight)}
+            >
+              عِش ليلة الحفل الآن
+            </button>
+          </div>
           {!isExploring && <p className="text-sm text-white/75">أو اسحب لتدوير الملعب</p>}
           {canShake && <p className="text-sm text-gold">سرّ صغير: هزّ جوالك في أي وقت لترمي قبعتك</p>}
         </motion.div>
