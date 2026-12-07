@@ -135,6 +135,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
           size="finale"
           words={{ headline: "مبروك التخرج!", detail: `${who} · دفعة ${batch}` }}
           collegeColor={collegeColor}
+          throwsCaps={isFemale}
           seed={turn.positionInLine}
         />
       )}
