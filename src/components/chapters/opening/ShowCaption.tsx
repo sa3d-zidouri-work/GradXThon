@@ -55,7 +55,7 @@ export function ShowCaption({
         {isFound ? (
           <motion.div key="found" className="flex flex-col items-center gap-2" {...rise}>
             <motion.p
-              className="text-4xl font-bold text-gold drop-shadow-[0_0_24px_rgb(245_197_66/0.55)] sm:text-6xl"
+              className="rounded-2xl bg-black/65 px-5 py-1 text-4xl font-bold text-gold shadow-[0_0_40px_rgb(0_0_0/0.8)] sm:text-6xl"
               initial={{ scale: 0.85, filter: "blur(8px)" }}
               animate={{ scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 0.7, ease: "easeOut" }}

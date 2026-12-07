@@ -1,31 +1,31 @@
 {
-  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are the satin of each college's graduation gown and the organizers' line-up flags (from graduates' photos, Dec 2026): Petroleum dark red, Chemicals and Materials amber, Design and Built Environment brown, Business blue, Computing and Mathematics silver-gray, Engineering and Physics orange.",
+  "note": "Men's field order runs north to south (tech guide and CAD seating plan). graduateCount is the Class 56 count per college from the CAD seating plan's labels (men plus women; Class 57 counts are not known yet). Colors are KFUPM's official college colors (brand files: LOGOS - Colleges & Departments, the CollegeColor logos), which are also the satin of each college's graduation gown and the organizers' line-up flags. Computing and Mathematics stays silver-gray, the satin its graduates wear in the line-up charts and photos (its brand color is teal #4EABB1).",
   "colleges": [
     {
       "code": "CPG",
       "name": "كلية البترول وعلوم الأرض",
-      "color": "#8C1D2C",
+      "color": "#A32034",
       "menFieldOrder": 1,
       "graduateCount": 208
     },
     {
       "code": "CCH",
       "name": "كلية الكيمياء والمواد",
-      "color": "#E3A21A",
+      "color": "#D69A2D",
       "menFieldOrder": 2,
       "graduateCount": 407
     },
     {
       "code": "CDB",
       "name": "كلية التصميم والبيئة المبنية",
-      "color": "#8A5A3B",
+      "color": "#8E5135",
       "menFieldOrder": 3,
       "graduateCount": 408
     },
     {
       "code": "KBS",
       "name": "كلية إدارة الأعمال",
-      "color": "#2E6DB4",
+      "color": "#004A81",
       "menFieldOrder": 4,
       "graduateCount": 424
     },
@@ -39,7 +39,7 @@
     {
       "code": "CEP",
       "name": "كلية الهندسة والفيزياء",
-      "color": "#E07A2E",
+      "color": "#F08223",
       "menFieldOrder": 6,
       "graduateCount": 730
     }
