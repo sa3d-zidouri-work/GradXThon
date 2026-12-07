@@ -3,8 +3,10 @@
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
+import { getJourneyData } from "@/data";
 import { useJourneyStore } from "@/state/journey-store";
 import { PersonaPicker } from "./PersonaPicker";
+import { randomGraduateProfile } from "./random-graduate";
 
 interface TourPanelProps {
   hasFinished: boolean;
@@ -14,7 +16,13 @@ interface TourPanelProps {
 
 export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
   const hasProfile = useJourneyStore((state) => state.profile !== null);
+  const setProfile = useJourneyStore((state) => state.setProfile);
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
+  // A judge who presses start straight away gets a sample graduate picked for them.
+  const start = () => {
+    if (!hasProfile) setProfile(randomGraduateProfile(getJourneyData()));
+    onStart();
+  };
 
   return (
     <div
@@ -26,15 +34,11 @@ export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
       <p className="text-sm text-text-quiet">
         {hasFinished
           ? "انتهت الجولة. أعدها بخريج آخر، أو عد إلى الوقت الحقيقي."
-          : "اختر خريجًا من بيانات المنظمين، وشاهد المحطات كلها تمر وحدها من أول يوم حتى ليلة الحفل."}
+          : "اختر خريجًا من بيانات المنظمين، أو ابدأ مباشرة ونختار لك واحدًا، وشاهد المحطات كلها تمر وحدها من أول يوم حتى ليلة الحفل."}
       </p>
       <PersonaPicker />
       <div className="flex flex-wrap gap-2">
-        <button
-          className="rounded bg-gold px-4 py-2 font-bold text-night disabled:opacity-50"
-          onClick={onStart}
-          disabled={!hasProfile}
-        >
+        <button className="rounded bg-gold px-4 py-2 font-bold text-night" onClick={start}>
           {hasFinished ? "أعد الجولة" : "ابدأ الجولة"}
         </button>
         {hasFinished && (

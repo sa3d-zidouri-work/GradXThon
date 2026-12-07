@@ -95,10 +95,10 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           type="button"
           disabled={!previous}
           onClick={() => goTo(previous)}
-          className="flex h-12 min-w-0 items-center gap-2 rounded-xl px-3 text-start transition-colors hover:bg-night-high disabled:opacity-30"
+          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl px-2 text-start transition-colors hover:bg-night-high disabled:opacity-30 sm:gap-2 sm:px-3"
         >
           <ArrowStartIcon className="size-5 shrink-0" />
-          <span className="flex min-w-0 flex-col">
+          <span className="flex min-w-0 flex-1 flex-col">
             <span className="text-[0.7rem] opacity-70">السابقة</span>
             <span className="truncate text-sm">{previous?.title ?? "البداية"}</span>
           </span>
@@ -107,9 +107,9 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           type="button"
           disabled={!next}
           onClick={() => goTo(next)}
-          className="flex h-12 min-w-0 items-center justify-end gap-2 rounded-xl bg-gold px-3 font-bold text-night transition hover:brightness-105 disabled:bg-night-high disabled:text-text-quiet"
+          className="flex h-12 min-w-0 items-center gap-1.5 rounded-xl bg-gold px-2 font-bold text-night transition hover:brightness-105 disabled:bg-night-high disabled:text-text-quiet sm:gap-2 sm:px-3"
         >
-          <span className="flex min-w-0 flex-col items-end">
+          <span className="flex min-w-0 flex-1 flex-col text-end">
             <span className="text-[0.7rem] opacity-70">التالية</span>
             <span className="truncate text-sm">{next?.title ?? "نهاية الرحلة"}</span>
           </span>

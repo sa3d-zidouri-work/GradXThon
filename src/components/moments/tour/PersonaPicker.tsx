@@ -6,10 +6,7 @@
 import { getJourneyData } from "@/data";
 import { profileFromGraduate } from "@/engine";
 import { useJourneyStore } from "@/state/journey-store";
-
-function anyOne<T>(items: T[]): T {
-  return items[Math.floor(Math.random() * items.length)];
-}
+import { randomGraduateProfile } from "./random-graduate";
 
 export function PersonaPicker() {
   const { graduates, colleges } = getJourneyData();
@@ -20,9 +17,7 @@ export function PersonaPicker() {
     const graduate = graduates.find((candidate) => candidate.id === graduateId);
     if (graduate) setProfile(profileFromGraduate(graduate));
   };
-  const becomeRandomGraduate = () => {
-    becomeGraduate(anyOne(graduates).id);
-  };
+  const becomeRandomGraduate = () => setProfile(randomGraduateProfile(getJourneyData()));
 
   return (
     <div className="flex flex-col gap-2">

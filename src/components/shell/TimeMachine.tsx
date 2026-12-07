@@ -19,12 +19,22 @@ const steps = [
 
 const chip = "rounded-full bg-night px-3 py-1.5 text-sm transition-colors hover:bg-night-high";
 
-export function TimeMachine({ now }: { now: number }) {
+interface TimeMachineProps {
+  now: number;
+  /** Called after a jump to a station's day or an evening, so the screen can show the card. */
+  onJump?: () => void;
+}
+
+export function TimeMachine({ now, onJump }: TimeMachineProps) {
   const { stations, meta } = getJourneyData();
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const range = timeMachineRange(stations);
   const stationJumps = stationStops(stations);
   const goTo = (moment: number) => setSimulatedNow(clampToRange(moment, range));
+  const jumpTo = (moment: number) => {
+    goTo(moment);
+    onJump?.();
+  };
   // In Arabic the slider runs right to left, so tick marks are measured from the right.
   const placeOnSlider = (moment: number) =>
     `${((clampToRange(moment, range) - range.first) / (range.last - range.first)) * 100}%`;
@@ -92,7 +102,7 @@ export function TimeMachine({ now }: { now: number }) {
               type="button"
               title={stop.label}
               aria-label={`يوم المحطة ${stop.order}: ${stop.label}`}
-              onClick={() => goTo(stop.at)}
+              onClick={() => jumpTo(stop.at)}
               className="size-9 rounded-full bg-night text-sm font-bold tabular-nums transition-colors hover:bg-gold hover:text-night"
             >
               {stop.order}
@@ -103,7 +113,7 @@ export function TimeMachine({ now }: { now: number }) {
 
       <div className="flex flex-wrap gap-2">
         {eveningStops(meta).map((stop) => (
-          <button key={stop.label} type="button" onClick={() => goTo(stop.at)} className={chip}>
+          <button key={stop.label} type="button" onClick={() => jumpTo(stop.at)} className={chip}>
             {stop.label}
           </button>
         ))}
