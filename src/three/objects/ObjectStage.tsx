@@ -1,6 +1,5 @@
-// The little stage every miniature stands on: a round plinth with a gold ring, a warm key
-// light and a cool rim light, framed for a card or, larger, for a chapter. At night by
-// default; in daylight, with a light stone plinth, when the page is in light mode.
+// The little night stage every miniature stands on: a round plinth with a gold ring, a warm
+// key light and a cool rim light, framed for a card or, larger, for a chapter.
 // Features 33 and 40. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -8,7 +7,6 @@ import { Sparkles } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
-import { usePageTheme } from "@/three/world/use-page-theme";
 import { ClayMaterial, GlowMaterial } from "./materials";
 import { objectPalette } from "./palette";
 import { CameraAim, CameraPushIn, Sway } from "./stage-motion";
@@ -43,7 +41,6 @@ export function ObjectStage({
   const isHero = variant === "hero";
   const pushesIn = isHero && isAnimated;
   const cameraStart = isHero ? (pushesIn ? heroCameraFrom : heroCameraTo) : cardCamera;
-  const isDaylight = usePageTheme() === "light";
 
   return (
     <Canvas
@@ -52,8 +49,8 @@ export function ObjectStage({
       gl={{ alpha: true, antialias: tier === "full", powerPreference: "low-power" }}
       camera={{ position: cameraStart, fov: isHero ? 34 : 30 }}
     >
-      <StageLights isDaylight={isDaylight} />
-      <Plinth isDaylight={isDaylight} />
+      <NightLights />
+      <Plinth />
       {isAnimated ? <Sway>{children}</Sway> : children}
       {pushesIn ? (
         <CameraPushIn
@@ -79,25 +76,22 @@ export function ObjectStage({
   );
 }
 
-function StageLights({ isDaylight }: { isDaylight: boolean }) {
-  const [sky, ground, rim] = isDaylight
-    ? [objectPalette.daySky, objectPalette.dayGround, objectPalette.dayRim]
-    : [objectPalette.skyFill, objectPalette.night, objectPalette.coolRim];
+function NightLights() {
   return (
     <>
-      <hemisphereLight args={[sky, ground, isDaylight ? 1.9 : 1.5]} />
+      <hemisphereLight args={[objectPalette.skyFill, objectPalette.night, 1.5]} />
       <directionalLight position={[2.5, 4, 3]} intensity={2.2} color={objectPalette.keyLight} />
-      <directionalLight position={[-3, 2.5, -3]} intensity={isDaylight ? 1.2 : 2} color={rim} />
+      <directionalLight position={[-3, 2.5, -3]} intensity={2} color={objectPalette.coolRim} />
     </>
   );
 }
 
-function Plinth({ isDaylight }: { isDaylight: boolean }) {
+function Plinth() {
   return (
     <group>
       <mesh position={[0, -0.08, 0]}>
         <cylinderGeometry args={[1.05, 1.12, 0.16, 48]} />
-        <ClayMaterial color={isDaylight ? objectPalette.dayPlinth : objectPalette.nightRaised} />
+        <ClayMaterial color={objectPalette.nightRaised} />
       </mesh>
       <mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.99, 1.02, 64]} />

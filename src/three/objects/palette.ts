@@ -1,15 +1,10 @@
 // The shared colors of the miniature card objects: night, gold and green from the app's design
-// tokens (src/app/globals.css), the materials of the little models, and the daylight stage
-// they stand on when the page is in light mode.
+// tokens (src/app/globals.css), plus the materials of the little models.
 // Feature 40 (a 3D object on every card). Owner: stream 8 (chapters and card objects).
 
 export const objectPalette = {
   night: "#0b1020",
   nightRaised: "#151c33",
-  daySky: "#eef3fb",
-  dayGround: "#cfc6b0",
-  dayPlinth: "#e4ddcb",
-  dayRim: "#b9c9e6",
   gold: "#f5c542",
   warmLight: "#ffd89a",
   keyLight: "#fff0d6",
