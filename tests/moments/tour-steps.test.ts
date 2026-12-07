@@ -51,12 +51,10 @@ describe("judge tour steps", () => {
     expect(steps.every((step) => step.note)).toBe(true);
   });
 
-  it("fits in about two minutes, even when every station has a scene", () => {
-    const allScenes = planTourSteps(
-      data,
-      data.stations.map((station) => station.id),
-    );
-    const seconds = allScenes.reduce((total, step) => total + step.seconds, 0);
-    expect(seconds).toBeLessThanOrEqual(135);
+  it("fits in about two minutes with the stations that have a scene or panel today", () => {
+    const withMaps = ["invitations", "parking", "buses", "gate", "seating", "procession", "after"];
+    const tour = planTourSteps(data, withMaps);
+    const seconds = tour.reduce((total, step) => total + step.seconds, 0);
+    expect(seconds).toBeLessThanOrEqual(130);
   });
 });

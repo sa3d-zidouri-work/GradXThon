@@ -4,6 +4,7 @@
 "use client";
 
 import { useJourneyStore } from "@/state/journey-store";
+import { tourBarId } from "./tour-page";
 import type { useTourPlayer } from "./use-tour-player";
 
 type TourPlayer = ReturnType<typeof useTourPlayer>;
@@ -16,9 +17,10 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
 
   return (
     <div
+      id={tourBarId}
       role="region"
       aria-label="جولة المحكّمين"
-      className="fixed inset-x-4 bottom-20 z-30 lg:bottom-4 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-brand-deep/10 backdrop-blur"
+      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-brand-deep/10 backdrop-blur"
     >
       <p className="text-sm">
         <span className="font-bold text-brand">

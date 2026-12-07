@@ -1,7 +1,7 @@
 // The judge tour's script: one step per station, in order, each set to the first moment that
-// station becomes today's station. A station with a map or 3D step shows its heading first,
-// then glides down to that step; the ceremony finale lingers longest. About two minutes in
-// all. Plain TypeScript, tested. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
+// station becomes today's station. Each step leaves time for the station's chapter; a station
+// with a 3D scene or panel then glides down to it; the ceremony finale lingers longest. About
+// two minutes in all. Plain TypeScript, tested. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
 // and offline).
 import type { JourneyData } from "@/contracts/domain";
 import { getTodayStartTimes } from "@/engine";
@@ -23,11 +23,12 @@ export interface TourStep {
   focus: TourFocus;
 }
 
-const STEP_SECONDS = 7;
-/** A station with a 3D or map step needs time for its heading and then its scene. */
-const SEE_STEP_SECONDS = 11;
+/** Time for the station's 5-second chapter and a look at its card. */
+const STEP_SECONDS = 8;
+/** A station with a scene or panel also needs time to glide down and show it. */
+const SEE_STEP_SECONDS = 12;
 const FINALE_EXTRA_SECONDS = 3;
-/** Seconds on the station's heading before a "see" step glides down to its scene. */
+/** Seconds before a "see" step glides down (it also waits for the chapter to fold). */
 export const SEE_DELAY_SECONDS = 3.5;
 /** A minute after the station turns into today's station, so it is clearly open. */
 const SETTLE_MS = 60_000;

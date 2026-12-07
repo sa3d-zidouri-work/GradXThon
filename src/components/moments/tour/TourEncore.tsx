@@ -1,4 +1,4 @@
-// The end of the judge tour: the shows that play only on a tap, gathered in one teal box so a
+// The end of the judge tour: the shows that play only on a tap, gathered in one dark box so a
 // judge can try each right after the tour, as the graduate the tour followed. The opening
 // show, your night in a minute, look around from your seat, and the graduation pass.
 // Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
@@ -23,7 +23,7 @@ export function TourEncore() {
   return (
     <section
       aria-labelledby="tour-encore-title"
-      className="flex flex-col gap-2 rounded-2xl bg-brand p-3 text-on-brand"
+      className="flex flex-col gap-2 rounded-2xl border border-line bg-page-deep p-3 text-ink"
     >
       <h3 id="tour-encore-title" className="text-sm font-bold">
         جرّب العروض بنفسك
