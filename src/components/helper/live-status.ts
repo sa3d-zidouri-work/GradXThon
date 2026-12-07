@@ -64,14 +64,14 @@ export function getLiveStatus(
       }
       if (now < moment.startsAt) return `اقترب دورك! المنصة ${timeUntil(moment.startsAt, now)}.`;
       if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن على المنصة!";
-      return "مبروك التخرج! بعد الشهادة عودة إلى المقعد حتى نهاية المسيرة.";
+      return "مبروك التخرج! واصل السير على المسار حتى بوابة الخروج، ثم إلى نقطة اللقاء بأهلك.";
     }
     const exit = getExitWindow(data, profile);
-    if (!exit) return "الخروج من المخرج المخصص لك، ثم اللقاء بالأهل.";
+    if (!exit) return "تنتهي مسيرتك عند بوابة الخروج، ثم اللقاء بالأهل.";
     if (now < exit.leaveAt) {
-      return `خروجك من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)} (تقديري).`;
+      return `تخرج من بوابة الخروج ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)} (تقديري)، ثم ${exit.exitName}.`;
     }
-    return `حان وقت خروجك من ${exit.exitName}، ثم اللقاء بالأهل والتوجه إلى الحافلة.`;
+    return `بعد بوابة الخروج اسلك ${exit.exitName} إلى نقطة اللقاء بأهلك، ثم توجهوا إلى الحافلة.`;
   }
 
   function onStageNow(): string | null {
