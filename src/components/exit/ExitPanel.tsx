@@ -15,9 +15,9 @@ import { EstimateNote } from "./EstimateNote";
 import { getPhotoWindow } from "./exit-waves";
 import { minutesText } from "./minutes-text";
 import { PlaceCompass } from "./PlaceCompass";
-import { screenLocale } from "./screen-locale";
 import { findRideHome, findYourExitName } from "./your-exit";
 import { findYourPlan } from "./your-plan";
+import { localeOf } from "@/i18n/language";
 
 /** Minutes left before a moment, when it is less than three hours away. */
 function minutesUntil(moment: number, now: number): number | null {
@@ -32,7 +32,7 @@ export function ExitPanel({ profile, graduate, now }: StationPanelProps) {
   const language = useLanguage();
   const t = useT();
   const time = (moment: number) =>
-    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, screenLocale(language));
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, localeOf(language));
   const exitName = findYourExitName(data, profile, graduate);
   const yourWave = getExitWindow(data, profile);
   const leavesIn = yourWave && minutesUntil(yourWave.leaveAt, now);

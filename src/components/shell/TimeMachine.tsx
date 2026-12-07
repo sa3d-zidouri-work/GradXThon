@@ -9,8 +9,8 @@ import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
-import { dateLocale } from "./date-locale";
 import { clampToRange, eveningStops, stationStops, timeMachineRange } from "./time-machine-stops";
+import { localeOf } from "@/i18n/language";
 
 const HOUR = 3_600_000;
 const steps: { label: MessageKey; by: number }[] = [
@@ -41,7 +41,7 @@ export function TimeMachine({ now, onJump }: TimeMachineProps) {
     onJump?.();
   };
   const show = (options: Intl.DateTimeFormatOptions) =>
-    formatInZone(now, meta.timeZone, options, dateLocale(language));
+    formatInZone(now, meta.timeZone, options, localeOf(language));
   // The slider runs from the start of the line (right in Arabic, left in English), so tick
   // marks are measured from the start side.
   const placeOnSlider = (moment: number) =>

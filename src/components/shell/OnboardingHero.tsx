@@ -7,14 +7,14 @@ import { useReducedMotionConfig } from "motion/react";
 import type { JourneyData } from "@/contracts/domain";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
-import { dateLocale } from "./date-locale";
 import { TrackShape } from "./TrackShape";
 import { lapPath, pointOnTrack, stationFraction } from "./track-geometry";
+import { localeOf } from "@/i18n/language";
 
 export function OnboardingHero({ data }: { data: JourneyData }) {
   const reduceMotion = useReducedMotionConfig();
   const t = useT();
-  const locale = dateLocale(useLanguage());
+  const locale = localeOf(useLanguage());
   const { meta, stations } = data;
   const ceremonyDate = formatInZone(
     meta.ceremonyStartsAt,

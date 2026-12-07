@@ -5,7 +5,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { screenLocale } from "@/components/exit/screen-locale";
 import { findGraduate } from "@/engine";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
@@ -14,6 +13,7 @@ import { useJourneyStore } from "@/state/journey-store";
 import { getLiveStatus } from "./live-status";
 import { livePhaseLabels } from "./live-phase-labels";
 import { LiveTimeline } from "./LiveTimeline";
+import { localeOf } from "@/i18n/language";
 
 export function LiveBanner({ now }: { now: number }) {
   const profile = useJourneyStore((state) => state.profile);
@@ -40,7 +40,7 @@ export function LiveBanner({ now }: { now: number }) {
         <span className="text-sm font-bold text-red-400">{t("helper.live")}</span>
         <h2 className="font-bold">{t(livePhaseLabels[status.phase])}</h2>
         <span className="ms-auto text-sm text-ink-quiet tabular-nums">
-          {formatInZone(now, timeZone, { timeStyle: "short" }, screenLocale(language))}
+          {formatInZone(now, timeZone, { timeStyle: "short" }, localeOf(language))}
         </span>
       </div>
       <p aria-live="polite">{status.personalLine}</p>

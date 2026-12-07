@@ -3,11 +3,11 @@
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
-import { screenLocale } from "@/components/exit/screen-locale";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import type { LiveTimelineStep } from "./live-status";
 import { livePhaseShortLabels } from "./live-phase-labels";
+import { localeOf } from "@/i18n/language";
 
 const stepStyles: Record<LiveTimelineStep["state"], string> = {
   done: "border-line text-ink-quiet",
@@ -31,7 +31,7 @@ export function LiveTimeline({ steps, timeZone }: { steps: LiveTimelineStep[]; t
             {t(livePhaseShortLabels[step.phase])}
           </span>
           <span className="tabular-nums">
-            {formatInZone(step.startsAt, timeZone, { timeStyle: "short" }, screenLocale(language))}
+            {formatInZone(step.startsAt, timeZone, { timeStyle: "short" }, localeOf(language))}
           </span>
         </li>
       ))}

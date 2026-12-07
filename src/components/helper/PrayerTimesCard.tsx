@@ -5,7 +5,6 @@
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
-import { screenLocale } from "@/components/exit/screen-locale";
 import type { StationPanelProps } from "@/contracts/scene";
 import type { Language } from "@/i18n/language";
 import { useJourneyData } from "@/i18n/use-journey-data";
@@ -14,6 +13,7 @@ import { formatInZone } from "@/lib/time-zone";
 import { prayerLabel, prayerMethodLabel } from "./prayer-labels";
 import { getCeremonyDayPrayers, type PrayerTime } from "./prayer-times";
 import { timeUntil } from "./relative-time";
+import { localeOf } from "@/i18n/language";
 
 /** Sunrise is a time, not a prayer, so the card leaves it out. */
 const shownPrayers = new Set(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
@@ -21,7 +21,7 @@ const hour = 3_600_000;
 
 /** "11:40" and its morning or evening mark apart, so five times fit side by side on a phone. */
 function clockAndPeriod(moment: number, timeZone: string, language: Language) {
-  const parts = new Intl.DateTimeFormat(screenLocale(language), {
+  const parts = new Intl.DateTimeFormat(localeOf(language), {
     timeZone,
     hour: "numeric",
     minute: "2-digit",
@@ -78,7 +78,7 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
           {t("helper.prayerTitle")}
         </h3>
         <p className="text-sm text-ink-quiet">
-          {formatInZone(ceremonyStartsAt, timeZone, { dateStyle: "full" }, screenLocale(language))}
+          {formatInZone(ceremonyStartsAt, timeZone, { dateStyle: "full" }, localeOf(language))}
         </p>
       </header>
 

@@ -5,14 +5,14 @@
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
-import { dateLocale } from "./date-locale";
 import { ClockIcon } from "./icons";
+import { localeOf } from "@/i18n/language";
 
 export function TimeMachineBanner({ now, timeZone }: { now: number; timeZone: string }) {
   const simulatedNow = useJourneyStore((state) => state.simulatedNow);
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const t = useT();
-  const locale = dateLocale(useLanguage());
+  const locale = localeOf(useLanguage());
   if (simulatedNow === null) return null;
 
   const date = formatInZone(

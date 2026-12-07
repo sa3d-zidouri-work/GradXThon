@@ -11,8 +11,8 @@ import { isCeremonyDay } from "./ceremony-day";
 import { EstimateNote } from "./EstimateNote";
 import { FillOrder } from "./FillOrder";
 import { estimateLotFill } from "./lot-fill";
-import { screenLocale } from "./screen-locale";
 import { findCategory, findYourLot } from "./your-lot";
+import { localeOf } from "@/i18n/language";
 
 export function ParkingPanel({ profile, now }: StationPanelProps) {
   const data = useJourneyData();
@@ -23,12 +23,7 @@ export function ParkingPanel({ profile, now }: StationPanelProps) {
   const categories = data.parking.categories
     .filter((category) => category.fillOrder.length > 0)
     .sort((a, b) => Number(b.id === yourCategory?.id) - Number(a.id === yourCategory?.id));
-  const atTime = formatInZone(
-    now,
-    data.meta.timeZone,
-    { timeStyle: "short" },
-    screenLocale(language),
-  );
+  const atTime = formatInZone(now, data.meta.timeZone, { timeStyle: "short" }, localeOf(language));
 
   return (
     <section

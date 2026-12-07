@@ -18,7 +18,7 @@ import { getFamilyCompanion, getFamilyTurn } from "./family-companion";
 import { companionWords, minutesAndSeconds } from "./family-companion-text";
 import type { NightPreview } from "./use-night-preview";
 import { useScreenAwake } from "./use-screen-awake";
-import { zoneLocale } from "./zone-locale";
+import { localeOf } from "@/i18n/language";
 
 /** The celebration may start this long after the turn, for a family that looks up late. */
 const CELEBRATION_WINDOW_MS = 60_000;
@@ -91,7 +91,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
         )}
         <span className="text-ink-quiet">{t("share.whereNow", { who })}</span>
         <span className="ms-auto text-ink-quiet tabular-nums">
-          {formatInZone(time, timeZone, { timeStyle: "short" }, zoneLocale(language))}
+          {formatInZone(time, timeZone, { timeStyle: "short" }, localeOf(language))}
         </span>
       </div>
 
@@ -132,7 +132,7 @@ export function FamilyCompanion(props: FamilyCompanionProps) {
         </p>
       )}
 
-      <CompanionSteps steps={companion.steps} timeZone={timeZone} locale={zoneLocale(language)} />
+      <CompanionSteps steps={companion.steps} timeZone={timeZone} locale={localeOf(language)} />
 
       <div className="flex flex-wrap items-center gap-3 text-sm text-ink-quiet">
         <p className="min-w-0 flex-1">{t("share.companionNote")}</p>

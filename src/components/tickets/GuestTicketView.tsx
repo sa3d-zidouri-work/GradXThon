@@ -10,11 +10,11 @@ import { readLinkLanguage, journeyLinkQuery } from "@/components/share/share-lin
 import { useLinkLanguage } from "@/components/share/use-link-language";
 import { usePageQuery } from "@/components/share/use-page-query";
 import { useQrImage } from "@/components/share/use-qr-image";
-import { zoneLocale } from "@/components/share/zone-locale";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { guestNight, readTicketLink, ticketLinkQuery, type GuestTicket } from "./guest-ticket";
+import { localeOf } from "@/i18n/language";
 
 function TicketCode({ ticket }: { ticket: GuestTicket }) {
   const language = useLanguage();
@@ -68,7 +68,7 @@ export function GuestTicketView() {
     data.meta.ceremonyStartsAt,
     data.meta.timeZone,
     { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" },
-    zoneLocale(language),
+    localeOf(language),
   );
   const bus =
     night.busLine && night.busDropOff

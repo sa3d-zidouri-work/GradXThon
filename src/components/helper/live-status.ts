@@ -13,8 +13,7 @@ import {
   getPlaceOnStage,
   getYourMoment,
 } from "@/engine";
-import { screenLocale } from "@/components/exit/screen-locale";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 import type { MessageKey } from "@/i18n/messages";
 import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
@@ -53,7 +52,7 @@ export function getLiveStatus(
   const say = (key: MessageKey, values?: Record<string, string>) =>
     translate(language, key, values);
   const time = (moment: number) =>
-    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, screenLocale(language));
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, localeOf(language));
   const when = (moment: number) => timeUntil(moment, now, language);
   const moment = getYourMoment(data, graduate) ?? getCollegeMoment(data, profile);
   const estimate = moment?.isEstimate ? say("helper.estimateTag") : "";

@@ -6,14 +6,13 @@
 import { useState } from "react";
 import type { Profile } from "@/contracts/domain";
 import { findCollege, getCountdown } from "@/engine";
-import { directionOf } from "@/i18n/language";
+import { directionOf, localeOf } from "@/i18n/language";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { shareOrDownload } from "./save-or-share";
 import { drawStoryCard } from "./story-card";
 import { storyHeadline } from "./story-text";
-import { zoneLocale } from "./zone-locale";
 
 export function StoryCardButton({ profile, now }: { profile: Profile; now: number }) {
   const [isDrawing, setIsDrawing] = useState(false);
@@ -40,7 +39,7 @@ export function StoryCardButton({ profile, now }: { profile: Profile; now: numbe
           meta.ceremonyStartsAt,
           meta.timeZone,
           { dateStyle: "full", timeStyle: "short" },
-          zoneLocale(language),
+          localeOf(language),
         ),
         venue: meta.venue,
         footer: t("share.storyFooter", { host: window.location.host }),

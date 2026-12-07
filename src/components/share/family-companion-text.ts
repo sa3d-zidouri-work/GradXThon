@@ -5,12 +5,11 @@
 // offline).
 import type { Graduate, JourneyData } from "@/contracts/domain";
 import { getCeremonyNight } from "@/engine";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 import type { MessageKey } from "@/i18n/messages";
 import { translate, type MessageValues } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
 import type { CompanionStage, FamilyCompanion } from "./family-companion";
-import { zoneLocale } from "./zone-locale";
 
 export interface CompanionWords {
   headline: string;
@@ -75,7 +74,7 @@ export function companionWords(
     return text(key, values);
   };
   const time = (moment: number) =>
-    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, zoneLocale(language));
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, localeOf(language));
   const night = getCeremonyNight(data);
   const { turn, exit } = companion;
   const estimate = turn?.isEstimate ? text("share.estimateMark") : "";

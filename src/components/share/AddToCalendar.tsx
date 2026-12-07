@@ -10,7 +10,7 @@ import { formatInZone } from "@/lib/time-zone";
 import { journeyCalendarEvents } from "./calendar-events";
 import { calendarFile, googleCalendarLink } from "./calendar-file";
 import { downloadFile } from "./download-file";
-import { zoneLocale } from "./zone-locale";
+import { localeOf } from "@/i18n/language";
 
 export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
   const data = useJourneyData();
@@ -48,7 +48,7 @@ export function AddToCalendar({ graduate }: { graduate: Graduate | null }) {
                   event.startsAt,
                   timeZone,
                   { dateStyle: "medium", ...(event.allDay ? {} : { timeStyle: "short" }) },
-                  zoneLocale(language),
+                  localeOf(language),
                 )}
               </span>
             </li>

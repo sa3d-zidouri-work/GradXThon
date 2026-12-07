@@ -5,13 +5,12 @@
 // show and share. Owner: stream 4 (moments, sharing and offline).
 import type { Degree, Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { findCollege } from "@/engine";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 import type { MessageKey } from "@/i18n/messages";
 import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
 import { type SeatBlock, seatForProfile } from "@/three/stadium/seat-layout";
 import { journeyLinkQuery } from "./share-link";
-import { zoneLocale } from "./zone-locale";
 
 export interface PassField {
   label: string;
@@ -62,7 +61,7 @@ export function passContent(
     translate(language, key, values);
   const college = findCollege(data, profile.collegeCode);
   const at = (options: Intl.DateTimeFormatOptions) =>
-    formatInZone(meta.ceremonyStartsAt, meta.timeZone, options, zoneLocale(language));
+    formatInZone(meta.ceremonyStartsAt, meta.timeZone, options, localeOf(language));
   const fields: PassField[] = [
     {
       label: text("share.fieldCeremony"),

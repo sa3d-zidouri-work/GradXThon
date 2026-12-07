@@ -2,8 +2,7 @@
 // their pickup room, their invitations. Shown only when the graduate is known.
 // Features 4 and 7. Owner: stream 3 (app shell and cards).
 import type { Graduate } from "@/contracts/domain";
-import { dateLocale } from "@/components/shell/date-locale";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 import { translate } from "@/i18n/translate";
 import { formatInZone, zonedLocalToEpoch } from "@/lib/time-zone";
 import { invitationCount } from "./card-text";
@@ -20,7 +19,7 @@ function formatDay(localDate: string, timeZone: string, language: Language): str
     zonedLocalToEpoch(localDate, timeZone),
     timeZone,
     { weekday: "long", day: "numeric", month: "long" },
-    dateLocale(language),
+    localeOf(language),
   );
 }
 

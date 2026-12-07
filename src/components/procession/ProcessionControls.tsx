@@ -3,7 +3,6 @@
 // walk-with-me ride. Features 10, 14 (view) and 15. Owner: stream 6.
 "use client";
 
-import { screenLocale } from "@/components/exit/screen-locale";
 import { findCollege, getPlaceOnStage } from "@/engine";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
@@ -20,6 +19,7 @@ import {
 import { useProcessionClock } from "@/three/procession/procession-clock";
 import { playbackSpeeds } from "@/three/procession/procession-look";
 import type { ProcessionPlan } from "@/three/procession/procession-plan";
+import { localeOf } from "@/i18n/language";
 
 interface ProcessionControlsProps {
   plan: ProcessionPlan;
@@ -44,7 +44,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
   const { from, to, playing, speed, riding, seek, setPlaying, setSpeed } = useProcessionClock();
   const clockTime = (moment: number) =>
-    formatInZone(moment, timeZone, { hour: "numeric", minute: "2-digit" }, screenLocale(language));
+    formatInZone(moment, timeZone, { hour: "numeric", minute: "2-digit" }, localeOf(language));
   const crossing = yourCrossingAt(plan);
   const onStage = isYourMomentOnStage(plan, time, speed);
   const duringProcession = isDuringProcession(plan, now);

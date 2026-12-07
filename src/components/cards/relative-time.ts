@@ -1,8 +1,7 @@
 // "in 3 days", "2 hours ago": how far a moment is from now, in the chosen language, in the
 // largest unit that reads naturally. Used for opening, closing and next-appointment times.
 // Feature 4. Owner: stream 3 (app shell and cards).
-import { dateLocale } from "@/components/shell/date-locale";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -13,7 +12,7 @@ const formats = new Map<Language, Intl.RelativeTimeFormat>();
 function relativeFormat(language: Language): Intl.RelativeTimeFormat {
   let format = formats.get(language);
   if (!format) {
-    format = new Intl.RelativeTimeFormat(dateLocale(language), { numeric: "auto" });
+    format = new Intl.RelativeTimeFormat(localeOf(language), { numeric: "auto" });
     formats.set(language, format);
   }
   return format;

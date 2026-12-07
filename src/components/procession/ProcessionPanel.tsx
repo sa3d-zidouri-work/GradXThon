@@ -6,19 +6,19 @@
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
-import { screenLocale } from "@/components/exit/screen-locale";
 import { getCollegeMoment, getProcessionLineUp, getYourMoment } from "@/engine";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { yourWalker } from "@/three/procession/procession-actions";
 import { getProcessionPlan } from "@/three/procession/procession-plan";
+import { localeOf } from "@/i18n/language";
 
 export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
   const data = useJourneyData();
   const language = useLanguage();
   const t = useT();
-  const count = (value: number) => value.toLocaleString(screenLocale(language));
+  const count = (value: number) => value.toLocaleString(localeOf(language));
   const exactMoment = getYourMoment(data, graduate);
   const moment = exactMoment ?? getCollegeMoment(data, profile);
   const lineUp = getProcessionLineUp(data);
@@ -36,7 +36,7 @@ export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
       moment,
       data.meta.timeZone,
       { hour: "numeric", minute: "2-digit" },
-      screenLocale(language),
+      localeOf(language),
     );
   const steps = [
     { label: t("procession.leaveSeat"), at: walker && plan.timeline.leavesSeatAt(walker) },

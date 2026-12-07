@@ -11,7 +11,7 @@ import { formatInZone } from "@/lib/time-zone";
 import { ArrivalCurve, crowdWords } from "./ArrivalCurve";
 import { onCeremonyDay } from "./ceremony-day";
 import { EstimateNote } from "./EstimateNote";
-import { screenLocale } from "./screen-locale";
+import { localeOf } from "@/i18n/language";
 
 export function FamilyArrival({ profile }: { profile: Profile }) {
   const data = useJourneyData();
@@ -23,7 +23,7 @@ export function FamilyArrival({ profile }: { profile: Profile }) {
   const advisedSlot = data.crowd.arrival[advisedIndex];
   if (!advice || !advisedSlot) return null;
   const time = (moment: number) =>
-    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, screenLocale(language));
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, localeOf(language));
 
   return (
     <section aria-label={t("exit.familyArrivalTitle")} className="flex flex-col gap-2">

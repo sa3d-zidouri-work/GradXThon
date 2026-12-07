@@ -46,7 +46,7 @@ function readable(field: string, value: string, timeZone: string, language: Lang
         zonedLocalToEpoch(value, timeZone),
         timeZone,
         { weekday: "long", day: "numeric", month: "long" },
-        `${localeOf(language)}-u-nu-latn`,
+        localeOf(language),
       )
     : value;
   const label = fieldLabels[field];

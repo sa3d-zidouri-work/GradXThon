@@ -4,12 +4,12 @@
 "use client";
 
 import type { StationView } from "@/contracts/engine";
-import { dateLocale } from "@/components/shell/date-locale";
 import { CalendarIcon, ClockIcon } from "@/components/shell/icons";
 import type { Language } from "@/i18n/language";
 import { useLanguage, useT, type Translator } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { relativeTime } from "./relative-time";
+import { localeOf } from "@/i18n/language";
 
 interface CardTimingProps {
   station: StationView;
@@ -30,7 +30,7 @@ function statusLine(station: StationView, now: number, t: Translator, language: 
 export function CardTiming({ station, now, timeZone }: CardTimingProps) {
   const t = useT();
   const language = useLanguage();
-  const locale = dateLocale(language);
+  const locale = localeOf(language);
   const fullDate = (moment: number) =>
     formatInZone(moment, timeZone, { weekday: "long", day: "numeric", month: "long" }, locale) +
     " · " +

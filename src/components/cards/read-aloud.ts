@@ -2,7 +2,6 @@
 // service, no key): builds what to say, then speaks it with an Arabic or English voice when
 // the device has one. Feature 43. Owner: stream 3 (app shell and cards).
 import type { StationView } from "@/contracts/engine";
-import { dateLocale } from "@/components/shell/date-locale";
 import { defaultLanguage, localeOf, type Language } from "@/i18n/language";
 import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
@@ -23,7 +22,7 @@ export function stationSpeechText(
       station.nextDeadline.at,
       timeZone,
       { dateStyle: "full", timeStyle: "short" },
-      dateLocale(language),
+      localeOf(language),
     );
     parts.push(`${station.nextDeadline.label}: ${when}`);
   }

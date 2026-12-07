@@ -2,11 +2,10 @@
 // needed now, open, opening on a date, or over. Requirement: show progress clearly; feature 4.
 // Owner: stream 3 (app shell and cards).
 import type { StationView } from "@/contracts/engine";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 import type { MessageKey } from "@/i18n/messages";
 import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
-import { dateLocale } from "./date-locale";
 
 export type StationTone = "done" | "now" | "open" | "later" | "over";
 
@@ -46,7 +45,7 @@ export function shortDay(
   timeZone: string,
   language: Language = defaultLanguage,
 ): string {
-  return formatInZone(moment, timeZone, { day: "numeric", month: "long" }, dateLocale(language));
+  return formatInZone(moment, timeZone, { day: "numeric", month: "long" }, localeOf(language));
 }
 
 /** How many of the stations the graduate has finished, for the progress bar. */

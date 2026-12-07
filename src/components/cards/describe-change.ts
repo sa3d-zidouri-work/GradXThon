@@ -2,8 +2,7 @@
 // words a graduate reads: a field name in the chosen language and dates written out.
 // Feature 48. Owner: stream 3 (app shell and cards).
 import type { DataChange } from "@/contracts/engine";
-import { dateLocale } from "@/components/shell/date-locale";
-import { defaultLanguage, type Language } from "@/i18n/language";
+import { defaultLanguage, type Language, localeOf } from "@/i18n/language";
 import { translate } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
 import { changedFieldKeys } from "./card-text";
@@ -33,7 +32,7 @@ export function describeChange(
           Number(value),
           timeZone,
           { dateStyle: "medium", timeStyle: "short" },
-          dateLocale(language),
+          localeOf(language),
         )
       : value;
   return { label, before: inWords(change.before), after: inWords(change.after) };

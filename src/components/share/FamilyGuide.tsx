@@ -16,7 +16,7 @@ import { getFamilyTurn } from "./family-companion";
 import { detailLabelKeys } from "./guest-labels";
 import { GuestGuide } from "./GuestGuide";
 import { useNightPreview } from "./use-night-preview";
-import { zoneLocale } from "./zone-locale";
+import { localeOf } from "@/i18n/language";
 
 const SeatingScene = dynamic(
   () => import("@/three/stadium/SeatingScene").then((module) => module.SeatingScene),
@@ -29,7 +29,7 @@ const SEATING_STATION_ID = "seating";
 export function FamilyGuide({ profile, now }: { profile: Profile; now: number }) {
   const data = useJourneyData();
   const language = useLanguage();
-  const locale = zoneLocale(language);
+  const locale = localeOf(language);
   const t = useT();
   const { meta } = data;
   const tier = useDeviceTier();

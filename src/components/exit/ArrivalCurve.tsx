@@ -6,7 +6,7 @@
 import type { ArrivalAdvice } from "@/contracts/engine";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
-import { screenLocale } from "./screen-locale";
+import { localeOf } from "@/i18n/language";
 
 export const crowdWords = {
   low: "exit.crowdLow",
@@ -31,7 +31,7 @@ export function ArrivalCurve({ slots, options, advisedIndex, timeZone }: Arrival
   const tallest = Math.max(...slots.map((slot) => slot.share), 0.01);
   const width = slots.length * (barWidth + gap);
   const until = (index: number) =>
-    formatInZone(options[index].arriveBy, timeZone, { timeStyle: "short" }, screenLocale(language));
+    formatInZone(options[index].arriveBy, timeZone, { timeStyle: "short" }, localeOf(language));
   const percentOf = (share: number) => Math.round(share * 100);
   const summary = slots
     .map((slot) => t("exit.slotShare", { time: slot.time, share: percentOf(slot.share) }))

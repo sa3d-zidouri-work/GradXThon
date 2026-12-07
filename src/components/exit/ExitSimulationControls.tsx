@@ -9,7 +9,7 @@ import { formatInZone } from "@/lib/time-zone";
 import type { ExitMode, ExitSimulation } from "@/three/campus/exit-simulation";
 import type { SimulationClock } from "@/three/campus/simulation-clock";
 import { minutesText } from "./minutes-text";
-import { screenLocale } from "./screen-locale";
+import { localeOf } from "@/i18n/language";
 
 const modeNames = {
   waves: "exit.modeWaves",
@@ -64,7 +64,7 @@ export function ExitSimulationControls(props: ExitSimulationControlsProps) {
         </button>
         {shownMoment !== null && shownMoment > 0 && (
           <span aria-live="off" className="ms-auto tabular-nums">
-            {formatInZone(shownMoment, timeZone, { timeStyle: "short" }, screenLocale(language))}
+            {formatInZone(shownMoment, timeZone, { timeStyle: "short" }, localeOf(language))}
           </span>
         )}
       </div>
