@@ -1,9 +1,11 @@
 // Swipe between station cards: drag sideways on a phone, use the arrow keys on a computer, or
 // the previous/next bar under the card. In Arabic the next station waits on the left, so
-// pulling the card to the right brings it in. Feature 5. Owner: stream 3 (app shell and cards).
+// pulling the card to the right brings it in. Cards turn in depth as they swap, like pages of
+// a book, and a band of gold light sweeps across the new one.
+// Feature 5. Owner: stream 3 (app shell and cards).
 "use client";
 
-import { AnimatePresence, motion, type PanInfo } from "motion/react";
+import { AnimatePresence, motion, type PanInfo, useReducedMotionConfig } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DoneStamp } from "@/components/moments/DoneStamp";
 import type { StationView } from "@/contracts/engine";
@@ -12,12 +14,36 @@ import { ArrowEndIcon, ArrowStartIcon } from "./icons";
 const swipeDistance = 70;
 const swipeSpeed = 450;
 
-// direction 1 = moving forward: the new card comes from the left, the old one leaves right.
+// direction 1 = moving forward: the new card comes from the left, the old one leaves right,
+// each turned away a little in depth.
 const slide = {
-  enter: (direction: number) => ({ x: direction > 0 ? "-30%" : "30%", opacity: 0, scale: 0.97 }),
-  center: { x: 0, opacity: 1, scale: 1 },
-  exit: (direction: number) => ({ x: direction > 0 ? "30%" : "-30%", opacity: 0, scale: 0.97 }),
+  enter: (direction: number) => ({
+    x: direction > 0 ? "-45%" : "45%",
+    rotateY: direction > 0 ? -24 : 24,
+    opacity: 0,
+    scale: 0.9,
+  }),
+  center: { x: 0, rotateY: 0, opacity: 1, scale: 1 },
+  exit: (direction: number) => ({
+    x: direction > 0 ? "45%" : "-45%",
+    rotateY: direction > 0 ? 24 : -24,
+    opacity: 0,
+    scale: 0.9,
+  }),
 };
+
+/** The band of gold light that crosses a card as it arrives, in the travel direction. */
+function ArrivalSweep({ direction }: { direction: number }) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 z-10 w-2/3 bg-linear-to-r from-transparent via-gold/25 to-transparent"
+      initial={{ x: direction > 0 ? "-120%" : "170%", opacity: 0 }}
+      animate={{ x: direction > 0 ? "170%" : "-120%", opacity: [0, 1, 0] }}
+      transition={{ duration: 1.1, ease: "easeOut", delay: 0.15 }}
+    />
+  );
+}
 
 interface StationCarouselProps {
   stations: StationView[];
@@ -28,6 +54,7 @@ interface StationCarouselProps {
 
 export function StationCarousel({ stations, station, onSelect, children }: StationCarouselProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const isCalm = useReducedMotionConfig();
   const [shownOrder, setShownOrder] = useState(station.order);
   const [direction, setDirection] = useState(0);
   if (station.order !== shownOrder) {
@@ -67,7 +94,7 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="بطاقات المحطات"
-      className="relative flex scroll-mt-16 flex-col gap-3"
+      className="relative flex scroll-mt-16 flex-col gap-3 overflow-x-clip perspective-[1600px]"
     >
       <AnimatePresence mode="popLayout" initial={false} custom={direction}>
         <motion.div
@@ -83,9 +110,10 @@ export function StationCarousel({ stations, station, onSelect, children }: Stati
           dragSnapToOrigin
           dragElastic={0.25}
           onDragEnd={handleDragEnd}
-          className="relative touch-pan-y"
+          className="relative touch-pan-y overflow-hidden rounded-[2rem]"
         >
           {children}
+          {!isCalm && direction !== 0 && <ArrivalSweep direction={direction} />}
           <DoneStamp station={station} />
         </motion.div>
       </AnimatePresence>
