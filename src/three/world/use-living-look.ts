@@ -33,9 +33,11 @@ export function useShownMoment(): number {
   return day(realMinute) === day(data.meta.ceremonyStartsAt) ? realMinute : ceremonyNight;
 }
 
-export function useLivingLook(): LivingLook {
+/** The look at the shown moment, or at `fixedMoment` when a scene always shows one time. */
+export function useLivingLook(fixedMoment?: number): LivingLook {
   const data = getJourneyData();
-  const moment = useShownMoment();
+  const shown = useShownMoment();
+  const moment = fixedMoment ?? shown;
   const location = data.campus.origin ?? data.prayer.location;
   return livingLook(moment, data.meta, {
     latitude: location.latitude,

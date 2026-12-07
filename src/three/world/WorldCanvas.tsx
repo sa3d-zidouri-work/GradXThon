@@ -24,11 +24,13 @@ interface WorldCanvasProps {
   view?: CameraShot | null;
   /** Optional: overrides the living clock's light levels (night, show, crowd). */
   lighting?: WorldLighting;
+  /** Optional: always show the sky of this moment (epoch ms), whatever the clock says. */
+  moment?: number;
   children: ReactNode;
 }
 
-export function WorldCanvas({ shot, tier, view, lighting, children }: WorldCanvasProps) {
-  const look = useLivingLook();
+export function WorldCanvas({ shot, tier, view, lighting, moment, children }: WorldCanvasProps) {
+  const look = useLivingLook(moment);
   const levels = lighting ?? look.lighting;
   const isFull = tier === "full";
   const isLifeSize = isLifeSizeShot(view);
