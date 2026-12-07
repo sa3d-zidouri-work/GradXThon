@@ -1,17 +1,20 @@
-// "Your night in a minute": the graduate's whole ceremony night as a film on the KFUPM
-// blueprint. The camera swoops from their lot onto their bus, the walk to the gate, their
-// seat, the march across the stage and the way out to their family, while their route grows
-// in gold, the night's clock ticks and each place is named for them. It ends on the whole
-// route at once. Built on features 10, 14, 18 to 24 and 49. Owner: stream 4 (moments).
+// "Your night in a minute": the graduate's whole ceremony night as a film over the live 3D
+// KFUPM campus and stadium (or the flat blueprint on devices without 3D). The camera swoops
+// from their lot onto their bus, the walk to the gate, their seat, the march across the stage
+// and the way out to their family, while their route grows in gold, the night's clock ticks
+// and each place is named for them. It ends on the whole route at once.
+// Built on features 10, 14, 18 to 24, 28 and 49. Owner: stream 4 (moments).
 "use client";
 
 import { motion, useReducedMotionConfig } from "motion/react";
+import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useMemo, useRef } from "react";
 import { buildShapes } from "@/components/blueprint/blueprint-shapes";
 import type { Graduate, Profile } from "@/contracts/domain";
 import { getJourneyData } from "@/data";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
+import { useDeviceTier } from "@/three/world/device-tier";
 import { walkedShare } from "./night-film-draw";
 import { playFinale, playShotCue } from "./night-film-sound";
 import { nightFilmText as text } from "./night-film-text";
@@ -21,6 +24,11 @@ import { NightFilmEnd } from "./NightFilmEnd";
 import { NightFilmHud } from "./NightFilmHud";
 import { NightFilmStage, type NightStageHandle } from "./NightFilmStage";
 import { useNightPlayback } from "./use-night-playback";
+
+const NightFilmStage3D = dynamic(
+  () => import("./NightFilmStage3D").then((module) => module.NightFilmStage3D),
+  { ssr: false },
+);
 
 interface NightFilmProps {
   profile: Profile;
@@ -33,6 +41,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
   const { timeZone, ceremonyStartsAt } = data.meta;
   const calm = useReducedMotionConfig() ?? false;
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
+  const tier = useDeviceTier();
   const firstName = profile.name?.trim().split(/\s+/)[0] || null;
 
   const film = useMemo(() => {
@@ -41,6 +50,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
     return { ...plan, shapes: buildShapes(journeyData) };
   }, [profile, graduate, calm]);
   const { shots } = film.script;
+  const walkerName = firstName ?? text.you;
 
   const stage = useRef<NightStageHandle>(null);
   const clock = useRef<HTMLSpanElement>(null);
@@ -61,6 +71,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
     });
   };
   const { shotIndex, hasEnded, playFrom } = useNightPlayback(film.timeline, draw);
+  const focus = film.views.focuses[Math.min(shotIndex + 1, film.views.focuses.length - 1)];
 
   useEffect(() => {
     const flightSeconds = (film.timeline.parts[shotIndex + 1]?.flight ?? 0) / 1000;
@@ -89,20 +100,32 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
       role="dialog"
       aria-modal
       aria-label={text.name}
-      className="fixed inset-0 z-50 overflow-hidden bg-brand-deep"
+      className="blueprint-palette fixed inset-0 z-50 overflow-hidden bg-brand-deep"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <NightFilmStage
-        ref={stage}
-        shapes={film.shapes}
-        focus={film.views.focuses[Math.min(shotIndex + 1, film.views.focuses.length - 1)]}
-        blocks={data.seating.blocks}
-        shots={shots}
-        walkerName={firstName ?? text.you}
-      />
+      {tier === "flat" ? (
+        <NightFilmStage
+          ref={stage}
+          shapes={film.shapes}
+          focus={focus}
+          blocks={data.seating.blocks}
+          shots={shots}
+          walkerName={walkerName}
+        />
+      ) : (
+        <NightFilmStage3D
+          ref={stage}
+          focus={focus}
+          shots={shots}
+          walkerName={walkerName}
+          tier={tier}
+          collegeCode={profile.collegeCode}
+          calm={calm}
+        />
+      )}
       <NightFilmHud
         shots={shots}
         shotIndex={shotIndex}

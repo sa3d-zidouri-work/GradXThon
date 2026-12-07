@@ -3,7 +3,7 @@
 // Feature 16. Owner: stream 7 (campus, buses and exit).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { CameraShot } from "@/contracts/scene";
-import { centerOf } from "./ground-geometry";
+import { centerOf } from "./ground-points";
 
 /** Unit direction from the target to the camera: south-east of it, about 45° up. */
 const viewDirection = [0.42, 0.7, 0.58];

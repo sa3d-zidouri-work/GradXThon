@@ -26,6 +26,8 @@ export interface BlueprintFocus {
   paths: GroundPoint[][];
   pins: BlueprintPin[];
   blockId: string | null;
+  /** Your seat on the ground, for the light pillar in the 3D miniature. */
+  seat: GroundPoint | null;
   showsMarch: boolean;
   showsStage: boolean;
 }
@@ -49,6 +51,7 @@ const none = {
   paths: [],
   pins: [],
   blockId: null,
+  seat: null,
   showsMarch: false,
   showsStage: false,
 };
@@ -96,6 +99,7 @@ function seatingFocus(
     ...none,
     camera: frameGround([at], { tilt, minSpan: 48 }),
     blockId: seat.blockId,
+    seat: at,
     pins: [{ at, name }],
   };
 }

@@ -2,7 +2,6 @@
 // the stadium, your seat close up, the stage with the march, your walk to the gate. Only the
 // stations about a place open with the picture; the night film reads the rest. Owner: stream 3 (app shell and cards).
 import { describe, expect, it } from "vitest";
-import { hasPicture } from "@/components/blueprint/blueprint-caption";
 import { stationFocus } from "@/components/blueprint/blueprint-focus";
 import { buildShapes } from "@/components/blueprint/blueprint-shapes";
 import { getJourneyData } from "@/data";
@@ -12,11 +11,6 @@ describe("blueprint focus", () => {
   const data = getJourneyData();
   const profile = { gender: "female", collegeCode: "CCM", degree: "bachelor" } as const;
   const graduate = findGraduate(data, profile);
-
-  it("gives a picture only to the stations about a place", () => {
-    const withPicture = data.stations.map((station) => station.id).filter(hasPicture);
-    expect(withPicture).toEqual(["rehearsal", "parking", "gate", "seating", "after"]);
-  });
 
   it("comes close on your seat and pins it", () => {
     const focus = stationFocus(data, profile, graduate, "seating");

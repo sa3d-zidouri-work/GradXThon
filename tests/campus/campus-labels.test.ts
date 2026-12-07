@@ -1,5 +1,6 @@
 // The campus name tags: every lot is tagged, your lot by its name and in gold, your line's
-// stops and the station's pins in gold, and tags follow their places on screen.
+// stops and the station's pins in gold, tags follow their places on screen and never cover
+// a more important tag.
 // Features 16, 21, 24. Owner: stream 7.
 import { PerspectiveCamera } from "three";
 import { describe, expect, it } from "vitest";
@@ -31,6 +32,23 @@ describe("campus labels", () => {
     const after = getCampusLabels(data, getCampusView(data, man, null, "after"));
     expect(after.find((label) => label.id.startsWith("pin-"))?.text).toBe("ساحة العيادة");
   });
+
+  it("gives no second tag to a lot that one of your stops already names", () => {
+    const [green, ...otherLines] = data.busLines.lines;
+    const stops = green.stops.map((stop, index) =>
+      index === 1 ? { ...stop, lotIds: ["42"] } : stop,
+    );
+    const named = {
+      ...data,
+      busLines: { ...data.busLines, lines: [{ ...green, stops }, ...otherLines] },
+    };
+    const ids = getCampusLabels(named, getCampusView(named, man, null, "buses")).map(
+      (label) => label.id,
+    );
+    expect(ids).not.toContain("lot-42");
+    expect(ids).toContain("lot-59");
+    expect(ids).toContain("lot-P71");
+  });
 });
 
 describe("label board", () => {
@@ -54,6 +72,19 @@ describe("label board", () => {
 
   it("hides a tag whose place is behind the camera", () => {
     expect(tagAt(new LabelBoard(), [0, 0, 20]).visibility).toBe("hidden");
+  });
+
+  it("hides a tag that would cover a more important one", () => {
+    const board = new LabelBoard();
+    const tag = () => ({ style: {}, offsetWidth: 80, offsetHeight: 20 }) as HTMLElement;
+    const [stop, lot, farLot] = [tag(), tag(), tag()];
+    board.attach("lot", lot, [0.2, 0, 0], 3);
+    board.attach("stop", stop, [0, 0, 0], 2);
+    board.attach("far-lot", farLot, [0, 2, 0], 3);
+    board.place(camera, 800, 400);
+    expect(stop.style.visibility).toBe("visible");
+    expect(lot.style.visibility).toBe("hidden");
+    expect(farLot.style.visibility).toBe("visible");
   });
 
   it("stops moving a tag once it is detached", () => {

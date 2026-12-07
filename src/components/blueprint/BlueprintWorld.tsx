@@ -1,5 +1,5 @@
 // The blueprint drawing: one SVG of the campus and stadium in meters. Parking is blue, the
-// stadium green, and what the station is about is gold. The camera (BlueprintHero) moves
+// stadium green, and what the station is about is gold. The night film's camera moves
 // the "world" group; lines keep their screen width at any zoom, and labels keep their screen
 // size through the --u variable (screen pixels per meter, inverted). Feature 28.
 // Owner: stream 3 (app shell and cards).

@@ -77,3 +77,19 @@
     stroke-dashoffset: -38;
   }
 }
+
+/* The night film draws the campus as a KFUPM blueprint: turquoise lines on cream paper with
+   the yellow "you are here", inside the night app. */
+.blueprint-palette {
+  --page: #f6f2e9;
+  --card: #ffffff;
+  --line: #e3dccb;
+  --line-strong: #c9bfa8;
+  --ink: #21272a;
+  --ink-quiet: #5b666a;
+  --brand: #2c5e65;
+  --brand-deep: #1f454a;
+  --on-brand: #ffffff;
+  --green: #377656;
+  --gold: #d49a2a;
+}

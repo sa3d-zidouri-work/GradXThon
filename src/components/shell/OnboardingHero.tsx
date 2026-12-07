@@ -1,11 +1,12 @@
-// The welcome side of the start screen: the countdown to the ceremony, the journey's promise,
-// the ceremony date from the data, and the running track with a runner already on the lap.
-// Features 1 and 6. Owner: stream 3 (app shell and cards).
+// The welcome side of the start screen: the KFUPM lockup, the countdown to the ceremony, the
+// journey's promise, the ceremony date from the data, and the running track with a runner
+// already on the lap. Features 1 and 6. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useReducedMotionConfig } from "motion/react";
 import type { Gender, JourneyData } from "@/contracts/domain";
 import { formatInZone } from "@/lib/time-zone";
+import { KfupmLockup } from "./KfupmLockup";
 import { CeremonyCountdown } from "./CeremonyCountdown";
 import { TrackShape } from "./TrackShape";
 import { lapPath, pointOnTrack, stationFraction } from "./track-geometry";
@@ -30,6 +31,7 @@ export function OnboardingHero({ data, now, gender }: OnboardingHeroProps) {
 
   return (
     <section className="flex flex-col gap-5">
+      <KfupmLockup />
       <div className="w-full max-w-md animate-rise rounded-3xl bg-brand px-5 py-4 text-on-brand shadow-lg shadow-brand-deep/15">
         <CeremonyCountdown
           startsAt={meta.ceremonyStartsAt}

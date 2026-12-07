@@ -1,5 +1,5 @@
-// The judge tour's start panel: what the tour does, the persona switcher, and start, or
-// replay and back to real time once a tour has finished. Feature 46 (judge tour).
+// The judge tour's start panel: what the tour does, the persona switcher, and start; once a
+// tour has finished, the shows to try by hand, replay and back to real time. Feature 46.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -7,6 +7,7 @@ import { getJourneyData } from "@/data";
 import { useJourneyStore } from "@/state/journey-store";
 import { PersonaPicker } from "./PersonaPicker";
 import { randomGraduateProfile } from "./random-graduate";
+import { TourEncore } from "./TourEncore";
 
 interface TourPanelProps {
   hasFinished: boolean;
@@ -28,14 +29,15 @@ export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
     <div
       role="dialog"
       aria-label="جولة المحكّمين"
-      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-3 rounded-xl border border-brand/50 bg-card p-4 shadow-lg shadow-brand-deep/10"
+      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-h-[calc(100dvh-6rem)] max-w-xl flex-col gap-3 overflow-y-auto rounded-xl border border-brand/50 bg-card p-4 shadow-lg shadow-brand-deep/10"
     >
       <h2 className="text-lg font-bold text-brand">جولة المحكّمين</h2>
       <p className="text-sm text-ink-quiet">
         {hasFinished
-          ? "انتهت الجولة. أعدها بخريج آخر، أو عد إلى الوقت الحقيقي."
-          : "اختر خريجًا من بيانات المنظمين، أو ابدأ مباشرة ونختار لك واحدًا، وشاهد المحطات كلها تمر وحدها من أول يوم حتى ليلة الحفل."}
+          ? "انتهت الجولة. جرّب العروض بنفسك، أو أعدها بخريج آخر، أو عد إلى الوقت الحقيقي."
+          : "اختر خريجًا من بيانات المنظمين، أو ابدأ مباشرة ونختار لك واحدًا، وشاهد المحطات كلها تمر وحدها في دقيقتين تقريبًا، من أول يوم حتى ليلة الحفل."}
       </p>
+      {hasFinished && <TourEncore />}
       <PersonaPicker />
       <div className="flex flex-wrap gap-2">
         <button className="rounded bg-brand px-4 py-2 font-bold text-on-brand" onClick={start}>

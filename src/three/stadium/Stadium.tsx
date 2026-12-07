@@ -1,8 +1,9 @@
 // The KFUPM stadium (Building 36) as a miniature model: track and field, the oval bowl with
 // "KFUPM" in its seats and guests filling it, the covered main stand, floodlights, the stage
 // with its screens and beams, the twelve field screens, the gates and every graduate chair.
-// Field, stage, screens, gates and seat blocks come from data/seating-layout.json; how bright
-// and full it is comes from the WorldCanvas settings (the living clock).
+// Field, stage, screens, gates and seat blocks come from data/seating-layout.json, the VIP and
+// faculty chairs from data/official-seats.json; how bright and full it is comes from the
+// WorldCanvas settings (the living clock).
 // Features 11, 17 and 44. Owner: stream 5 (3D stadium and world).
 "use client";
 
@@ -14,6 +15,7 @@ import { FieldScreens } from "./FieldScreens";
 import { Floodlights } from "./Floodlights";
 import { Gates } from "./Gates";
 import { MainStand } from "./MainStand";
+import { OfficialSeats } from "./OfficialSeats";
 import type { ScreenMessage } from "./screen-feed";
 import { SeatBlocks } from "./SeatBlocks";
 import type { SeatSpot } from "./seat-layout";
@@ -57,7 +59,12 @@ export function Stadium({
       <StandCrowd level={lighting.crowd} spacing={isFull ? 0.6 : 1.2} />
       <MainStand nightGlow={lighting.night} />
       <Floodlights brightness={lighting.night} castLight={isFull} />
-      <Stage stage={stage} screenTexture={screenTexture} showLevel={lighting.show} />
+      <Stage
+        stage={stage}
+        screenTexture={screenTexture}
+        showLevel={lighting.show}
+        batch={data.meta.batch}
+      />
       <StageBeams
         origin={[trussX, 13, stage.center[1]]}
         spread={stage.width}
@@ -72,6 +79,7 @@ export function Stadium({
         highlightCollegeCode={highlightCollegeCode}
         onSeatTap={onSeatTap}
       />
+      <OfficialSeats />
     </group>
   );
 }

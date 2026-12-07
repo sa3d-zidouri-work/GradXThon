@@ -30,17 +30,20 @@ interface CelebrationBurstProps {
   size: CelebrationSize;
   words: CelebrationWords;
   collegeColor?: string;
+  /** Women throw their caps; men wear the ghutra and celebrate without them. */
+  throwsCaps: boolean;
   seed: number;
 }
 
-export function CelebrationBurst({ size, words, collegeColor, seed }: CelebrationBurstProps) {
+export function CelebrationBurst(props: CelebrationBurstProps) {
+  const { size, words, collegeColor, throwsCaps, seed } = props;
   const tier = useDeviceTier();
   const colors = useMemo(
     () => (collegeColor ? [collegeColor, ...SHARED_COLORS] : SHARED_COLORS),
     [collegeColor],
   );
   const calmMotion = useCalmMotion();
-  const budget = effectBudget(size, tier);
+  const budget = effectBudget(size, tier, throwsCaps);
   const [isOver, setIsOver] = useState(false);
 
   useEffect(() => {

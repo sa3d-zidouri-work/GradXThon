@@ -1,33 +1,33 @@
-// One station page, walked in numbered steps: (1) what to do, with the one clear action,
-// (2) when and where, with what is yours, (3) the station's map or 3D step when it has one,
-// (4) what to prepare, then "أنهيت هذه المحطة". Requirement: each station shows do now, bring
-// and next appointment, step by step. Features 4 and 7. Owner: stream 3 (app shell and cards).
+// One station card: when it is, what to do now, what is yours, what to bring, the next
+// appointment and one clear action, plus the station's own banner, panels and 3D scene from the slot
+// registry. Requirement: each station shows do now, bring, next appointment. Its parts rise
+// into view as you scroll, the 3D scene opens like a shutter and the header moves in depth.
+// Features 4 and 7. Owner: stream 3 (app shell and cards).
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { motion } from "motion/react";
+import { useRef } from "react";
 import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { getStationExtras } from "@/registry/station-extras";
 import { useDeviceTier } from "@/three/world/device-tier";
-import { BringChecklist, bringChecklistId } from "./BringChecklist";
-import { useBringChecklist } from "./bring-checklist-store";
+import { BringChecklist } from "./BringChecklist";
 import { CardActions } from "./CardActions";
 import { CardHeader } from "./CardHeader";
 import { CardTiming } from "./CardTiming";
 import { DetailTiles } from "./DetailTiles";
-import { FinishStation } from "./FinishStation";
 import { GuestInfo } from "./GuestInfo";
 import { PersonalFacts } from "./PersonalFacts";
+import { Reveal } from "./Reveal";
 import { personalFacts } from "./personal-facts";
+import { stationSpeechText } from "./read-aloud";
 import { RulesList } from "./RulesList";
-import { StationSection } from "./StationSection";
-import { sectionAnchor, stationSections, type StationSectionId } from "./station-sections";
 import { StepsList } from "./StepsList";
+import { useCardParallax } from "./use-card-parallax";
 
 interface StationCardProps {
   station: StationView;
   stationCount: number;
-  statusLabel: string;
   profile: Profile;
   graduate: Graduate | null;
   college: College | null;
@@ -36,99 +36,88 @@ interface StationCardProps {
   timeZone: string;
   changes: DataChange[];
   onChangesSeen: () => void;
-  isCompleted: boolean;
-  nextTitle: string | null;
-  onComplete: () => void;
 }
 
 export function StationCard(props: StationCardProps) {
   const { station, profile, graduate, now, timeZone } = props;
   const tier = useDeviceTier();
-  const extras = getStationExtras(station.id);
-  const sections = stationSections(station, extras.title);
-  const Scene = extras.scene;
-  const Banner = extras.banner;
-  const packed = useBringChecklist((state) => state.packed[station.id]);
-  const itemsLeft = station.bring.filter((item) => !packed?.includes(item)).length;
-  const showChecklist = () =>
-    document
-      .getElementById(bringChecklistId(station.id))
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  const content: Record<StationSectionId, ReactNode> = {
-    todo: (
-      <>
-        <p className="text-lg leading-relaxed">{station.summary}</p>
-        <StepsList steps={station.steps} />
-        <CardActions links={station.links} />
-      </>
-    ),
-    when: (
-      <>
-        <CardTiming station={station} now={now} timeZone={timeZone} />
-        <PersonalFacts facts={personalFacts(station.id, graduate, timeZone)} />
-        <DetailTiles details={station.details} location={station.location} />
-        <GuestInfo guests={station.guests} />
-      </>
-    ),
-    see: (
-      <>
-        {extras.panels.map((Panel, index) => (
-          <Panel key={index} station={station} profile={profile} graduate={graduate} now={now} />
-        ))}
-        {Scene && (
-          <div
-            className="h-[min(62vh,28rem)] overflow-hidden rounded-2xl border border-line bg-[#0b1020] lg:h-[28rem]"
-            onPointerDown={(event) => event.stopPropagation()}
-          >
-            <Scene station={station} profile={profile} graduate={graduate} tier={tier} now={now} />
-          </div>
-        )}
-      </>
-    ),
-    prepare: (
-      <>
-        <BringChecklist stationId={station.id} items={station.bring} />
-        <RulesList rules={station.rules} note={station.note} />
-      </>
-    ),
-  };
+  const { panels, scene: Scene, banner: Banner } = getStationExtras(station.id);
+  const card = useRef<HTMLElement>(null);
+  const depth = useCardParallax(card);
 
   return (
-    <article aria-labelledby={`station-${station.id}`} className="flex flex-col gap-4">
-      <div data-r>
+    <article
+      ref={card}
+      aria-labelledby={`station-${station.id}`}
+      className="relative overflow-hidden rounded-[2rem] border border-line bg-card shadow-2xl shadow-black/30"
+    >
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-college" />
+      <motion.div
+        aria-hidden="true"
+        style={{ y: depth.glowY }}
+        className="pointer-events-none absolute inset-x-0 -top-10 h-64 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--college)_26%,transparent),transparent_70%)] easy-read:hidden"
+      />
+      <div className="relative flex flex-col gap-6 p-5 sm:p-7">
         <CardHeader
           station={station}
           stationCount={props.stationCount}
-          statusLabel={props.statusLabel}
           personName={props.personName}
           college={props.college}
+          speechText={stationSpeechText(station, timeZone)}
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}
+          objectDepth={depth}
         />
-      </div>
-      {Banner && <Banner station={station} profile={profile} graduate={graduate} now={now} />}
-      {sections.map((section, index) => (
-        <StationSection
-          key={section.id}
-          anchor={sectionAnchor(station.id, section.id)}
-          number={index + 1}
-          title={section.title}
-          revealOrder={index + 1}
-        >
-          {content[section.id]}
-        </StationSection>
-      ))}
-      <div data-r style={{ "--r": sections.length + 1 } as CSSProperties}>
-        <FinishStation
-          stationOrder={station.order}
-          isCompleted={props.isCompleted}
-          nextTitle={props.nextTitle}
-          itemsLeft={itemsLeft}
-          onComplete={props.onComplete}
-          onShowChecklist={showChecklist}
-        />
+        {Banner && <Banner station={station} profile={profile} graduate={graduate} now={now} />}
+        <Reveal>
+          <p className="text-lg leading-relaxed">{station.summary}</p>
+        </Reveal>
+        <Reveal>
+          <CardTiming station={station} now={now} timeZone={timeZone} />
+        </Reveal>
+        <Reveal>
+          <StepsList steps={station.steps} />
+        </Reveal>
+        <Reveal>
+          <PersonalFacts facts={personalFacts(station.id, graduate, timeZone)} />
+        </Reveal>
+
+        {panels.map((Panel, index) => (
+          <Reveal key={index}>
+            <Panel station={station} profile={profile} graduate={graduate} now={now} />
+          </Reveal>
+        ))}
+        {Scene && (
+          <Reveal look="iris">
+            <div
+              className="h-80 overflow-hidden rounded-2xl border border-line sm:h-96 lg:h-[28rem]"
+              onPointerDown={(event) => event.stopPropagation()}
+            >
+              <Scene
+                station={station}
+                profile={profile}
+                graduate={graduate}
+                tier={tier}
+                now={now}
+              />
+            </div>
+          </Reveal>
+        )}
+
+        <Reveal>
+          <DetailTiles details={station.details} location={station.location} />
+        </Reveal>
+        <Reveal>
+          <GuestInfo guests={station.guests} />
+        </Reveal>
+        <Reveal>
+          <BringChecklist stationId={station.id} items={station.bring} />
+        </Reveal>
+        <Reveal>
+          <RulesList rules={station.rules} note={station.note} />
+        </Reveal>
+        <CardActions links={station.links} />
       </div>
     </article>
   );

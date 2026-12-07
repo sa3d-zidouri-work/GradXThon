@@ -1,11 +1,12 @@
 // The ground around the stadium when it is shown on its own (the campus scene draws its own
 // ground instead): the paved plaza out to the perimeter fence, the fence itself and a ring of
-// palm trees like the Google Earth views. Feature 11 (miniature look, 17).
+// date palms (the palm part) like the Google Earth views. Feature 11 (miniature look, 17).
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { type InstancedMesh, Object3D } from "three";
+import { DoubleSide, type InstancedMesh, Object3D } from "three";
+import { palmShape } from "@/three/parts/palm/palm-shape";
 import { pointsAlongOval } from "./oval-path";
 import { layFlat, ovalLine, ovalShape } from "./oval-shapes";
 import { halfStraight, perimeterRadius } from "./stadium-shape";
@@ -22,6 +23,7 @@ export function Surroundings() {
     }),
     [],
   );
+  const palmPart = palmShape();
   const trunks = useRef<InstancedMesh>(null);
   const crowns = useRef<InstancedMesh>(null);
 
@@ -31,12 +33,14 @@ export function Surroundings() {
     const placer = new Object3D();
     parts.palms.forEach((palm, index) => {
       const height = 6 + ((index * 7) % 5) * 0.5;
-      placer.position.set(palm.x, height / 2, palm.z);
+      placer.position.set(palm.x, 0, palm.z);
+      placer.rotation.set(0, 0, 0);
       placer.scale.set(1, height, 1);
       placer.updateMatrix();
       trunks.current?.setMatrixAt(index, placer.matrix);
       placer.position.set(palm.x, height, palm.z);
-      placer.scale.set(1, 1, 1);
+      placer.rotation.set(0, index * 1.3, 0);
+      placer.scale.set(1.3, 1.3, 1.3);
       placer.updateMatrix();
       crowns.current?.setMatrixAt(index, placer.matrix);
     });
@@ -61,12 +65,12 @@ export function Surroundings() {
         <lineBasicMaterial color="#c9ccd6" />
       </lineLoop>
       <instancedMesh ref={trunks} args={[undefined, undefined, parts.palms.length]} castShadow>
-        <cylinderGeometry args={[0.18, 0.28, 1, 6]} />
+        <primitive object={palmPart.trunk} attach="geometry" />
         <meshStandardMaterial color="#7a5a3a" roughness={1} />
       </instancedMesh>
       <instancedMesh ref={crowns} args={[undefined, undefined, parts.palms.length]} castShadow>
-        <icosahedronGeometry args={[2.2, 0]} />
-        <meshStandardMaterial color="#3f6b3a" roughness={0.9} flatShading />
+        <primitive object={palmPart.crown} attach="geometry" />
+        <meshStandardMaterial color="#3f6b3a" roughness={0.9} side={DoubleSide} />
       </instancedMesh>
     </group>
   );

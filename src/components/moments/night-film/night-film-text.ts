@@ -17,7 +17,7 @@ export const nightFilmText = {
   sit: (seat: string) => `${seat}. يبدأ الحفل وأنت في مكانك`,
   cross: (position: number) =>
     `تصطف مع كليتك وتمشي في المسيرة مرورًا بالمنصة. أنت رقم ${position} في المسيرة`,
-  leave: (exit: string, meeting: string) => `تخرج من ${exit} وتلقى أهلك في ${meeting}`,
+  leave: (exit: string, meeting: string) => `تخرج من ${exit} وتلتقي بأهلك في ${meeting}`,
   clockLabel: "ساعة الحفل",
   endTitle: (firstName: string | null) => (firstName ? `هذه ليلتك يا ${firstName}` : "هذه ليلتك"),
   you: "أنت",
