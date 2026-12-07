@@ -6,6 +6,7 @@
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { LivingModelButton } from "@/components/moments/living-model/LivingModelButton";
 import { SeatLookButton } from "@/components/moments/seat-look/SeatLookButton";
 import type { JourneyData } from "@/contracts/domain";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
@@ -81,6 +82,7 @@ export function SeatViewControls({
       </div>
       <div className={buttonRowClass}>
         {mySeat && <SeatLookButton seat={mySeat} />}
+        <LivingModelButton className={buttonClass} />
         {mySeat && (
           <button type="button" className={buttonClass} onClick={openMySeat}>
             المنظر من مقعدي
