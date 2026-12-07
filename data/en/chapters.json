@@ -1,1 +1,16 @@
-{}
+{
+  "opening": { "caption": "Class 57 · Graduation night starts here" },
+  "chapters": [
+    { "stationId": "graduation-status", "caption": "Your name on the graduation list" },
+    { "stationId": "gown-schedule", "caption": "A date with your gown" },
+    { "stationId": "gown-pickup", "caption": "Your gown is waiting" },
+    { "stationId": "invitations", "caption": "Invitations for your loved ones" },
+    { "stationId": "rehearsal", "caption": "The stadium gets ready" },
+    { "stationId": "parking", "caption": "On the road to the ceremony" },
+    { "stationId": "buses", "caption": "The buses are waiting for you" },
+    { "stationId": "gate", "caption": "Just steps away" },
+    { "stationId": "seating", "caption": "Your seat in the stadium" },
+    { "stationId": "procession", "caption": "Your procession with your class" },
+    { "stationId": "after", "caption": "Congratulations!" }
+  ]
+}

@@ -1,1 +1,76 @@
-{}
+{
+  "lines": [
+    {
+      "id": "blue",
+      "name": "Blue line",
+      "serves": "Families",
+      "stops": [
+        { "id": "blue-72", "name": "Lot 72" },
+        { "id": "blue-48", "name": "Lots 10, 58 and 48" },
+        { "id": "blue-73", "name": "Lots 81, 73 and 42" },
+        { "id": "blue-59", "name": "Lot 59" },
+        { "id": "blue-drop1", "name": "Stadium point 1" }
+      ]
+    },
+    {
+      "id": "blue-west",
+      "name": "Blue line (overflow parking branch)",
+      "serves": "Overflow parking",
+      "stops": [
+        { "id": "blue-west-74", "name": "Overflow lot 74" },
+        { "id": "blue-west-drop1", "name": "Stadium point 1" }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "Green line",
+      "serves": "Students",
+      "stops": [
+        { "id": "green-64", "name": "Lots 64 and 63" },
+        { "id": "green-14", "name": "Lot 14" },
+        { "id": "green-19", "name": "Lots 18 and 19" },
+        { "id": "green-20", "name": "Lot 20" },
+        { "id": "green-25", "name": "Lots 23 and 25" },
+        { "id": "green-77", "name": "Lot 77" },
+        { "id": "green-drop1", "name": "Stadium point 1" }
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange line",
+      "serves": "Faculty",
+      "stops": [
+        { "id": "orange-faculty", "name": "Faculty parking" },
+        { "id": "orange-drop1", "name": "Stadium point 1" }
+      ]
+    },
+    {
+      "id": "pink",
+      "name": "Pink line",
+      "serves": "Female students",
+      "stops": [
+        { "id": "pink-school", "name": "University Schools Parking" },
+        { "id": "pink-900", "name": "Lot 900" },
+        { "id": "pink-drop2", "name": "Stadium point 2" }
+      ]
+    },
+    {
+      "id": "brown",
+      "name": "Brown line",
+      "serves": "Students from Station 303",
+      "stops": [
+        { "id": "brown-303", "name": "Station 303" },
+        { "id": "brown-drop2", "name": "Stadium point 2" }
+      ]
+    },
+    {
+      "id": "purple",
+      "name": "Purple line",
+      "serves": "Families from the consulate lots",
+      "stops": [
+        { "id": "purple-consulate", "name": "Consulate parking" },
+        { "id": "purple-drop2", "name": "Stadium point 2" }
+      ]
+    }
+  ]
+}
