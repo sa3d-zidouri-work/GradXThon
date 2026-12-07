@@ -102,9 +102,7 @@ export function PrayerTimesCard({ station, profile, now }: StationPanelProps) {
         <section aria-label="أماكن الصلاة">
           <h4 className="text-sm font-bold">
             أماكن الصلاة القريبة
-            {data.prayer.estimate && (
-              <span className="font-normal text-ink-quiet"> (تقديرية)</span>
-            )}
+            {data.prayer.estimate && <span className="font-normal text-ink-quiet"> (تقديرية)</span>}
           </h4>
           <ul className="list-disc ps-5 text-sm">
             {spots.map((spot) => (

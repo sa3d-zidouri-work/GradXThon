@@ -111,7 +111,10 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
             animate={{ opacity: 1, y: 0 }}
           >
             {!isExploring && <p className="text-sm text-ink-quiet">يمكنك تدوير الملعب بالسحب</p>}
-            <button className="rounded bg-brand px-6 py-2 font-bold text-on-brand" onClick={onClose}>
+            <button
+              className="rounded bg-brand px-6 py-2 font-bold text-on-brand"
+              onClick={onClose}
+            >
               إلى رحلتي
             </button>
           </motion.div>

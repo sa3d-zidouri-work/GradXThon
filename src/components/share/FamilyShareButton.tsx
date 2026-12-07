@@ -33,7 +33,10 @@ export function FamilyShareButton({ profile }: { profile: Profile }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <button className="rounded border border-brand px-4 py-2 text-brand" onClick={shareWithFamily}>
+      <button
+        className="rounded border border-brand px-4 py-2 text-brand"
+        onClick={shareWithFamily}
+      >
         {copied ? "نسخنا الرابط، أرسله لعائلتك" : "أرسل دليل الحفل لعائلتك"}
       </button>
       {linkToShow && (
