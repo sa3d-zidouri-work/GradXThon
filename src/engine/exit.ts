@@ -1,12 +1,12 @@
-// Exit windows: colleges leave the stadium in waves, in the order they walked, so the exits
-// and the family meeting points never fill at once (features 22 and 23).
-// Owner: stream 2 (journey engine).
+// Exit windows: graduates leave the stadium by the procession itself. After the program they
+// line up in the approved order, walk the route past the stage and out of the exit gate, so
+// each college leaves as its march ends and the meeting points never fill at once
+// (features 22 and 23). Owner: stream 2 (journey engine).
 import type { JourneyData, Profile } from "@/contracts/domain";
 import type { ExitWindow } from "@/contracts/engine";
-import { getCeremonyNight } from "./ceremony-night";
-import { findCollegeStart, getProcessionLineUp } from "./line-up";
+import { findCollegeStart, getExitGateAt } from "./line-up";
 
-/** Each procession group leaves by the exit its graduates use (graduates.json stadium_exit). */
+/** Each procession group heads for the meeting point of its graduates' stadium_exit. */
 function exitByGroupId(data: JourneyData): Map<string, string> {
   const exits = new Map<string, string>();
   for (const group of data.procession.groups) {
@@ -16,24 +16,13 @@ function exitByGroupId(data: JourneyData): Map<string, string> {
   return exits;
 }
 
-/**
- * Your college's exit wave. Everyone using the same exit leaves in walking order, spread
- * over the transfer time in crowd.json: a college that is a third of the way down that
- * exit's line leaves a third of the way into the transfer.
- */
+/** Your college's exit wave: when its first graduate walks out of the exit gate. */
 export function getExitWindow(data: JourneyData, profile: Profile): ExitWindow | null {
   const collegeStart = findCollegeStart(data, profile);
-  const exits = exitByGroupId(data);
-  const exitName = collegeStart ? exits.get(collegeStart.groupId) : undefined;
+  const exitName = collegeStart ? exitByGroupId(data).get(collegeStart.groupId) : undefined;
   if (!collegeStart || !exitName) return null;
-  const exitLine = getProcessionLineUp(data).filter(
-    (place) => exits.get(place.groupId) === exitName,
-  );
-  const placesAhead = exitLine.filter((place) => place.position < collegeStart.position).length;
-  const transferMs = data.crowd.exit.transferMinutes * 60_000;
   return {
-    leaveAt:
-      getCeremonyNight(data).endsAt + Math.round((placesAhead / exitLine.length) * transferMs),
+    leaveAt: getExitGateAt(data, collegeStart.position),
     exitName,
     isEstimate: true,
   };

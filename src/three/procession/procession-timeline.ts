@@ -1,7 +1,8 @@
-// Where each graduate of the line is at any moment of ceremony night: seated, walking to the
-// start of the route, on the route and over the stage, walking back, then seated again.
+// Where each graduate of the line is at any moment of ceremony night, by the organizers' rule:
+// seated through the program, then lining up at the start of the route, walking it over the
+// stage, and gone once through the exit gate at its end.
 // The line moves at the stage pace: place p crosses the stage at the engine's time for p,
-// and everyone walks at walkerSpacing / pace, so the line never bunches or breaks.
+// and everyone walks at the engine's line spacing / pace, so the line never bunches or breaks.
 // Feature 10. Owner: stream 6 (procession and figures).
 import type { GroundPoint } from "@/contracts/data-files";
 import { type FigurePose, headingToward } from "@/three/figures/figure-pose";
@@ -27,7 +28,8 @@ export interface TimelineInput {
 
 export interface ProcessionTimeline {
   leavesSeatAt(walker: Walker): number;
-  backInSeatAt(walker: Walker): number;
+  /** When the walker reaches the end of the route and leaves by the exit gate. */
+  throughExitGateAt(walker: Walker): number;
   /** Meters along the route at `time`: negative before reaching it, past its length after. */
   routeDistanceAt(walker: Walker, time: number): number;
   /** Writes where the walker is at `time` into `pose`. */
@@ -39,8 +41,6 @@ const gap = (a: GroundPoint, b: GroundPoint) => Math.hypot(b[0] - a[0], b[1] - a
 export function createProcessionTimeline(input: TimelineInput): ProcessionTimeline {
   const { route, crossingAt, speed, facing, groundHeight } = input;
   const toStart = (walker: Walker) => gap(walker.seat, route.start);
-  const fromEnd = (walker: Walker) => gap(route.end, walker.seat);
-  const tripLength = (walker: Walker) => toStart(walker) + route.length + fromEnd(walker);
   const seconds = (meters: number) => (meters / speed) * 1000;
 
   const routeDistanceAt = (walker: Walker, time: number) =>
@@ -56,19 +56,18 @@ export function createProcessionTimeline(input: TimelineInput): ProcessionTimeli
     const trip = toStart(walker) + routeDistanceAt(walker, time);
     const beforeRoute = toStart(walker);
     const afterRoute = beforeRoute + route.length;
-    const seated = trip <= 0 || trip >= tripLength(walker);
+    const seated = trip <= 0;
     pose.seated = seated;
+    pose.visible = trip <= afterRoute;
     pose.walked = seated ? 0 : trip;
     if (seated) {
       [pose.x, pose.z] = walker.seat;
       pose.heading = headingToward(...walker.seat, ...facing);
     } else if (trip < beforeRoute) {
       moveBetween(walker.seat, route.start, trip / beforeRoute, pose);
-    } else if (trip <= afterRoute) {
+    } else {
       const point = route.pointAt(trip - beforeRoute);
       [pose.x, pose.z, pose.heading] = [point.x, point.z, point.heading];
-    } else {
-      moveBetween(route.end, walker.seat, (trip - afterRoute) / fromEnd(walker), pose);
     }
     pose.y = seated ? 0 : groundHeight(pose.x, pose.z);
   };
@@ -76,8 +75,8 @@ export function createProcessionTimeline(input: TimelineInput): ProcessionTimeli
   return {
     leavesSeatAt: (walker) =>
       crossingAt(walker.position) - seconds(toStart(walker) + route.stageDistance),
-    backInSeatAt: (walker) =>
-      crossingAt(walker.position) + seconds(route.length - route.stageDistance + fromEnd(walker)),
+    throughExitGateAt: (walker) =>
+      crossingAt(walker.position) + seconds(route.length - route.stageDistance),
     routeDistanceAt,
     poseAt,
   };

@@ -1,5 +1,5 @@
 // Certificate station scene: the whole class as gowned figures, rising from their seats in
-// the official order, walking the track and over the stage and back, with your figure
+// the official order, walking the track and over the stage to the exit gate, with your figure
 // glowing and your name on the stadium screens at your moment; play, pause, scrub, live on
 // ceremony night, and the walk-with-me ride. Phones without 3D get it as a 2D map.
 // Features 10, 14 (view) and 15. Owner: stream 6 (procession and figures).

@@ -1,5 +1,5 @@
 // Walk with me: the camera becomes your eyes. It rises from your seat, follows the line
-// around the track and over the stage, and back to your seat; then the stadium's camera
+// around the track and over the stage, and out of the exit gate; then the stadium's camera
 // controls fly it back to the station's view. Feature 15. Owner: stream 6.
 "use client";
 
@@ -66,7 +66,7 @@ export function RideAlongCamera({ plan, shot }: RideAlongCameraProps) {
     const [x, y, z] = state.position.toArray();
     const [lookX, lookY, lookZ] = state.look.toArray();
     controls.setLookAt(x, y, z, lookX, lookY, lookZ, false);
-    if (time >= plan.timeline.backInSeatAt(walker)) stopWalkWithMe();
+    if (time >= plan.timeline.throughExitGateAt(walker)) stopWalkWithMe();
   });
 
   return null;

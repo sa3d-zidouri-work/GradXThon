@@ -67,12 +67,14 @@ function drawMap(canvas: HTMLCanvasElement, plan: ProcessionPlan, seating: Seati
   const time = useProcessionClock.getState().time;
   for (const walker of plan.walkers) {
     plan.timeline.poseAt(walker, time, pose);
+    if (!pose.visible) continue;
     context.fillStyle = walker.color;
     dot(pose.x, pose.z, pose.seated ? 0.8 : 1.6);
   }
   const you = yourWalker(plan);
   if (you) {
     plan.timeline.poseAt(you, time, pose);
+    if (!pose.visible) return;
     context.fillStyle = figureLook.highlight;
     dot(pose.x, pose.z, 4);
   }

@@ -44,30 +44,34 @@ What the plan gives and what we chose:
 
 ## Campus, parking and buses: `campus/`
 
-Source: the organizers' Class 56 bus plan (organizer pack), a scanned map with the stadium,
-the lots, the gathering buildings and six colored bus lines. OpenStreetMap was not reachable,
-so this map is the base.
+Source: the organizers' approved parking and bus map for Class 57 (`خريطة المواقف والحافلات
+المعتمدة.jpg`, organizer pack folder 4, sent Dec 7 2026), a north-up satellite map with the
+stadium, every lot by category, the six colored bus lines, their stop signs, the two stadium
+points and the three vehicle gates. It replaces the Class 56 bus plan.
 
-| Script                 | What it does                                                                                                                                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `map_frame.py`         | Renders the plan north-up at 200 dpi and converts map pixels to meters in the stadium frame: 1.24 m per pixel, frame bearing 60 degrees. Both were fitted by laying the CAD stadium outline over the map's stadium. |
-| `traced-bus-plan.json` | The points traced by hand on that map, in pixels: lots, buildings, roads, bus paths and stops, landmarks, and the arrival and exit walks.                                                                           |
-| `build_campus.py`      | Converts the traced points and fills the geometry, matched by id, into `data/campus.json`, `data/parking.json` and `data/bus-lines.json`. Names, categories and stop lists in those files are edited by hand.       |
-| `overlay_proof.py`     | Draws everything from the JSON back over the map: `campus/campus-overlay.png`. Each shape sitting on its printed lot, building or line proves the tracing.                                                          |
+| Script                     | What it does                                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `map_frame.py`             | Converts map pixels to meters in the stadium frame: 0.83 m per pixel (the pitch is about 105 m and the CAD outer wall 242 m), frame bearing 60 degrees, origin at the pitch's center.                         |
+| `traced-official-map.json` | The points traced by hand on that map, in pixels: lots, bus paths and stops, the stadium points and vehicle gates, buildings, roads, and the arrival and exit walks.                                          |
+| `build_campus.py`          | Converts the traced points and fills the geometry, matched by id, into `data/campus.json`, `data/parking.json` and `data/bus-lines.json`. Names, categories and stop lists in those files are edited by hand. |
+| `overlay_proof.py`         | Draws everything from the JSON back over the map: `campus/campus-overlay.png`. Each shape sitting on its printed lot, line or sign proves the tracing.                                                        |
 
 ```bash
 python3 scripts/data/campus/build_campus.py
 npx prettier --write data/campus.json data/parking.json data/bus-lines.json
-python3 scripts/data/campus/overlay_proof.py "<path>/خطة الحافلات للدفعة 56.pdf"
+python3 scripts/data/campus/overlay_proof.py "<path>/خريطة المواقف والحافلات المعتمدة.jpg"
 ```
 
 What the maps give and what we chose:
 
-- From the plan and the organizers' talk: the lots and their category, the family fill order
-  (59, 42, 73, ...) and singles (46, 64, 63, ...), the six bus lines and their stops, the
-  drop-offs by the medical center (building 27) and building 60, the gathering buildings
-  (men 54, women 60) and the exits (men south-west, women east).
-- Our estimates (`"estimate": true`): every position (a scanned map is accurate to a few
-  meters), lot capacities (the organizers' spreadsheet has not arrived, so they are empty),
-  which printed lot is P71 and P74, building heights, and the prayer spots in `prayer.json`.
-  `tests/content` checks that every lot, stop, walk, exit and station text lines up.
+- From the approved map: the lots and their category (families, students, female students,
+  faculty, families at the consulate lots, VIPs, extra lots), the six bus lines and their
+  stops, stadium point 1 (blue, green and orange lines) and stadium point 2 (pink, brown and
+  purple lines), where riders get off before the ceremony and board after it, and vehicle
+  gates 1 to 3. From the organizers' talk: the family fill order (59, 42, 73, ...) and which
+  gate each category uses.
+- Our estimates (`"estimate": true`): exact outlines and stop positions, lot capacities (the
+  organizers' spreadsheet has not arrived, so they are empty), building footprints and roads
+  (traced on the Class 56 plan and moved onto this map by the lots both maps share), the
+  graduates' walks, and the prayer spots in `prayer.json`. `tests/content` checks that every
+  lot, stop, walk, exit and station text lines up.
