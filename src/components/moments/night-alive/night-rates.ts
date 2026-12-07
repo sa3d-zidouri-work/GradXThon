@@ -1,6 +1,6 @@
 // The guessed rates the living night runs on. None of these come from the organizers: they
-// are our estimates, the screen labels the whole night as an estimate, and changing one here
-// changes the whole simulation. Everything else (times, counts, lots, lines, gates, the
+// are our estimates, so the screen shows no number made from them alone, and changing one
+// here changes the whole simulation. Everything else (times, counts, lots, lines, gates, the
 // line-up) comes from /data through the engine.
 // Part of "the whole night, alive". Owner: stream 4 (moments, sharing and offline).
 import { photoMinutes } from "@/components/exit/exit-waves";

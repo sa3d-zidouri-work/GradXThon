@@ -20,8 +20,8 @@ export const figureLook = {
 };
 
 export const figureMotion = {
-  /** Meters per step (two steps make a stride). */
-  stepLength: 0.7,
+  /** Meters per step (two steps make a stride): a calm step, kept short by the long thobe. */
+  stepLength: 0.55,
   /** How high the body rises as a leg passes under it, in meters. */
   bobHeight: 0.022,
   /** How far the body leans over the standing foot, in radians. */
@@ -40,17 +40,13 @@ export function stepMotion(walked: number, seated: boolean): { lift: number; roc
   };
 }
 
-/** "walking" while the distance walked grows, "standing" while it does not. */
-export type Stance = "walking" | "standing" | "seated";
-
 /** Where one shoe is, relative to the body, after walking this far: planted on the ground
  * and sliding back under the moving body for half the stride, swinging forward for the
- * other half. Standing figures keep their feet together; seated ones rest them on the
- * floor in front of the chair. */
-export function footStep(walked: number, side: 1 | -1, stance: Stance): { forward: number; lift: number } {
+ * other half. Seated figures rest their feet on the floor in front of the chair. A figure
+ * that stops scales the step down to bring its feet together (crowd-motion.ts). */
+export function footStep(walked: number, side: 1 | -1, seated: boolean): { forward: number; lift: number } {
   const { stepLength, footLift } = figureMotion;
-  if (stance === "seated") return { forward: 0.3, lift: 0 };
-  if (stance === "standing") return { forward: 0, lift: 0 };
+  if (seated) return { forward: 0.3, lift: 0 };
   const stride = 2 * stepLength;
   const cycle = ((walked / stride + (side === 1 ? 0 : 0.5)) % 1 + 1) % 1;
   if (cycle < 0.5) return { forward: stepLength / 2 - (cycle / 0.5) * stepLength, lift: 0 };
