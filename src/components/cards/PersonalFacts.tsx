@@ -6,12 +6,12 @@ import type { PersonalFact } from "./personal-facts";
 export function PersonalFacts({ facts }: { facts: PersonalFact[] }) {
   if (facts.length === 0) return null;
   return (
-    <section className="rounded-2xl border border-gold/40 bg-gold/5 p-4">
-      <h3 className="mb-2 text-sm font-bold text-gold">خاص بك</h3>
+    <section className="rounded-2xl border border-brand/40 bg-brand/5 p-4">
+      <h3 className="mb-2 text-sm font-bold text-brand">خاص بك</h3>
       <dl className="grid gap-3 sm:grid-cols-2">
         {facts.map((fact) => (
           <div key={fact.label}>
-            <dt className="text-sm text-text-quiet">{fact.label}</dt>
+            <dt className="text-sm text-ink-quiet">{fact.label}</dt>
             <dd className="text-lg font-semibold">{fact.value}</dd>
           </div>
         ))}

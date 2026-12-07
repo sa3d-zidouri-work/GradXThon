@@ -18,8 +18,8 @@ interface SeatViewControlsProps {
 }
 
 const buttonClass =
-  "rounded-full bg-night/80 px-3 py-1.5 text-sm font-bold text-text backdrop-blur " +
-  "border border-line hover:border-gold focus-visible:outline-2 focus-visible:outline-gold";
+  "rounded-full bg-page/80 px-3 py-1.5 text-sm font-bold text-ink backdrop-blur " +
+  "border border-line hover:border-brand focus-visible:outline-2 focus-visible:outline-brand";
 
 export function SeatViewControls({
   data,
@@ -45,7 +45,7 @@ export function SeatViewControls({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p
-          className="pointer-events-auto rounded-lg bg-night/75 px-3 py-1 text-sm backdrop-blur"
+          className="pointer-events-auto rounded-lg bg-page/75 px-3 py-1 text-sm backdrop-blur"
           aria-live="polite"
         >
           {placeCaption(place, blocks, data.colleges)}

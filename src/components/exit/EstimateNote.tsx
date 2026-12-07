@@ -3,7 +3,7 @@
 
 export function EstimateNote({ children }: { children?: React.ReactNode }) {
   return (
-    <p className="text-xs text-text-quiet">
+    <p className="text-xs text-ink-quiet">
       <span aria-hidden>≈ </span>
       {children ?? "قيم تقديرية لم يؤكدها المنظمون بعد."}
     </p>

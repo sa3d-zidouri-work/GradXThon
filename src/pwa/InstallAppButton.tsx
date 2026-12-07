@@ -23,7 +23,7 @@ export function InstallAppButton() {
   if (canInstall) {
     return (
       <button
-        className="rounded border border-gold px-3 py-2 text-gold"
+        className="rounded border border-brand px-3 py-2 text-brand"
         onClick={() => showInstallOffer()}
       >
         ثبّت الرحلة على جهازك لتعمل دون إنترنت
@@ -32,7 +32,7 @@ export function InstallAppButton() {
   }
   if (installWay === "ios-steps") {
     return (
-      <p className="text-sm text-text-quiet">
+      <p className="text-sm text-ink-quiet">
         لتعمل الرحلة دون إنترنت ليلة الحفل: اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة
         الرئيسية».
       </p>

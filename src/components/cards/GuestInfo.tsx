@@ -7,18 +7,18 @@ import { guestLabels } from "./detail-labels";
 export function GuestInfo({ guests }: { guests: Station["guests"] }) {
   if (!guests) return null;
   return (
-    <section className="flex flex-col gap-3 rounded-2xl bg-night p-4">
+    <section className="flex flex-col gap-3 rounded-2xl bg-page p-4">
       <h3 className="text-lg font-bold">لضيوفك</h3>
       {Object.entries(guests).map(([key, value]) => (
         <div key={key} className="flex flex-col gap-1">
-          <h4 className="text-sm text-text-quiet">{guestLabels[key] ?? key}</h4>
+          <h4 className="text-sm text-ink-quiet">{guestLabels[key] ?? key}</h4>
           {typeof value === "string" ? (
             <p className="leading-relaxed">{value}</p>
           ) : (
             <dl className="grid gap-2 sm:grid-cols-3">
               {Object.entries(value).map(([who, where]) => (
                 <div key={who} className="rounded-xl border border-line px-3 py-2">
-                  <dt className="text-xs text-text-quiet">{who}</dt>
+                  <dt className="text-xs text-ink-quiet">{who}</dt>
                   <dd className="font-semibold">{where}</dd>
                 </div>
               ))}

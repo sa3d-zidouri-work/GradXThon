@@ -9,7 +9,7 @@ export function SoundToggle() {
   return (
     <button
       aria-pressed={isOn}
-      className="self-start rounded-full border border-line px-3 py-1 text-sm text-text-quiet"
+      className="self-start rounded-full border border-line px-3 py-1 text-sm text-ink-quiet"
       onClick={() => setSoundOn(!isOn)}
     >
       أصوات الاحتفال والاهتزاز: {isOn ? "تعمل" : "متوقفة"}

@@ -1,5 +1,5 @@
-// The countdown to the ceremony, drawn on the field inside the running track: days, hours,
-// minutes and seconds, ticking with the real clock or the time machine.
+// The countdown to the ceremony in the journey header: days, hours, minutes and seconds,
+// ticking with the real clock or the time machine, then a congratulation once it starts.
 // Requirement: countdown to the ceremony. Feature 6. Owner: stream 3 (app shell and cards).
 import type { Gender } from "@/contracts/domain";
 import { getCountdown } from "@/engine";
@@ -19,10 +19,8 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
 
   if (countdown.isOver) {
     return (
-      <p className="text-center text-base font-bold drop-shadow sm:text-lg">
-        ألف مبروك يا {genderLabels[gender]}
-        <br />
-        <span className="text-gold">الدفعة {batch}</span>
+      <p className="text-center text-lg font-bold">
+        ألف مبروك يا {genderLabels[gender]} الدفعة {batch}
       </p>
     );
   }
@@ -31,18 +29,20 @@ export function CeremonyCountdown({ startsAt, now, gender, batch }: CeremonyCoun
     <div
       role="timer"
       aria-label="العد التنازلي للحفل"
-      className="flex flex-col items-center gap-0.5"
+      className="flex items-center justify-between gap-3"
     >
-      <p className="text-[0.65rem] font-medium text-white/80 sm:text-xs">حتى ليلة الحفل</p>
-      <div className="flex gap-2 tabular-nums drop-shadow sm:gap-3">
+      <p className="text-sm leading-tight text-white/85">
+        باقي على
+        <br />
+        ليلة الحفل
+      </p>
+      <div className="flex gap-3 tabular-nums sm:gap-4">
         {units.map((unit) => (
-          <div key={unit} className="flex min-w-8 flex-col items-center">
-            <span className="text-xl leading-none font-bold sm:text-2xl">
+          <div key={unit} className="flex min-w-9 flex-col items-center">
+            <span className="text-2xl leading-none font-bold">
               {String(countdown[unit]).padStart(2, "0")}
             </span>
-            <span className="mt-1 text-[0.6rem] text-white/75 sm:text-xs">
-              {countdownUnitLabels[unit]}
-            </span>
+            <span className="mt-1 text-[0.65rem] text-white/75">{countdownUnitLabels[unit]}</span>
           </div>
         ))}
       </div>

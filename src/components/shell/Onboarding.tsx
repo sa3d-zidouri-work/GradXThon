@@ -71,12 +71,12 @@ export function Onboarding() {
 
       <form
         onSubmit={start}
-        className="flex animate-rise flex-col gap-6 rounded-3xl border border-line bg-night-raised/80 p-5 shadow-2xl shadow-black/40 [animation-delay:240ms] sm:p-7"
+        className="flex animate-rise flex-col gap-6 rounded-3xl border border-line bg-card p-5 shadow-xl shadow-brand-deep/10 [animation-delay:240ms] sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold">ثلاثة أسئلة، مرة واحدة فقط</h2>
-            <p className="mt-1 text-sm text-text-quiet">نحفظ إجاباتك على جهازك، ولا نسألك مجددًا.</p>
+            <p className="mt-1 text-sm text-ink-quiet">نحفظ إجاباتك على جهازك، ولا نسألك مجددًا.</p>
           </div>
           <div className="hidden lg:block">
             <EasyReadToggle />
@@ -111,19 +111,19 @@ export function Onboarding() {
           compact
         />
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-text-quiet">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-ink-quiet">
           اسمي <span className="sr-only">(اختياري)</span>
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="اختياري، ليظهر على كل محطة"
-            className="h-12 rounded-2xl border border-line bg-night px-4 text-base text-text placeholder:text-text-quiet/50 focus:border-gold focus:outline-none"
+            className="h-12 rounded-2xl border border-line bg-page px-4 text-base text-ink placeholder:text-ink-quiet/50 focus:border-brand focus:outline-none"
           />
         </label>
 
         <button
           type="submit"
-          className="group flex h-14 items-center justify-center gap-2 rounded-2xl bg-gold text-lg font-bold text-night shadow-lg shadow-gold/20 transition hover:brightness-105 active:scale-[0.98]"
+          className="group flex h-14 items-center justify-center gap-2 rounded-2xl bg-brand text-lg font-bold text-on-brand shadow-lg shadow-brand/20 transition hover:brightness-105 active:scale-[0.98]"
         >
           ابدأ رحلتي
           <ArrowEndIcon className="size-5 transition-transform group-hover:-translate-x-1" />

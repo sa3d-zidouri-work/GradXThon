@@ -29,16 +29,16 @@ export function UpdatedBadge({ changes, timeZone, onSeen }: UpdatedBadgeProps) {
         محدَّث
       </button>
       {open && (
-        <div className="absolute start-0 top-9 z-20 w-72 max-w-[80vw] animate-rise rounded-2xl border border-line-strong bg-night-high p-4 shadow-2xl shadow-black/50">
+        <div className="absolute start-0 top-9 z-20 w-72 max-w-[80vw] animate-rise rounded-2xl border border-line-strong bg-subtle p-4 shadow-2xl shadow-brand-deep/10">
           <p className="mb-2 text-sm font-bold">ما الذي تغيّر منذ آخر زيارة؟</p>
           <ul className="flex flex-col gap-2 text-sm">
             {changes.map((change) => {
               const { label, before, after } = describeChange(change, timeZone);
               return (
                 <li key={change.field}>
-                  <span className="text-text-quiet">{label}:</span>{" "}
-                  <del className="text-text-quiet/70">{before}</del>{" "}
-                  <ins className="font-medium text-gold no-underline">{after}</ins>
+                  <span className="text-ink-quiet">{label}:</span>{" "}
+                  <del className="text-ink-quiet/70">{before}</del>{" "}
+                  <ins className="font-medium text-brand no-underline">{after}</ins>
                 </li>
               );
             })}
@@ -46,7 +46,7 @@ export function UpdatedBadge({ changes, timeZone, onSeen }: UpdatedBadgeProps) {
           <button
             type="button"
             onClick={onSeen}
-            className="mt-3 h-9 w-full rounded-xl bg-gold text-sm font-bold text-night"
+            className="mt-3 h-9 w-full rounded-xl bg-brand text-sm font-bold text-on-brand"
           >
             فهمت
           </button>
