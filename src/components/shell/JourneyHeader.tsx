@@ -25,7 +25,7 @@ export function JourneyHeader(props: JourneyHeaderProps) {
     <header className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg shadow-black/30 [text-shadow:0_1px_2px_rgb(0_0_0/0.4)]"
+        className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg ring-2 ring-white/30 shadow-black/30 [text-shadow:0_1px_2px_rgb(0_0_0/0.4)]"
         style={{ background: college?.color ?? "var(--gold)" }}
       >
         {initialOf(personName)}

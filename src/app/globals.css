@@ -24,7 +24,8 @@
   --ink-quiet: #aab1c8;
   /* KFUPM yellow. */
   --brand: #f0ba4f;
-  --brand-deep: #c99a1e;
+  /* Deep KFUPM turquoise: dark text on yellow, and deep panels. */
+  --brand-deep: #0b3d42;
   --brand-soft: color-mix(in srgb, #f0ba4f 14%, #131a30);
   --on-brand: #0b1020;
   /* KFUPM success green, bright enough for AA text on the night cards. */

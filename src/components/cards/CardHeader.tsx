@@ -64,7 +64,7 @@ export function CardHeader(props: CardHeaderProps) {
         <p className="flex min-w-0 items-center gap-2 text-sm">
           <span
             aria-hidden="true"
-            className="size-2.5 shrink-0 rounded-full"
+            className="size-2.5 shrink-0 rounded-full ring-1 ring-white/60"
             style={{ background: college?.color ?? "var(--gold)" }}
           />
           <span className="truncate">
