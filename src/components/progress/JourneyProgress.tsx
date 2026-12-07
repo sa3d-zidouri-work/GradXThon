@@ -60,7 +60,7 @@ export function JourneyProgress(props: JourneyProgressProps) {
           {percent}%
         </span>
       </div>
-      <div className="flex gap-2">
+      <div className="mt-2 flex gap-2">
         {phases.map(({ phase, segments }) => (
           <div
             key={phase}
