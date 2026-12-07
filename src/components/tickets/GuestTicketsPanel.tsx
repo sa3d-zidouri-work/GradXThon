@@ -1,7 +1,7 @@
-// Invitations station panel: the graduate invites their free guests (two for every graduate,
-// the organizers' Dec 7 clarification) by typing each guest's name; each name becomes a
-// ticket with its own link and gate code, sent by WhatsApp or the share sheet and saved on
-// the phone. Feature: guest tickets. Owner: stream 4 (moments, sharing and offline).
+// Invitations station panel: the graduate invites their guests (two free for every graduate,
+// more bought from the university; organizers via Reval, Dec 7) by typing each guest's name;
+// each name becomes a ticket with its own link and gate code, sent by WhatsApp or the share
+// sheet and saved on the phone. Feature: guest tickets. Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { useState } from "react";
@@ -92,6 +92,7 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
           );
         })}
       </ol>
+      <p className="text-sm">{texts.freeAndExtra}</p>
       <p className="text-sm">{texts.rehearsalBonus}</p>
       <p className="text-sm text-ink-quiet">{texts.demoNote}</p>
     </section>
