@@ -5,7 +5,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useT } from "@/i18n/use-t";
 import type { PhotoMatch } from "@/photos/find-my-photos";
@@ -13,6 +13,8 @@ import type { PhotoIndex } from "@/photos/photo-index";
 import { nameCast } from "./cast-names";
 import { ConsentStep } from "./ConsentStep";
 import { photoCount } from "./count-words";
+import { prepareFaceModel } from "./face-model";
+import { ModelProgressBar } from "./ModelProgressBar";
 import { OwnPhotosPicker } from "./OwnPhotosPicker";
 import { PhotoGallery } from "./PhotoGallery";
 import { PhotoViewer } from "./PhotoViewer";
@@ -30,6 +32,11 @@ export function MyPhotos() {
   const album = ownAlbum ?? sampleAlbum?.index ?? null;
   const search = usePhotoSearch(album);
   const [open, setOpen] = useState<PhotoMatch | null>(null);
+  const warmUpSrc = sampleAlbum?.manifest.cast[0]?.src ?? null;
+  const sampleSettled = sample.status !== "loading";
+  useEffect(() => {
+    if (sampleSettled) void prepareFaceModel(warmUpSrc); // download while the graduate reads
+  }, [sampleSettled, warmUpSrc]);
   const cast = useMemo(
     () => (sampleAlbum && !ownAlbum ? nameCast(sampleAlbum.manifest.cast, graduates) : []),
     [sampleAlbum, ownAlbum, graduates],
@@ -63,6 +70,9 @@ export function MyPhotos() {
         </div>
       )}
 
+      {(search.step === "consent" || search.step === "reference") && (
+        <ModelProgressBar className="text-ink-quiet" />
+      )}
       {search.step === "consent" && <ConsentStep onAgree={search.agree} />}
       {album && search.step === "reference" && (
         <ReferenceStep cast={cast} error={search.error} onPicture={search.searchWith} />
