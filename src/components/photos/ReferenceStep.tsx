@@ -4,19 +4,21 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useT } from "@/i18n/use-t";
 import type { NamedCastMember } from "./cast-names";
 import type { Picture } from "./face-model";
 import { loadPicture, pictureFromFile } from "./load-picture";
-import { photosText } from "./photos-text";
 import { SelfieCamera } from "./SelfieCamera";
+import type { SearchError } from "./use-photo-search";
 
 interface ReferenceStepProps {
   cast: NamedCastMember[];
-  error: string | null;
+  error: SearchError | null;
   onPicture: (picture: Picture, previewUrl: string) => void;
 }
 
 export function ReferenceStep({ cast, error, onPicture }: ReferenceStepProps) {
+  const t = useT();
   const [cameraOpen, setCameraOpen] = useState(false);
   const [cameraBlocked, setCameraBlocked] = useState(false);
   const closeBlockedCamera = useCallback(() => {
@@ -37,13 +39,13 @@ export function ReferenceStep({ cast, error, onPicture }: ReferenceStepProps) {
     >
       <div>
         <h2 id="reference-title" className="text-lg font-bold text-brand">
-          {photosText.referenceTitle}
+          {t("photos.referenceTitle")}
         </h2>
-        <p className="text-ink-quiet">{photosText.referenceLead}</p>
+        <p className="text-ink-quiet">{t("photos.referenceLead")}</p>
       </div>
       {(error || cameraBlocked) && (
         <p role="alert" className="rounded-2xl bg-red/10 px-4 py-3 font-medium text-red">
-          {error ?? photosText.cameraBlocked}
+          {error ? t(`photos.${error}`) : t("photos.cameraBlocked")}
         </p>
       )}
       {cameraOpen ? (
@@ -59,10 +61,10 @@ export function ReferenceStep({ cast, error, onPicture }: ReferenceStepProps) {
             onClick={() => setCameraOpen(true)}
             className="h-13 rounded-2xl bg-brand px-4 text-lg font-bold text-on-brand"
           >
-            {photosText.takeSelfie}
+            {t("photos.takeSelfie")}
           </button>
           <label className="flex h-13 cursor-pointer items-center justify-center rounded-2xl border border-line-strong bg-card px-4 font-bold">
-            {photosText.pickPhoto}
+            {t("photos.pickPhoto")}
             <input
               type="file"
               accept="image/*"
@@ -74,7 +76,7 @@ export function ReferenceStep({ cast, error, onPicture }: ReferenceStepProps) {
       )}
       {cast.length > 0 && !cameraOpen && (
         <div className="flex flex-col gap-2 border-t border-line pt-4">
-          <p className="text-sm font-medium text-ink-quiet">{photosText.trySample}</p>
+          <p className="text-sm font-medium text-ink-quiet">{t("photos.trySample")}</p>
           <div className="flex flex-wrap gap-2">
             {cast.map((member) => (
               <button

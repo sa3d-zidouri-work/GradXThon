@@ -6,9 +6,9 @@
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { shareOrDownload } from "@/components/share/save-or-share";
+import { useT } from "@/i18n/use-t";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import { AlbumPhoto } from "./AlbumPhoto";
-import { photosText } from "./photos-text";
 
 interface PhotoViewerProps {
   match: PhotoMatch;
@@ -23,6 +23,7 @@ async function savePhoto(match: PhotoMatch) {
 }
 
 export function PhotoViewer({ match, onClose, onNotMe }: PhotoViewerProps) {
+  const t = useT();
   const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -57,14 +58,14 @@ export function PhotoViewer({ match, onClose, onNotMe }: PhotoViewerProps) {
           onClick={() => savePhoto(match)}
           className="h-12 rounded-2xl bg-brand font-bold text-on-brand"
         >
-          {photosText.savePhoto}
+          {t("photos.savePhoto")}
         </button>
         <button
           type="button"
           onClick={onNotMe}
           className="h-12 rounded-2xl border border-white/40 font-bold text-white hover:bg-white/10"
         >
-          {photosText.notMe}
+          {t("photos.notMe")}
         </button>
         <button
           ref={closeButton}
@@ -72,7 +73,7 @@ export function PhotoViewer({ match, onClose, onNotMe }: PhotoViewerProps) {
           onClick={onClose}
           className="h-12 rounded-2xl border border-white/40 font-bold text-white hover:bg-white/10"
         >
-          {photosText.close}
+          {t("photos.close")}
         </button>
       </div>
     </motion.div>

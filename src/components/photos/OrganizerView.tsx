@@ -6,9 +6,10 @@
 
 import type { ReactNode } from "react";
 import { downloadFile } from "@/components/share/download-file";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { countFaces } from "@/photos/photo-index";
+import { faceCount, photoCount } from "./count-words";
 import { GraduateAlbumRow } from "./GraduateAlbumRow";
-import { organizerText as text } from "./organizer-text";
 import { useOrganizer } from "./use-organizer";
 import { useSampleAlbum } from "./use-sample-album";
 
@@ -27,6 +28,8 @@ function Step({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function OrganizerView() {
+  const t = useT();
+  const listNames = new Intl.ListFormat(useLanguage());
   const sample = useSampleAlbum();
   const manifest = sample.status === "ready" ? sample.album.manifest : null;
   const organizer = useOrganizer();
@@ -39,16 +42,16 @@ export function OrganizerView() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
       <header>
-        <h1 className="font-display text-3xl font-bold text-brand">{text.pageTitle}</h1>
-        <p className="text-ink-quiet">{text.pageLead}</p>
+        <h1 className="font-display text-3xl font-bold text-brand">{t("photos.organizerTitle")}</h1>
+        <p className="text-ink-quiet">{t("photos.organizerLead")}</p>
       </header>
       {organizer.failed && (
         <p role="alert" className="rounded-2xl bg-red/10 px-4 py-3 text-red">
-          {text.failed}
+          {t("photos.organizerFailed")}
         </p>
       )}
 
-      <Step title={text.albumStep}>
+      <Step title={t("photos.albumStep")}>
         <div className="grid gap-2 sm:grid-cols-2">
           <button
             type="button"
@@ -56,26 +59,33 @@ export function OrganizerView() {
             disabled={!manifest || !!progress}
             onClick={() => manifest && organizer.indexSample(manifest)}
           >
-            {text.indexSample}
+            {t("photos.indexSample")}
           </button>
           <label className={fileButtonClass}>
-            {text.indexOwn}
+            {t("photos.indexOwn")}
             <input
               type="file"
               accept="image/*"
               multiple
               className="sr-only"
               onChange={(event) =>
-                organizer.indexFiles(text.indexOwn, [...(event.target.files ?? [])])
+                organizer.indexFiles(t("photos.ownAlbumTitle"), [...(event.target.files ?? [])])
               }
             />
           </label>
         </div>
         <p aria-live="polite" className="text-sm font-medium">
           {progress
-            ? text.progress(progress.done, progress.total, progress.faces)
+            ? t("photos.indexProgress", {
+                done: progress.done,
+                total: progress.total,
+                faces: faceCount(t, progress.faces),
+              })
             : index
-              ? text.indexed(index.photos.length, countFaces(index))
+              ? t("photos.indexed", {
+                  photos: photoCount(t, index.photos.length),
+                  faces: faceCount(t, countFaces(index)),
+                })
               : null}
         </p>
         {index && !progress && (
@@ -84,12 +94,12 @@ export function OrganizerView() {
             onClick={saveIndex}
             className="self-start text-sm font-bold text-brand underline underline-offset-4"
           >
-            {text.downloadIndex}
+            {t("photos.downloadIndex")}
           </button>
         )}
       </Step>
 
-      <Step title={text.castStep}>
+      <Step title={t("photos.castStep")}>
         <div className="grid gap-2 sm:grid-cols-2">
           <button
             type="button"
@@ -97,10 +107,10 @@ export function OrganizerView() {
             disabled={!manifest}
             onClick={() => manifest && organizer.takeSampleCast(manifest)}
           >
-            {text.castSample}
+            {t("photos.castSample")}
           </button>
           <label className={fileButtonClass}>
-            {text.castOwn}
+            {t("photos.castOwn")}
             <input
               type="file"
               accept="image/*"
@@ -110,16 +120,20 @@ export function OrganizerView() {
             />
           </label>
         </div>
-        <p className="text-sm text-ink-quiet">{text.castOwnHint}</p>
+        <p className="text-sm text-ink-quiet">{t("photos.castOwnHint")}</p>
         {references.length > 0 && (
-          <p className="text-sm font-medium">{text.castReady(references.length)}</p>
+          <p className="text-sm font-medium">
+            {t("photos.castReady", { count: references.length })}
+          </p>
         )}
         {organizer.skipped.length > 0 && (
-          <p className="text-sm text-red">{text.castSkipped(organizer.skipped.join("، "))}</p>
+          <p className="text-sm text-red">
+            {t("photos.castSkipped", { names: listNames.format(organizer.skipped) })}
+          </p>
         )}
       </Step>
 
-      <Step title={text.albumsStep}>
+      <Step title={t("photos.albumsStep")}>
         {sorted ? (
           <>
             <ul className="flex flex-col gap-3">
@@ -138,11 +152,14 @@ export function OrganizerView() {
               })}
             </ul>
             <p className="text-sm text-ink-quiet">
-              {text.unnamed(sorted.unknownFaces, sorted.unsureFaces)}
+              {t("photos.unnamed", {
+                unknown: faceCount(t, sorted.unknownFaces),
+                unsure: faceCount(t, sorted.unsureFaces),
+              })}
             </p>
           </>
         ) : (
-          <p className="text-ink-quiet">{text.albumsWaiting}</p>
+          <p className="text-ink-quiet">{t("photos.albumsWaiting")}</p>
         )}
       </Step>
     </main>

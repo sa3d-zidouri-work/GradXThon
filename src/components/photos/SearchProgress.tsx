@@ -6,10 +6,11 @@
 
 import { useEffect, useState } from "react";
 import { useCalmMotion } from "@/components/moments/use-calm-motion";
+import { useT } from "@/i18n/use-t";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import type { PhotoIndex } from "@/photos/photo-index";
 import { AlbumPhoto } from "./AlbumPhoto";
-import { photosText } from "./photos-text";
+import { photoCount } from "./count-words";
 
 const STEP_MS = 160;
 const PAUSE_AT_END_MS = 700;
@@ -23,6 +24,7 @@ interface SearchProgressProps {
 }
 
 export function SearchProgress({ phase, selfieUrl, album, matches, onDone }: SearchProgressProps) {
+  const t = useT();
   const calm = useCalmMotion();
   const [scanned, setScanned] = useState(0);
   const total = album.photos.length;
@@ -52,9 +54,11 @@ export function SearchProgress({ phase, selfieUrl, album, matches, onDone }: Sea
         />
       )}
       <p className="text-lg font-bold">
-        {phase === "reading" ? photosText.readingFace : photosText.searching(total)}
+        {phase === "reading"
+          ? t("photos.readingFace")
+          : t("photos.searching", { photos: photoCount(t, total) })}
       </p>
-      {phase === "reading" && <p className="text-sm text-white/75">{photosText.loadingModel}</p>}
+      {phase === "reading" && <p className="text-sm text-white/75">{t("photos.loadingModel")}</p>}
       {phase === "scanning" && (
         <div className="grid w-full grid-cols-3 gap-1.5 sm:grid-cols-4">
           {album.photos.map((photo, i) => {

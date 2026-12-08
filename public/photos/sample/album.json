@@ -43,5 +43,23 @@
     { "studentId": "s202077581", "src": "/photos/sample/cast-rahaf.jpg" },
     { "studentId": "s202220602", "src": "/photos/sample/cast-abdullah.jpg" },
     { "studentId": "s202087818", "src": "/photos/sample/cast-turki.jpg" }
-  ]
+  ],
+  "english": {
+    "title": "Sample album from the ceremony night",
+    "note": "This album is a sample: AI-made photos of graduates who are not real, so you won't find yourself in it. Try as one of them, or add photos from your device.",
+    "captions": {
+      "gate-family": "At the stadium gate",
+      "stands-selfie": "A selfie in the stands",
+      "families-cheering": "Families in the stands",
+      "march-line": "In the march line",
+      "track-wave": "Waving to the stands",
+      "group-row": "Graduates' group photo",
+      "friends-field": "With my friend on the field",
+      "caps-toss": "The cap toss",
+      "family-concourse": "With family after the ceremony",
+      "flowers-family": "Flowers from the family",
+      "exit-gate": "At the exit gate",
+      "walk-to-bus": "On the way to the bus"
+    }
+  }
 }

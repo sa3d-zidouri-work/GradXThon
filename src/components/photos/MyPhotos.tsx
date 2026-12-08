@@ -6,20 +6,24 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useT } from "@/i18n/use-t";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import type { PhotoIndex } from "@/photos/photo-index";
 import { nameCast } from "./cast-names";
 import { ConsentStep } from "./ConsentStep";
+import { photoCount } from "./count-words";
 import { OwnPhotosPicker } from "./OwnPhotosPicker";
 import { PhotoGallery } from "./PhotoGallery";
 import { PhotoViewer } from "./PhotoViewer";
-import { photoCount, photosText } from "./photos-text";
 import { ReferenceStep } from "./ReferenceStep";
 import { SearchProgress } from "./SearchProgress";
 import { usePhotoSearch } from "./use-photo-search";
 import { useSampleAlbum } from "./use-sample-album";
 
 export function MyPhotos() {
+  const t = useT();
+  const { graduates } = useJourneyData();
   const sample = useSampleAlbum();
   const [ownAlbum, setOwnAlbum] = useState<PhotoIndex | null>(null);
   const sampleAlbum = sample.status === "ready" ? sample.album : null;
@@ -27,19 +31,19 @@ export function MyPhotos() {
   const search = usePhotoSearch(album);
   const [open, setOpen] = useState<PhotoMatch | null>(null);
   const cast = useMemo(
-    () => (sampleAlbum && !ownAlbum ? nameCast(sampleAlbum.manifest.cast) : []),
-    [sampleAlbum, ownAlbum],
+    () => (sampleAlbum && !ownAlbum ? nameCast(sampleAlbum.manifest.cast, graduates) : []),
+    [sampleAlbum, ownAlbum, graduates],
   );
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-bold text-brand">{photosText.pageTitle}</h1>
-          <p className="text-ink-quiet">{photosText.pageLead}</p>
+          <h1 className="font-display text-3xl font-bold text-brand">{t("photos.pageTitle")}</h1>
+          <p className="text-ink-quiet">{t("photos.pageLead")}</p>
         </div>
         <Link href="/" className="shrink-0 rounded-full bg-card px-4 py-2 font-bold shadow-sm">
-          {photosText.backToJourney}
+          {t("photos.backToJourney")}
         </Link>
       </header>
 
@@ -47,8 +51,11 @@ export function MyPhotos() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span className="text-ink-quiet">
             {album
-              ? `${photosText.albumLabel}: ${album.title} (${photoCount(album.photos.length)})`
-              : photosText.noAlbum}
+              ? t("photos.album", {
+                  title: album.title,
+                  photos: photoCount(t, album.photos.length),
+                })
+              : t("photos.noAlbum")}
           </span>
           {(search.step === "consent" || search.step === "reference") && (
             <OwnPhotosPicker onAlbum={setOwnAlbum} />
@@ -78,8 +85,8 @@ export function MyPhotos() {
         <>
           <h2 className="text-xl font-bold">
             {search.matches.length > 0
-              ? photosText.found(search.matches.length)
-              : photosText.foundNone}
+              ? t("photos.found", { photos: photoCount(t, search.matches.length) })
+              : t("photos.foundNone")}
           </h2>
           <PhotoGallery matches={search.matches} onOpen={setOpen} />
           <div className="grid gap-2 sm:grid-cols-2">
@@ -88,14 +95,14 @@ export function MyPhotos() {
               onClick={search.startOver}
               className="h-12 rounded-2xl bg-brand font-bold text-on-brand"
             >
-              {photosText.searchAgain}
+              {t("photos.searchAgain")}
             </button>
             <button
               type="button"
               onClick={search.forgetAll}
               className="h-12 rounded-2xl border border-line-strong bg-card font-bold"
             >
-              {photosText.forgetAll}
+              {t("photos.forgetAll")}
             </button>
           </div>
         </>

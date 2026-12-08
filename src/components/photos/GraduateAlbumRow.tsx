@@ -3,9 +3,10 @@
 // (organizer side). Owner: stream 11 (find my photos).
 "use client";
 
+import { useT } from "@/i18n/use-t";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import { AlbumPhoto } from "./AlbumPhoto";
-import { organizerText } from "./organizer-text";
+import { photoCount } from "./count-words";
 
 interface GraduateAlbumRowProps {
   name: string;
@@ -14,6 +15,7 @@ interface GraduateAlbumRowProps {
 }
 
 export function GraduateAlbumRow({ name, referenceSrc, matches }: GraduateAlbumRowProps) {
+  const t = useT();
   return (
     <li className="flex flex-col gap-2 rounded-2xl bg-page p-3" data-graduate-album={name}>
       <div className="flex items-center gap-3">
@@ -28,7 +30,7 @@ export function GraduateAlbumRow({ name, referenceSrc, matches }: GraduateAlbumR
           data-album-count
           className="ms-auto rounded-full bg-brand-soft px-3 py-0.5 text-sm font-bold text-brand"
         >
-          {organizerText.albumCount(matches.length)}
+          {matches.length === 0 ? t("photos.noPhotos") : photoCount(t, matches.length)}
         </span>
       </div>
       {matches.length > 0 && (

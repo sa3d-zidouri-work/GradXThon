@@ -11,6 +11,10 @@ export const albumManifestSchema = z.object({
   photos: z.array(z.object({ id: z.string().min(1), src: z.string().min(1), caption: z.string() })),
   /** One reference photo per graduate, by the graduate's student number. */
   cast: z.array(z.object({ studentId: z.string().min(1), src: z.string().min(1) })),
+  /** The album's words in English: its title, its note and each caption by photo id. */
+  english: z
+    .object({ title: z.string(), note: z.string(), captions: z.record(z.string(), z.string()) })
+    .optional(),
 });
 
 export type AlbumManifest = z.infer<typeof albumManifestSchema>;

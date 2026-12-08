@@ -3,9 +3,16 @@
 // Owner: stream 11 (find my photos).
 "use client";
 
+import type { MessageKey } from "@/i18n/messages";
+import { useT } from "@/i18n/use-t";
+import type { MatchStrength } from "@/photos/face-distance";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import { AlbumPhoto } from "./AlbumPhoto";
-import { photosText, strengthLabel } from "./photos-text";
+
+const strengthText = {
+  sure: "photos.strengthSure",
+  likely: "photos.strengthLikely",
+} as const satisfies Record<MatchStrength, MessageKey>;
 
 interface PhotoGalleryProps {
   matches: PhotoMatch[];
@@ -13,10 +20,11 @@ interface PhotoGalleryProps {
 }
 
 export function PhotoGallery({ matches, onOpen }: PhotoGalleryProps) {
+  const t = useT();
   if (matches.length === 0) {
     return (
       <p className="rounded-3xl bg-card p-5 text-center text-ink-quiet shadow-sm">
-        {photosText.foundNoneTip}
+        {t("photos.foundNoneTip")}
       </p>
     );
   }
@@ -35,7 +43,7 @@ export function PhotoGallery({ matches, onOpen }: PhotoGalleryProps) {
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${match.strength === "sure" ? "bg-green-soft text-green" : "bg-subtle text-ink-quiet"}`}
               >
-                {strengthLabel(match.strength)}
+                {t(strengthText[match.strength])}
               </span>
             </span>
           </button>

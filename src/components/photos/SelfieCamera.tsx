@@ -4,7 +4,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { photosText } from "./photos-text";
+import { useT } from "@/i18n/use-t";
 
 interface SelfieCameraProps {
   onCapture: (canvas: HTMLCanvasElement, previewUrl: string) => void;
@@ -13,6 +13,7 @@ interface SelfieCameraProps {
 }
 
 export function SelfieCamera({ onCapture, onCancel, onBlocked }: SelfieCameraProps) {
+  const t = useT();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -70,7 +71,7 @@ export function SelfieCamera({ onCapture, onCancel, onBlocked }: SelfieCameraPro
           onClick={onCancel}
           className="h-12 rounded-2xl border border-line-strong bg-card font-bold"
         >
-          {photosText.cameraCancel}
+          {t("photos.cameraCancel")}
         </button>
         <button
           type="button"
@@ -78,7 +79,7 @@ export function SelfieCamera({ onCapture, onCancel, onBlocked }: SelfieCameraPro
           disabled={!ready}
           className="h-12 rounded-2xl bg-brand font-bold text-on-brand disabled:bg-subtle disabled:text-ink-quiet"
         >
-          {photosText.cameraCapture}
+          {t("photos.cameraCapture")}
         </button>
       </div>
     </div>

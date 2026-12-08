@@ -4,7 +4,13 @@
 "use client";
 
 import { CheckIcon } from "@/components/shell/icons";
-import { photosText } from "./photos-text";
+import { useT } from "@/i18n/use-t";
+
+const consentPoints = [
+  "photos.consentOnDevice",
+  "photos.consentNotKept",
+  "photos.consentNoGuests",
+] as const;
 
 interface ConsentStepProps {
   albumNote: string | null;
@@ -12,21 +18,22 @@ interface ConsentStepProps {
 }
 
 export function ConsentStep({ albumNote, onAgree }: ConsentStepProps) {
+  const t = useT();
   return (
     <section
       aria-labelledby="consent-title"
       className="flex flex-col gap-4 rounded-3xl bg-card p-5 shadow-sm"
     >
       <h2 id="consent-title" className="text-lg font-bold text-brand">
-        {photosText.consentTitle}
+        {t("photos.consentTitle")}
       </h2>
       <ul className="flex flex-col gap-3">
-        {photosText.consentPoints.map((point) => (
+        {consentPoints.map((point) => (
           <li key={point} className="flex items-start gap-3">
             <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-green-soft text-green">
               <CheckIcon className="size-4" />
             </span>
-            <span className="leading-relaxed">{point}</span>
+            <span className="leading-relaxed">{t(point)}</span>
           </li>
         ))}
       </ul>
@@ -38,7 +45,7 @@ export function ConsentStep({ albumNote, onAgree }: ConsentStepProps) {
         onClick={onAgree}
         className="h-13 rounded-2xl bg-brand px-6 text-lg font-bold text-on-brand shadow-lg shadow-brand/20 transition active:scale-[0.98]"
       >
-        {photosText.consentAgree}
+        {t("photos.consentAgree")}
       </button>
     </section>
   );

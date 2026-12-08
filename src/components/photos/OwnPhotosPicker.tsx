@@ -4,16 +4,17 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/i18n/use-t";
 import type { PhotoIndex } from "@/photos/photo-index";
 import { buildPhotoIndex, type PhotoToIndex } from "./build-photo-index";
 import { pictureFromFile } from "./load-picture";
-import { photosText } from "./photos-text";
 
 interface OwnPhotosPickerProps {
   onAlbum: (album: PhotoIndex) => void;
 }
 
 export function OwnPhotosPicker({ onAlbum }: OwnPhotosPickerProps) {
+  const t = useT();
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -23,7 +24,7 @@ export function OwnPhotosPicker({ onAlbum }: OwnPhotosPickerProps) {
     setProgress({ done: 0, total: files.length });
     try {
       const photos = await Promise.all([...files].map(openPickedPhoto));
-      const album = await buildPhotoIndex(photosText.ownAlbumTitle, photos, (done, total) =>
+      const album = await buildPhotoIndex(t("photos.ownAlbumTitle"), photos, (done, total) =>
         setProgress({ done, total }),
       );
       onAlbum(album);
@@ -37,17 +38,17 @@ export function OwnPhotosPicker({ onAlbum }: OwnPhotosPickerProps) {
   if (progress) {
     return (
       <p aria-live="polite" className="text-sm font-medium text-brand">
-        {photosText.indexing(
-          progress.done + 1 > progress.total ? progress.total : progress.done + 1,
-          progress.total,
-        )}
+        {t("photos.indexing", {
+          done: Math.min(progress.done + 1, progress.total),
+          total: progress.total,
+        })}
       </p>
     );
   }
   return (
     <div className="flex flex-col gap-1">
       <label className="cursor-pointer text-sm font-bold text-brand underline underline-offset-4">
-        {photosText.useOwnPhotos}
+        {t("photos.useOwnPhotos")}
         <input
           type="file"
           accept="image/*"
@@ -56,7 +57,7 @@ export function OwnPhotosPicker({ onAlbum }: OwnPhotosPickerProps) {
           onChange={(event) => indexFiles(event.target.files)}
         />
       </label>
-      {failed && <p className="text-sm text-red">{photosText.modelFailed}</p>}
+      {failed && <p className="text-sm text-red">{t("photos.modelFailed")}</p>}
     </div>
   );
 }

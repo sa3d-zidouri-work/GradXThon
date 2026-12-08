@@ -9,6 +9,7 @@ import { engineMessages } from "./engine";
 import { exitMessages } from "./exit";
 import { helperMessages } from "./helper";
 import { momentsMessages } from "./moments";
+import { photosMessages } from "./photos";
 import { processionMessages } from "./procession";
 import { pwaMessages } from "./pwa";
 import { registryMessages } from "./registry";
@@ -28,6 +29,7 @@ export const catalog = {
   exit: exitMessages,
   helper: helperMessages,
   moments: momentsMessages,
+  photos: photosMessages,
   procession: processionMessages,
   pwa: pwaMessages,
   registry: registryMessages,

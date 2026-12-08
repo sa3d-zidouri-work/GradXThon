@@ -9,13 +9,15 @@ import { findMyPhotos, type PhotoMatch } from "@/photos/find-my-photos";
 import type { PhotoIndex } from "@/photos/photo-index";
 import { pickSelfieFace } from "@/photos/selfie-face";
 import { findFaces, type Picture } from "./face-model";
-import { photosText } from "./photos-text";
 
 export type SearchStep = "consent" | "reference" | "reading" | "scanning" | "results";
 
+/** Why a reference picture did not work; each names its text in the photos area. */
+export type SearchError = "noFace" | "faceTooSmall" | "modelFailed";
+
 export interface PhotoSearch {
   step: SearchStep;
-  error: string | null;
+  error: SearchError | null;
   /** The selfie as the graduate sees it; never sent anywhere. */
   selfieUrl: string | null;
   matches: PhotoMatch[];
@@ -29,7 +31,7 @@ export interface PhotoSearch {
 
 export function usePhotoSearch(album: PhotoIndex | null): PhotoSearch {
   const [step, setStep] = useState<SearchStep>("consent");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<SearchError | null>(null);
   const [selfieUrl, setSelfieUrl] = useState<string | null>(null);
   const [references, setReferences] = useState<number[][]>([]);
   const [hiddenPhotoIds, setHiddenPhotoIds] = useState<ReadonlySet<string>>(new Set());
@@ -46,7 +48,7 @@ export function usePhotoSearch(album: PhotoIndex | null): PhotoSearch {
     try {
       const selfie = pickSelfieFace(await findFaces(picture, "selfie"));
       if (!selfie.ok) {
-        setError(selfie.reason === "no-face" ? photosText.noFace : photosText.faceTooSmall);
+        setError(selfie.reason === "no-face" ? "noFace" : "faceTooSmall");
         setStep("reference");
         return;
       }
@@ -54,7 +56,7 @@ export function usePhotoSearch(album: PhotoIndex | null): PhotoSearch {
       setHiddenPhotoIds(new Set());
       setStep("scanning");
     } catch {
-      setError(photosText.modelFailed);
+      setError("modelFailed");
       setStep("reference");
     }
   }, []);

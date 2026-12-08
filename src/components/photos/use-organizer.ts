@@ -4,6 +4,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import type { AlbumManifest } from "@/photos/album-manifest";
 import type { PhotoIndex } from "@/photos/photo-index";
 import { pickSelfieFace } from "@/photos/selfie-face";
@@ -26,6 +27,7 @@ interface ReferenceSource {
 }
 
 export function useOrganizer() {
+  const { graduates } = useJourneyData();
   const [index, setIndex] = useState<PhotoIndex | null>(null);
   const [progress, setProgress] = useState<{ done: number; total: number; faces: number } | null>(
     null,
@@ -113,7 +115,7 @@ export function useOrganizer() {
       ),
     takeSampleCast: (manifest: AlbumManifest) =>
       readReferences(
-        nameCast(manifest.cast).map((member) => ({
+        nameCast(manifest.cast, graduates).map((member) => ({
           ...member,
           open: () => loadPicture(member.src),
         })),
@@ -124,7 +126,7 @@ export function useOrganizer() {
           files.map(async (file) => {
             const { canvas, previewUrl } = await pictureFromFile(file);
             const studentId = file.name.replace(/\.[^.]+$/, "");
-            const [named] = nameCast([{ studentId, src: previewUrl }]);
+            const [named] = nameCast([{ studentId, src: previewUrl }], graduates);
             return { ...named, open: async () => canvas };
           }),
         ),

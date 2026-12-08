@@ -1,9 +1,12 @@
 // Reads the sample album: its list (photos, captions, cast) and its prebuilt face index, both
-// served from public/photos/sample. The index is optional, since the organizer page can build
-// it live. Feature: find all your photos. Owner: stream 11 (find my photos).
+// served from public/photos/sample, with its title, note and captions in the chosen language.
+// The index is optional, since the organizer page can build it live.
+// Feature: find all your photos. Owner: stream 11 (find my photos).
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/i18n/use-t";
+import { indexInLanguage, manifestInLanguage } from "@/photos/album-in-language";
 import { readAlbumManifest, type AlbumManifest } from "@/photos/album-manifest";
 import { readPhotoIndex, type PhotoIndex } from "@/photos/photo-index";
 
@@ -29,6 +32,7 @@ export async function loadSampleAlbum(): Promise<SampleAlbum | null> {
 }
 
 export function useSampleAlbum(): SampleAlbumState {
+  const language = useLanguage();
   const [state, setState] = useState<SampleAlbumState>({ status: "loading" });
   useEffect(() => {
     let active = true;
@@ -41,5 +45,15 @@ export function useSampleAlbum(): SampleAlbumState {
       active = false;
     };
   }, []);
-  return state;
+  return useMemo(() => {
+    if (state.status !== "ready") return state;
+    const { manifest, index } = state.album;
+    return {
+      status: "ready",
+      album: {
+        manifest: manifestInLanguage(manifest, language),
+        index: index && indexInLanguage(index, manifest, language),
+      },
+    };
+  }, [state, language]);
 }

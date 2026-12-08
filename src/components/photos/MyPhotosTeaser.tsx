@@ -6,26 +6,27 @@
 import Link from "next/link";
 import type { StationPanelProps } from "@/contracts/scene";
 import { SparkIcon } from "@/components/shell/icons";
-import { photosText } from "./photos-text";
+import { useT } from "@/i18n/use-t";
 
 export function MyPhotosTeaser(_props: Partial<StationPanelProps>) {
+  const t = useT();
   return (
     <section
-      aria-label={photosText.teaserTitle}
+      aria-label={t("photos.teaserTitle")}
       className="flex items-center gap-3 rounded-lg border border-line p-3"
     >
       <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-ink">
         <SparkIcon className="size-6" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="font-bold">{photosText.teaserTitle}</p>
-        <p className="text-sm text-ink-quiet">{photosText.teaserLead}</p>
+        <p className="font-bold">{t("photos.teaserTitle")}</p>
+        <p className="text-sm text-ink-quiet">{t("photos.teaserLead")}</p>
       </div>
       <Link
         href="/photos"
         className="shrink-0 rounded-full bg-brand px-4 py-2 font-bold text-on-brand"
       >
-        {photosText.teaserAction}
+        {t("photos.teaserAction")}
       </Link>
     </section>
   );
