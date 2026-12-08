@@ -6,7 +6,7 @@ what to do now, when, where, and one clear action, with a live 3D stadium and ca
 from the organizers' maps. Built for the KFUPM GradXThon, December 2026.
 
 **Live:** https://gradxthon-production.up.railway.app · **Judge tour:** add `/?tour` ·
-**Demo script:** [`docs/demo-script.md`](docs/demo-script.md)
+**Demo mode:** add `/?demo` · **Demo script:** [`docs/demo-script.md`](docs/demo-script.md)
 
 ## Run it
 
@@ -24,7 +24,10 @@ Node 22 or newer. `npm run build && npm run start` serves the production build, 
 
 - **Let it play:** open `/?tour` and press "ابدأ الجولة". A sample graduate is picked, and all
   11 stations play by themselves in about two minutes: each one says what to notice and
-  glides down to its 3D scene. The tour ends on the shows below, ready to try by hand.
+  glides down to its 3D scene. It ends on a QR code that opens the same journey on your phone,
+  then a screen of what makes it different and how it is built, and the shows below.
+- **Pitch mode:** open `/?demo` for the team and the idea, then "ابدأ رحلة … من المحطة 1"
+  starts the first sample graduate at station 1.
 - **Or drive it yourself:** type the sample student ID `s202077581`, press "ابدأ رحلتي", then
   use the clock ("آلة الزمن") in the header to jump to ceremony night. Tap a number on the
   running track, or swipe the card: station 9 is your seat, 10 the procession, 11 the exit.
