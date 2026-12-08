@@ -14,7 +14,7 @@ ORGANIZER (once, after the night)               GRADUATE (any time, on the phone
 event photos ──> find every face ──> index      selfie ──> one fingerprint
    (box + 128-number fingerprint per face)                    │
                          │                                    ▼
-                         └──────────────> compare ──> photos with a face closer than 0.5
+                         └──────────────> compare ──> photos with a face closer than 0.45
 ```
 
 1. **Index once.** The organizer page finds every face in every photo and keeps, per face, its
@@ -22,7 +22,7 @@ event photos ──> find every face ──> index      selfie ──> one finge
    fingerprints that lie close together. The index is a small JSON file
    (`public/photos/sample/index.json`).
 2. **One shot.** The graduate's phone reads one selfie, keeps the biggest face, and compares its
-   fingerprint with every face in the index. A face closer than 0.5 is the same person
+   fingerprint with every face in the index. A face closer than 0.45 is the same person
    (`src/photos/face-distance.ts`). The phone scans no photos, so the search is instant.
 3. **The organizer's sort.** With one photo per graduate, every face goes to its nearest
    graduate, but only when it is inside the line and clearly nearer one graduate than the

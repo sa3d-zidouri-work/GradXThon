@@ -4,10 +4,11 @@
 
 /**
  * Two fingerprints closer than this belong to the same person. The face model's authors
- * advise 0.6; a stricter line keeps strangers in crowded photos out of your album, and a
- * missed photo costs less than someone else's photo in your album.
+ * advise 0.6, but on the sample album two photos of one person came out 0.29 to 0.41 apart
+ * while look-alike strangers (same age, same ghutra or hijab) came out at 0.47 and more. A
+ * missed photo costs less than someone else's photo in your album, so the line is strict.
  */
-export const SAME_PERSON_DISTANCE = 0.5;
+export const SAME_PERSON_DISTANCE = 0.45;
 
 /** Below this distance a match is "sure"; between it and the same-person line, "likely". */
 export const SURE_DISTANCE = 0.4;

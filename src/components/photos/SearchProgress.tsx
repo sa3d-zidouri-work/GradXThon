@@ -48,7 +48,7 @@ export function SearchProgress({ phase, selfieUrl, album, matches, onDone }: Sea
         <img
           src={selfieUrl}
           alt=""
-          className="size-24 rounded-full border-4 border-gold object-cover animate-beacon"
+          className="size-24 rounded-full border-4 border-gold object-cover object-[center_25%] animate-beacon"
         />
       )}
       <p className="text-lg font-bold">

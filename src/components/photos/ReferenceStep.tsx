@@ -84,7 +84,11 @@ export function ReferenceStep({ cast, error, onPicture }: ReferenceStepProps) {
                 className="flex items-center gap-2 rounded-full border border-line bg-page py-1 ps-1 pe-4 font-medium transition hover:border-gold"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- a small face crop, no layout shift */}
-                <img src={member.src} alt="" className="size-10 rounded-full object-cover" />
+                <img
+                  src={member.src}
+                  alt=""
+                  className="size-10 rounded-full object-cover object-[center_25%]"
+                />
                 {member.name}
               </button>
             ))}

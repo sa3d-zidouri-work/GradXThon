@@ -35,7 +35,7 @@ await page.getByRole("button", { name: "استخدم خريجي الألبوم �
 await page.locator("[data-graduate-album]").first().waitFor({ timeout });
 for (const row of await page.locator("[data-graduate-album]").all()) {
   console.log(
-    `${await row.getAttribute("data-graduate-album")}: ${await row.locator("span").last().innerText()}`,
+    `${await row.getAttribute("data-graduate-album")}: ${await row.locator("[data-album-count]").innerText()}`,
   );
 }
 await browser.close();

@@ -34,7 +34,7 @@ describe("fingerprint distance", () => {
 
   it("calls close matches sure and borderline ones likely", () => {
     expect(matchStrength(0.2)).toBe("sure");
-    expect(matchStrength(0.45)).toBe("likely");
+    expect(matchStrength(0.43)).toBe("likely");
   });
 });
 

@@ -24,7 +24,10 @@ export function GraduateAlbumRow({ name, referenceSrc, matches }: GraduateAlbumR
           className="size-11 rounded-full border-2 border-gold object-cover"
         />
         <span className="font-bold">{name}</span>
-        <span className="ms-auto rounded-full bg-brand-soft px-3 py-0.5 text-sm font-bold text-brand">
+        <span
+          data-album-count
+          className="ms-auto rounded-full bg-brand-soft px-3 py-0.5 text-sm font-bold text-brand"
+        >
           {organizerText.albumCount(matches.length)}
         </span>
       </div>

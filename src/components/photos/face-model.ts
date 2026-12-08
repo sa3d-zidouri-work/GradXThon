@@ -12,10 +12,11 @@ export const FACE_MODEL_NAME = "face-api 1.7 tiny detector + 68 landmarks + reco
 const MODEL_FOLDER = "/models/face-api";
 
 /**
- * How finely the detector looks (a multiple of 32). A selfie has one big face; an event photo
- * has many small ones, so it gets a finer look at the cost of speed.
+ * How finely the detector looks (multiples of 32), tried in order until one finds a face. A
+ * selfie has one big face; an event photo has many small ones, so it gets a finer look first,
+ * and a coarser one for a close-up whose big face the fine look misses.
  */
-const DETECTOR_SIZE = { selfie: 416, event: 800 } as const;
+const DETECTOR_SIZES = { selfie: [416], event: [800, 416] } as const;
 const MIN_FACE_SCORE = 0.45;
 
 let loading: Promise<FaceApi> | null = null;
@@ -39,11 +40,19 @@ export function loadFaceModel(): Promise<FaceApi> {
 
 export async function findFaces(
   picture: Picture,
-  kind: keyof typeof DETECTOR_SIZE,
+  kind: keyof typeof DETECTOR_SIZES,
 ): Promise<IndexedFace[]> {
+  for (const inputSize of DETECTOR_SIZES[kind]) {
+    const faces = await findFacesAtSize(picture, inputSize);
+    if (faces.length > 0) return faces;
+  }
+  return [];
+}
+
+async function findFacesAtSize(picture: Picture, inputSize: number): Promise<IndexedFace[]> {
   const faceapi = await loadFaceModel();
   const options = new faceapi.TinyFaceDetectorOptions({
-    inputSize: DETECTOR_SIZE[kind],
+    inputSize,
     scoreThreshold: MIN_FACE_SCORE,
   });
   const results = await faceapi
