@@ -1,17 +1,17 @@
 // Screen texts for demo mode (/?demo): the team title screen, "start at station 1", the phone
 // QR step and the "what makes it different" closing screen, in the organizers' pitch order.
-// Team names stay placeholders until the team confirms them. Owner: integration (demo).
+// Team names are as the team registered them, in English in both languages. Owner: integration (demo).
 import { defineMessages } from "../define-messages";
 
 export const demoMessages = defineMessages({
   ar: {
     kicker: "هاكاثون حفل التخرج · جامعة الملك فهد للبترول والمعادن",
     teamLabel: "الفريق",
-    teamName: "اسم الفريق",
-    member1: "عضو الفريق 1",
-    member2: "عضو الفريق 2",
-    member3: "عضو الفريق 3",
-    member4: "عضو الفريق 4",
+    teamName: "The Board",
+    member1: "Saad Zidouri",
+    member2: "Abdulaziz Elkarm",
+    member3: "Abdulrazaq AlSayed Ahmad",
+    member4: "Abdelrahman Osman",
     ideaTitle: "رحلة الخريج",
     ideaLine:
       "بدل الرسائل الطويلة وملفات التعليمات: رحلة من {count} محطة تعرف من أنت وأيّ يوم اليوم، وتريك ماذا تفعل الآن، ومتى، وأين، في ملعب حيّ ثلاثي الأبعاد.",
@@ -46,18 +46,28 @@ export const demoMessages = defineMessages({
     builtFooter: "غيّر ملف JSON فتتغير كل الشاشات.",
     dockLabel: "وضع العرض",
     dockTeam: "الفريق",
+    dockStadium: "الملعب",
     dockPhone: "على الجوال",
     dockUnique: "ما يميّزنا",
     close: "إغلاق",
+    stadiumStep: "الملعب {view} من {total}: {title}",
+    stadiumSeatViewTitle: "المنظر من مقعدك",
+    stadiumSeatViewNote: "ما تراه من كرسيك ليلة الحفل، من مخطط الجلوس.",
+    stadiumApartTitle: "الاستاد قطعة قطعة",
+    stadiumApartNote: "تنفصل أجزاء الاستاد وتظهر أسماؤها.",
+    stadiumSitTitle: "اجلس في أي مقعد",
+    stadiumSitNote: "اسحب لتنظر حولك، واضغط أي كرسي لتجلس فيه، ثم أغلق لتكمل.",
+    stadiumWalkTitle: "امشِ معي في المسيرة",
+    stadiumWalkNote: "مسيرتك تمر بالمنصة، واختر زاوية المشاهدة.",
   },
   en: {
     kicker: "GradXThon · King Fahd University of Petroleum and Minerals",
     teamLabel: "The team",
-    teamName: "Team name",
-    member1: "Team member 1",
-    member2: "Team member 2",
-    member3: "Team member 3",
-    member4: "Team member 4",
+    teamName: "The Board",
+    member1: "Saad Zidouri",
+    member2: "Abdulaziz Elkarm",
+    member3: "Abdulrazaq AlSayed Ahmad",
+    member4: "Abdelrahman Osman",
     ideaTitle: "The graduate's journey",
     ideaLine:
       "Instead of long messages and instruction files: a journey of {count} stations that knows who you are and what day it is, and shows what to do now, when and where, in a live 3D stadium.",
@@ -99,8 +109,18 @@ export const demoMessages = defineMessages({
     builtFooter: "Change a JSON file and every screen follows.",
     dockLabel: "Demo mode",
     dockTeam: "Team",
+    dockStadium: "The stadium",
     dockPhone: "On the phone",
     dockUnique: "What's different",
     close: "Close",
+    stadiumStep: "Stadium {view} of {total}: {title}",
+    stadiumSeatViewTitle: "The view from your seat",
+    stadiumSeatViewNote: "What you see from your chair on ceremony night, from the seating plan.",
+    stadiumApartTitle: "The stadium, part by part",
+    stadiumApartNote: "The stadium comes apart and each part shows its name.",
+    stadiumSitTitle: "Sit in any chair",
+    stadiumSitNote: "Drag to look around, tap any chair to sit there, then close to go on.",
+    stadiumWalkTitle: "Walk with me in the march",
+    stadiumWalkNote: "Your march passes the stage; pick the viewing angle.",
   },
 });

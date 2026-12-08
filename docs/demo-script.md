@@ -1,11 +1,11 @@
-# Demo script: judging on Tuesday 8 December
+# Demo script: the final pitch
 
 Seven minutes of live demo, then five minutes of questions, no slides, in the organizers'
 order: the team, a graduate entering at station 1, key stations, the stadium (seating and the
 march), the phone, and what makes it different with the system design. Demo mode carries each
 part: `/?demo` opens the title screen, and the judge tour menu ("جولة المحكّمين", the round
-button in the bottom corner) has shortcuts to the team screen, station 1, the phone QR and
-the closing screen. Button names are quoted in Arabic as they appear on screen.
+button in the bottom corner) has shortcuts to the team screen, station 1, the stadium stop,
+the phone QR and the closing screen. Button names are quoted in Arabic as they appear on screen.
 
 ## Before the judges arrive (30 minutes before)
 
@@ -22,18 +22,18 @@ the closing screen. Button names are quoted in Arabic as they appear on screen.
 
 ## The seven minutes
 
-| Time | Where  | Do                                                                                                                                                      | Say                                                                                                                       |
-| ---- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 0:00 | Laptop | Open `/?demo`: the title screen with the team and the idea.                                                                                             | Introduce the team. Today a graduate gets long messages and PDFs; we give each one a journey that knows the day.          |
-| 0:40 | Laptop | Press the gold "ابدأ رحلة رهف الخالدي من المحطة 1". The journey opens on station 1 as the first sample graduate, on the day it opens.                   | One graduate, one clear action today. Everything comes from her record: name, college, seat, gate.                        |
-| 1:00 | Laptop | Key stations with "التالية": gown pickup (the real bisht or gown in her college satin), invitations (two free tickets with a gate code), parking, gate. | Only what applies to her. Each station opens on its own day, and the time machine at the top jumps between them.          |
-| 3:00 | Laptop | Station 9: "المنظر من مقعدي", "فكّ الاستاد قطعة قطعة", then "اجلس في مقعدك" and tap any chair. Station 10: "امشِ معي".                                    | Built from the organizers' seating plan: her seat, any seat, the stadium's parts, and her march past the stage.           |
-| 4:45 | Both   | Tour menu, "على الجوال": a judge scans the QR. On the phone, "اجلس في مقعدك" and turn around with the phone.                                            | The same journey opens on any phone, on the same day and station. Look around from your own seat, months early.           |
-| 5:45 | Laptop | Tour menu, "ما يميّزنا": six standout features and the diagram data → adapter → engine → screens.                                                        | All data is JSON, an adapter checks it, a tested engine decides, screens only draw. The real portal plugs in at one file. |
-| 6:40 | Laptop | Close the screen and leave the journey on show for questions.                                                                                           | Thank the judges.                                                                                                         |
+| Time | Where  | Do                                                                                                                                                                                                                              | Say                                                                                                                       |
+| ---- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 0:00 | Laptop | Open `/?demo`: the title screen with the team and the idea.                                                                                                                                                                     | Introduce the team. Today a graduate gets long messages and PDFs; we give each one a journey that knows the day.          |
+| 0:40 | Laptop | Press the gold "ابدأ رحلة رهف الخالدي من المحطة 1". The journey opens on station 1 as the first sample graduate, on the day it opens.                                                                                           | One graduate, one clear action today. Everything comes from her record: name, college, seat, gate.                        |
+| 1:00 | Laptop | Key stations with "التالية": gown pickup (the real bisht or gown in her college satin), invitations (two free tickets with a gate code), parking, gate.                                                                         | Only what applies to her. Each station opens on its own day, and the time machine at the top jumps between them.          |
+| 3:00 | Laptop | Tour menu, "الملعب": the tour plays the stadium stop for رهف: the view from her seat, the stadium part by part, her chair (tap any chair, then close), and walking with her in the march. "إيقاف مؤقت" or "التالي" as you talk. | Built from the organizers' seating plan: her seat, any seat, the stadium's parts, and her march past the stage.           |
+| 4:45 | Both   | The tour moves on by itself to station 11, then the phone QR: a judge scans it. On the phone, "اجلس في مقعدك" and turn around with the phone.                                                                                   | The same journey opens on any phone, on the same day and station. Look around from your own seat, months early.           |
+| 5:45 | Laptop | The closing screen follows the QR ("ما يميّزنا" in the tour menu opens it too): six standout features and the diagram data → adapter → engine → screens.                                                                         | All data is JSON, an adapter checks it, a tested engine decides, screens only draw. The real portal plugs in at one file. |
+| 6:40 | Laptop | Close the screen and leave the journey on show for questions.                                                                                                                                                                   | Thank the judges.                                                                                                         |
 
 If hands get busy, the tour menu's "ابدأ الجولة" plays all eleven stations by itself in about
-two minutes, ends on the phone QR and the closing screen, and has Pause and Next.
+three minutes, ends on the phone QR and the closing screen, and has Pause and Next.
 
 ## If a judge asks
 

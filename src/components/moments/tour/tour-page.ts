@@ -2,7 +2,8 @@
 // visit, a film, the pass, the helper) is up, so the tour waits for it; whether a station's
 // chapter is still playing above its card; and how to glide down to the station's 3D scene
 // (its scene box, else the tallest canvas, so the card's small 3D object is skipped) or, with
-// no scene, its first panel (not the station photo block under every card).
+// no scene, its first panel (not the station photo block under every card); and how to press
+// a button on the station page for the stadium stop.
 // Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
 import { stationViewId } from "@/components/shell/station-view";
 import { snapshotSectionId } from "@/components/station-photos/StationSnapshot";
@@ -58,4 +59,14 @@ export function glideToScene(): boolean {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: window.scrollY + shift, behavior: calm ? "auto" : "smooth" });
   return true;
+}
+
+/** Presses the visible button on the station page whose text holds `label`; false if none. */
+export function pressOnStation(label: string): boolean {
+  const card = document.querySelector(`#${stationViewId} article`);
+  const button = [...(card?.querySelectorAll("button") ?? [])].find(
+    (candidate) => candidate.offsetParent !== null && candidate.textContent?.includes(label),
+  );
+  button?.click();
+  return button !== undefined;
 }

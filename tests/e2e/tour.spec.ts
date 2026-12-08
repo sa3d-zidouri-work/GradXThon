@@ -21,10 +21,17 @@ test("the judge tour ends on the shows to try by hand", async ({ page }) => {
   await page.goto("/?tour");
   await page.getByRole("button", { name: "ابدأ الجولة" }).click();
   const bar = page.getByRole("region", { name: "جولة المحكّمين" });
-  for (let step = 2; step <= 11; step += 1) {
+  for (let step = 2; step <= 8; step += 1) {
     await bar.getByRole("button", { name: "التالي" }).click();
     await expect(bar).toContainText(`المحطة ${step} من 11`);
   }
+  // The seating and march stations play as one stadium stop of four views.
+  for (let view = 1; view <= 4; view += 1) {
+    await bar.getByRole("button", { name: "التالي" }).click();
+    await expect(bar).toContainText(`الملعب ${view} من 4`);
+  }
+  await bar.getByRole("button", { name: "التالي" }).click();
+  await expect(bar).toContainText("المحطة 11 من 11");
   // After the stations: the phone QR screen, then the closing screen over the finished tour.
   await bar.getByRole("button", { name: "التالي" }).click();
   await expect(page.getByRole("dialog", { name: "جرّبها على جوالك" })).toBeVisible();

@@ -1,6 +1,6 @@
 // Demo mode's opening screen (organizers' pitch order, step 1): the hackathon, the team and the
 // idea in one line, then the button that enters the journey at station 1 (step 2) and a link
-// to the full judge tour. Team names are placeholders until the team confirms them.
+// to the full judge tour. The team names are as the team registered them.
 // Owner: integration (demo).
 "use client";
 
@@ -33,8 +33,9 @@ export function TeamTitle() {
         </p>
       </div>
       <section aria-labelledby="demo-team" className="flex flex-col gap-3">
-        <h3 id="demo-team" className="text-sm font-bold text-ink-quiet">
-          {t("demo.teamLabel")} · {t("demo.teamName")}
+        <h3 id="demo-team" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-sm font-bold text-ink-quiet">{t("demo.teamLabel")}</span>
+          <span className="text-2xl font-bold sm:text-3xl">{t("demo.teamName")}</span>
         </h3>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {memberKeys.map((key) => (
