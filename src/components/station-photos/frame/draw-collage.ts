@@ -4,14 +4,15 @@
 // reads right to left in Arabic. Station snapshots feature.
 // Owner: stream 4 (moments, sharing and offline).
 import { readableTextColor } from "@/components/shell/readable-text-color";
+import type { FramePhoto } from "./draw-frame";
 import { drawCoverPicture, roundedBox, writeFitted } from "./draw-parts";
 import { bodyFont, displayFont, type FrameLook } from "./frame-look";
 
 export interface CollageTile {
   order: number;
   title: string;
-  /** The snapshot's photo; null for a stamp-only snapshot. */
-  photo: ImageBitmap | null;
+  /** The snapshot's photo, made tile-sized; null for a stamp-only snapshot. */
+  photo: FramePhoto | null;
   isTaken: boolean;
 }
 
