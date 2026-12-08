@@ -4,7 +4,8 @@
 // Feature 40. Owner: stream 8 (chapters and card objects).
 import type { Gender } from "@/contracts/domain";
 
-/** "colored": the man's satin was made orange, a strong hue the shader can find and replace.
+/** "colored": the man's satin is a strong, even orange (keyed when the file was prepared), a
+ *  hue the shader can find and replace.
  *  "silver": the woman's collar was made gray-silver, the only light, colorless part of her. */
 export type SatinKind = "colored" | "silver";
 
@@ -13,11 +14,9 @@ export interface GraduateModelFile {
   satin: SatinKind;
 }
 
-/** Turn on in the same commit that adds both files to public/media/figures. While off, cards
- *  show the hand-built gown and never ask the server for a file that is not there. */
-export const graduateModelFilesAdded = false;
-
-export const graduateModelFiles: Record<Gender, GraduateModelFile> = {
+/** The files added so far, by gender. A gender without one shows the hand-built gown on its
+ *  card and never asks the server for a file. */
+export const graduateModelFiles: Partial<Record<Gender, GraduateModelFile>> = {
   male: { url: "/media/figures/graduate-man.glb", satin: "colored" },
   female: { url: "/media/figures/graduate-woman.glb", satin: "silver" },
 };
@@ -26,6 +25,9 @@ export const graduateModelFiles: Record<Gender, GraduateModelFile> = {
 export const graduateModelLook = {
   /** Meters from the shoes to the top of the head (or cap), like the other card miniatures. */
   height: 1.75,
+  /** Image-to-3D made both models face +x; this turn about the vertical axis (radians) makes
+   *  them face the camera (+z) before they are mirrored. */
+  turn: -Math.PI / 2,
   /** Image-to-3D put the gold crest on the wearer's left chest; the photos show it on the
    *  right. Drawing the model mirrored moves it there, and the rest of the dress is symmetric. */
   mirrored: true,
