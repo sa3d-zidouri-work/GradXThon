@@ -5,7 +5,7 @@
 // Features 10, 14 (view) and 15. Owner: stream 6 (procession and figures).
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { StationSceneProps } from "@/contracts/scene";
 import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
@@ -15,6 +15,7 @@ import { Stadium } from "@/three/stadium/Stadium";
 import { Surroundings } from "@/three/stadium/Surroundings";
 import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { getCameraShot } from "@/three/world/camera-shots";
+import { useOnScreen } from "@/three/world/use-on-screen";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { FlagBearers } from "./FlagBearers";
 import { isYourMomentOnStage, openProcessionClock, stopWalkWithMe } from "./procession-actions";
@@ -44,12 +45,13 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
   const screenMessage =
     onStage && name ? yourMomentMessage(name, collegeName, language) : undefined;
 
-  useClockTicker();
+  const scene = useRef<HTMLDivElement>(null);
+  useClockTicker(useOnScreen(scene));
   useEffect(() => openProcessionClock(plan, now, prefersReducedMotion()), [plan, now]);
   useEffect(() => stopWalkWithMe, []);
 
   return (
-    <div className="relative h-full w-full">
+    <div ref={scene} className="relative h-full w-full">
       {tier === "flat" ? (
         <ProcessionMap2D plan={plan} seating={data.seating} />
       ) : (

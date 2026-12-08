@@ -1,6 +1,8 @@
 // The graduate's snapshots in memory, loaded once from the device store and kept in step with
-// it (changes show at once and are saved right after), so the station card, the album and the wall all show the same pictures at once. Screens
-// subscribe to it (React's useSyncExternalStore). Station snapshots feature.
+// it (changes show at once and are saved right after), so the station card, the album and the
+// wall all show the same pictures at once. Screens subscribe to it (React's
+// useSyncExternalStore). Links to photos that were replaced or removed are freed.
+// Station snapshots feature.
 // Owner: stream 4 (moments, sharing and offline).
 import { deleteSnapshot, readSnapshots, writeSnapshot } from "./photo-store";
 import type { MySnapshot } from "./types";
@@ -11,6 +13,14 @@ const listeners = new Set<() => void>();
 const pictureUrls = new WeakMap<Blob, string>();
 
 function publish(next: MySnapshot[]) {
+  const kept = new Set(next.map((snapshot) => snapshot.photo));
+  for (const { photo } of snapshots) {
+    const url = photo && !kept.has(photo) ? pictureUrls.get(photo) : undefined;
+    if (photo && url) {
+      URL.revokeObjectURL(url);
+      pictureUrls.delete(photo);
+    }
+  }
   snapshots = next;
   for (const listener of listeners) listener();
 }

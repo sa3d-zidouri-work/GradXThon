@@ -43,7 +43,7 @@ export function SeatLookStadium(props: SeatLookStadiumProps) {
   const college = data.colleges.find((each) => each.code === profile.collegeCode);
   const plan = getProcessionPlan(data, profile, graduate);
   return (
-    <WorldCanvas shot={shot} view={shot} tier={tier} lighting={ceremonyNight}>
+    <WorldCanvas shot={shot} view={shot} tier={tier} lighting={ceremonyNight} coversPage>
       <Surroundings />
       <Stadium
         data={data}

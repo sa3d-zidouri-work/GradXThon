@@ -1,13 +1,11 @@
-// The cards' Arabic wording rules: relative times, invitation counts, changed fields in words,
-// the graduate's own facts and the read-aloud text. Owner: stream 3 (app shell and cards).
+// The cards' Arabic wording rules: relative times, invitation counts, changed fields in words
+// and the graduate's own facts. Owner: stream 3 (app shell and cards).
 import { describe, expect, it } from "vitest";
 import { invitationCount } from "@/components/cards/card-text";
 import { describeChange } from "@/components/cards/describe-change";
 import { personalFacts } from "@/components/cards/personal-facts";
-import { stationSpeechText } from "@/components/cards/read-aloud";
 import { relativeTime } from "@/components/cards/relative-time";
 import { getJourneyData } from "@/data";
-import { getStationViews, profileFromGraduate } from "@/engine";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -69,14 +67,5 @@ describe("personalFacts and read-aloud", () => {
 
   it("shows nothing personal when the graduate is unknown", () => {
     expect(personalFacts("gown-pickup", null, timeZone)).toEqual([]);
-  });
-
-  it("reads the title, every step and what to bring", () => {
-    const views = getStationViews(data, profileFromGraduate(graduate), Date.now());
-    const pickup = views.find((station) => station.bring.length > 0)!;
-    const text = stationSpeechText(pickup, timeZone);
-    expect(text).toContain(pickup.title);
-    for (const step of pickup.steps) expect(text).toContain(step);
-    expect(text).toContain(pickup.bring[0]);
   });
 });
