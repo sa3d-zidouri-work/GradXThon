@@ -1,0 +1,47 @@
+{
+  "title": "ألبوم تجريبي من ليلة الحفل",
+  "note": "هذا الألبوم تجريبي: صور مولدة بالذكاء الاصطناعي لخريجين غير حقيقيين، فلن تجد نفسك فيه. جرّب بأحدهم، أو أضف صورًا من جهازك.",
+  "photos": [
+    { "id": "gate-family", "src": "/photos/sample/gate-family.jpg", "caption": "عند بوابة الملعب" },
+    {
+      "id": "stands-selfie",
+      "src": "/photos/sample/stands-selfie.jpg",
+      "caption": "سيلفي في المدرجات"
+    },
+    {
+      "id": "families-cheering",
+      "src": "/photos/sample/families-cheering.jpg",
+      "caption": "العائلات في المدرجات"
+    },
+    { "id": "march-line", "src": "/photos/sample/march-line.jpg", "caption": "في صف المسيرة" },
+    { "id": "track-wave", "src": "/photos/sample/track-wave.jpg", "caption": "تحية للمدرجات" },
+    { "id": "group-row", "src": "/photos/sample/group-row.jpg", "caption": "صورة جماعية للخريجين" },
+    {
+      "id": "friends-field",
+      "src": "/photos/sample/friends-field.jpg",
+      "caption": "مع صديقي على أرض الملعب"
+    },
+    { "id": "caps-toss", "src": "/photos/sample/caps-toss.jpg", "caption": "رمي القبعات" },
+    {
+      "id": "family-concourse",
+      "src": "/photos/sample/family-concourse.jpg",
+      "caption": "مع العائلة بعد الحفل"
+    },
+    {
+      "id": "flowers-family",
+      "src": "/photos/sample/flowers-family.jpg",
+      "caption": "باقة ورد من العائلة"
+    },
+    { "id": "exit-gate", "src": "/photos/sample/exit-gate.jpg", "caption": "عند بوابة الخروج" },
+    {
+      "id": "walk-to-bus",
+      "src": "/photos/sample/walk-to-bus.jpg",
+      "caption": "في الطريق إلى الحافلة"
+    }
+  ],
+  "cast": [
+    { "studentId": "s202077581", "src": "/photos/sample/cast-rahaf.jpg" },
+    { "studentId": "s202220602", "src": "/photos/sample/cast-abdullah.jpg" },
+    { "studentId": "s202087818", "src": "/photos/sample/cast-turki.jpg" }
+  ]
+}
