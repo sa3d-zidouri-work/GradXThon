@@ -94,10 +94,7 @@ export function Onboarding({ now }: { now: number }) {
         className="flex animate-rise flex-col gap-6 rounded-3xl border border-line bg-card p-5 shadow-xl shadow-brand-deep/10 [animation-delay:240ms] sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold">{t("shell.askOnce")}</h2>
-            <p className="mt-1 text-sm text-ink-quiet">{t("shell.savedOnPhone")}</p>
-          </div>
+          <h2 className="text-xl font-bold">{t("app.appName")}</h2>
           <div className="hidden gap-1.5 lg:flex">
             <LanguageToggle />
             <ThemeToggle />
