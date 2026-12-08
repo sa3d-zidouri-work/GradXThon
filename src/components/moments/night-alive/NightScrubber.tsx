@@ -1,9 +1,10 @@
 // The night's clock as a scrubber: a track from the first arrivals to the last bus, with the
 // engine's moments marked on it (the graduate's own moment in gold), their names taking turns
-// below and above the track so neighbors never run into each other, a play and pause
-// button, and a range input on top so a finger, a mouse or the keyboard can move through
-// the night. The fill is moved by the playback loop through a ref. It runs the way the page
-// reads: right to left in Arabic, left to right in English. Part of "the whole night, alive".
+// below and above the track (counted among the names shown on phones too) so neighbors never
+// run into each other, a play and pause button, and a range input on top so a finger, a
+// mouse or the keyboard can move through the night. The fill is moved by the playback loop
+// through a ref. It runs the way the page reads: right to left in Arabic, left to right in
+// English. Part of "the whole night, alive".
 // Owner: stream 4 (moments).
 "use client";
 
@@ -25,6 +26,11 @@ interface NightScrubberProps {
 /** Marks named under the track on phones; the rest show as ticks until there is room. */
 const namedOnPhones = new Set(["gates-open", "start", "your-moment"]);
 const steps = 1000;
+
+/** How many phone-named marks come before this one, so phone names take turns too. */
+function namedBefore(marks: NightWindow["marks"], index: number) {
+  return marks.slice(0, index).filter((mark) => namedOnPhones.has(mark.id)).length;
+}
 
 function PauseIcon() {
   return (
@@ -58,6 +64,7 @@ export function NightScrubber(props: NightScrubberProps) {
           {window.marks.map((mark, index) => {
             const isYours = mark.id === "your-moment";
             const isAbove = index % 2 === 1;
+            const isAboveOnPhones = namedBefore(window.marks, index) % 2 === 1;
             const share = shareOfNight(window, mark.at);
             return (
               <div
@@ -74,8 +81,8 @@ export function NightScrubber(props: NightScrubberProps) {
                 />
                 <span
                   className={`absolute text-xs leading-none whitespace-nowrap [text-shadow:0_1px_4px_rgb(0_0_0/0.9)] sm:text-[13px] ${
-                    isAbove ? "bottom-4" : "top-4"
-                  } ${isYours ? "font-bold text-gold" : "font-semibold text-white/90"} ${
+                    isAboveOnPhones ? "max-sm:bottom-4" : "max-sm:top-4"
+                  } ${isAbove ? "sm:bottom-4" : "sm:top-4"} ${isYours ? "font-bold text-gold" : "font-semibold text-white/90"} ${
                     namedOnPhones.has(mark.id) ? "" : "hidden sm:block"
                   }`}
                 >

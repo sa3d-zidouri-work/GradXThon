@@ -15,8 +15,8 @@ interface TodayCaptionProps {
 export function TodayCaption({ today, selectedId, onBackToToday }: TodayCaptionProps) {
   const t = useT();
   return (
-    <div className="flex min-h-9 items-center justify-between gap-3 text-sm">
-      <p className="min-w-0 truncate text-ink-quiet">
+    <div className="flex min-h-10 items-center justify-between gap-3 text-sm">
+      <p className="line-clamp-2 min-w-0 leading-snug text-ink-quiet">
         {t("shell.todayStationLead")}{" "}
         <span className="font-semibold text-ink">
           {today.order}. {today.title}
