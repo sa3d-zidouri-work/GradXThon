@@ -32,7 +32,9 @@ export function TrendBanner({ trend, stationTitle, onShow }: TrendBannerProps) {
             {stationHashtag(stationTitle, language)}
           </span>
           {" · "}
-          {t("share.wallTrendCount", { count: trend.count })}
+          {trend.count === 1
+            ? t("share.wallTrendCountOne")
+            : t("share.wallTrendCount", { count: trend.count })}
         </span>
       </span>
     </button>

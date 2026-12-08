@@ -325,9 +325,11 @@
         "what to bring",
         "take with me",
         "what do i bring",
-        "what should i bring"
+        "what should i bring",
+        "need to bring",
+        "do i need to bring"
       ],
-      "answer": "Bring: {bring}. And check the dress code before you leave home."
+      "answer": "Bring {bring}, and check the dress code before you leave home."
     },
     {
       "id": "security",

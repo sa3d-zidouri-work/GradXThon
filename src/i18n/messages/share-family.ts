@@ -114,7 +114,7 @@ export const shareFamilyMessages = defineMessages({
     aheadOfHisCollege: "Ahead of his college in the procession:",
     aheadOfHerCollege: "Ahead of her college in the procession:",
     onStageNow: "Passing the stage now: {college}",
-    companionNote: "Times follow the ceremony programme. Keep this page open.",
+    companionNote: "Times follow the ceremony program. Keep this page open.",
     endPreview: "End the preview",
     tryAlert: "Try the alert sound",
     celebrationHeadline: "Congratulations, graduate!",

@@ -63,7 +63,7 @@ export const helperMessages = defineMessages({
     questionExample: "For example: Where do I park?",
     ask: "Ask",
     suggestedQuestions: "Suggested questions",
-    openStation: "Open the “{title}” station",
+    openStation: "Open the station: {title}",
     welcomeNamed:
       "Hello {name}! Ask me about your times and places, from your gown to ceremony night, or pick a question.",
     welcome:
@@ -74,7 +74,7 @@ export const helperMessages = defineMessages({
     askByVoice: "Ask with your voice",
     liveNow: "The ceremony, live",
     live: "Live",
-    nightProgramme: "Ceremony night programme",
+    nightProgramme: "Ceremony night program",
     phaseBefore: "Before the ceremony",
     phaseGatesOpen: "Campus gates open",
     phaseSeated: "Taking seats in the stadium",
