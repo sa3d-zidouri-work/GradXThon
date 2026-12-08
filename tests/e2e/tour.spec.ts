@@ -18,6 +18,9 @@ test("the judge tour starts straight away with a sample graduate", async ({ page
 });
 
 test("the judge tour ends on the shows to try by hand", async ({ page }) => {
+  // Sixteen steps through 3D scenes: on CI's one software-drawn worker that alone can pass the
+  // usual minute, so this walk gets two.
+  test.setTimeout(120_000);
   await page.goto("/?tour");
   await page.getByRole("button", { name: "ابدأ الجولة" }).click();
   const bar = page.getByRole("region", { name: "جولة المحكّمين" });
