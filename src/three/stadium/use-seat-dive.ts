@@ -12,8 +12,8 @@ import type { SeatBlock } from "./seat-layout";
 import { blockViewShot } from "./seat-view";
 import { type SeatViewPlace, useStadiumView } from "./stadium-view-store";
 
-/** The longest flight takes 1 s (camera-flight.ts); then a short pause over the block. */
-const blockStopMs = 1350;
+/** The longest flight takes 1.7 s (camera-flight.ts); then a short pause over the block. */
+const blockStopMs = 2100;
 
 /** Returns dive(seatShot, place, blockId). */
 export function useSeatDive(blocks: SeatBlock[]) {
