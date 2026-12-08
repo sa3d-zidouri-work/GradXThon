@@ -1,6 +1,6 @@
 // One station card: when it is, what to do now, what is yours, what to bring, the next
 // appointment and one clear action, plus the station's own banner, panels and 3D scene from the slot
-// registry. Requirement: each station shows do now, bring, next appointment. Its parts rise
+// registry, and the station's snapshot to take and share at the end. Requirement: each station shows do now, bring, next appointment. Its parts rise
 // into view as you scroll, the 3D scene opens like a shutter and the header moves in depth.
 // Features 4 and 7. Owner: stream 3 (app shell and cards).
 "use client";
@@ -10,6 +10,7 @@ import { useRef } from "react";
 import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
 import { useLanguage } from "@/i18n/use-t";
+import { StationSnapshot } from "@/components/station-photos/StationSnapshot";
 import { getStationExtras } from "@/registry/station-extras";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { BringChecklist } from "./BringChecklist";
@@ -121,6 +122,9 @@ export function StationCard(props: StationCardProps) {
           <RulesList rules={station.rules} note={station.note} />
         </Reveal>
         <CardActions links={station.links} />
+        <Reveal>
+          <StationSnapshot station={station} profile={profile} now={now} />
+        </Reveal>
       </div>
     </article>
   );
