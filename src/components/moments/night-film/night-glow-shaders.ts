@@ -1,6 +1,9 @@
 // The night film's light, as small GPU programs: the gold route strip (a sharp core in a soft
 // glow, a white-hot head where the graduate is, sparks running along the lit part and moving
 // dashes on a bus ride) and the beam of light that rises from the graduate's marker.
+// Every power keeps its base at or above zero: a hair below zero at a strip's edge gives a
+// "not a number" pixel on some graphics chips (Apple's among them), and the glow (bloom)
+// smears one such pixel over the whole picture, which then shows black.
 // Part of "your night in a minute" in 3D. Owner: stream 4 (moments, sharing and offline).
 
 export const routeVertexShader = /* glsl */ `
@@ -32,7 +35,7 @@ export const routeFragmentShader = /* glsl */ `
     if (vAlong > lit) discard;
     float edge = abs(vAcross);
     float core = 1.0 - smoothstep(0.22, 0.34, edge);
-    float glow = pow(1.0 - edge, 2.4);
+    float glow = pow(max(1.0 - edge, 0.0), 2.4);
     float dash = mix(1.0, step(0.42, fract(vAlong / (width * 2.4) - time * 1.2)), dashed);
     float head = smoothstep(lit - width * 5.0, lit, vAlong);
     float spark = pow(fract((vAlong - time * width * 7.0) / (width * 14.0)), 14.0);
@@ -57,7 +60,7 @@ export const beamFragmentShader = /* glsl */ `
   uniform float strength;
   varying float vHeight;
   void main() {
-    float fade = pow(1.0 - vHeight, 1.6) * strength;
+    float fade = pow(max(1.0 - vHeight, 0.0), 1.6) * strength;
     gl_FragColor = vec4(gold * fade, 1.0);
     #include <colorspace_fragment>
   }

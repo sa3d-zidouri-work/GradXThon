@@ -2,7 +2,9 @@
 // night, with the camera flying the film's tested blueprint shots over it, the graduate's
 // route growing in glowing gold and their marker carrying their first name. The film calls
 // `draw` every frame, as with the flat blueprint stage, so the two are interchangeable.
-// The canvas takes no taps or drags, so nothing pulls the camera off the film.
+// The canvas takes no taps or drags, so nothing pulls the camera off the film. While it plays
+// it covers the page, so the 3D scenes under it rest; if the browser takes its 3D away, the
+// film is told, to carry on in 2D.
 // Part of "your night in a minute" in 3D (features 10, 14, 16, 18 to 24, 28). Owner: stream 4.
 "use client";
 
@@ -14,6 +16,7 @@ import { useJourneyData } from "@/i18n/use-journey-data";
 import { MiniatureCamera } from "@/three/miniature/MiniatureCamera";
 import { MiniatureWorld } from "@/three/miniature/MiniatureWorld";
 import { getCameraShot } from "@/three/world/camera-shots";
+import { WhenContextLost } from "@/three/world/WhenContextLost";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { ceremonyNight } from "@/three/world/world-settings";
 import { cameraWithin, metersPerPixel, type StagePlay } from "./night-film-3d";
@@ -32,6 +35,8 @@ interface NightFilmStage3DProps {
   collegeCode: string;
   /** Reduced motion: the route's sparks and the marker's pulse hold still. */
   calm: boolean;
+  /** The browser took the 3D away (a graphics chip reset). */
+  onLost: () => void;
 }
 
 /**
@@ -41,7 +46,7 @@ interface NightFilmStage3DProps {
 const farthestCameraMeters = 2600;
 
 export function NightFilmStage3D(props: NightFilmStage3DProps) {
-  const { ref, focus, shots, walkerName, tier, collegeCode, calm } = props;
+  const { ref, focus, shots, walkerName, tier, collegeCode, calm, onLost } = props;
   const data = useJourneyData();
   const opening = getCameraShot(data, "campus");
   const view = useRef<HTMLDivElement>(null);
@@ -71,7 +76,8 @@ export function NightFilmStage3D(props: NightFilmStage3DProps) {
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden [&_*]:pointer-events-none!"
     >
-      <WorldCanvas shot={opening} tier={tier} lighting={ceremonyNight}>
+      <WorldCanvas shot={opening} tier={tier} lighting={ceremonyNight} coversPage>
+        <WhenContextLost onLost={onLost} />
         <MiniatureWorld data={data} focus={focus} collegeCode={collegeCode} />
         <MiniatureCamera cameraRef={camera} />
         <NightFilmLens playRef={play} />

@@ -1,14 +1,15 @@
 // "Your night in a minute": the graduate's whole ceremony night as a film over the live 3D
-// KFUPM campus and stadium (or the flat blueprint on devices without 3D). The camera swoops
-// from their lot onto their bus, the walk to the gate, their seat, the march across the stage
-// and the way out to their family, while their route grows in gold, the night's clock ticks
-// and each place is named for them, in Arabic or English. It ends on the whole route at once.
+// KFUPM campus and stadium (or the flat blueprint on devices without 3D, or once the browser
+// takes the 3D away mid-film). The camera swoops from their lot onto their bus, the walk to
+// the gate, their seat, the march across the stage and the way out to their family, while
+// their route grows in gold, the night's clock ticks and each place is named for them, in
+// Arabic or English. It ends on the whole route at once.
 // Built on features 10, 14, 18 to 24, 28 and 49. Owner: stream 4 (moments).
 "use client";
 
 import { motion, useReducedMotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect, useEffectEvent, useMemo, useRef } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { buildShapes } from "@/components/blueprint/blueprint-shapes";
 import type { Graduate, Profile } from "@/contracts/domain";
 import { localeOf } from "@/i18n/language";
@@ -47,6 +48,8 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
   const calm = useReducedMotionConfig() ?? false;
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const tier = useDeviceTier();
+  // If the browser takes the 3D away mid-film, the film carries on on its 2D map.
+  const [is3DLost, setIs3DLost] = useState(false);
   const firstName = profile.name?.trim().split(/\s+/)[0] || null;
 
   const film = useMemo(() => {
@@ -112,7 +115,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {tier === "flat" ? (
+      {tier === "flat" || is3DLost ? (
         <NightFilmStage
           ref={stage}
           shapes={film.shapes}
@@ -130,6 +133,7 @@ export function NightFilm({ profile, graduate, onClose }: NightFilmProps) {
           tier={tier}
           collegeCode={profile.collegeCode}
           calm={calm}
+          onLost={() => setIs3DLost(true)}
         />
       )}
       <NightFilmHud
