@@ -113,9 +113,11 @@ export function StationCard(props: StationCardProps) {
         <Reveal>
           <GuestInfo guests={station.guests} />
         </Reveal>
-        <Reveal>
-          <BringChecklist stationId={station.id} items={station.bring} />
-        </Reveal>
+        {station.bring.length > 0 && (
+          <Reveal>
+            <BringChecklist stationId={station.id} items={station.bring} />
+          </Reveal>
+        )}
         <Reveal>
           <RulesList rules={station.rules} note={station.note} />
         </Reveal>
