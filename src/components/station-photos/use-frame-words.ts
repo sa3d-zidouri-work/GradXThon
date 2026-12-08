@@ -14,9 +14,7 @@ import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { stationHashtag, universityHashtag } from "@/station-photos/snapshot-rules";
 import { useJourneyStore } from "@/state/journey-store";
-import type { FrameContent } from "./frame/draw-frame";
-
-export type FrameWords = Omit<FrameContent, "photo">;
+import type { FrameWords } from "./frame/draw-frame";
 
 export function useFrameWords() {
   const data = useJourneyData();

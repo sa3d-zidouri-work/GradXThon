@@ -1,11 +1,13 @@
-// Taking or choosing the picture for a station's snapshot: the phone's front camera, the
-// photo library, or the stamp alone with no photo. The picture is made smaller and kept on the
+// Taking or choosing the picture for a station's snapshot: the in-app camera inside the
+// station's frame (or the phone's camera app where a browser can't open it), the photo
+// library, or the stamp alone with no photo. The picture is made smaller and kept on the
 // device; nothing is uploaded. Station snapshots feature.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { type ChangeEvent, useRef, useState } from "react";
 import { playStamp } from "@/components/moments/stride-sound";
+import { canUseCamera } from "@/station-photos/camera-rules";
 import { saveSnapshot } from "@/station-photos/snapshot-library";
 import { shrinkPhoto } from "@/station-photos/shrink-photo";
 import type { MySnapshot } from "@/station-photos/types";
@@ -15,6 +17,7 @@ export function usePhotoPicker(stationId: string, now: number, current: MySnapsh
   const libraryInput = useRef<HTMLInputElement>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [couldNotRead, setCouldNotRead] = useState(false);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
 
   const keep = async (photo: Blob | null) => {
     await saveSnapshot({ stationId, takenAt: now, photo, onWall: current?.onWall ?? false });
@@ -39,10 +42,27 @@ export function usePhotoPicker(stationId: string, now: number, current: MySnapsh
   return {
     isBusy,
     couldNotRead,
-    takePhoto: () => cameraInput.current?.click(),
+    takePhoto: () => (canUseCamera() ? setIsCameraOpen(true) : cameraInput.current?.click()),
     choosePhoto: () => libraryInput.current?.click(),
     stampOnly: () => keep(null),
     inputs: { cameraInput, libraryInput, onPicked },
+    camera: {
+      isOpen: isCameraOpen,
+      close: () => setIsCameraOpen(false),
+      keep: (photo: Blob) => {
+        setIsCameraOpen(false);
+        void keep(photo);
+      },
+      // Leaving the camera for another way: the click stays inside the graduate's tap.
+      openPhoneCamera: () => {
+        setIsCameraOpen(false);
+        cameraInput.current?.click();
+      },
+      choosePhoto: () => {
+        setIsCameraOpen(false);
+        libraryInput.current?.click();
+      },
+    },
   };
 }
 
