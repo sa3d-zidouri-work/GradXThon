@@ -99,7 +99,7 @@ Weights are the organizers' official ones.
 | Stadium map: zoom and rotate to the college's seats      | Station 9                                             | `src/three/stadium`, `src/components/stadium`                                                           |
 | Route gate -> seat, then the march                       | Stations 8 and 9                                      | `src/three/campus/WalkPaths.tsx`, `src/components/exit/GatePanel.tsx`                                   |
 | Procession showing the graduate's place (no certificate) | Station 10                                            | `src/three/procession`, `src/engine/line-up.ts`, `src/engine/moment.ts`                                 |
-| March order: seat, program, line up, walk to exit gate   | Stations 9 to 11                                      | `src/engine/procession-route.ts`, `src/engine/exit.ts`, `data/procession.json`                          |
+| March order: seat, program, line up, walk to own exit    | Stations 9 to 11                                      | `src/engine/procession-route.ts`, `src/engine/exit.ts`, `data/procession.json`                          |
 | Invite two guests free (tickets)                         | Station 4, `/ticket` page                             | `src/components/tickets`, `src/app/ticket/page.tsx`                                                     |
 | Parking, buses and the exit on the approved map          | Stations 6, 7 and 11                                  | `data/parking.json`, `data/bus-lines.json`, `src/three/campus`, `src/engine/exit.ts`                    |
 | Celebration per station, biggest on graduation day       | Every station                                         | `src/components/moments`                                                                                |
@@ -109,7 +109,8 @@ Weights are the organizers' official ones.
 ## Organizers' updates we follow
 
 - **No certificate handover (Dec 7):** station 10 is the procession. Graduates sit, the program
-  starts, then they line up and march past the stage to the exit gate.
+  starts, then they line up and march past the stage; men leave by the men's exit and women by the
+  women's exit.
 - **Free guest tickets (Dec 7):** every graduate invites two people; each gets a ticket page
   with a gate code that fails if the name is edited.
 - **Approved parking and bus map (Dec 7):** lots, bus lines and stops follow the new map.
