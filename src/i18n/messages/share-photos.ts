@@ -36,7 +36,7 @@ export const sharePhotosMessages = defineMessages({
     wallAll: "الكل",
     wallStations: "اختر محطة",
     wallTrending: "الأكثر مشاركة الآن",
-    wallTrendCount: "{count} لقطة في آخر يومين",
+    wallTrendCount: "لقطات آخر يومين: {count}",
     wallEmpty: "لم يشارك أحد لقطة بعد. أول محطة تفتح {date}.",
     wallStationEmpty: "لا لقطات في هذه المحطة بعد.",
     wallSeeNight: "شاهد الجدار ليلة الحفل",

@@ -12,7 +12,7 @@ import { directionOf, localeOf } from "@/i18n/language";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
-import { stationHashtag } from "@/station-photos/snapshot-rules";
+import { stationHashtag, universityHashtag } from "@/station-photos/snapshot-rules";
 import { useJourneyStore } from "@/state/journey-store";
 import type { FrameContent } from "./frame/draw-frame";
 
@@ -39,7 +39,7 @@ export function useFrameWords() {
         collegeColor: college?.color ?? "#115f66",
         classLabel: t("share.classLabel", { batch }),
         dateLine: formatInZone(takenAt, timeZone, { dateStyle: "long" }, localeOf(language)),
-        hashtags: `${t("share.classHashtag", { batch })} ${stationHashtag(station.title, language)} #KFUPM`,
+        hashtags: `${t("share.classHashtag", { batch })} ${stationHashtag(station.title, language)} ${universityHashtag}`,
         stamp: {
           top: t("moments.stampClass", { batch }),
           middle: t("moments.stampDone"),
@@ -54,7 +54,7 @@ export function useFrameWords() {
   /** The words that go with a shared snapshot: what this moment is, and the hashtags. */
   const shareTextFor = useCallback(
     (station: Pick<StationView, "order" | "title">) =>
-      `${t("share.shareText", { station: station.title, order: station.order, count: stationCount, batch })}\n${t("share.classHashtag", { batch })} ${stationHashtag(station.title, language)} #KFUPM`,
+      `${t("share.shareText", { station: station.title, order: station.order, count: stationCount, batch })}\n${t("share.classHashtag", { batch })} ${stationHashtag(station.title, language)} ${universityHashtag}`,
     [t, stationCount, batch, language],
   );
 

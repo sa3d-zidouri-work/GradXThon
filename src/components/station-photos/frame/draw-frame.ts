@@ -13,6 +13,8 @@ import {
   writeFitted,
 } from "./draw-parts";
 import { type FrameFormat, type FrameLayout, frameLayouts } from "./frame-layout";
+import { drawHeader, edges } from "./draw-frame-header";
+import { drawStampPanel } from "./draw-stamp-panel";
 import { bodyFont, displayFont, type FrameLook } from "./frame-look";
 
 export interface FrameContent {
@@ -56,60 +58,6 @@ export function drawFrame(content: FrameContent, format: FrameFormat, look: Fram
   return canvas;
 }
 
-/** Start and end edges of the frame for the reading direction. */
-function edges(layout: FrameLayout, direction: "rtl" | "ltr") {
-  const left = layout.margin;
-  const right = layout.width - layout.margin;
-  return direction === "rtl" ? { start: right, end: left } : { start: left, end: right };
-}
-
-function drawHeader(context: Context, content: FrameContent, layout: FrameLayout, look: FrameLook) {
-  const { start, end } = edges(layout, content.direction);
-  const isRtl = content.direction === "rtl";
-  if (look.lockup) {
-    const height = 96;
-    const width = (look.lockup.width / look.lockup.height) * height;
-    context.drawImage(look.lockup, isRtl ? start - width : start, layout.headerTop, width, height);
-  }
-  context.textAlign = "end";
-  const pillWidth = 230;
-  context.fillStyle = look.palette.brand;
-  roundedBox(
-    context,
-    { x: isRtl ? end : end - pillWidth, y: layout.headerTop + 4, width: pillWidth, height: 54 },
-    27,
-  );
-  context.fill();
-  context.textAlign = "center";
-  const pillCenter = isRtl ? end + pillWidth / 2 : end - pillWidth / 2;
-  writeFitted(
-    context,
-    {
-      text: content.classLabel,
-      size: 30,
-      weight: 700,
-      family: bodyFont,
-      color: look.palette.onBrand,
-    },
-    pillCenter,
-    layout.headerTop + 42,
-    pillWidth - 30,
-  );
-  writeFitted(
-    context,
-    {
-      text: content.dateLine,
-      size: 26,
-      weight: 400,
-      family: bodyFont,
-      color: look.palette.inkQuiet,
-    },
-    pillCenter,
-    layout.headerTop + 96,
-    360,
-  );
-}
-
 function drawPhoto(context: Context, content: FrameContent, layout: FrameLayout, look: FrameLook) {
   const box = layout.photo;
   drawCoverPicture(context, content.photo!, box, 36);
@@ -127,50 +75,6 @@ function drawPhoto(context: Context, content: FrameContent, layout: FrameLayout,
     layout.stampRadius,
     content.stamp,
     { ink: look.palette.green, fill: look.palette.page },
-  );
-}
-
-/** "Stamp only": the station's big number on a deep brand panel, the stamp in the middle. */
-function drawStampPanel(
-  context: Context,
-  content: FrameContent,
-  layout: FrameLayout,
-  look: FrameLook,
-) {
-  const box = layout.photo;
-  context.save();
-  roundedBox(context, box, 36);
-  context.clip();
-  const glow = context.createRadialGradient(
-    box.x + box.width / 2,
-    box.y + box.height * 0.4,
-    40,
-    box.x + box.width / 2,
-    box.y + box.height / 2,
-    box.width * 0.8,
-  );
-  glow.addColorStop(0, look.palette.brand);
-  glow.addColorStop(1, look.palette.brandDeep);
-  context.fillStyle = look.isDark ? look.palette.brandDeep : glow;
-  context.fillRect(box.x, box.y, box.width, box.height);
-  if (look.pattern) {
-    context.globalAlpha = 0.35;
-    context.drawImage(look.pattern, box.x - 300, box.y + box.height - 640, 1400, 788);
-    context.globalAlpha = 1;
-  }
-  context.textAlign = "center";
-  context.font = `700 ${Math.round(box.height * 0.8)}px ${displayFont}`;
-  context.fillStyle = "rgb(255 255 255 / 0.08)";
-  context.fillText(String(content.stationOrder), box.x + box.width / 2, box.y + box.height * 0.82);
-  context.fillStyle = content.collegeColor;
-  context.fillRect(box.x, box.y, box.width, 12);
-  context.restore();
-  drawStamp(
-    context,
-    { x: box.x + box.width / 2, y: box.y + box.height / 2 },
-    Math.min(box.width, box.height) * 0.3,
-    content.stamp,
-    { ink: look.palette.gold, fill: "rgb(0 0 0 / 0.18)" },
   );
 }
 

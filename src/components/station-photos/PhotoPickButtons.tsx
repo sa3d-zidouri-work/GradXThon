@@ -39,7 +39,7 @@ export function PhotoPickButtons({ picker }: { picker: PhotoPicker }) {
         <CameraIcon className="size-5" />
         {picker.isBusy ? t("share.photoPreparing") : t("share.photoTake")}
       </button>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid gap-2 min-[440px]:grid-cols-2">
         <button
           type="button"
           className={secondaryButton}

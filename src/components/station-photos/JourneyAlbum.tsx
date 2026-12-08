@@ -11,7 +11,7 @@ import type { StationView } from "@/contracts/engine";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useT } from "@/i18n/use-t";
 import { pictureUrl } from "@/station-photos/snapshot-library";
-import { isSnapshotOpen } from "@/station-photos/snapshot-rules";
+import { isSnapshotOpen, universityHashtag } from "@/station-photos/snapshot-rules";
 import type { MySnapshot } from "@/station-photos/types";
 import { trendingStation } from "@/station-photos/wall-feed";
 import { useJourneyStore } from "@/state/journey-store";
@@ -60,9 +60,9 @@ export function JourneyAlbum({ stations, now }: { stations: StationView[]; now: 
         collegeName: words.collegeName,
         collegeColor: words.collegeColor,
         countLine: t("share.collageCount", { done, count }),
-        hashtags: `${t("share.classHashtag", { batch: meta.batch })} #KFUPM`,
+        hashtags: `${t("share.classHashtag", { batch: meta.batch })} ${universityHashtag}`,
         direction: words.direction,
-        shareText: `${t("share.collageTitle")} · ${t("share.collageCount", { done, count })}\n${t("share.classHashtag", { batch: meta.batch })} #KFUPM`,
+        shareText: `${t("share.collageTitle")} · ${t("share.collageCount", { done, count })}\n${t("share.classHashtag", { batch: meta.batch })} ${universityHashtag}`,
       });
     } finally {
       setIsSharing(false);

@@ -4,6 +4,12 @@
 import type { StationView } from "@/contracts/engine";
 import type { Language } from "@/i18n/language";
 
+/**
+ * The university's hashtag. The left-to-right mark in front keeps the "#" before "KFUPM" when
+ * it follows Arabic words on the same line.
+ */
+export const universityHashtag = "\u200E#KFUPM";
+
 export function isSnapshotOpen(station: Pick<StationView, "status" | "isToday">): boolean {
   return station.isToday || station.status !== "upcoming";
 }

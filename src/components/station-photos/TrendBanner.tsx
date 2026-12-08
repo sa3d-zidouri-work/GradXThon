@@ -25,11 +25,15 @@ export function TrendBanner({ trend, stationTitle, onShow }: TrendBannerProps) {
     >
       <FlameIcon className="size-7 shrink-0" />
       <span className="flex min-w-0 flex-col">
-        <span className="text-xs font-bold tracking-wide uppercase">{t("share.wallTrending")}</span>
-        <span className="truncate text-lg font-bold">
-          {stationTitle} <span dir="auto">{stationHashtag(stationTitle, language)}</span>
+        <span className="text-xs font-bold">{t("share.wallTrending")}</span>
+        <span className="truncate text-lg font-bold">{stationTitle}</span>
+        <span className="truncate text-sm">
+          <span dir="auto" className="font-bold">
+            {stationHashtag(stationTitle, language)}
+          </span>
+          {" · "}
+          {t("share.wallTrendCount", { count: trend.count })}
         </span>
-        <span className="text-sm">{t("share.wallTrendCount", { count: trend.count })}</span>
       </span>
     </button>
   );
