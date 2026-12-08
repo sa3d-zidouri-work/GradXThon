@@ -202,7 +202,7 @@ export const momentsMessages = defineMessages({
     finaleNamed: "Congratulations, {name}!",
     finale: "Congratulations, graduate!",
     finaleDetail: "Class {batch} celebrates you tonight",
-    fireworksNote: "The fireworks are an extra from the app, not part of the ceremony programme",
+    fireworksNote: "The fireworks are an extra from the app, not part of the ceremony program",
     bigNamed: "Today is your day, {name}!",
     big: "Today is your day!",
     bigDetail: "Station: “{station}”",
