@@ -108,7 +108,8 @@ export function useTourPlayer(steps: TourStep[]) {
     },
     pause: () => setStatus("paused"),
     resume: () => setStatus("playing"),
-    next: () => goTo(stepIndex + 1),
+    // Next on the last step ends the tour, so a paused tour can still finish.
+    next: () => (stepIndex + 1 < steps.length ? goTo(stepIndex + 1) : setStatus("finished")),
     previous: () => goTo(stepIndex - 1),
     stop: () => {
       useDemoScreen.getState().close();

@@ -37,6 +37,7 @@ import { StationCarousel } from "./StationCarousel";
 import { revealCardHeader } from "./card-header-reveal";
 import { bringStationIntoView, isOneColumn, stationViewId } from "./station-view";
 import { TimeMachine } from "./TimeMachine";
+import { tourDockId } from "@/components/moments/tour/tour-page";
 import { TimeMachineBanner } from "./TimeMachineBanner";
 import { TodayCaption } from "./TodayCaption";
 
@@ -91,10 +92,14 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             timeMachineOpen={timeMachineOpen}
             onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
           />
-          <NightAliveButton />
-          <div className="flex gap-2 *:flex-1 *:basis-0">
-            <OpeningShowButton />
-            <NightFilmButton />
+          {/* The judge tour's bar docks here on wide screens; the shows step aside meanwhile. */}
+          <div id={tourDockId} className="peer empty:hidden" />
+          <div className="flex flex-col gap-4 lg:peer-[:not(:empty)]:hidden">
+            <NightAliveButton />
+            <div className="flex gap-2 *:flex-1 *:basis-0">
+              <OpeningShowButton />
+              <NightFilmButton />
+            </div>
           </div>
           {timeMachineOpen && <TimeMachine now={now} onJump={showCardAfterJump} />}
           <RunningTrack

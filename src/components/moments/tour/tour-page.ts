@@ -11,9 +11,13 @@ import { translate } from "@/i18n/translate";
 
 /** The tour bar's DOM id, so the glide can keep the target clear of it. */
 export const tourBarId = "judge-tour-bar";
+/** The side-column spot the tour bar docks into on wide screens. */
+export const tourDockId = "judge-tour-dock";
 
 /** Room left above the target for the time machine banner at the top of the screen. */
 const TOP_GAP_PX = 72;
+/** Room kept below the target on wide screens for the card's previous and next bar. */
+const NAV_ROOM_PX = 96;
 /** A canvas shorter than this is the card's 3D object, not the station's scene. */
 const MIN_SCENE_HEIGHT_PX = 200;
 
@@ -51,8 +55,11 @@ export function glideToScene(): boolean {
   const target = findTarget();
   if (!target) return false;
   const box = target.getBoundingClientRect();
-  const barTop = document.getElementById(tourBarId)?.getBoundingClientRect().top;
-  const bottomEdge = (barTop ?? window.innerHeight) - 12;
+  // On phones the tour bar docks at the bottom; on wide screens it sits in the side column.
+  const bar = document.getElementById(tourBarId);
+  const barAtBottom = bar !== null && getComputedStyle(bar).position === "fixed";
+  const bottomEdge =
+    (barAtBottom ? bar.getBoundingClientRect().top : window.innerHeight - NAV_ROOM_PX) - 12;
   // Show the whole target with what comes just before it, or its top when it is too tall.
   const fits = box.height <= bottomEdge - TOP_GAP_PX;
   const shift = fits ? box.bottom - bottomEdge : box.top - TOP_GAP_PX;
