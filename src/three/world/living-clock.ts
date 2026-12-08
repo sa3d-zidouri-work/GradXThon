@@ -1,6 +1,6 @@
 // The living clock: turns a moment into how the 3D world looks. The sky color and sunlight
 // follow the real sun over the stadium; the show (stage, beams) runs during the ceremony and
-// dimly at the rehearsal; the stands fill from gate opening to the start. Light mode uses the
+// dimly at the rehearsal; the stands fill from guest reception to the start. Light mode uses the
 // daylight look: the ceremony day's afternoon sun with the show and stands as they are now.
 // Plain functions, no React. Feature 44. Owner: stream 5 (3D stadium and world).
 import { Color } from "three";
@@ -26,8 +26,11 @@ interface Place {
 }
 
 const minute = 60_000;
-/** Gates open three hours before the start (5 PM for an 8 PM ceremony). */
-const gatesOpenMinutes = 180;
+/**
+ * Guests are received three hours before the start (5 PM for an 8 PM ceremony); cars enter the
+ * campus an hour earlier, but the stands only fill once reception opens.
+ */
+const guestReceptionMinutes = 180;
 const ceremonyMinutes = 150;
 /** Light mode's sun: five hours before the start (3 PM for an 8 PM ceremony). */
 const daylightLeadMinutes = 300;
@@ -87,10 +90,10 @@ export function showLevel(now: number, meta: JourneyMeta): number {
   return Math.max(ceremony, rehearsal * 0.5);
 }
 
-/** How full the stands are: filling from gate opening to the start, emptying after. */
+/** How full the stands are: filling from guest reception to the start, emptying after. */
 export function crowdLevel(now: number, meta: JourneyMeta): number {
   const start = meta.ceremonyStartsAt;
-  const opens = start - gatesOpenMinutes * minute;
+  const opens = start - guestReceptionMinutes * minute;
   const ends = start + ceremonyMinutes * minute;
   if (now < opens || now > ends + 60 * minute) return 0;
   if (now < start) return (now - opens) / (start - opens);
