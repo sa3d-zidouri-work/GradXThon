@@ -1,7 +1,8 @@
 // The snapshot step at the end of every station card: once the graduate reaches the station,
-// they take or choose a photo (or keep the stamp alone), see it framed in KFUPM colors with the
-// station's name, and share it; until then it says when it opens. Below it, the classmates who
-// shared here and the way into the class wall. Station snapshots feature.
+// they take a photo with the in-app camera inside the station's frame, choose one, or keep the
+// stamp alone, see it framed in KFUPM colors with the station's name, and share it; until then
+// it says when it opens. Below it, the classmates who shared here and the way into the class
+// wall. Station snapshots feature.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -14,6 +15,7 @@ import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { isSnapshotOpen } from "@/station-photos/snapshot-rules";
+import { StationCamera } from "./camera/StationCamera";
 import { ClassmatesStrip } from "./ClassmatesStrip";
 import { PhotoPickButtons } from "./PhotoPickButtons";
 import { CameraIcon } from "./snapshot-icons";
@@ -79,6 +81,7 @@ export function StationSnapshot({ station, profile, now }: StationSnapshotProps)
           personName={displayName(profile, meta.batch, language)}
         />
       )}
+      {isOpen && <StationCamera picker={picker} station={station} now={now} />}
       {isOpen && <ClassmatesStrip stationId={station.id} posts={posts} />}
       {isOpen && <p className="text-xs text-ink-quiet">{t("share.photoPrivacy")}</p>}
     </section>
