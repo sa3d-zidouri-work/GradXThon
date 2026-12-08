@@ -80,7 +80,7 @@ export function JourneyAlbum({ stations, now }: { stations: StationView[]; now: 
         </h2>
         <p className="text-ink-quiet">{t("share.albumProgress", { done, count })}</p>
       </div>
-      <ol className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+      <ol className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {stations.map((station) => (
           <li key={station.id}>
             <AlbumTile
@@ -150,7 +150,7 @@ function AlbumTile({
       ) : (
         <LockIcon className="size-6" />
       )}
-      <span className="absolute inset-x-1.5 bottom-1.5 truncate rounded-full bg-black/60 px-2 py-0.5 text-[0.7rem] font-bold text-white">
+      <span className="absolute inset-x-1.5 bottom-1.5 line-clamp-2 rounded-xl bg-black/60 px-2 py-0.5 text-[0.7rem] leading-tight font-bold text-white">
         {station.order}. {station.title}
       </span>
     </button>

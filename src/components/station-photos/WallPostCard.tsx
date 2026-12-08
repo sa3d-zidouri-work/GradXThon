@@ -34,7 +34,7 @@ export function WallPostCard({ post, station, author, now }: WallPostCardProps) 
           <img src={post.photoUrl} alt="" loading="lazy" className="w-full object-cover" />
         ) : (
           <div className="grid aspect-[5/4] place-items-center bg-brand-deep text-gold">
-            <span className="flex size-32 -rotate-12 flex-col items-center justify-center gap-1 rounded-full border-4 border-double border-gold">
+            <span className="flex size-28 -rotate-12 flex-col items-center justify-center gap-1 rounded-full border-4 border-double border-gold">
               <StampIcon className="size-7" />
               <span className="font-display text-4xl leading-none font-bold">{station.order}</span>
             </span>
