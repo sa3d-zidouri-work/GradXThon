@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from "react";
 import type { StationView } from "@/contracts/engine";
 import { CloseIcon } from "@/components/shell/icons";
 import { useT } from "@/i18n/use-t";
-import { pictureUrl } from "@/station-photos/snapshot-library";
 import { frameLayouts } from "../frame/frame-layout";
 import { useFrameWords } from "../use-frame-words";
 import { LiveControls, ReviewControls } from "./CameraControls";
@@ -52,7 +51,8 @@ export function CameraScreen(props: CameraScreenProps) {
   const closeButton = useRef<HTMLButtonElement>(null);
   const [timerOn, setTimerOn] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
-  const [taken, setTaken] = useState<Blob | null>(null);
+  /** The still and the link that shows it; the link is freed when the still changes. */
+  const [taken, setTaken] = useState<{ photo: Blob; url: string } | null>(null);
   const [flashes, setFlashes] = useState(0);
   const timers = useRef<number[]>([]);
 
@@ -60,7 +60,7 @@ export function CameraScreen(props: CameraScreenProps) {
     const photo = await camera.capture();
     if (!photo) return;
     setFlashes((count) => count + 1);
-    setTaken(photo);
+    setTaken({ photo, url: URL.createObjectURL(photo) });
   };
 
   /** Counts 3, 2, 1 over the frame, then shoots. */
@@ -82,8 +82,19 @@ export function CameraScreen(props: CameraScreenProps) {
     return () => pending.forEach((timer) => window.clearTimeout(timer));
   }, []);
 
+  useEffect(
+    () => () => {
+      if (taken) URL.revokeObjectURL(taken.url);
+    },
+    [taken],
+  );
+
+  // Focus lands on the close button once, when the camera opens.
   useEffect(() => {
     closeButton.current?.focus();
+  }, []);
+
+  useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
@@ -137,7 +148,7 @@ export function CameraScreen(props: CameraScreenProps) {
           {taken && (
             // eslint-disable-next-line @next/next/no-img-element -- a still taken on the device
             <img
-              src={pictureUrl(taken)}
+              src={taken.url}
               alt={t("share.cameraTakenAlt", { station: station.title })}
               className="absolute object-cover"
               style={{ ...windowBox, objectPosition: "50% 40%" }}
@@ -183,7 +194,7 @@ export function CameraScreen(props: CameraScreenProps) {
       {/* One height for both rows, so the frame stays put after the shot. */}
       <footer className="box-content flex min-h-20 items-center px-4 pt-4 pb-[max(env(safe-area-inset-bottom),1rem)]">
         {taken ? (
-          <ReviewControls onRetake={() => setTaken(null)} onUse={() => props.onUse(taken)} />
+          <ReviewControls onRetake={() => setTaken(null)} onUse={() => props.onUse(taken.photo)} />
         ) : (
           <LiveControls
             shutter={shutter}

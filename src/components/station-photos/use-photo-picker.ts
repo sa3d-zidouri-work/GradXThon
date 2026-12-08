@@ -18,6 +18,8 @@ export function usePhotoPicker(stationId: string, now: number, current: MySnapsh
   const [isBusy, setIsBusy] = useState(false);
   const [couldNotRead, setCouldNotRead] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
+  /** One photo is read at a time: a second pick while one is read is ignored. */
+  const isReading = useRef(false);
 
   const keep = async (photo: Blob | null) => {
     await saveSnapshot({ stationId, takenAt: now, photo, onWall: current?.onWall ?? false });
@@ -27,7 +29,8 @@ export function usePhotoPicker(stationId: string, now: number, current: MySnapsh
   const onPicked = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = ""; // picking the same file again still counts
-    if (!file) return;
+    if (!file || isReading.current) return;
+    isReading.current = true;
     setIsBusy(true);
     setCouldNotRead(false);
     try {
@@ -35,6 +38,7 @@ export function usePhotoPicker(stationId: string, now: number, current: MySnapsh
     } catch {
       setCouldNotRead(true);
     } finally {
+      isReading.current = false;
       setIsBusy(false);
     }
   };
