@@ -16,9 +16,11 @@ export const processionLook = {
   flagLead: 2.5,
   /** On weak devices only every third graduate is drawn. */
   liteStride: 3,
-  /** The walk-with-me ride joins your walk this many simulated seconds before the stage. */
-  rideLeadSeconds: 20,
-  /** The ride plays at a brisk walk, so the way to the exit gate does not drag. */
+  /** After walking in, the ride shows you seated for this many simulated seconds... */
+  rideSeatedSeconds: 4,
+  /** ...then moves on to this many simulated seconds before you stand up. */
+  rideStandUpLeadSeconds: 3,
+  /** The ride plays the line's slow march pace at twice its speed: an everyday human walk. */
   rideSpeed: 2,
   /** Simulated seconds shown before your moment when the scene opens, in real time. */
   previewLeadSeconds: 20,

@@ -1,8 +1,9 @@
-// Ride the march: where the camera stands for each way of watching your own walk. Through
-// your eyes; just behind you, so you see yourself pass the stage; from the family stands,
-// like a parent filming with a zoom from a seat ahead of you; or from above, high over your
-// line on the carpet. "auto" cuts between them like a broadcast: above while the line
-// approaches, behind you across the stage, the stands after it, above again to the exit.
+// Ride the march: where the camera stands for each way of watching your own walk, and how
+// softly it follows you. Through your eyes; behind you over your right shoulder, like a
+// third-person game camera, so you see yourself stand up, walk the march and pass the stage;
+// from the family stands, like a parent filming with a zoom from a seat ahead of you; or
+// from above, high over your line on the carpet. "auto" follows you from behind all the way
+// and cuts to the stands for the moments just after you pass the stage.
 // Plain math, no 3D objects, so it can be tested. Feature 15. Owner: stream 6.
 import type { Vec3 } from "@/contracts/scene";
 import type { FigurePose } from "@/three/figures/figure-pose";
@@ -13,16 +14,34 @@ export type CameraView = "eyes" | "behind" | "stands" | "above";
 export type RideView = "auto" | CameraView;
 export const rideViews: RideView[] = ["auto", "eyes", "behind", "stands", "above"];
 
-/** Where each view stands relative to you, on wide and narrow (portrait) screens. */
+/**
+ * Where each view stands relative to you, on wide and narrow (portrait) screens: meters
+ * behind, height (above your eyes for "eyes", above the ground otherwise) and meters to your
+ * right. The drone flies off to your left, so it never hides you behind your head.
+ */
 const chase = {
-  eyes: { wide: { behind: 3, lift: 1.2 }, narrow: { behind: 4.5, lift: 1.8 } },
-  behind: { wide: { behind: 6, lift: 3.2 }, narrow: { behind: 7.5, lift: 3.8 } },
-  above: { wide: { behind: 14, lift: 20 }, narrow: { behind: 16, lift: 26 } },
+  eyes: { wide: { behind: 3, lift: 1.2, side: 0 }, narrow: { behind: 4.5, lift: 1.8, side: 0 } },
+  behind: {
+    wide: { behind: 3.4, lift: 2.2, side: 0.45 },
+    narrow: { behind: 4.4, lift: 2.6, side: 0.3 },
+  },
+  above: { wide: { behind: 14, lift: 20, side: -7 }, narrow: { behind: 16, lift: 26, side: -7 } },
 };
-/** The drone flies off to one side of the line, so it never hides you behind your head. */
-const aboveSideways = 7;
-/** How far ahead each view looks, in meters. */
-const lookAhead = { eyes: 10, behind: 2, above: 8 };
+/** How far ahead each view looks, in meters, and at what height above the ground. */
+const lookAhead = { eyes: 10, behind: 3.5, above: 8 };
+const aimHeight = { eyes: 1, behind: 1.4, above: 0 };
+
+/**
+ * How softly each view follows you, in seconds a spring takes to settle (chase-follow.ts):
+ * its heading turning after yours, where it stands, and where it aims. The stands camera
+ * sits still in its seat and only pans after you.
+ */
+export const followTimes: Record<CameraView, { turn: number; move: number; aim: number }> = {
+  eyes: { turn: 0.3, move: 0.1, aim: 0.12 },
+  behind: { turn: 0.6, move: 0.22, aim: 0.2 },
+  stands: { turn: 0, move: 0, aim: 0.35 },
+  above: { turn: 1.2, move: 0.6, aim: 0.5 },
+};
 
 /** The stands camera sits this many rows up, in a seat about this far ahead of you. */
 const standsRow = 5;
@@ -35,10 +54,7 @@ export const standsReach = 45;
 
 /** Which camera "auto" uses, from how long until (or since) your stage crossing. */
 export function directedView(msToCrossing: number): CameraView {
-  if (msToCrossing > 12_000) return "above";
-  if (msToCrossing > -6_000) return "behind";
-  if (msToCrossing > -30_000) return "stands";
-  return "above";
+  return msToCrossing <= -6_000 && msToCrossing > -30_000 ? "stands" : "behind";
 }
 
 const forward = (pose: FigurePose): [number, number] => [
@@ -86,18 +102,19 @@ export function rideShot(
     const distance = Math.hypot(seat[0] - pose.x, seat[1] - ground - 1, seat[2] - pose.z);
     return { position: seat, target: [pose.x, ground + 1, pose.z], zoom: zoomFor(distance) };
   }
-  const { behind, lift } = chase[view][narrow ? "narrow" : "wide"];
-  const sideways = view === "above" ? aboveSideways : 0;
+  const { behind, lift, side } = chase[view][narrow ? "narrow" : "wide"];
   const eyes = ground + figureEyeHeight - (pose.seated ? seatedDrop : 0);
   const height = view === "eyes" ? eyes + lift : ground + lift;
   const ahead = lookAhead[view];
+  // Over the shoulder the camera looks straight ahead, so you stand a little off center.
+  const aimSide = view === "behind" ? side : 0;
   return {
-    position: [
-      pose.x - dirX * behind + dirZ * sideways,
-      height,
-      pose.z - dirZ * behind - dirX * sideways,
+    position: [pose.x - dirX * behind - dirZ * side, height, pose.z - dirZ * behind + dirX * side],
+    target: [
+      pose.x + dirX * ahead - dirZ * aimSide,
+      ground + aimHeight[view],
+      pose.z + dirZ * ahead + dirX * aimSide,
     ],
-    target: [pose.x + dirX * ahead, ground + (view === "above" ? 0 : 1), pose.z + dirZ * ahead],
     zoom: null,
   };
 }

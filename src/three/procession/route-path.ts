@@ -1,5 +1,7 @@
-// The procession route from data/procession.json as a walkable path: total length, where
-// the stage crossing falls on it, and the point and heading at any distance along it.
+// Walkable paths: a line of ground points with its total length and the point and heading
+// at any distance along it. The procession route from data/procession.json is one, and also
+// knows where the stage crossing falls on it; each graduate's way from the chair to the
+// line-up point is another (way-to-line.ts).
 // Feature 10. Owner: stream 6 (procession and figures).
 import type { GroundPoint } from "@/contracts/data-files";
 import { headingToward } from "@/three/figures/figure-pose";
@@ -11,13 +13,17 @@ export interface RoutePoint {
   heading: number;
 }
 
-export interface RoutePath {
+export interface WalkPath {
+  points: GroundPoint[];
   start: GroundPoint;
   end: GroundPoint;
   length: number;
+  pointAt(distance: number): RoutePoint;
+}
+
+export interface RoutePath extends WalkPath {
   /** Distance from the start to the point of the route closest to the stage crossing. */
   stageDistance: number;
-  pointAt(distance: number): RoutePoint;
 }
 
 interface Segment {
@@ -59,9 +65,9 @@ function closestDistance(segments: Segment[], target: GroundPoint): number {
   return best.distance;
 }
 
-export function createRoutePath(points: GroundPoint[], stageCrossing: GroundPoint): RoutePath {
+export function createWalkPath(points: GroundPoint[]): WalkPath {
   const segments = toSegments(points);
-  if (segments.length === 0) throw new Error("The procession route needs two different points.");
+  if (segments.length === 0) throw new Error("A walk needs two different points.");
   const last = segments[segments.length - 1];
   const length = last.startsAt + last.length;
 
@@ -77,11 +83,12 @@ export function createRoutePath(points: GroundPoint[], stageCrossing: GroundPoin
     };
   };
 
+  return { points, start: segments[0].from, end: last.to, length, pointAt };
+}
+
+export function createRoutePath(points: GroundPoint[], stageCrossing: GroundPoint): RoutePath {
   return {
-    start: segments[0].from,
-    end: last.to,
-    length,
-    stageDistance: closestDistance(segments, stageCrossing),
-    pointAt,
+    ...createWalkPath(points),
+    stageDistance: closestDistance(toSegments(points), stageCrossing),
   };
 }

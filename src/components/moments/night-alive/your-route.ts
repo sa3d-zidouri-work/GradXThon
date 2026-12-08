@@ -123,7 +123,7 @@ export function buildYourRoute(
   add("to-seat", toSeat.track.points, toSeat.startsAt, toSeat.endsAt);
   const leavesSeatAt = procession.timeline.leavesSeatAt(walker);
   add("seated", [seatPoint], toSeat.endsAt, leavesSeatAt);
-  const marchPath = [seatPoint, ...data.procession.route];
+  const marchPath = [...walker.wayToLine.points, ...data.procession.route.slice(1)];
   const outAt = procession.timeline.throughExitGateAt(walker);
   add("marching", marchPath, leavesSeatAt, outAt);
   if (plan.exit) {

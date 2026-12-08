@@ -5,7 +5,7 @@
 // Features 10, 14 (view) and 15. Owner: stream 6 (procession and figures).
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import type { StationSceneProps } from "@/contracts/scene";
 import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
@@ -32,6 +32,20 @@ import { YouInProcession } from "./YouInProcession";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/**
+ * The scene's box, ticking the clock while it is on screen. It lives inside the full-screen
+ * stage, which draws it again in front of the page, so it always watches the box being shown.
+ */
+function TickingScene({ children }: { children: ReactNode }) {
+  const scene = useRef<HTMLDivElement>(null);
+  useClockTicker(useOnScreen(scene));
+  return (
+    <div ref={scene} className="relative h-full w-full">
+      {children}
+    </div>
+  );
+}
+
 export function ProcessionScene({ profile, graduate, tier, now }: StationSceneProps) {
   const language = useLanguage();
   // The chosen language's data, the same language as the graduate's own record, so the march
@@ -46,14 +60,12 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
   const screenMessage =
     onStage && name ? yourMomentMessage(name, collegeName, language) : undefined;
 
-  const scene = useRef<HTMLDivElement>(null);
-  useClockTicker(useOnScreen(scene));
   useEffect(() => openProcessionClock(plan, now, prefersReducedMotion()), [plan, now]);
   useEffect(() => stopWalkWithMe, []);
 
   return (
     <FullScreenStage buttonPlace="end-2 top-12">
-      <div ref={scene} className="relative h-full w-full">
+      <TickingScene>
         {tier === "flat" ? (
           <ProcessionMap2D plan={plan} seating={data.seating} />
         ) : (
@@ -78,7 +90,7 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
           timeZone={data.meta.timeZone}
           canRide={tier !== "flat"}
         />
-      </div>
+      </TickingScene>
     </FullScreenStage>
   );
 }

@@ -1,6 +1,7 @@
 // The procession's controls over the scene: the clock, the live tag, your moment,
 // play and pause, a scrubber across the whole procession, playback speed, and the
-// walk-with-me ride with the views it watches from. On a phone-wide scene (the controls
+// walk-with-me ride with the views it watches from (the clock hides while the ride walks you
+// in, before the night's moment moves on). On a phone-wide scene (the controls
 // are a @container) the chips and the bar shrink to slim rows, so the walker stays in view.
 // Its words and times are in Arabic or English. Features 10, 14 (view) and 15. Owner: stream 6.
 "use client";
@@ -52,8 +53,8 @@ const button =
 
 export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionControlsProps) {
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
-  const { from, to, playing, speed, riding, rideView, seek, setPlaying, setSpeed, setRideView } =
-    useProcessionClock();
+  const { from, to, playing, speed, riding, rideView, walkInSeconds } = useProcessionClock();
+  const { seek, setPlaying, setSpeed, setRideView } = useProcessionClock.getState();
   const language = useLanguage();
   const t = useT();
   const clockTime = (moment: number) =>
@@ -69,7 +70,9 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
   return (
     <div className="@container pointer-events-none absolute inset-0 flex flex-col justify-between gap-2 p-2 text-sm">
       <div className="flex flex-wrap items-start gap-2 @max-md:gap-1 @max-md:text-xs">
-        <span className={`${chip} font-bold tabular-nums`}>{clockTime(time)}</span>
+        {walkInSeconds === null && (
+          <span className={`${chip} font-bold tabular-nums`}>{clockTime(time)}</span>
+        )}
         {live && (
           <span className="rounded bg-red-700 px-2 py-1 font-bold @max-md:px-1.5 @max-md:py-0.5">
             ● {t("procession.live")}

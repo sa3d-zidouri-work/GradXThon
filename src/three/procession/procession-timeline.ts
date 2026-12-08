@@ -1,5 +1,6 @@
 // Where each graduate of the line is at any moment of ceremony night, by the organizers' rule:
-// seated through the program, then lining up at the start of the route, walking it past the
+// seated through the program, then out of the chairs by the aisles (way-to-line.ts) to the
+// start of the route, lining up there, walking it past the
 // stage without stopping, leaving it for their group's exit gate (the engine's exit walk) and
 // gone once through it.
 // The line moves at the stage pace: place p crosses the stage at the engine's time for p,
@@ -8,12 +9,14 @@
 import type { GroundPoint } from "@/contracts/data-files";
 import type { ExitWalk } from "@/engine";
 import { type FigurePose, headingToward } from "@/three/figures/figure-pose";
-import type { RoutePath } from "./route-path";
+import type { RoutePath, WalkPath } from "./route-path";
 
 export interface Walker {
   /** Place in line; 0 crosses the stage first. */
   position: number;
   seat: GroundPoint;
+  /** From the seat to the start of the route, around the other chairs. */
+  wayToLine: WalkPath;
   /** Where this walker's group leaves the route and the exit gate it walks to. */
   exit: ExitWalk;
 }
@@ -38,11 +41,9 @@ export interface ProcessionTimeline {
   poseAt(walker: Walker, time: number, pose: FigurePose): void;
 }
 
-const gap = (a: GroundPoint, b: GroundPoint) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-
 export function createProcessionTimeline(input: TimelineInput): ProcessionTimeline {
   const { route, crossingAt, speed, facing } = input;
-  const toStart = (walker: Walker) => gap(walker.seat, route.start);
+  const toStart = (walker: Walker) => walker.wayToLine.length;
   const seconds = (meters: number) => (meters / speed) * 1000;
 
   const routeDistanceAt = (walker: Walker, time: number) =>
@@ -67,7 +68,8 @@ export function createProcessionTimeline(input: TimelineInput): ProcessionTimeli
       [pose.x, pose.z] = walker.seat;
       pose.heading = headingToward(...walker.seat, ...facing);
     } else if (trip < beforeRoute) {
-      moveBetween(walker.seat, route.start, trip / beforeRoute, pose);
+      const point = walker.wayToLine.pointAt(trip);
+      [pose.x, pose.z, pose.heading] = [point.x, point.z, point.heading];
     } else if (trip <= leavesRoute || offRouteMeters === 0) {
       const point = route.pointAt(trip - beforeRoute);
       [pose.x, pose.z, pose.heading] = [point.x, point.z, point.heading];

@@ -1,6 +1,6 @@
 // What the procession's buttons do to its clock: open on the right moment, jump to your
-// moment, follow the real time on ceremony night, and start the walk-with-me ride and pick
-// where it watches from.
+// moment, follow the real time on ceremony night, and start the walk-with-me ride (your walk
+// in to your chair, then the march from the moment you stand up) and pick where it watches from.
 // Features 10, 14 (view) and 15. Owner: stream 6 (procession and figures).
 import { useProcessionClock } from "./procession-clock";
 import { processionLook } from "./procession-look";
@@ -61,16 +61,38 @@ export function followRealTime(now: number) {
   clock.setPlaying(true);
 }
 
-/** Rides along with your figure from just before the stage, past it and out of the exit gate. */
+/**
+ * Rides along with your figure: in from your arrival gate to your chair while everyone else
+ * sits waiting, then on from the moment you stand up, past the stage and out.
+ */
 export function startWalkWithMe(plan: ProcessionPlan) {
   const walker = yourWalker(plan);
   if (!walker) return;
-  const joinAt = yourCrossingAt(plan) - processionLook.rideLeadSeconds * 1000;
   const clock = useProcessionClock.getState();
-  clock.seek(Math.max(plan.timeline.leavesSeatAt(walker), joinAt));
+  if (plan.walkIn) {
+    clock.seek(plan.window.from);
+    clock.setWalkInSeconds(0);
+  } else {
+    seekToStandUp(plan);
+  }
   clock.setSpeed(processionLook.rideSpeed);
   clock.setPlaying(true);
   clock.setRiding(true);
+}
+
+function seekToStandUp(plan: ProcessionPlan) {
+  const walker = yourWalker(plan);
+  if (!walker) return;
+  const standUpAt = plan.timeline.leavesSeatAt(walker);
+  useProcessionClock.getState().seek(standUpAt - processionLook.rideStandUpLeadSeconds * 1000);
+}
+
+/** Once you have walked in and sat a moment, the night moves on to when you stand up. */
+export function moveOnAfterWalkIn(plan: ProcessionPlan) {
+  const { walkInSeconds } = useProcessionClock.getState();
+  if (!plan.walkIn || walkInSeconds === null) return;
+  const seatedFor = walkInSeconds - plan.walkIn.length / plan.marchSpeed;
+  if (seatedFor > processionLook.rideSeatedSeconds) seekToStandUp(plan);
 }
 
 /** The camera the ride watches from at this moment, or null when not riding. */
@@ -83,5 +105,6 @@ export function rideCameraView(plan: ProcessionPlan): CameraView | null {
 export function stopWalkWithMe() {
   const clock = useProcessionClock.getState();
   clock.setRiding(false);
+  clock.setWalkInSeconds(null);
   clock.setSpeed(1);
 }

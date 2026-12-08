@@ -1,28 +1,41 @@
-// Walk with me, ride the march: the camera follows your walk from just before the stage,
-// past it with the line and out of the exit gate, watching from the view picked in the
-// controls (ride-views.ts): your eyes, behind you, the family stands or above. A change of
-// view is a cut, like a broadcast; within a view the camera glides after you. After the
-// ride the stadium's camera controls fly back to the station's view. On a narrow (portrait)
-// screen the close views step back and widen the lens, so you and the path ahead stay in
-// the frame. Feature 15. Owner: stream 6.
+// Walk with me, ride the march: the camera follows you in from your arrival gate to your
+// chair, then from the moment you stand up, along the aisle, round the march past the stage
+// and out until you reach the stands on your way to the exit gate,
+// watching from the view picked in the controls (ride-views.ts): your eyes, behind you, the
+// family stands or above. A change of view is a cut, like a broadcast; within a view the
+// camera rides on springs like a third-person game camera (chase-follow.ts): its heading
+// trails yours, so corners swing it round behind you, and it never jerks or overshoots.
+// After the ride the stadium's camera controls fly back to the station's view. On a narrow
+// (portrait) screen the close views step back and widen the lens, so you and the path ahead
+// stay in the frame. Feature 15. Owner: stream 6.
 "use client";
 
 import type { CameraControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
-import { type PerspectiveCamera, Vector3 } from "three";
+import type { PerspectiveCamera } from "three";
 import type { CameraShot, Vec3 } from "@/contracts/scene";
 import { createFigurePose } from "@/three/figures/figure-pose";
-import { rideCameraView, stopWalkWithMe, yourWalker } from "./procession-actions";
+import { createSpring, dampAngle, dampSpring, snapSpring, type Spring } from "./chase-follow";
+import { stands } from "@/three/stadium/stadium-shape";
+import { moveOnAfterWalkIn, rideCameraView, stopWalkWithMe, yourCrossingAt, yourWalker } from "./procession-actions";
 import { useProcessionClock } from "./procession-clock";
 import type { ProcessionPlan } from "./procession-plan";
-import { type CameraView, rideShot, standsReach, standsSeatAhead } from "./ride-views";
+import {
+  type CameraView,
+  followTimes,
+  rideShot,
+  standsReach,
+  standsSeatAhead,
+} from "./ride-views";
+import { ovalRadius } from "./walk-in";
+import { poseYou } from "./your-pose";
 
 /** The lens is widened until the view spans at least this many degrees side to side. */
 const minSideViewDegrees = 70;
 const maxLensDegrees = 85;
-/** How quickly the camera catches up with you; higher is snappier. */
-const followRate = 4;
+/** How quickly the lens zooms to a new view's angle; higher is snappier. */
+const zoomRate = 4;
 
 /** The vertical lens angle that keeps at least minSideViewDegrees across at this aspect. */
 function lensFor(aspect: number, baseFov: number): number {
@@ -32,8 +45,17 @@ function lensFor(aspect: number, baseFov: number): number {
 }
 
 const pose = createFigurePose();
-const wanted = new Vector3();
-const aim = new Vector3();
+const chasePose = createFigurePose();
+const springs = () => [createSpring(), createSpring(), createSpring()];
+
+/** Moves three springs toward a point; a cut puts them there at once. */
+function follow(axes: Spring[], goal: Vec3, smoothTime: number, delta: number, isCut: boolean) {
+  axes.forEach((axis, index) => {
+    if (isCut || smoothTime === 0) snapSpring(axis, goal[index]);
+    else dampSpring(axis, goal[index], smoothTime, delta);
+  });
+  return axes.map((axis) => axis.value) as Vec3;
+}
 
 interface RideAlongCameraProps {
   plan: ProcessionPlan;
@@ -47,8 +69,9 @@ export function RideAlongCamera({ plan, shot }: RideAlongCameraProps) {
     view: null as CameraView | null,
     baseFov: 0,
     seat: [0, 0, 0] as Vec3,
-    position: new Vector3(),
-    look: new Vector3(),
+    heading: createSpring(),
+    position: springs(),
+    look: springs(),
   });
 
   useFrame((frame, delta) => {
@@ -67,29 +90,35 @@ export function RideAlongCamera({ plan, shot }: RideAlongCameraProps) {
       state.view = null;
       return;
     }
-    const { time } = useProcessionClock.getState();
-    plan.timeline.poseAt(walker, time, pose);
+    moveOnAfterWalkIn(plan);
+    poseYou(plan, walker, pose);
     if (!state.view) state.baseFov = lens.fov;
     const isCut = view !== state.view;
+    const timing = followTimes[view];
+    // Long frames (a hidden tab coming back) would make the springs leap; cap them.
+    const step = Math.min(delta, 0.1);
+    if (isCut) snapSpring(state.heading, pose.heading);
+    else dampAngle(state.heading, pose.heading, timing.turn, step);
+    Object.assign(chasePose, pose, { heading: state.heading.value });
     const seatDistance = Math.hypot(state.seat[0] - pose.x, state.seat[2] - pose.z);
-    if (view === "stands" && (isCut || seatDistance > standsReach)) state.seat = standsSeatAhead(pose);
-    const next = rideShot(view, pose, lens.aspect < 1, state.seat);
-    wanted.set(...next.position);
-    aim.set(...next.target);
-    const catchUp = isCut || view === "stands" ? 1 : 1 - Math.exp(-followRate * delta);
-    state.position.lerp(wanted, catchUp);
-    state.look.lerp(aim, isCut ? 1 : 1 - Math.exp(-followRate * delta));
+    const isNewSeat = view === "stands" && (isCut || seatDistance > standsReach);
+    if (isNewSeat) state.seat = standsSeatAhead(pose);
+    const next = rideShot(view, chasePose, lens.aspect < 1, state.seat);
+    const [x, y, z] = follow(state.position, next.position, timing.move, step, isCut || isNewSeat);
+    const [lookX, lookY, lookZ] = follow(state.look, next.target, timing.aim, step, isCut);
     state.view = view;
 
     const fov = next.zoom ?? lensFor(lens.aspect, state.baseFov);
     if (Math.abs(lens.fov - fov) > 0.1) {
-      lens.fov = isCut ? fov : lens.fov + (fov - lens.fov) * (1 - Math.exp(-followRate * delta));
+      lens.fov = isCut ? fov : lens.fov + (fov - lens.fov) * (1 - Math.exp(-zoomRate * step));
       lens.updateProjectionMatrix();
     }
-    const [x, y, z] = state.position.toArray();
-    const [lookX, lookY, lookZ] = state.look.toArray();
     controls.setLookAt(x, y, z, lookX, lookY, lookZ, false);
-    if (time >= plan.timeline.throughExitGateAt(walker)) stopWalkWithMe();
+    // The tunnels through the stands are not drawn: the ride ends as you reach them.
+    const { time } = useProcessionClock.getState();
+    const isLeaving = time > yourCrossingAt(plan) && !pose.seated;
+    const atStands = ovalRadius([pose.x, pose.z]) > stands.frontRadius - 1;
+    if ((isLeaving && atStands) || time >= plan.timeline.throughExitGateAt(walker)) stopWalkWithMe();
   });
 
   return null;
