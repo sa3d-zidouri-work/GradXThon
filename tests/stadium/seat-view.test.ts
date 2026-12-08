@@ -3,7 +3,12 @@
 import { describe, expect, it } from "vitest";
 import { getJourneyData } from "@/data";
 import { allSeats } from "@/three/stadium/seat-layout";
-import { chairViewShot, familyViewShot, standViewShot } from "@/three/stadium/seat-view";
+import {
+  blockViewShot,
+  chairViewShot,
+  familyViewShot,
+  standViewShot,
+} from "@/three/stadium/seat-view";
 import { isLifeSizeShot } from "@/three/world/camera-shots";
 
 const { blocks, stage } = getJourneyData().seating;
@@ -35,4 +40,19 @@ describe("seat views", () => {
     expect(shot.target[0]).toBe(seat.x);
     expect(shot.target[2]).toBe(seat.z);
   });
+});
+
+describe("the block close-up on the way into a seat", () => {
+  it.each(blocks.map((block) => [block.id, block] as const))(
+    "%s looks along the block toward the stage from behind and above it",
+    (_, block) => {
+      const shot = blockViewShot(block);
+      const blockSeats = seats.filter((seat) => seat.blockId === block.id);
+      const farEnd = Math.max(...blockSeats.map((seat) => seat.x));
+      expect(shot.position[0]).toBeGreaterThan(farEnd);
+      expect(shot.position[1]).toBeGreaterThan(5);
+      expect(shot.target[0]).toBeLessThan(shot.position[0]);
+      expect(isLifeSizeShot(shot)).toBe(false);
+    },
+  );
 });

@@ -31,6 +31,8 @@ interface WorldCanvasProps {
   lighting?: WorldLighting;
   /** Optional: holds the last frame, for example while the canvas fades away. */
   isPaused?: boolean;
+  /** Optional: the camera drifts slowly around the overview while nobody touches it. */
+  idleOrbit?: boolean;
   children: ReactNode;
 }
 
@@ -46,7 +48,7 @@ const MiniatureEffects = lazy(() =>
 const pixelSteps = { full: [1.5, 1.25, 1], lite: [1, 0.75] };
 
 export function WorldCanvas(props: WorldCanvasProps) {
-  const { shot, tier, view, lighting, isPaused = false, children } = props;
+  const { shot, tier, view, lighting, isPaused = false, idleOrbit, children } = props;
   const isLightPage = usePageTheme() === "light";
   const look = useLivingLook(isLightPage && !lighting);
   const levels = lighting ?? look.lighting;
@@ -85,7 +87,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
         <hemisphereLight args={["#7d8fc9", "#1d1a2e", isFull ? 0.35 : 0.6]} />
         <KeyLight {...look.keyLight} castShadow={isFull} boost={isFull ? 1 : 1.3} />
         {children}
-        <CameraRig shot={shot} view={view} />
+        <CameraRig shot={shot} view={view} idleOrbit={idleOrbit} />
         {isFull && (
           <Suspense fallback={null}>
             <MiniatureEffects tiltShift={!isLifeSize} night={levels.night} />
