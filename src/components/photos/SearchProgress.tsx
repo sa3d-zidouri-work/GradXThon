@@ -10,6 +10,7 @@ import { useT } from "@/i18n/use-t";
 import type { PhotoMatch } from "@/photos/find-my-photos";
 import type { PhotoIndex } from "@/photos/photo-index";
 import { AlbumPhoto } from "./AlbumPhoto";
+import { ModelProgressBar } from "./ModelProgressBar";
 import { photoCount } from "./count-words";
 
 const STEP_MS = 160;
@@ -58,7 +59,7 @@ export function SearchProgress({ phase, selfieUrl, album, matches, onDone }: Sea
           ? t("photos.readingFace")
           : t("photos.searching", { photos: photoCount(t, total) })}
       </p>
-      {phase === "reading" && <p className="text-sm text-white/75">{t("photos.loadingModel")}</p>}
+      {phase === "reading" && <ModelProgressBar className="max-w-sm text-white" />}
       {phase === "scanning" && (
         <div className="grid w-full grid-cols-3 gap-1.5 sm:grid-cols-4">
           {album.photos.map((photo, i) => {
