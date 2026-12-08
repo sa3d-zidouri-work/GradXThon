@@ -65,11 +65,3 @@ export function planOpening(
 export function filmTimeLimitMs(chapter: OpeningChapter): number {
   return (chapter.durationSeconds + 4) * 1000;
 }
-
-/** Station chapters play faster than recorded so the band moves on quickly (Reval, Dec 8). */
-export const chapterSpeed = 1.5;
-
-/** How long a station chapter is on screen at chapter speed. */
-export function shownSeconds(chapter: OpeningChapter): number {
-  return chapter.durationSeconds / chapterSpeed;
-}

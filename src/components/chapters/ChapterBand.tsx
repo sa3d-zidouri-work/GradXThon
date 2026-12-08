@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
 import { useT } from "@/i18n/use-t";
 import { hasSeenChapter, useChapterMemory } from "./chapter-memory";
-import { initialChapterMode, shownSeconds, type Chapter, type ChapterMode } from "./chapter-plan";
+import { initialChapterMode, type Chapter, type ChapterMode } from "./chapter-plan";
 import { useChapterReplay } from "./chapter-replay";
 import { ChapterScreen } from "./ChapterScreen";
 import { AiMadeLabel, FilmCaption, Letterbox, ProgressLine, SkipButton } from "./FilmDecor";
@@ -97,7 +97,7 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
           />
           {chapter.video && <AiMadeLabel />}
           <SkipButton onSkip={finish} />
-          <ProgressLine seconds={shownSeconds(chapter)} />
+          <ProgressLine seconds={chapter.durationSeconds} />
         </motion.section>
       )}
     </div>

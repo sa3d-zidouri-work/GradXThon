@@ -7,7 +7,6 @@ import chaptersJson from "../../data/chapters.json";
 import stationsJson from "../../data/stations.json";
 import {
   filmTimeLimitMs,
-  shownSeconds,
   findChapter,
   initialChapterMode,
   planBandChange,
@@ -105,11 +104,5 @@ describe("planBandChange", () => {
 
   it("changes at once, without a glide, with reduced motion or easy-read", () => {
     expect(planBandChange({ bandTop: 120, isCalm: true })).toBe("instant");
-  });
-});
-
-describe("shownSeconds", () => {
-  it("shows a station chapter faster than it was recorded", () => {
-    expect(shownSeconds({ ...opening, durationSeconds: 6 })).toBe(4);
   });
 });
