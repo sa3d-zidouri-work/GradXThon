@@ -49,6 +49,9 @@ export function CameraRig({ shot, view, idleOrbit = false }: CameraRigProps) {
       maxDistance={900}
       maxPolarAngle={Math.PI / 2.05}
       smoothTime={0.7}
+      // A drag turns the camera with a little weight, like a game camera: it follows the hand
+      // smoothly instead of copying every jitter, and settles after release.
+      draggingSmoothTime={0.22}
       dollyToCursor
     />
   );
