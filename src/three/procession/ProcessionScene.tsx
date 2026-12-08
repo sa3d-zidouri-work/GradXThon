@@ -10,6 +10,7 @@ import type { StationSceneProps } from "@/contracts/scene";
 import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
 import { getJourneyData } from "@/data";
+import { useLanguage } from "@/i18n/use-t";
 import { Stadium } from "@/three/stadium/Stadium";
 import { Surroundings } from "@/three/stadium/Surroundings";
 import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
@@ -30,14 +31,18 @@ import { YouInProcession } from "./YouInProcession";
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ProcessionScene({ profile, graduate, tier, now }: StationSceneProps) {
-  const data = getJourneyData();
+  const language = useLanguage();
+  // The chosen language's data, the same language as the graduate's own record, so the march
+  // group names match; times and places are the same in both languages.
+  const data = getJourneyData(language);
   const plan = getProcessionPlan(data, profile, graduate);
   const shot = getCameraShot(data, "procession");
 
   const onStage = useProcessionClock((clock) => isYourMomentOnStage(plan, clock.time, clock.speed));
   const name = profile.name ?? graduate?.name;
   const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
-  const screenMessage = onStage && name ? yourMomentMessage(name, collegeName) : undefined;
+  const screenMessage =
+    onStage && name ? yourMomentMessage(name, collegeName, language) : undefined;
 
   useClockTicker();
   useEffect(() => openProcessionClock(plan, now, prefersReducedMotion()), [plan, now]);

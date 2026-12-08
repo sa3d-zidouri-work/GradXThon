@@ -1,8 +1,14 @@
-// Ask by voice: the phone's own Arabic speech recognition turns speech into a question.
-// Shown only on browsers that offer it. Feature 31. Owner: stream 9 (helper, live mode and prayer).
+// Ask by voice: the phone's own speech recognition, in Arabic or English as the site is,
+// turns speech into a question. Shown only on browsers that offer it. Feature 31.
+// Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
 import { useRef, useState } from "react";
+import type { Language } from "@/i18n/language";
+import { useLanguage, useT } from "@/i18n/use-t";
+
+/** The speech recognition language for each site language. */
+const listeningLanguage: Record<Language, string> = { ar: "ar-SA", en: "en-GB" };
 
 interface SpeechRecognitionLike {
   lang: string;
@@ -30,6 +36,8 @@ interface VoiceQuestionButtonProps {
 }
 
 export function VoiceQuestionButton({ onHeard, disabled }: VoiceQuestionButtonProps) {
+  const language = useLanguage();
+  const t = useT();
   const [isListening, setIsListening] = useState(false);
   const recognition = useRef<SpeechRecognitionLike | null>(null);
   const SpeechRecognition = findSpeechRecognition();
@@ -41,7 +49,7 @@ export function VoiceQuestionButton({ onHeard, disabled }: VoiceQuestionButtonPr
       return;
     }
     const listener = new SpeechRecognition();
-    listener.lang = "ar-SA";
+    listener.lang = listeningLanguage[language];
     listener.interimResults = false;
     listener.maxAlternatives = 1;
     listener.onresult = (event) => {
@@ -63,7 +71,7 @@ export function VoiceQuestionButton({ onHeard, disabled }: VoiceQuestionButtonPr
       disabled={disabled}
       onClick={toggleListening}
       aria-pressed={isListening}
-      aria-label={isListening ? "إيقاف الاستماع" : "اسأل بصوتك"}
+      aria-label={isListening ? t("helper.stopListening") : t("helper.askByVoice")}
       className={`shrink-0 rounded-full border px-3 py-2 ${
         isListening ? "animate-pulse border-brand bg-brand text-on-brand" : "border-line text-brand"
       }`}

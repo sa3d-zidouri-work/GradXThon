@@ -1,18 +1,21 @@
 // The family page's content: the live companion for ceremony night, the countdown, the date
 // and place, the guest gates, where the graduate sits (with the live 3D stadium), their
-// moment on stage, and where to meet after.
+// moment on stage, and where to meet after, in the chosen language. Its sections arrive one
+// after another, like the lines of a presentation slide.
 // Feature 25 (family share link). Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import dynamic from "next/dynamic";
-import { detailLabels } from "@/components/cards/detail-labels";
 import type { Profile } from "@/contracts/domain";
-import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getCountdown, getStationViews, getYourMoment } from "@/engine";
+import { localeOf } from "@/i18n/language";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { FamilyCompanion } from "./FamilyCompanion";
 import { getFamilyTurn } from "./family-companion";
+import { detailLabelKeys } from "./guest-labels";
 import { GuestGuide } from "./GuestGuide";
 import { useNightPreview } from "./use-night-preview";
 
@@ -25,7 +28,10 @@ const SeatingScene = dynamic(
 const SEATING_STATION_ID = "seating";
 
 export function FamilyGuide({ profile, now }: { profile: Profile; now: number }) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const locale = localeOf(language);
+  const t = useT();
   const { meta } = data;
   const tier = useDeviceTier();
   const graduate = findGraduate(data, profile);
@@ -39,15 +45,24 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
   const countdown = getCountdown(meta.ceremonyStartsAt, time);
   const moment = getYourMoment(data, graduate);
   const isFemale = profile.gender === "female";
-  const who = profile.name?.split(/\s+/)[0] ?? (isFemale ? "خريجتكم" : "خريجكم");
+  const who =
+    profile.name?.split(/\s+/)[0] ??
+    t(isFemale ? "share.yourGraduateFemale" : "share.yourGraduateMale");
   const at = (moment: number) =>
-    formatInZone(moment, meta.timeZone, { dateStyle: "full", timeStyle: "short" });
+    formatInZone(moment, meta.timeZone, { dateStyle: "full", timeStyle: "short" }, locale);
+  const seat = graduate
+    ? t("share.seatWithZone", {
+        row: graduate.seat.row,
+        number: graduate.seat.number,
+        zone: graduate.seat.zone,
+      })
+    : "";
 
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4">
+    <main className="mx-auto flex max-w-3xl stagger-rise flex-col gap-4 p-4">
       <header className="flex flex-col gap-1">
-        <p className="text-brand">دليل العائلة · حفل تخرج الدفعة {meta.batch}</p>
-        <h1 className="text-2xl font-bold">{profile.name ?? who}</h1>
+        <p className="text-brand">{t("share.familyGuideHeading", { batch: meta.batch })}</p>
+        <h1 className="text-2xl font-bold first-letter:uppercase">{profile.name ?? who}</h1>
         {college && (
           <p className="flex w-fit items-center gap-2 rounded-full border border-line-strong px-3 py-1 text-sm">
             <span
@@ -69,31 +84,33 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
         collegeColor={college?.color}
       />
 
-      <section className="rounded-lg border border-line bg-card p-4" aria-label="الموعد">
+      <section
+        className="rounded-lg border border-line bg-card p-4"
+        aria-label={t("share.dateSection")}
+      >
         <p className="text-lg font-bold">
           {countdown.isOver
-            ? "بدأ الحفل"
-            : `${countdown.days} يوم ${countdown.hours} ساعة ${countdown.minutes} دقيقة على الحفل`}
+            ? t("share.ceremonyStarted")
+            : t("share.ceremonyCountdown", {
+                days: countdown.days,
+                hours: countdown.hours,
+                minutes: countdown.minutes,
+              })}
         </p>
         <p>{at(meta.ceremonyStartsAt)}</p>
         <p className="text-ink-quiet">{meta.venue}</p>
       </section>
 
       <section className="rounded-lg border border-line p-4">
-        <h2 className="mb-2 text-lg font-bold">دليل الضيوف</h2>
+        <h2 className="mb-2 text-lg font-bold">{t("share.guestGuide")}</h2>
         <GuestGuide stations={data.stations} />
       </section>
 
       <section className="flex flex-col gap-2 rounded-lg border border-line p-4">
         <h2 className="text-lg font-bold">
-          أين {isFemale ? "تجلس" : "يجلس"} {who}؟
+          {t(isFemale ? "share.whereSitsFemale" : "share.whereSitsMale", { who })}
         </h2>
-        <p>
-          في أرض الملعب مع {college?.name}
-          {graduate &&
-            `، الصف ${graduate.seat.row}، المقعد ${graduate.seat.number} (${graduate.seat.zone})`}
-          .
-        </p>
+        <p>{t("share.sitsOnField", { college: college?.name ?? "", seat })}</p>
         {seating && (
           <div className="h-72 overflow-hidden rounded-lg border border-line">
             <SeatingScene
@@ -110,11 +127,13 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
       {moment && (
         <section className="rounded-lg border border-brand p-4">
           <h2 className="text-lg font-bold text-brand">
-            لحظة {isFemale ? "مرورها" : "مروره"} بالمنصة
+            {t(isFemale ? "share.momentTitleFemale" : "share.momentTitleMale")}
           </h2>
           <p>
-            قرابة {formatInZone(moment.startsAt, meta.timeZone, { timeStyle: "short" })}، و
-            {isFemale ? "ترتيبها" : "ترتيبه"} في المسيرة {moment.positionInLine + 1}.
+            {t(isFemale ? "share.momentDetailFemale" : "share.momentDetailMale", {
+              time: formatInZone(moment.startsAt, meta.timeZone, { timeStyle: "short" }, locale),
+              position: moment.positionInLine + 1,
+            })}
           </p>
         </section>
       )}
@@ -125,8 +144,10 @@ export function FamilyGuide({ profile, now }: { profile: Profile; now: number })
           <dl>
             {Object.entries(lastStation.details).map(([key, value]) => (
               <div key={key}>
-                <dt className="text-sm text-ink-quiet">{detailLabels[key] ?? key}</dt>
-                <dd>{Array.isArray(value) ? value.join("، ") : value}</dd>
+                <dt className="text-sm text-ink-quiet">
+                  {detailLabelKeys[key] ? t(detailLabelKeys[key]) : key}
+                </dt>
+                <dd>{Array.isArray(value) ? value.join(t("share.listJoiner")) : value}</dd>
               </div>
             ))}
           </dl>

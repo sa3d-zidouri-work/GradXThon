@@ -11,6 +11,7 @@ import type { StationSceneProps } from "@/contracts/scene";
 import { FlatSeating } from "@/components/stadium/FlatSeating";
 import { SeatViewControls } from "@/components/stadium/SeatViewControls";
 import { getJourneyData } from "@/data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { gateIdFor } from "./gate-lookup";
 import { seatForProfile } from "./seat-layout";
 import { SeatingWorld } from "./SeatingWorld";
@@ -19,13 +20,18 @@ import { useSeatViewLink } from "./use-seat-view-link";
 import { isYourMomentNow, yourMomentMessage } from "./your-moment-screens";
 
 export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps) {
-  const data = getJourneyData();
+  const language = useLanguage();
+  const t = useT();
+  // The chosen language's data, the same language as the graduate's own record, so names
+  // (gate, march group) match; seats and times are the same in both languages.
+  const data = getJourneyData(language);
   const [expanded, setExpanded] = useState(false);
   const namePreview = useStadiumView((state) => state.namePreview);
   const name = profile.name ?? graduate?.name;
   const collegeName = data.colleges.find((college) => college.code === profile.collegeCode)?.name;
   const showName = Boolean(name) && (namePreview || isYourMomentNow(data, graduate, now));
-  const screenMessage = showName && name ? yourMomentMessage(name, collegeName) : undefined;
+  const screenMessage =
+    showName && name ? yourMomentMessage(name, collegeName, language) : undefined;
   const mySeat = seatForProfile(data.seating.blocks, profile, graduate);
   useSeatViewLink(data, mySeat, setExpanded);
 
@@ -35,7 +41,7 @@ export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps
     <div
       className={`@container flex flex-col ${expanded ? "fixed inset-0 z-50 bg-page" : "relative h-full w-full"}`}
       role="region"
-      aria-label="الاستاد ثلاثي الأبعاد"
+      aria-label={t("three.stadiumIn3d")}
       data-stadium-scene
     >
       <div className="relative min-h-0 flex-1">

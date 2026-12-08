@@ -21,7 +21,7 @@ function paint(canvas: HTMLCanvasElement, text: string) {
   context.fill();
   context.stroke();
   context.fillStyle = "#ffffff";
-  context.direction = "rtl";
+  context.direction = document.documentElement.dir === "ltr" ? "ltr" : "rtl";
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.fillText(text, canvas.width / 2, height / 2 + 2);

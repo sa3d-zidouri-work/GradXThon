@@ -1,7 +1,10 @@
 // The button that opens the stadium view full screen and brings it back: a worded pill over
-// wide views, a small square icon on phones so it does not cover the stadium. Feature 12.
+// wide views, a small square icon on phones so it does not cover the stadium. In Arabic and
+// English. Feature 12.
 // Owner: stream 5 (3D stadium and world).
 "use client";
+
+import { useT } from "@/i18n/use-t";
 
 interface FullScreenButtonProps {
   expanded: boolean;
@@ -17,7 +20,8 @@ export function FullScreenButton({
   compact,
   className,
 }: FullScreenButtonProps) {
-  const name = expanded ? "تصغير" : "ملء الشاشة";
+  const t = useT();
+  const name = expanded ? t("stadium.exitFullScreen") : t("stadium.fullScreen");
   const shape = compact
     ? "size-9 justify-center rounded-lg pointer-coarse:size-11"
     : "rounded-full px-3 py-1.5 text-sm pointer-coarse:min-h-11";

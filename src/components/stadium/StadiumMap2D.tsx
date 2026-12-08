@@ -4,6 +4,7 @@
 "use client";
 
 import type { JourneyData } from "@/contracts/domain";
+import { useT } from "@/i18n/use-t";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import {
   halfStraight,
@@ -36,6 +37,7 @@ const home = {
 
 export function StadiumMap2D({ data, collegeCode, mySeat, gateId, onBlockTap }: StadiumMap2DProps) {
   const zoom = useMapZoom(home);
+  const t = useT();
   const { field, stage, gates, blocks } = data.seating;
   const colorOf = (code: string) => data.colleges.find((college) => college.code === code)?.color;
   const myGate = gates.find((gate) => gate.id === gateId);
@@ -50,7 +52,7 @@ export function StadiumMap2D({ data, collegeCode, mySeat, gateId, onBlockTap }: 
         viewBox={zoom.viewBox}
         className="h-full min-h-56 w-full touch-none select-none rounded-lg bg-[#2a2620]"
         role="img"
-        aria-label="خريطة الاستاد: البوابات والمنصة ومناطق جلوس الكليات ومسارك إلى مقعدك"
+        aria-label={t("stadium.mapLabel")}
         {...zoom.handlers}
       >
         <path d={ovalPath(perimeterRadius)} fill="#3c3933" stroke="#c9ccd6" strokeWidth={0.4} />
@@ -98,7 +100,7 @@ export function StadiumMap2D({ data, collegeCode, mySeat, gateId, onBlockTap }: 
           textAnchor="middle"
           fontWeight={700}
         >
-          المنصة
+          {t("stadium.stage")}
         </text>
         {blocks.map((block) => (
           <polygon

@@ -2,8 +2,8 @@
 // hands off to the live 3D stadium in the same frame; without one, the live show fills the
 // screen at once: the stadium lights up, a follow spot finds the graduate's own chair, and
 // their name appears with a cheer. Then it steps aside for the journey, or for ceremony night
-// on the time machine, where the stadium stations come alive ("تخطي" while the show runs; it
-// steps aside once the show's own way-on buttons appear).
+// on the time machine, where the stadium stations come alive ("skip" while the show runs; it
+// steps aside once the show's own way-on buttons appear). The voice speaks the chosen language.
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -12,6 +12,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { filmTimeLimitMs, type OpeningChapter, type OpeningPlan } from "./chapter-plan";
 import { AiMadeLabel, FilmCaption, Letterbox } from "./FilmDecor";
@@ -50,7 +51,8 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
   const isClosing = !useIsPresent();
   const guest = useOpeningGuest();
   const { moment, secondsNow } = useShowMoment(startedAt, offset);
-  const startSound = useOpeningAudio(guest?.words.spoken ?? "");
+  const startSound = useOpeningAudio(guest?.words.spoken ?? "", useLanguage());
+  const t = useT();
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const hasWayOn = phase === "show" && guest !== null && moment >= openingCues.seatFound;
   const liveTheNight = () => {
@@ -167,7 +169,7 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            تخطي
+            {t("chapters.skip")}
           </motion.button>
         )}
       </AnimatePresence>

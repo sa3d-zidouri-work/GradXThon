@@ -1,12 +1,14 @@
 // What the blueprint shows for each station: where the camera rests and what lights up (your
 // lot, your bus line, your walk, your seat, the stage and the march). The station pictures
 // and the night film both read it. The campus stations reuse the campus scene's own plan, so
-// the picture and the 3D view always agree.
+// the picture and the 3D view always agree. Pins are named in Arabic or English.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { lotLabel } from "@/components/exit/lot-label";
 import { findYourLot } from "@/components/exit/your-lot";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { getCampusView } from "@/three/campus/campus-view";
 import { seatForProfile } from "@/three/stadium/seat-layout";
 import { frameGround, type BlueprintCamera } from "./blueprint-camera";
@@ -73,7 +75,12 @@ function stageCorners(data: JourneyData): GroundPoint[] {
   ];
 }
 
-function parkingFocus(data: JourneyData, profile: Profile, tilt: number): BlueprintFocus {
+function parkingFocus(
+  data: JourneyData,
+  profile: Profile,
+  tilt: number,
+  language: Language,
+): BlueprintFocus {
   const lot = findYourLot(data, profile.gender);
   const everyLot = data.parking.lots.flatMap((each) => each.polygon);
   return {
@@ -81,7 +88,14 @@ function parkingFocus(data: JourneyData, profile: Profile, tilt: number): Bluepr
     camera: frameGround([...everyLot, ...fieldCorners(data)], { tilt, padding: 0.12 }),
     lotId: lot?.id ?? null,
     lotCategoryId: lot?.categoryId ?? null,
-    pins: lot ? [{ at: centerOf(lot.polygon), name: `موقفك ${lotLabel(data, lot.id)}` }] : [],
+    pins: lot
+      ? [
+          {
+            at: centerOf(lot.polygon),
+            name: translate(language, "blueprint.yourLot", { lot: lotLabel(data, lot.id) }),
+          },
+        ]
+      : [],
   };
 }
 
@@ -90,11 +104,14 @@ function seatingFocus(
   profile: Profile,
   graduate: Graduate | null,
   tilt: number,
+  language: Language,
 ): BlueprintFocus {
   const seat = seatForProfile(data.seating.blocks, profile, graduate);
   if (!seat) return { ...none, camera: frameGround(fieldCorners(data), { tilt }) };
   const at: GroundPoint = [seat.x, seat.z];
-  const name = graduate ? `صف ${seat.row} · مقعد ${seat.number}` : "منطقة كليتك";
+  const name = graduate
+    ? translate(language, "blueprint.seatPlace", { row: seat.row, number: seat.number })
+    : translate(language, "blueprint.yourCollegeArea");
   return {
     ...none,
     camera: frameGround([at], { tilt, minSpan: 48 }),
@@ -109,15 +126,16 @@ export function stationFocus(
   profile: Profile,
   graduate: Graduate | null,
   stationId: string,
+  language: Language = defaultLanguage,
 ): BlueprintFocus {
   const tilt = tilts[stationId] ?? usualTilt;
-  if (stationId === "parking") return parkingFocus(data, profile, tilt);
-  if (stationId === "seating") return seatingFocus(data, profile, graduate, tilt);
+  if (stationId === "parking") return parkingFocus(data, profile, tilt, language);
+  if (stationId === "seating") return seatingFocus(data, profile, graduate, tilt, language);
   if (stationId === "rehearsal") {
     return {
       ...none,
       camera: frameGround(fieldCorners(data), { tilt, padding: 0.5 }),
-      pins: [{ at: data.seating.stage.center, name: "المنصة" }],
+      pins: [{ at: data.seating.stage.center, name: translate(language, "blueprint.stage") }],
       showsMarch: true,
       showsStage: true,
     };
@@ -127,7 +145,12 @@ export function stationFocus(
     return {
       ...none,
       camera: frameGround(points, { tilt, minSpan: 90, padding: 0.6 }),
-      pins: [{ at: data.procession.stageCrossing, name: "مرورك بالمنصة" }],
+      pins: [
+        {
+          at: data.procession.stageCrossing,
+          name: translate(language, "blueprint.yourStageCrossing"),
+        },
+      ],
       showsMarch: true,
       showsStage: true,
     };

@@ -1,27 +1,30 @@
 // Procession station panel: your place in the line and the times you leave your seat to line
 // up, pass the stage and walk out of the exit gate. The organizers hand out no certificates at
 // the ceremony; the procession is the graduate's moment, so the family knows when to film.
-// Times come from the engine's line-up, the walking from the procession timeline.
+// Times come from the engine's line-up, the walking from the procession timeline. In Arabic
+// and English.
 // Features 10 and 14 (view). Owner: stream 6 (procession and figures).
 "use client";
 
 import type { StationPanelProps } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
 import { getCollegeMoment, getProcessionLineUp, getYourMoment } from "@/engine";
+import { localeOf } from "@/i18n/language";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { yourWalker } from "@/three/procession/procession-actions";
 import { getProcessionPlan } from "@/three/procession/procession-plan";
-import { processionTexts as texts } from "./procession-texts";
-
-const count = (value: number) => value.toLocaleString("ar-SA-u-nu-latn");
 
 export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
+  const t = useT();
+  const count = (value: number) => value.toLocaleString(localeOf(language));
   const exactMoment = getYourMoment(data, graduate);
   const moment = exactMoment ?? getCollegeMoment(data, profile);
   const lineUp = getProcessionLineUp(data);
   const place = moment ? lineUp[moment.positionInLine] : undefined;
-  if (!moment || !place) return <p className="text-ink-quiet">{texts.noPlace}</p>;
+  if (!moment || !place) return <p className="text-ink-quiet">{t("procession.noPlace")}</p>;
 
   const group = data.procession.groups.find((candidate) => candidate.id === place.groupId);
   const collegesInGroup = [
@@ -30,11 +33,19 @@ export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
   const plan = getProcessionPlan(data, profile, graduate);
   const walker = yourWalker(plan);
   const clockTime = (moment: number) =>
-    formatInZone(moment, data.meta.timeZone, { hour: "numeric", minute: "2-digit" });
+    formatInZone(
+      moment,
+      data.meta.timeZone,
+      { hour: "numeric", minute: "2-digit" },
+      localeOf(language),
+    );
   const steps = [
-    { label: texts.leaveSeat, at: walker && plan.timeline.leavesSeatAt(walker) },
-    { label: texts.passStage, at: moment.startsAt },
-    { label: texts.throughExitGate, at: walker && plan.timeline.throughExitGateAt(walker) },
+    { label: t("procession.leaveSeat"), at: walker && plan.timeline.leavesSeatAt(walker) },
+    { label: t("procession.passStage"), at: moment.startsAt },
+    {
+      label: t("procession.throughExitGate"),
+      at: walker && plan.timeline.throughExitGateAt(walker),
+    },
   ];
 
   return (
@@ -43,14 +54,22 @@ export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
       className="flex flex-col gap-2 rounded-lg border border-line p-3"
     >
       <h3 id="procession-place" className="font-bold">
-        {texts.panelTitle}
+        {t("procession.panelTitle")}
       </h3>
       <p>
         {group?.name} ·{" "}
-        {texts.collegeTurn(collegesInGroup.indexOf(place.collegeCode) + 1, collegesInGroup.length)}
+        {t("procession.collegeTurn", {
+          order: collegesInGroup.indexOf(place.collegeCode) + 1,
+          colleges: collegesInGroup.length,
+        })}
       </p>
       {exactMoment && (
-        <p>{texts.placeInLine(count(moment.positionInLine + 1), count(lineUp.length))}</p>
+        <p>
+          {t("procession.placeInLine", {
+            place: count(moment.positionInLine + 1),
+            total: count(lineUp.length),
+          })}
+        </p>
       )}
       <ol className="grid grid-cols-3 gap-2 text-center">
         {steps.map((step, index) => (
@@ -63,8 +82,8 @@ export function ProcessionPanel({ profile, graduate }: StationPanelProps) {
           </li>
         ))}
       </ol>
-      {!exactMoment && <p className="text-sm text-ink-quiet">{texts.approximatePlace}</p>}
-      <p className="text-sm">{texts.familyTip}</p>
+      {!exactMoment && <p className="text-sm text-ink-quiet">{t("procession.approximatePlace")}</p>}
+      <p className="text-sm">{t("procession.familyTip")}</p>
     </section>
   );
 }

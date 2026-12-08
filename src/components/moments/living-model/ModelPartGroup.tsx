@@ -7,6 +7,7 @@
 import { useFrame } from "@react-three/fiber";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 import type { Group, Sprite } from "three";
+import { useT } from "@/i18n/use-t";
 import { usePrefersReducedMotion } from "@/three/objects/motion-preferences";
 import { apartness, type ModelPart } from "./living-model";
 import { useLivingModel } from "./living-model-store";
@@ -19,7 +20,8 @@ export function ModelPartGroup({ part, children }: { part: ModelPart; children: 
   const group = useRef<Group>(null);
   const tag = useRef<Sprite>(null);
   const isCalm = usePrefersReducedMotion();
-  const name = useMemo(() => nameTagTexture(part.name), [part.name]);
+  const label = useT()(part.name);
+  const name = useMemo(() => nameTagTexture(label), [label]);
   useEffect(() => () => name.texture.dispose(), [name]);
 
   useFrame(() => {

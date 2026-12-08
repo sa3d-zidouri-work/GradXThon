@@ -1,15 +1,17 @@
 // What the night film writes over the picture: its name and a close button, the night's clock
 // ticking at the top, and at the bottom the shot's number ("2 من 6"), its station, the
-// graduate's own line and a bar of chapters that jumps to any shot. Each shot's words fade in
-// as the last ones fade out, so no shot starts without its caption. The clock and the bar
-// fills are moved by the film's frame loop through refs. Part of "your night in a minute". Owner: stream 4 (moments).
+// graduate's own line and a bar of chapters that jumps to any shot, in Arabic or English.
+// Each shot's words fade in as the last ones fade out, so no shot starts without its caption.
+// The clock and the bar fills are moved by the film's frame loop through refs.
+// Part of "your night in a minute". Owner: stream 4 (moments).
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
 import type { Ref } from "react";
 import { CloseIcon } from "@/components/shell/icons";
+import { useLanguage } from "@/i18n/use-t";
 import { ShowClock } from "../night-alive/ShowClock";
-import { nightFilmText as text } from "./night-film-text";
+import { nightFilmWords } from "./night-film-text";
 import type { NightShot } from "./night-script";
 
 interface NightFilmHudProps {
@@ -34,10 +36,11 @@ const fade = {
 export function NightFilmHud(props: NightFilmHudProps) {
   const { shots, shotIndex, clockRef, barRef, onJump, onClose } = props;
   const shot = shots[shotIndex];
+  const text = nightFilmWords(useLanguage());
   return (
     <>
       <div className="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-[1fr_auto_1fr] items-start gap-2 bg-linear-to-b from-brand-deep from-20% via-brand-deep/70 to-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-14 text-white sm:px-8">
-        <p className="min-w-0 truncate pt-2 text-sm font-semibold text-white/85">{text.name}</p>
+        <p className="line-clamp-2 min-w-0 pt-2 text-sm leading-tight font-semibold text-balance text-white/85">{text.name}</p>
         <div className="flex flex-col items-center gap-1.5">
           <ShowClock
             faceRef={clockRef}
@@ -103,7 +106,7 @@ export function NightFilmHud(props: NightFilmHudProps) {
                   <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-white/25">
                     <span
                       data-fill
-                      className="absolute inset-0 origin-right rounded-full bg-gold"
+                      className="absolute inset-0 origin-right rounded-full ltr:origin-left bg-gold"
                       style={{ transform: "scaleX(0)" }}
                     />
                   </span>

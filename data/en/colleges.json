@@ -1,0 +1,10 @@
+{
+  "colleges": [
+    { "code": "CPG", "name": "College of Petroleum Engineering and Geosciences" },
+    { "code": "CCH", "name": "College of Chemicals and Materials" },
+    { "code": "CDB", "name": "College of Design and Built Environment" },
+    { "code": "KBS", "name": "KFUPM Business School" },
+    { "code": "CCM", "name": "College of Computing and Mathematics" },
+    { "code": "CEP", "name": "College of Engineering and Physics" }
+  ]
+}

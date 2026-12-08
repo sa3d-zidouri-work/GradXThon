@@ -5,6 +5,7 @@
 // and offline).
 import type { JourneyData } from "@/contracts/domain";
 import { getTodayStartTimes } from "@/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
 import { formatInZone } from "@/lib/time-zone";
 import { pickCelebrationSize } from "../celebration-plan";
 import { tourNote } from "./tour-notes";
@@ -40,9 +41,13 @@ export function isSameDay(first: number, second: number, timeZone: string): bool
 
 /**
  * Plans the tour. `stationIdsWithScenes` lists the stations that have a map or 3D step (from
- * the slot registry), so the tour knows where to glide down.
+ * the slot registry), so the tour knows where to glide down. The notes follow `language`.
  */
-export function planTourSteps(data: JourneyData, stationIdsWithScenes: string[]): TourStep[] {
+export function planTourSteps(
+  data: JourneyData,
+  stationIdsWithScenes: string[],
+  language: Language = defaultLanguage,
+): TourStep[] {
   const { ceremonyStartsAt, timeZone } = data.meta;
   const startTimes = getTodayStartTimes(data.stations);
   return data.stations.map((station) => {
@@ -56,7 +61,7 @@ export function planTourSteps(data: JourneyData, stationIdsWithScenes: string[])
       title: station.title,
       moment,
       seconds: baseSeconds + (size === "finale" ? FINALE_EXTRA_SECONDS : 0),
-      note: tourNote(station.id),
+      note: tourNote(station.id, language),
       focus,
     };
   });

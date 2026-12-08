@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "note": "Sample content for the hackathon only, built on the Class 55 and 56 ceremony instructions; the dates are assumed.",
+    "ceremony": {
+      "venue": "KFUPM Sports Stadium (Building 36)"
+    },
+    "stadium_gates": [
+      {
+        "id": 1,
+        "name": "West Gate"
+      },
+      {
+        "id": 2,
+        "name": "North Gate"
+      },
+      {
+        "id": 3,
+        "name": "East Gate"
+      },
+      {
+        "id": 4,
+        "name": "South Gate"
+      }
+    ],
+    "stadium_exits": ["Men graduates' exit", "Women graduates' exit"]
+  },
+  "stations": [
+    {
+      "id": "graduation-status",
+      "phase": "Before the ceremony",
+      "title": "Graduation status",
+      "question": "Am I graduating?",
+      "summary": "Make sure your name is on the Class 57 graduate list, then confirm you will attend and fill in the size and guests survey.",
+      "steps": [
+        "Check that your name, college and degree appear in your details.",
+        "Confirm you will attend the ceremony using the attendance form.",
+        "Fill in the gown size and guest count survey."
+      ],
+      "location": "Online",
+      "next_deadline": {
+        "label": "Last day to confirm attendance"
+      },
+      "links": [
+        {
+          "label": "Confirm attendance"
+        },
+        {
+          "label": "Size and guests survey"
+        }
+      ],
+      "source": "Class 56 ceremony information (attendance and survey links)"
+    },
+    {
+      "id": "gown-schedule",
+      "phase": "Before the ceremony",
+      "title": "Gown schedule",
+      "question": "When do I collect my gown?",
+      "summary": "Gowns are handed out in batches, and your own collection day shows in your details (gown_pickup_date).",
+      "steps": [
+        "Check the collection day set for you.",
+        "If you are outside the Eastern Province, wait for the organizers to contact you to arrange collection."
+      ],
+      "male": {
+        "window": "Sunday 4 April to Thursday 8 April 2027, from 8:30 am to 5:00 pm"
+      },
+      "female": {
+        "window": "Sunday 4 April to Thursday 8 April 2027, from 9:00 am to 4:00 pm"
+      },
+      "next_deadline": {
+        "label": "Last day to collect your gown"
+      },
+      "source": "Class 55 ceremony information (collection times) and Class 56 (handing out in batches)"
+    },
+    {
+      "id": "gown-pickup",
+      "phase": "Before the ceremony",
+      "title": "Gown pickup",
+      "question": "Where do I collect my gown, and what is the dress code?",
+      "summary": "Collect your graduation gown from the place set for you, and read the approved dress code for the ceremony.",
+      "steps": [
+        "Go to the collection point on your set day.",
+        "Check the gown size when you collect it.",
+        "Read the dress code guide before ceremony day."
+      ],
+      "male": {
+        "location": "Building 54, Room 004",
+        "dress_code": "A white thobe, a white ghutra or white shemagh with a black agal, the graduation bisht handed out by the university, and formal shoes.",
+        "not_allowed": ["A red shemagh", "Any head covering that is not approved"]
+      },
+      "female": {
+        "location": "Building 68, Room 1-002",
+        "dress_code": "The gown, cap and sash, with a black hijab that fully covers the hair, a black abaya or a long loose skirt or long loose black trousers, and formal black shoes.",
+        "not_allowed": [
+          "A coloured hijab",
+          "Short, tight or coloured clothes under the gown",
+          "High heels",
+          "Carrying a bag"
+        ]
+      },
+      "bring": ["Your university ID card"],
+      "next_deadline": {
+        "label": "Last day to collect your gown"
+      },
+      "note": "Wearing the approved dress is required to take part in the ceremony.",
+      "source": "Class 55 and 56 ceremony information and instructions"
+    },
+    {
+      "id": "invitations",
+      "phase": "Before the ceremony",
+      "title": "Invitations",
+      "question": "Whom do I invite, and how?",
+      "summary": "Every graduate gets two free tickets to the ceremony, and anyone who needs more can buy extra tickets from the university. Write each guest's name here and they get an e-ticket with an entry code. Each ticket is for one person only.",
+      "steps": [
+        "Write your two guests' names to issue their free tickets.",
+        "Send each ticket to its owner by WhatsApp or link: one ticket does not cover everyone in the car.",
+        "Attend the rehearsal to get one extra free invitation."
+      ],
+      "rules": [
+        "No one enters without an invitation.",
+        "Children under eight, including babies, may not enter.",
+        "University students who are not graduating may not attend without an invitation."
+      ],
+      "next_deadline": {
+        "label": "Rehearsal"
+      },
+      "source": "Class 56 ceremony information and instructions, and the organizers' note on tickets (two free tickets per graduate, and more to buy from the university)"
+    },
+    {
+      "id": "rehearsal",
+      "phase": "Rehearsal and arrival",
+      "title": "Rehearsal",
+      "question": "When and where is the rehearsal?",
+      "summary": "The rehearsal is on Wednesday 14 April 2027 at 8:30 pm. Being there helps organize the procession, and it earns you one extra free invitation.",
+      "steps": [
+        "Attend the rehearsal on time.",
+        "Follow the organizers' directions to learn your place in the procession."
+      ],
+      "next_deadline": {
+        "label": "Ceremony day"
+      },
+      "source": "Class 56 ceremony information and instructions"
+    },
+    {
+      "id": "parking",
+      "phase": "Rehearsal and arrival",
+      "title": "Parking",
+      "question": "Where do I park?",
+      "summary": "Each group has its own lots on the approved parking map. University security directs each group to its lots, and buses take everyone to stadium points (1) and (2).",
+      "steps": [
+        "Follow the university security signs to your group's lots.",
+        "Accessible parking is available when you show supporting documents.",
+        "Carts take elderly guests from the guest lots to the stadium."
+      ],
+      "male": {
+        "parking": "P71 for students who live off campus"
+      },
+      "female": {
+        "parking": "P1 for female students who live off campus"
+      },
+      "next_deadline": {
+        "label": "Last time to gather"
+      },
+      "source": "The approved Class 57 parking and bus map"
+    },
+    {
+      "id": "buses",
+      "phase": "Rehearsal and arrival",
+      "title": "Buses",
+      "question": "Where do I catch the bus?",
+      "summary": "Buses carry graduates and guests from the lots and Station 303 to the two stadium points: they drop them there before the ceremony and pick them up there after it.",
+      "steps": [
+        "Catch the bus at the stop nearest your lot or your housing.",
+        "Get off at the stadium point your line serves (1 or 2).",
+        "Make sure you arrive before 5:00 pm."
+      ],
+      "male": {
+        "pickup": "Station 303"
+      },
+      "female": {
+        "pickup": "University Schools Parking"
+      },
+      "next_deadline": {
+        "label": "Last time to gather"
+      },
+      "source": "The approved Class 57 parking and bus map"
+    },
+    {
+      "id": "gate",
+      "phase": "Rehearsal and arrival",
+      "title": "The way to the gate",
+      "question": "Which way do I walk?",
+      "summary": "Arrive at 5:00 pm, then enter the stadium through the entry gate and take your assigned seat before the ceremony program begins.",
+      "steps": [
+        "Arrive at 5:00 pm.",
+        "Follow the organizers' instructions.",
+        "Enter the stadium through the East Gate (3) with your group, and sit in your assigned seat."
+      ],
+      "male": {
+        "stadium_gate": "East Gate (3)"
+      },
+      "female": {
+        "stadium_gate": "East Gate (3)"
+      },
+      "guests": {
+        "arrival": "The guest welcome and activities start at 5:00 pm.",
+        "stadium_gates": {
+          "$keys": {
+            "الضيوف العوائل": "Family guests",
+            "الضيوف الأفراد": "Individual guests",
+            "الضيوف من ذوي الإعاقة": "Guests with disabilities"
+          },
+          "الضيوف العوائل": "West Gate (1)",
+          "الضيوف الأفراد": "North Gate (2)",
+          "الضيوف من ذوي الإعاقة": "South Gate (4)"
+        },
+        "activities": "From 5:00 pm behind the stadium: a photo exhibition, a cultural exhibition, shops, food, a photo area, competitions and prize draws."
+      },
+      "bring": ["Your full graduation dress"],
+      "next_deadline": {
+        "label": "Ceremony starts"
+      },
+      "note": "Which group uses which gate is a sample for the hackathon, based on the stadium gate map.",
+      "source": "Class 56 ceremony information and instructions, and the stadium gate map"
+    },
+    {
+      "id": "seating",
+      "phase": "In the stadium and after",
+      "title": "Seating",
+      "question": "Where do I sit, by college?",
+      "summary": "Each college has a set area on the field in front of the stage. Your seat is assigned to you, so you do not choose it yourself.",
+      "steps": [
+        "Find your seating area in your details (seat_zone).",
+        "Sit in the row and seat assigned to you (seat_row and seat_number).",
+        "Stay in your seat during the program until your college's turn in the procession."
+      ],
+      "location": "The field, Sports Stadium",
+      "next_deadline": {
+        "label": "Ceremony starts"
+      },
+      "source": "Seating plan V5"
+    },
+    {
+      "id": "procession",
+      "phase": "In the stadium and after",
+      "title": "The procession",
+      "question": "When do I line up, and how do I walk in the procession?",
+      "summary": "The ceremony starts on Thursday 15 April 2027 at 8:00 pm. Certificates are not handed out at the ceremony, so the procession is your moment: after the program, graduates line up in the approved procession order, and each college walks in its turn along the set route, past the stage. Then the men graduates leave westwards by their exit south of the stage, and the women graduates carry on to their exit in the south-east.",
+      "steps": [
+        "Stay in your seat during the program, then line up with your college when its turn comes (college_order_in_march).",
+        "Walk the procession route in your place in line, past the stage.",
+        "Keep walking to your exit (stadium_exit)."
+      ],
+      "location": "The procession route around the seating area, up to your exit",
+      "next_deadline": {
+        "label": "Ceremony ends"
+      },
+      "source": "The procession route photo, the college line-up plan, and the organizers' note: no certificates are handed out, and the procession takes their place"
+    },
+    {
+      "id": "after",
+      "phase": "In the stadium and after",
+      "title": "After the ceremony",
+      "question": "How do I leave, and what comes next?",
+      "summary": "After passing the stage, the men graduates leave by their exit on the south-west side towards the Building 60 car parks, and the women graduates carry on along the route to their exit in the south-east towards the Building 54 car parks. Then everyone meets their family outside the stadium.",
+      "steps": [
+        "Leave by your exit (stadium_exit) with your college's procession.",
+        "Head to the meeting point and meet your family.",
+        "Ride the bus back from the stadium point your line serves."
+      ],
+      "male": {
+        "exit": "Men graduates' exit"
+      },
+      "female": {
+        "exit": "Women graduates' exit"
+      },
+      "source": "The seating plan (the men's and the women's exit paths), the stadium gates map, the ceremony-day description (p. 3), and the approved parking and bus map"
+    }
+  ]
+}

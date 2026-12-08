@@ -10,7 +10,7 @@ import { useImperativeHandle, useRef, type Ref } from "react";
 import type { BlueprintCamera } from "@/components/blueprint/blueprint-camera";
 import type { BlueprintFocus } from "@/components/blueprint/blueprint-focus";
 import type { DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { MiniatureCamera } from "@/three/miniature/MiniatureCamera";
 import { MiniatureWorld } from "@/three/miniature/MiniatureWorld";
 import { getCameraShot } from "@/three/world/camera-shots";
@@ -42,7 +42,7 @@ const farthestCameraMeters = 2600;
 
 export function NightFilmStage3D(props: NightFilmStage3DProps) {
   const { ref, focus, shots, walkerName, tier, collegeCode, calm } = props;
-  const data = getJourneyData();
+  const data = useJourneyData();
   const opening = getCameraShot(data, "campus");
   const view = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLDivElement>(null);

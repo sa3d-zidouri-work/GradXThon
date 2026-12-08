@@ -1,10 +1,12 @@
 // The words of a celebration: a headline that pops in, then fades with the effects.
-// Feature 8 (celebration per station). Owner: stream 4 (moments, sharing and offline).
+// In Arabic and English. Feature 8 (celebration per station).
+// Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { motion } from "motion/react";
+import { useT } from "@/i18n/use-t";
 import type { CelebrationSize } from "./celebration-plan";
-import { type CelebrationWords, fireworksNote } from "./celebration-message";
+import type { CelebrationWords } from "./celebration-message";
 
 const headlineSizes: Record<CelebrationSize, string> = {
   small: "text-2xl",
@@ -19,6 +21,7 @@ export function CelebrationMessage({
   words: CelebrationWords;
   size: CelebrationSize;
 }) {
+  const t = useT();
   return (
     <motion.div
       role="status"
@@ -29,7 +32,9 @@ export function CelebrationMessage({
     >
       <p className={`font-bold text-brand ${headlineSizes[size]}`}>{words.headline}</p>
       <p className="mt-1 text-ink">{words.detail}</p>
-      {size === "finale" && <p className="mt-2 text-xs text-ink-quiet">{fireworksNote}</p>}
+      {size === "finale" && (
+        <p className="mt-2 text-xs text-ink-quiet">{t("moments.fireworksNote")}</p>
+      )}
     </motion.div>
   );
 }

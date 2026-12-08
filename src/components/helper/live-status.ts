@@ -1,6 +1,6 @@
 // What live mode says on ceremony night, like a flight status: the phase now, one line about
 // this graduate (time to the start, their turn on stage, their exit wave), who is on stage,
-// and the night's timeline. Every time comes from the journey engine.
+// and the night's timeline, in Arabic or English. Every time comes from the journey engine.
 // Feature 42. Owner: stream 9 (helper, live mode and prayer).
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import type { LivePhase } from "@/contracts/engine";
@@ -13,6 +13,9 @@ import {
   getPlaceOnStage,
   getYourMoment,
 } from "@/engine";
+import { localeOf, type Language } from "@/i18n/language";
+import type { MessageKey } from "@/i18n/messages";
+import { translate, type MessageValues } from "@/i18n/translate";
 import { formatInZone } from "@/lib/time-zone";
 import { timeUntil } from "./relative-time";
 
@@ -41,37 +44,48 @@ export function getLiveStatus(
   profile: Profile,
   graduate: Graduate | null,
   now: number,
+  language: Language,
 ): LiveStatus | null {
   const phase = getLivePhase(data, now);
   if (phase === "before" || phase === "after") return null;
   const night = getCeremonyNight(data);
-  const time = (moment: number) => formatInZone(moment, data.meta.timeZone, { timeStyle: "short" });
+  const say = (key: MessageKey, values?: MessageValues) => translate(language, key, values);
+  const time = (moment: number) =>
+    formatInZone(moment, data.meta.timeZone, { timeStyle: "short" }, localeOf(language));
+  const when = (moment: number) => timeUntil(moment, now, language);
   const moment = getYourMoment(data, graduate) ?? getCollegeMoment(data, profile);
 
   function personalLine(): string {
     if (phase === "gates-open" || phase === "seated") {
-      return `يبدأ الحفل ${timeUntil(night.startsAt, now)}، الساعة ${time(night.startsAt)}.`;
+      return say("helper.startsIn", { when: when(night.startsAt), time: time(night.startsAt) });
     }
     if (phase === "speeches") {
-      const yourTurn = moment ? `، وتمر بالمنصة نحو ${time(moment.startsAt)}` : "";
-      return `تبدأ المسيرة ${timeUntil(night.processionStartsAt, now)}${yourTurn}.`;
+      const yourTurn = moment ? say("helper.yourTurnAt", { time: time(moment.startsAt) }) : "";
+      return say("helper.processionStartsIn", { when: when(night.processionStartsAt), yourTurn });
     }
     if (phase === "procession") {
-      if (!moment) return "المسيرة جارية، والكليات تسير بترتيب المسيرة المعتمد.";
+      if (!moment) return say("helper.processionUnderWay");
       if (now < moment.startsAt - getReadyMinutes * minute) {
-        return `تمر بالمنصة في المسيرة ${timeUntil(moment.startsAt, now)}، نحو ${time(moment.startsAt)}.`;
+        return say("helper.youCrossIn", {
+          when: when(moment.startsAt),
+          time: time(moment.startsAt),
+        });
       }
-      if (now < moment.startsAt)
-        return `اقترب دورك! تمر بالمنصة ${timeUntil(moment.startsAt, now)}.`;
-      if (now < moment.startsAt + yourTurnMinutes * minute) return "دورك الآن: أنت تمر بالمنصة!";
-      return "مبروك التخرج! واصل السير حتى مخرجك، ثم إلى نقطة اللقاء بأهلك.";
+      if (now < moment.startsAt) return say("helper.turnIsClose", { when: when(moment.startsAt) });
+      if (now < moment.startsAt + yourTurnMinutes * minute) return say("helper.yourTurnNow");
+      return say("helper.congratulations");
     }
     const exit = getExitWindow(data, profile);
-    if (!exit) return "تنتهي مسيرتك عند مخرجك، ثم اللقاء بالأهل.";
+    if (!exit) return say("helper.marchEndsAtExit");
     if (now < exit.leaveAt) {
-      return `تخرج من ${exit.exitName} ${timeUntil(exit.leaveAt, now)}، نحو ${time(exit.leaveAt)}.`;
+      const { exitName } = exit;
+      return say("helper.leaveExitIn", {
+        exitName,
+        when: when(exit.leaveAt),
+        time: time(exit.leaveAt),
+      });
     }
-    return `بعد ${exit.exitName} اتجه إلى نقطة اللقاء بأهلك، ثم توجهوا إلى الحافلة.`;
+    return say("helper.afterExitGate", { exitName: exit.exitName });
   }
 
   function onStageNow(): string | null {
@@ -79,7 +93,8 @@ export function getLiveStatus(
     if (!place) return null;
     const college = findCollege(data, place.collegeCode)?.name ?? place.collegeCode;
     const group = data.procession.groups.find((candidate) => candidate.id === place.groupId);
-    return `يمر بالمنصة الآن: ${college}${group ? `، ${group.name}` : ""}`;
+    const groupName = group ? say("helper.groupAfterCollege", { group: group.name }) : "";
+    return say("helper.onStageNow", { college, group: groupName });
   }
 
   const steps: [LivePhase, number][] = [

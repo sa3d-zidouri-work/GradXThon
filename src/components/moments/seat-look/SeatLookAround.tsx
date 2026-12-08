@@ -2,7 +2,8 @@
 // night. On a phone they hold it up and turn to look around (the class seated beside them,
 // the guests in the stands, their name on the big screens); anywhere else they drag. A tap
 // on any chair or the stands moves them there (sit anywhere, see anyone, seat-spots.ts).
-// Built on features 12 and 13 (the view from your seat). Owner: stream 4 (moments).
+// In Arabic and English. Built on features 12 and 13 (the view from your seat).
+// Owner: stream 4 (moments).
 "use client";
 
 import { motion } from "motion/react";
@@ -11,9 +12,10 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { CloseIcon } from "@/components/shell/icons";
 import type { Graduate, Profile } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
-import { seatLookText as text } from "./seat-look-text";
+import { seatLookWords } from "./seat-look-text";
 import { chairSpot, type SittingSpot, standSpot } from "./seat-spots";
 import { useSeatGaze } from "./use-seat-gaze";
 
@@ -32,8 +34,10 @@ interface SeatLookAroundProps {
 
 export function SeatLookAround(props: SeatLookAroundProps) {
   const { profile, graduate, seat, tier, onClose } = props;
-  const data = getJourneyData();
-  const [yours] = useState(() => chairSpot(data, seat, seat, graduate !== null));
+  const data = useJourneyData();
+  const language = useLanguage();
+  const text = seatLookWords(language);
+  const [yours] = useState(() => chairSpot(data, seat, seat, graduate !== null, language));
   const [spot, setSpot] = useState<SittingSpot>(yours);
   const { gaze, followsPhone, lookAtStage, faceFrom, dragHandlers } = useSeatGaze(
     yours.shot.position,
@@ -73,8 +77,8 @@ export function SeatLookAround(props: SeatLookAroundProps) {
           shot={yours.shot}
           eye={spot.shot.position}
           gaze={gaze}
-          onSeatTap={(tapped) => sitAt(chairSpot(data, tapped, seat, graduate !== null))}
-          onStandTap={(point) => sitAt(standSpot(data, [point.x, point.y, point.z]))}
+          onSeatTap={(tapped) => sitAt(chairSpot(data, tapped, seat, graduate !== null, language))}
+          onStandTap={(point) => sitAt(standSpot(data, [point.x, point.y, point.z], language))}
         />
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-linear-to-b from-black/70 to-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-12">

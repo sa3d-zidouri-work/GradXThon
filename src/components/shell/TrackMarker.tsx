@@ -1,10 +1,12 @@
 // One station on the running track: a numbered marker you tap to jump to that station; green
-// when done, glowing gold when open, a red dot when the organizers updated it.
+// when done, glowing gold when open, a red dot when the organizers updated it. Its spoken
+// status is in Arabic or English.
 // Features 5, 6 and 48. Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { StationView } from "@/contracts/engine";
-import { statusLabels } from "@/components/cards/card-text";
+import { statusLabel } from "@/components/cards/card-text";
+import { useLanguage } from "@/i18n/use-t";
 import { CheckIcon } from "./icons";
 import { pointOnTrack, stationFraction, toPercent } from "./track-geometry";
 
@@ -26,12 +28,13 @@ interface TrackMarkerProps {
 export function TrackMarker(props: TrackMarkerProps) {
   const { station, index, count, isSelected, isUpdated, onSelect } = props;
   const position = toPercent(pointOnTrack(stationFraction(index, count)));
+  const status = statusLabel(station.status, useLanguage());
 
   return (
     <button
       type="button"
       onClick={() => onSelect(station.id)}
-      aria-label={`${station.order}. ${station.title} (${statusLabels[station.status]})`}
+      aria-label={`${station.order}. ${station.title} (${status})`}
       aria-current={isSelected ? "step" : undefined}
       title={station.title}
       style={position}
