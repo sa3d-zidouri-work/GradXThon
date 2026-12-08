@@ -1,30 +1,80 @@
-// Swipe between station cards: drag sideways on a phone, use the arrow keys on a computer, or
-// the previous/next bar under the card. The next station waits on the side the line ends: the
-// left in Arabic, so pulling the card to the right brings it in, and the right in English.
-// Labels are in Arabic or English. Cards turn in depth as they swap, like pages of a book, and
-// thin lines of gold light race across the new one (the presentation's context switch). The
+// Swipe between station cards: a clear sideways finger swipe on a touch screen (100 px, twice
+// as far sideways as up or down, never starting on a 3D scene, map, slider, scroller, field or
+// button), the arrow keys on a computer, or the previous/next bar under the card. The card
+// follows the finger only a little, so its text stays readable. The next station waits on the
+// side the line ends: the left in Arabic, so pulling the card to the right brings it in, and
+// the right in English. Labels are in Arabic or English. On laptops cards turn in depth as they
+// swap, like pages of a book; on phones they fade with a short flat slide, and with reduced
+// motion or easy-read they only fade. Thin lines of gold light race across the new card. The
 // bar is a solid strip pinned to the screen's bottom edge (full width on one-column screens)
 // that hides while a show or dialog is open; on the last station its gold button leads on to
 // "share and save".
 // Feature 5. Owner: stream 3 (app shell and cards).
 "use client";
 
-import { AnimatePresence, motion, type PanInfo, useReducedMotionConfig } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotionConfig,
+} from "motion/react";
+import {
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { DoneStamp } from "@/components/moments/DoneStamp";
 import { SwitchStreaks } from "@/components/motion/SwitchStreaks";
 import type { StationView } from "@/contracts/engine";
 import { useLanguage, useT } from "@/i18n/use-t";
+import { useJourneyStore } from "@/state/journey-store";
 import { revealCardHeader, stationBarId, stationCardsId } from "./card-header-reveal";
 import { ArrowEndIcon, ArrowStartIcon } from "./icons";
 import { useOverlayOpen } from "./use-overlay-open";
 
-const swipeDistance = 70;
-const swipeSpeed = 450;
+/** A swipe switches station only past this many pixels sideways... */
+const swipeDistance = 100;
+/** ...and only when it went at least this many times further sideways than up or down. */
+const sidewaysRatio = 2;
+/** How far the card follows the finger, at most, in pixels. */
+const followLimit = 20;
+/** Swipes never start on these: they have their own drag, scroll or tap. */
+const ownGestures =
+  "canvas, [data-station-scene], svg, input, textarea, select, button, a, [role=slider], [data-no-swipe]";
+
+const wideQuery = "(min-width: 64rem)";
+
+/** True from lg up, where the cards keep the book turn. */
+function useIsWide(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = matchMedia(wideQuery);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => matchMedia(wideQuery).matches,
+    () => true,
+  );
+}
+
+/** True when the swipe starts inside something that scrolls sideways on its own. */
+function startsInSideScroller(target: Element, card: Element): boolean {
+  for (let node: Element | null = target; node && node !== card; node = node.parentElement) {
+    if (node.scrollWidth > node.clientWidth + 1) {
+      const overflow = getComputedStyle(node).overflowX;
+      if (overflow === "auto" || overflow === "scroll") return true;
+    }
+  }
+  return false;
+}
 
 // drift 1 = toward the left: the new card comes from the left, the old one leaves right, each
 // turned away a little in depth. Moving forward drifts left in Arabic and right in English.
-const slide = {
+const bookTurn = {
   enter: (direction: number) => ({
     x: direction > 0 ? "-45%" : "45%",
     rotateY: direction > 0 ? -24 : 24,
@@ -40,6 +90,20 @@ const slide = {
   }),
 };
 
+/** Phones: a quick fade with a short, flat slide. */
+const phoneSwap = {
+  enter: (direction: number) => ({ x: direction > 0 ? "-12%" : "12%", opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (direction: number) => ({ x: direction > 0 ? "12%" : "-12%", opacity: 0 }),
+};
+
+/** Reduced motion and easy-read: only a fade. */
+const calmSwap = {
+  enter: { opacity: 0 },
+  center: { opacity: 1 },
+  exit: { opacity: 0 },
+};
+
 interface StationCarouselProps {
   stations: StationView[];
   station: StationView;
@@ -53,6 +117,11 @@ export function StationCarousel(props: StationCarouselProps) {
   const { stations, station, onSelect, onFinish, children } = props;
   const sectionRef = useRef<HTMLElement>(null);
   const isCalm = useReducedMotionConfig() ?? false;
+  const easyRead = useJourneyStore((state) => state.easyRead);
+  const isWide = useIsWide();
+  const swap = isCalm || easyRead ? calmSwap : isWide ? bookTurn : phoneSwap;
+  const follow = useMotionValue(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const isCovered = useOverlayOpen();
   const t = useT();
   // +1 when the line runs right to left (Arabic), -1 when it runs left to right (English).
@@ -78,12 +147,35 @@ export function StationCarousel(props: StationCarouselProps) {
     else revealCardHeader(target.id, isCalm);
   }
 
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    const target = event.target as Element;
+    const isOwnGesture =
+      target.closest(ownGestures) !== null || startsInSideScroller(target, event.currentTarget);
+    swipe.current =
+      event.pointerType === "mouse" || isOwnGesture ? null : { x: event.clientX, y: event.clientY };
+  }
+
+  function followSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (!swipe.current) return;
+    const sideways = event.clientX - swipe.current.x;
+    const upDown = event.clientY - swipe.current.y;
+    if (Math.abs(sideways) < Math.abs(upDown)) return;
+    follow.set(Math.max(-followLimit, Math.min(followLimit, sideways / 5)));
+  }
+
   /** Pulling the card away from the side the next station waits on brings it in. */
-  function handleDragEnd(_event: unknown, { offset, velocity }: PanInfo) {
-    const pull = offset.x * reading;
-    const speed = velocity.x * reading;
-    if (pull > swipeDistance || speed > swipeSpeed) goTo(next);
-    else if (pull < -swipeDistance || speed < -swipeSpeed) goTo(previous);
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    const start = swipe.current;
+    swipe.current = null;
+    animate(follow, 0, { duration: 0.2 });
+    if (!start || event.type === "pointercancel") return;
+    const sideways = event.clientX - start.x;
+    const upDown = event.clientY - start.y;
+    const isClearSwipe =
+      Math.abs(sideways) >= swipeDistance && Math.abs(sideways) >= sidewaysRatio * Math.abs(upDown);
+    if (!isClearSwipe) return;
+    if (sideways * reading > 0) goTo(next);
+    else goTo(previous);
   }
 
   useEffect(() => {
@@ -111,19 +203,22 @@ export function StationCarousel(props: StationCarouselProps) {
           <motion.div
             key={station.id}
             custom={drift}
-            variants={slide}
+            variants={swap}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ type: "spring", stiffness: 280, damping: 32 }}
-            drag="x"
-            dragDirectionLock
-            dragSnapToOrigin
-            dragElastic={0.25}
-            onDragEnd={handleDragEnd}
+            transition={
+              swap === bookTurn
+                ? { type: "spring", stiffness: 280, damping: 32 }
+                : { duration: 0.22, ease: "easeOut" }
+            }
+            onPointerDown={startSwipe}
+            onPointerMove={followSwipe}
+            onPointerUp={endSwipe}
+            onPointerCancel={endSwipe}
             className="relative touch-pan-y overflow-hidden rounded-[2rem]"
           >
-            {children}
+            <motion.div style={{ x: follow }}>{children}</motion.div>
             {!isCalm && direction !== 0 && <SwitchStreaks direction={drift} />}
             <DoneStamp station={station} />
           </motion.div>
