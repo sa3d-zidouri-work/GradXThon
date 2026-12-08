@@ -1,5 +1,6 @@
 // Small line icons used by the shell and the station cards, drawn inline so they need no
-// icon library and follow the text color. Owner: stream 3 (app shell and cards).
+// icon library and follow the text color; the arrows mirror when the page reads left to right
+// (English). Owner: stream 3 (app shell and cards).
 import type { ReactNode, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -83,19 +84,22 @@ export function StopIcon(props: IconProps) {
   );
 }
 
-/** Points to the start of the line: right in Arabic, so it means "previous". */
-export function ArrowStartIcon(props: IconProps) {
+/** Mirrors an arrow drawn for Arabic when the page reads left to right (English). */
+const mirroredInEnglish = (className = "") => `ltr:-scale-x-100 ${className}`;
+
+/** Points to the start of the line: right in Arabic, left in English, so it means "previous". */
+export function ArrowStartIcon({ className, ...props }: IconProps) {
   return (
-    <Icon {...props}>
+    <Icon className={mirroredInEnglish(className)} {...props}>
       <path d="M5 12h14M13 6l6 6-6 6" />
     </Icon>
   );
 }
 
-/** Points to the end of the line: left in Arabic, so it means "next". */
-export function ArrowEndIcon(props: IconProps) {
+/** Points to the end of the line: left in Arabic, right in English, so it means "next". */
+export function ArrowEndIcon({ className, ...props }: IconProps) {
   return (
-    <Icon {...props}>
+    <Icon className={mirroredInEnglish(className)} {...props}>
       <path d="M19 12H5M11 6l-6 6 6 6" />
     </Icon>
   );

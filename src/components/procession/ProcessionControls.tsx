@@ -2,11 +2,14 @@
 // play and pause, a scrubber across the whole procession, playback speed, and the
 // walk-with-me ride with the views it watches from. On a phone-wide scene (the controls
 // are a @container) the chips and the bar shrink to slim rows, so the walker stays in view.
-// Features 10, 14 (view) and 15. Owner: stream 6.
+// Its words and times are in Arabic or English. Features 10, 14 (view) and 15. Owner: stream 6.
 "use client";
 
-import { getJourneyData } from "@/data";
 import { findCollege, getPlaceOnStage } from "@/engine";
+import { localeOf } from "@/i18n/language";
+import type { MessageKey } from "@/i18n/messages";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import {
   followRealTime,
@@ -20,8 +23,7 @@ import {
 import { useProcessionClock } from "@/three/procession/procession-clock";
 import { playbackSpeeds } from "@/three/procession/procession-look";
 import type { ProcessionPlan } from "@/three/procession/procession-plan";
-import { rideViews } from "@/three/procession/ride-views";
-import { processionTexts as texts } from "./procession-texts";
+import { type RideView, rideViews } from "@/three/procession/ride-views";
 
 interface ProcessionControlsProps {
   plan: ProcessionPlan;
@@ -30,6 +32,14 @@ interface ProcessionControlsProps {
   /** The ride needs the 3D view. */
   canRide: boolean;
 }
+
+const rideViewNames: Record<RideView, MessageKey> = {
+  auto: "procession.rideViewAuto",
+  eyes: "procession.rideViewEyes",
+  behind: "procession.rideViewBehind",
+  stands: "procession.rideViewStands",
+  above: "procession.rideViewAbove",
+};
 
 const chip = "rounded bg-page/85 px-2 py-1 @max-md:px-1.5 @max-md:py-0.5";
 
@@ -44,13 +54,15 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
   const { from, to, playing, speed, riding, rideView, seek, setPlaying, setSpeed, setRideView } =
     useProcessionClock();
+  const language = useLanguage();
+  const t = useT();
   const clockTime = (moment: number) =>
-    formatInZone(moment, timeZone, { hour: "numeric", minute: "2-digit" });
+    formatInZone(moment, timeZone, { hour: "numeric", minute: "2-digit" }, localeOf(language));
   const crossing = yourCrossingAt(plan);
   const onStage = isYourMomentOnStage(plan, time, speed);
   const duringProcession = isDuringProcession(plan, now);
   const live = duringProcession && speed === 1 && Math.abs(time - now) < 5_000;
-  const data = getJourneyData();
+  const data = useJourneyData();
   const placeOnStage = getPlaceOnStage(data, time);
   const collegeOnStage = placeOnStage && findCollege(data, placeOnStage.collegeCode);
 
@@ -60,18 +72,18 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         <span className={`${chip} font-bold tabular-nums`}>{clockTime(time)}</span>
         {live && (
           <span className="rounded bg-red-700 px-2 py-1 font-bold @max-md:px-1.5 @max-md:py-0.5">
-            ● {texts.live}
+            ● {t("procession.live")}
           </span>
         )}
         {plan.yourPlace && (
           <span className={`${chip} text-brand`}>
-            {plan.yourPlace.exact ? texts.yourCrossing : texts.collegeCrossing}{" "}
+            {t(plan.yourPlace.exact ? "procession.yourCrossing" : "procession.collegeCrossing")}{" "}
             {clockTime(crossing)}
           </span>
         )}
         {collegeOnStage && !onStage && (
           <span className={chip}>
-            {texts.nowOnStage} {collegeOnStage.name}
+            {t("procession.nowOnStage")} {collegeOnStage.name}
           </span>
         )}
       </div>
@@ -81,7 +93,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
           role="status"
           className="self-center rounded-full bg-brand px-4 py-1 font-bold text-on-brand"
         >
-          {texts.onStage}
+          {t("procession.onStage")}
         </p>
       )}
 
@@ -89,7 +101,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         {riding && (
           <div
             role="group"
-            aria-label={texts.rideViews}
+            aria-label={t("procession.rideViews")}
             className="pointer-events-auto flex gap-1 self-center rounded-lg bg-page/85 p-1 @max-md:text-xs"
           >
             {rideViews.map((view) => (
@@ -100,7 +112,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
                 aria-pressed={rideView === view}
                 onClick={() => setRideView(view)}
               >
-                {texts.rideView[view]}
+                {t(rideViewNames[view])}
               </button>
             ))}
           </div>
@@ -109,7 +121,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
           <button
             type="button"
             className={button}
-            aria-label={playing ? texts.pause : texts.play}
+            aria-label={playing ? t("procession.pause") : t("procession.play")}
             onClick={() => setPlaying(!playing)}
           >
             {playing ? "❚❚" : "▶"}
@@ -117,7 +129,7 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
           <input
             type="range"
             className="h-6 min-w-32 flex-1 cursor-pointer accent-brand pointer-coarse:h-10 @max-md:min-w-14"
-            aria-label={texts.timeline}
+            aria-label={t("procession.timeline")}
             min={from}
             max={to}
             step={1000}
@@ -127,14 +139,14 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
           <button
             type="button"
             className={`${button} tabular-nums`}
-            aria-label={`${texts.speeds} ×${speed}`}
+            aria-label={`${t("procession.speeds")} ×${speed}`}
             onClick={() => setSpeed(nextSpeed(speed))}
           >
             ×{Math.round(speed)}
           </button>
           {plan.yourPlace && (
             <button type="button" className={button} onClick={() => jumpToYourMoment(plan)}>
-              {texts.yourMoment}
+              {t("procession.yourMoment")}
             </button>
           )}
           {canRide && plan.yourPlace && (
@@ -144,12 +156,12 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
               aria-pressed={riding}
               onClick={() => (riding ? stopWalkWithMe() : startWalkWithMe(plan))}
             >
-              {riding ? texts.endWalk : texts.walkWithMe}
+              {riding ? t("procession.endWalk") : t("procession.walkWithMe")}
             </button>
           )}
           {duringProcession && !live && (
             <button type="button" className={button} onClick={() => followRealTime(now)}>
-              {texts.followNow}
+              {t("procession.followNow")}
             </button>
           )}
         </div>

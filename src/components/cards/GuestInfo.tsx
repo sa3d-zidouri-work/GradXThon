@@ -1,17 +1,22 @@
-// "لضيوفك": what the graduate's family needs to know on this station (their gates, when the
-// welcome starts, what is on outside the stadium), so the graduate can pass it on.
-// Feature 4. Owner: stream 3 (app shell and cards).
+// "For your guests", in Arabic and English: what the graduate's family needs to know on this
+// station (their gates, when the welcome starts, what is on outside the stadium), so the
+// graduate can pass it on. Feature 4. Owner: stream 3 (app shell and cards).
+"use client";
+
 import type { Station } from "@/contracts/domain";
-import { guestLabels } from "./detail-labels";
+import { useLanguage, useT } from "@/i18n/use-t";
+import { guestLabel } from "./detail-labels";
 
 export function GuestInfo({ guests }: { guests: Station["guests"] }) {
+  const t = useT();
+  const language = useLanguage();
   if (!guests) return null;
   return (
     <section className="flex flex-col gap-3 rounded-2xl bg-page p-4">
-      <h3 className="text-lg font-bold">لضيوفك</h3>
+      <h3 className="text-lg font-bold">{t("cards.forYourGuests")}</h3>
       {Object.entries(guests).map(([key, value]) => (
         <div key={key} className="flex flex-col gap-1">
-          <h4 className="text-sm text-ink-quiet">{guestLabels[key] ?? key}</h4>
+          <h4 className="text-sm text-ink-quiet">{guestLabel(key, language) ?? key}</h4>
           {typeof value === "string" ? (
             <p className="leading-relaxed">{value}</p>
           ) : (

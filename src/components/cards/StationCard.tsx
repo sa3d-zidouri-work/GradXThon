@@ -1,6 +1,6 @@
 // One station card: when it is, what to do now, what is yours, what to bring, the next
 // appointment and one clear action, plus the station's own banner, panels and 3D scene from the slot
-// registry. Requirement: each station shows do now, bring, next appointment. Its parts rise
+// registry, and the station's snapshot to take and share at the end. Requirement: each station shows do now, bring, next appointment. Its parts rise
 // into view as you scroll, the 3D scene opens like a shutter and the header moves in depth.
 // Features 4 and 7. Owner: stream 3 (app shell and cards).
 "use client";
@@ -9,6 +9,8 @@ import { motion } from "motion/react";
 import { useRef } from "react";
 import type { College, Graduate, Profile } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
+import { useLanguage } from "@/i18n/use-t";
+import { StationSnapshot } from "@/components/station-photos/StationSnapshot";
 import { getStationExtras } from "@/registry/station-extras";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { BringChecklist } from "./BringChecklist";
@@ -41,6 +43,7 @@ interface StationCardProps {
 export function StationCard(props: StationCardProps) {
   const { station, profile, graduate, now, timeZone } = props;
   const tier = useDeviceTier();
+  const language = useLanguage();
   const { panels, scene: Scene, banner: Banner } = getStationExtras(station.id);
   const card = useRef<HTMLElement>(null);
   const depth = useCardParallax(card);
@@ -63,7 +66,7 @@ export function StationCard(props: StationCardProps) {
           stationCount={props.stationCount}
           personName={props.personName}
           college={props.college}
-          speechText={stationSpeechText(station, timeZone)}
+          speechText={stationSpeechText(station, timeZone, language)}
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}
@@ -81,7 +84,7 @@ export function StationCard(props: StationCardProps) {
           <StepsList steps={station.steps} />
         </Reveal>
         <Reveal>
-          <PersonalFacts facts={personalFacts(station.id, graduate, timeZone)} />
+          <PersonalFacts facts={personalFacts(station.id, graduate, timeZone, language)} />
         </Reveal>
 
         {panels.map((Panel, index) => (
@@ -119,6 +122,9 @@ export function StationCard(props: StationCardProps) {
           <RulesList rules={station.rules} note={station.note} />
         </Reveal>
         <CardActions links={station.links} />
+        <Reveal>
+          <StationSnapshot station={station} profile={profile} now={now} />
+        </Reveal>
       </div>
     </article>
   );

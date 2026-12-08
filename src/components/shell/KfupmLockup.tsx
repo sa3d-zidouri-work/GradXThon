@@ -1,14 +1,14 @@
 // The KFUPM lockup on the start screen: the turquoise (positive) version on the light page and
 // the white (negative) version on ceremony night, as the brand guide sets for light and dark
 // backgrounds. It draws itself in once, from the university's own lockup animation; with
-// reduced motion it shows the still lockup. Feature 1 (welcome).
+// reduced motion it shows the still lockup. Its name for screen readers is in Arabic or
+// English. Feature 1 (welcome).
 // Owner: stream 3 (app shell and cards).
 "use client";
 
 import { useReducedMotionConfig } from "motion/react";
+import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
-
-const universityName = "جامعة الملك فهد للبترول والمعادن";
 
 /** The lockup files in public/media/brand, and how the video's plain background melts away. */
 const lockups = {
@@ -19,6 +19,7 @@ const lockups = {
 export function KfupmLockup() {
   const reduceMotion = useReducedMotionConfig();
   const theme = useJourneyStore((state) => state.theme);
+  const universityName = useT()("shell.universityName");
   const lockup = lockups[theme];
   if (reduceMotion) {
     return (

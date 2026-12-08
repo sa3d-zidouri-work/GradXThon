@@ -4,6 +4,7 @@
 // (the tallest canvas in the card, so its small 3D object is skipped) or, with no scene, its
 // first panel. Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
 import { stationViewId } from "@/components/shell/station-view";
+import { translate } from "@/i18n/translate";
 
 /** The tour bar's DOM id, so the glide can keep the target clear of it. */
 export const tourBarId = "judge-tour-bar";
@@ -17,8 +18,14 @@ export function isShowOnScreen(): boolean {
   return document.querySelector("[aria-modal]") !== null;
 }
 
+/** A playing chapter is named "Station scene: …" in whichever language the page is in. */
+const chapterSelector = (["ar", "en"] as const)
+  .map((language) => translate(language, "chapters.sceneLabel", { caption: "" }).trim())
+  .map((prefix) => `#${stationViewId} section[aria-label^="${prefix}"]`)
+  .join(", ");
+
 export function isChapterPlaying(): boolean {
-  return document.querySelector(`#${stationViewId} section[aria-label^="مشهد"]`) !== null;
+  return document.querySelector(chapterSelector) !== null;
 }
 
 function findTarget(): Element | null {

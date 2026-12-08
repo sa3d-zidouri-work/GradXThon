@@ -1,9 +1,12 @@
 // The page frame: Arabic, right to left, sized for phones, tablets and desktops, with
 // offline mode switched on. A head script applies the saved light or dark look before the first
-// paint. Requirement: Arabic site on all devices; light and dark mode. Owner: integration.
+// paint, and another the saved language and direction. Requirement: Arabic site on all devices,
+// in Arabic and English; light and dark mode. Owner: integration.
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { getJourneyData } from "@/data";
+import { languageScript } from "@/i18n/language-script";
+import { LanguageSync } from "@/i18n/LanguageSync";
 import { defaultTheme, themeScript } from "@/lib/theme";
 import { pageColor } from "@/lib/theme-colors";
 import { ServiceWorkerRegistration } from "@/pwa/ServiceWorkerRegistration";
@@ -25,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // The head script swaps data-theme for the saved look before React loads, so React must
+    // The head scripts swap data-theme, lang and dir for the saved choices before React loads, so React must
     // not flag the difference.
     <html
       lang="ar"
@@ -36,10 +39,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: languageScript }} />
       </head>
       <body className="min-h-full">
         {children}
         <ServiceWorkerRegistration />
+        <LanguageSync />
       </body>
     </html>
   );

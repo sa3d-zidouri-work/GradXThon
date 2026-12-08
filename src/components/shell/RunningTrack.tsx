@@ -1,6 +1,7 @@
 // The progress bar as the stadium's own running track: the 11 stations are markers on the lap,
 // the gold line is how far the graduate has come, the runner in college colors sits at today's
-// station, and the field in the middle holds the countdown. Tap a marker to jump to it.
+// station, and the field in the middle holds the countdown. Tap a marker to jump to it. Its
+// labels are in Arabic or English.
 // Features 5 and 6. Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -8,6 +9,7 @@ import { motion, useReducedMotionConfig, useSpring, useTransform } from "motion/
 import { useEffect, type ReactNode } from "react";
 import { StrideTrail } from "@/components/moments/StrideTrail";
 import type { StationView } from "@/contracts/engine";
+import { useT } from "@/i18n/use-t";
 import { CapIcon } from "./icons";
 import { TrackMarker } from "./TrackMarker";
 import { TrackShape } from "./TrackShape";
@@ -28,6 +30,7 @@ interface RunningTrackProps {
 export function RunningTrack(props: RunningTrackProps) {
   const { stations, selectedId, updatedIds, onSelect, children } = props;
   const reduceMotion = useReducedMotionConfig();
+  const t = useT();
   const progress = lapProgress(stations);
   const lapDone = useSpring(progress, { stiffness: 50, damping: 16 });
   const runnerLeft = useTransform(
@@ -73,7 +76,7 @@ export function RunningTrack(props: RunningTrackProps) {
         <CapIcon className="size-4" />
       </motion.div>
 
-      <nav aria-label="محطات الرحلة" className="absolute inset-0">
+      <nav aria-label={t("shell.journeyStations")} className="absolute inset-0">
         {stations.map((station, index) => (
           <TrackMarker
             key={station.id}

@@ -1,10 +1,11 @@
 // The small pieces that make a frame feel like a film: letterbox bars in the page's deep night
 // color that slide in, a gold progress line, the label every AI-made clip carries and the skip
-// button, both inside the picture below the top bar. Features 33 and 34.
+// button, both inside the picture below the top bar, in Arabic or English. Features 33 and 34.
 // Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { motion } from "motion/react";
+import { useT } from "@/i18n/use-t";
 
 /** Each bar takes 8% of the frame; the skip button and the label start just below that. */
 export function Letterbox() {
@@ -24,12 +25,12 @@ export function Letterbox() {
   );
 }
 
-/** Fills from right to left (the reading direction) over the chapter's length. */
+/** Fills in the reading direction (right to left in Arabic) over the chapter's length. */
 export function ProgressLine({ seconds }: { seconds: number }) {
   return (
     <motion.div
       aria-hidden
-      className="absolute inset-x-0 bottom-0 h-0.5 origin-right bg-brand"
+      className="absolute inset-x-0 bottom-0 h-0.5 origin-right bg-brand ltr:origin-left"
       initial={{ scaleX: 0 }}
       animate={{ scaleX: 1 }}
       transition={{ duration: seconds, ease: "linear" }}
@@ -38,21 +39,23 @@ export function ProgressLine({ seconds }: { seconds: number }) {
 }
 
 export function AiMadeLabel() {
+  const t = useT();
   return (
     <p className="absolute start-3 top-[calc(8%+1rem)] rounded bg-page-deep/70 px-2 py-0.5 text-xs text-ink-quiet">
-      مشهد مُولَّد بالذكاء الاصطناعي
+      {t("chapters.aiMade")}
     </p>
   );
 }
 
 /** A 44 px tap target, fully inside the picture, never on the letterbox bar. */
 export function SkipButton({ onSkip }: { onSkip: () => void }) {
+  const t = useT();
   return (
     <button
       className="absolute end-2 top-[calc(8%+0.25rem)] flex min-h-11 min-w-11 items-center justify-center rounded-full bg-page-deep/70 px-4 text-sm text-ink hover:bg-page-deep/90"
       onClick={onSkip}
     >
-      تخطي
+      {t("chapters.skip")}
     </button>
   );
 }

@@ -6,8 +6,10 @@
 // Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { LivingModelButton } from "@/components/moments/living-model/LivingModelButton";
 import { SeatLookButton } from "@/components/moments/seat-look/SeatLookButton";
 import type { JourneyData } from "@/contracts/domain";
+import { useLanguage, useT } from "@/i18n/use-t";
 import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { chairViewShot, familyViewShot } from "@/three/stadium/seat-view";
 import { useStadiumView } from "@/three/stadium/stadium-view-store";
@@ -53,6 +55,8 @@ export function SeatViewControls({
   const showView = useStadiumView((state) => state.showView);
   const showOverview = useStadiumView((state) => state.showOverview);
   const { blocks, stage } = data.seating;
+  const language = useLanguage();
+  const t = useT();
 
   const openMySeat = () => {
     if (!mySeat) return;
@@ -67,7 +71,7 @@ export function SeatViewControls({
           className="pointer-events-auto min-w-0 rounded-lg bg-page/75 px-3 py-1 text-sm backdrop-blur @max-md:px-2 @max-md:text-xs"
           aria-live="polite"
         >
-          {placeCaption(place, blocks, data.colleges)}
+          {placeCaption(place, blocks, data.colleges, language)}
         </p>
         <div className="pointer-events-auto @max-md:hidden">
           <TierSwitch />
@@ -81,9 +85,10 @@ export function SeatViewControls({
       </div>
       <div className={buttonRowClass}>
         {mySeat && <SeatLookButton seat={mySeat} />}
+        <LivingModelButton className={buttonClass} />
         {mySeat && (
           <button type="button" className={buttonClass} onClick={openMySeat}>
-            المنظر من مقعدي
+            {t("stadium.viewFromMySeat")}
           </button>
         )}
         {mySeat && (
@@ -92,12 +97,12 @@ export function SeatViewControls({
             className={buttonClass}
             onClick={() => showView(familyViewShot(mySeat), { kind: "family" })}
           >
-            كيف تراني عائلتي
+            {t("stadium.familyView")}
           </button>
         )}
         {place && (
           <button type="button" className={buttonClass} onClick={showOverview}>
-            المنظر العام
+            {t("stadium.overview")}
           </button>
         )}
         <FullScreenButton

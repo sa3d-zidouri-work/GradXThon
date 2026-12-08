@@ -3,6 +3,7 @@
 // the jump points of the time machine, feature 3. Owner: stream 2 (journey engine).
 import type { EpochMs, JourneyData, Profile, Station } from "@/contracts/domain";
 import type { StationStatus, StationView } from "@/contracts/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
 import { personalizeStation } from "./personal-text";
 import { findGraduate } from "./profile";
 
@@ -73,13 +74,18 @@ export function getTodayStartTimes(stations: Station[]): Record<string, EpochMs>
 
 /**
  * All stations as this graduate sees them, in order, with today's station marked and the
- * texts made personal (their seat, their gown day).
+ * texts made personal (their seat, their gown day) in the given language.
  */
-export function getStationViews(data: JourneyData, profile: Profile, now: number): StationView[] {
+export function getStationViews(
+  data: JourneyData,
+  profile: Profile,
+  now: number,
+  language: Language = defaultLanguage,
+): StationView[] {
   const today = pickTodayStation(data.stations, now);
   const graduate = findGraduate(data, profile);
   return data.stations.map((station) => {
-    const personal = personalizeStation(station, graduate, data.meta.timeZone);
+    const personal = personalizeStation(station, graduate, data.meta.timeZone, language);
     return {
       ...personal,
       details: personal.detailsByGender[profile.gender],

@@ -2,7 +2,9 @@
 // shows, the running track with the countdown, then the station card. Desktops keep the
 // track beside the card; the column rises in on arrival. Opens on today's station. Choosing
 // a station keeps its title clear of the prev/next bar, and the page ends with room for the
-// bar and the floating buttons. Features 2 to 7 and 28 (layout).
+// bar and the floating buttons; the journey ends with the graduate's album of station
+// snapshots. Stations and names come in the chosen language (Arabic or English).
+// Features 2 to 7 and 28 (layout).
 // Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -20,8 +22,11 @@ import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton
 import { Celebration } from "@/components/moments/Celebration";
 import { ShakeToToss } from "@/components/moments/ShakeToToss";
 import { ShareMenu } from "@/components/share/ShareMenu";
+import { JourneyAlbum } from "@/components/station-photos/JourneyAlbum";
 import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
@@ -36,21 +41,23 @@ import { TimeMachineBanner } from "./TimeMachineBanner";
 import { TodayCaption } from "./TodayCaption";
 
 export function Journey({ profile, now }: { profile: Profile; now: number }) {
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
   const { meta } = data;
   const selectedStationId = useJourneyStore((state) => state.selectedStationId);
   const selectStation = useJourneyStore((state) => state.selectStation);
   const [timeMachineOpen, setTimeMachineOpen] = useState(false);
-  const { changesByStation, markSeen } = useStationChanges(data.stations);
+  // Changes are found in the Arabic source, so switching language never marks a station new.
+  const { changesByStation, markSeen } = useStationChanges(getJourneyData().stations);
   const isCalm = useReducedMotionConfig() ?? false;
   const journeyEnd = useRef<HTMLDivElement>(null);
 
-  const stations = getStationViews(data, profile, now);
+  const stations = getStationViews(data, profile, now, language);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
   const station = stations.find((candidate) => candidate.id === selectedStationId) ?? today;
   const college = findCollege(data, profile.collegeCode);
   const graduate = findGraduate(data, profile);
-  const personName = displayName(profile, meta.batch);
+  const personName = displayName(profile, meta.batch, language);
   const dayOf = (moment: number) => formatInZone(moment, meta.timeZone, { dateStyle: "short" });
   const isCeremonyDay = dayOf(now) === dayOf(meta.ceremonyStartsAt);
   const collegeColor = { "--college": college?.color } as CSSProperties;
@@ -133,7 +140,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           </StationCarousel>
           <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
           <ShakeToToss />
-          <div ref={journeyEnd} className="scroll-mt-16 empty:hidden">
+          <div ref={journeyEnd} className="flex scroll-mt-16 flex-col gap-4 empty:hidden">
+            <JourneyAlbum stations={stations} now={now} />
             <ShareMenu />
           </div>
         </main>
