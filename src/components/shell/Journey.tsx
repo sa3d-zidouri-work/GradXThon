@@ -1,6 +1,6 @@
 // The journey screen. Phones get one column: who you are, the running track with the
 // countdown, the whole night alive and the two shows, then the station card. Desktops keep the
-// track beside the card; the column rises in on arrival. Opens on today's station. Choosing
+// track beside the card and the tools in the page's top corner; the column rises in on arrival. Opens on today's station. Choosing
 // a station keeps its title clear of the prev/next bar, and the page ends with room for the
 // bar and the floating buttons; the journey ends with the graduate's album of station
 // snapshots. Stations and names come in the chosen language (Arabic or English).
@@ -31,6 +31,7 @@ import { formatInZone } from "@/lib/time-zone";
 import { useJourneyStore } from "@/state/journey-store";
 import { CeremonyCountdown } from "./CeremonyCountdown";
 import { JourneyHeader } from "./JourneyHeader";
+import { JourneyTools } from "./JourneyTools";
 import { RunningTrack } from "./RunningTrack";
 import { displayName } from "./shell-text";
 import { StationCarousel } from "./StationCarousel";
@@ -84,7 +85,12 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
     <div style={collegeColor} className="min-h-dvh">
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
-      <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
+      <div className="relative mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-18">
+        <JourneyTools
+          timeMachineOpen={timeMachineOpen}
+          onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
+          className="absolute end-6 top-4 hidden lg:flex"
+        />
         <aside
           ref={sideColumn}
           className="flex min-w-0 stagger-rise flex-col gap-4 lg:sticky lg:top-14 lg:self-start"

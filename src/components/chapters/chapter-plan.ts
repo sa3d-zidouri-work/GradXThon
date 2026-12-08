@@ -29,7 +29,7 @@ export function initialChapterMode({ hasSeen, mayAutoplay }: PlaybackContext): C
 }
 
 /**
- * How the chapter band changes height (film to replay chip, or back): glide = in sight, it
+ * How the chapter band changes height (the film folding away, or opening again): glide = in sight, it
  * glides to the new height; hold-page = the reader has scrolled past its top, so it changes
  * at once and the page scrolls by the same amount; instant = reduced motion or easy-read.
  */

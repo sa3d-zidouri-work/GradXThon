@@ -7,6 +7,7 @@
 "use client";
 
 import { motion, type MotionValue } from "motion/react";
+import { ChapterReplayButton } from "@/components/chapters/ChapterReplayButton";
 import { MaskTitle } from "@/components/motion/MaskTitle";
 import type { College } from "@/contracts/domain";
 import type { DataChange, StationView } from "@/contracts/engine";
@@ -89,8 +90,9 @@ export function CardHeader(props: CardHeaderProps) {
           {college && <span className="text-ink-quiet"> · {college.name}</span>}
         </span>
       </p>
-      <div className="mt-3 flex">
+      <div className="mt-3 flex flex-wrap gap-2">
         <ReadAloudButton text={speechText} />
+        <ChapterReplayButton stationId={station.id} />
       </div>
     </header>
   );
