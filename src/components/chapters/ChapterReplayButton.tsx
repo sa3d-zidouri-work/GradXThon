@@ -1,4 +1,4 @@
-// The small "watch the scene" button beside "listen" in a station card's header: one tap
+// The small "watch the scene" button in a station card's header: one tap
 // plays the station's chapter again above the card. Shown only for stations with a chapter.
 // Its words are in Arabic or English. Feature 33. Owner: stream 8 (chapters and card objects).
 "use client";
