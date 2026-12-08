@@ -1,9 +1,11 @@
 // Opens "look around from your seat" on a tap. The tap also asks an iPhone for the phone's
-// tilt, which it only shares after the person allows it. Hidden on devices without 3D.
+// tilt, which it only shares after the person allows it. Hidden on devices without 3D. The
+// look itself loads only when it is opened, so no page pays for three.js up front.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { AnimatePresence } from "motion/react";
+import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { PlayIcon } from "@/components/shell/icons";
@@ -15,7 +17,11 @@ import type { SeatSpot } from "@/three/stadium/seat-layout";
 import { useDeviceTier } from "@/three/world/device-tier";
 import { askToSenseTilt } from "../motion-permission";
 import { seatLookWords } from "./seat-look-text";
-import { SeatLookAround } from "./SeatLookAround";
+
+const SeatLookAround = dynamic(
+  () => import("./SeatLookAround").then((module) => module.SeatLookAround),
+  { ssr: false },
+);
 
 const noChanges = () => () => {};
 
