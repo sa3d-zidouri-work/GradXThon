@@ -1,9 +1,10 @@
 // One look and one place for the two floating buttons, the helper's and the judge tour's.
 // Below lg they are round icons in the prev/next bar's own row, tour at the start corner and
 // helper at the end, in the side room the bar leaves for them (StationCarousel), so they never
-// float over the card. From lg they stand together with their labels in the start corner under
-// the side column, clear of the card column: tour below, helper above. Both hide while a show,
-// a dialog or the tour covers the page.
+// float over the card. From lg they stand side by side with their labels in one row at the
+// bottom of the start corner, under the side column and clear of the card column, so on a
+// short laptop screen they stay below the running track. Both hide while a show, a dialog or
+// the tour covers the page.
 // Feature 28 (layout). Owner: stream 3 (app shell and cards).
 
 const look =
@@ -19,6 +20,6 @@ export function floatingButtonClass(place: "tour" | "helper", covered: boolean):
   const spot =
     place === "tour"
       ? `start-4 ${inBarRow} lg:bottom-4`
-      : `end-4 ${inBarRow} lg:start-4 lg:end-auto lg:bottom-20`;
+      : `end-4 ${inBarRow} lg:start-[11.5rem] lg:end-auto lg:bottom-4`;
   return `${look} ${spot} ${covered ? "hidden" : "flex"}`;
 }
