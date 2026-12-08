@@ -33,6 +33,12 @@ interface WorldCanvasProps {
   isPaused?: boolean;
   /** Optional: the camera drifts slowly around the overview while nobody touches it. */
   idleOrbit?: boolean;
+  /**
+   * Optional: a timed show (the opening). It stays sharp edge to edge (no tilt-shift), and if
+   * the frame rate drops it only lowers the pixel ratio: changing tier mid-show recompiles
+   * every shader and freezes the picture.
+   */
+  isShow?: boolean;
   children: ReactNode;
 }
 
@@ -49,7 +55,16 @@ const MiniatureEffects = lazy(() =>
 const pixelSteps = { full: [1.5, 1.25, 1], lite: [1.5, 1] };
 
 export function WorldCanvas(props: WorldCanvasProps) {
-  const { shot, tier, view, lighting, isPaused = false, idleOrbit, children } = props;
+  const {
+    shot,
+    tier,
+    view,
+    lighting,
+    isPaused = false,
+    idleOrbit,
+    isShow = false,
+    children,
+  } = props;
   const isLightPage = usePageTheme() === "light";
   const look = useLivingLook(isLightPage && !lighting);
   const levels = lighting ?? look.lighting;
@@ -62,7 +77,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
   const pixelRatio = steps[Math.min(step, steps.length - 1)];
   const slowDown = () => {
     if (step < steps.length - 1) setStep(step + 1);
-    else if (isFull) {
+    else if (isFull && !isShow) {
       setStep(0);
       stepDownTier();
     }
@@ -91,7 +106,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
         <CameraRig shot={shot} view={view} idleOrbit={idleOrbit} />
         {isFull && (
           <Suspense fallback={null}>
-            <MiniatureEffects tiltShift={!isLifeSize} night={levels.night} />
+            <MiniatureEffects tiltShift={!isLifeSize && !isShow} night={levels.night} />
           </Suspense>
         )}
         <PerformanceMonitor onDecline={slowDown} />
