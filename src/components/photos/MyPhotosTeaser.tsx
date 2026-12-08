@@ -14,7 +14,7 @@ export function MyPhotosTeaser(_props: Partial<StationPanelProps>) {
       aria-label={photosText.teaserTitle}
       className="flex items-center gap-3 rounded-lg border border-line p-3"
     >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-ink">
         <SparkIcon className="size-6" />
       </span>
       <div className="min-w-0 flex-1">
