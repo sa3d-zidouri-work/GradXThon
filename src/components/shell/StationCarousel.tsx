@@ -132,11 +132,12 @@ export function StationCarousel(props: StationCarouselProps) {
 
       <div
         id={stationBarId}
-        className={`sticky bottom-0 z-20 -mx-4 bg-page px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-page before:to-transparent sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 ${
+        className={`fixed inset-x-0 bottom-0 z-20 bg-page px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-page before:to-transparent sm:px-6 lg:sticky lg:inset-x-auto lg:px-0 ${
           isCovered ? "invisible" : ""
         }`}
       >
-        {/* Below lg the helper and tour buttons sit at the two ends of this row. */}
+        {/* Below lg this bar stays on screen at the bottom of the page, and the helper and tour
+            buttons sit at the two ends of its row, so they never float over the page. */}
         <div className="mx-14 grid grid-cols-[3rem_minmax(0,1fr)] gap-2 sm:grid-cols-2 lg:mx-0">
           <button
             type="button"
