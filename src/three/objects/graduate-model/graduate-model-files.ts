@@ -13,6 +13,10 @@ export interface GraduateModelFile {
   satin: SatinKind;
 }
 
+/** Turn on in the same commit that adds both files to public/media/figures. While off, cards
+ *  show the hand-built gown and never ask the server for a file that is not there. */
+export const graduateModelFilesAdded = false;
+
 export const graduateModelFiles: Record<Gender, GraduateModelFile> = {
   male: { url: "/media/figures/graduate-man.glb", satin: "colored" },
   female: { url: "/media/figures/graduate-woman.glb", satin: "silver" },
