@@ -103,7 +103,6 @@ export function GuestTicketsPanel({ profile, graduate }: StationPanelProps) {
       </ol>
       <p className="text-sm">{t("tickets.freeAndExtra")}</p>
       <p className="text-sm">{t("tickets.rehearsalBonus")}</p>
-      <p className="text-sm text-ink-quiet">{t("tickets.demoNote")}</p>
     </section>
   );
 }

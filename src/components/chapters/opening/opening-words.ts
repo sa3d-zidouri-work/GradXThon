@@ -1,4 +1,4 @@
-// What the opening says when the spot finds the graduate: on screen and on the stadium
+// What the opening shows when the spot finds the graduate: on screen and on the stadium
 // screens, in Arabic or English (Arabic by default). With a known graduate (found by
 // student ID) it names their exact row and seat; otherwise it greets them at their college's
 // seats and says how to get the exact one. Feature 34. Owner: stream 8 (chapters and card

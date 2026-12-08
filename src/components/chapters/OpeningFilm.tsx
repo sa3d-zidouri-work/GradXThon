@@ -3,7 +3,7 @@
 // screen at once: the stadium lights up, a follow spot finds the graduate's own chair, and
 // their name appears with a cheer. Then it steps aside for the journey, or for ceremony night
 // on the time machine, where the stadium stations come alive ("skip" while the show runs; it
-// steps aside once the show's own way-on buttons appear).
+// steps aside once the show's own way-on buttons appear). Its words follow the chosen language.
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 

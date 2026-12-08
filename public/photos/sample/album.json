@@ -1,6 +1,5 @@
 {
   "title": "ألبوم تجريبي من ليلة الحفل",
-  "note": "هذا الألبوم تجريبي: صور مولدة بالذكاء الاصطناعي لخريجين غير حقيقيين، فلن تجد نفسك فيه. جرّب بأحدهم، أو أضف صورًا من جهازك.",
   "photos": [
     { "id": "gate-family", "src": "/photos/sample/gate-family.jpg", "caption": "عند بوابة الملعب" },
     {
@@ -46,7 +45,6 @@
   ],
   "english": {
     "title": "Sample album from the ceremony night",
-    "note": "This album is a sample: AI-made photos of graduates who are not real, so you won't find yourself in it. Try as one of them, or add photos from your device.",
     "captions": {
       "gate-family": "At the stadium gate",
       "stands-selfie": "A selfie in the stands",

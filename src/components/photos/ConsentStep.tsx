@@ -13,11 +13,10 @@ const consentPoints = [
 ] as const;
 
 interface ConsentStepProps {
-  albumNote: string | null;
   onAgree: () => void;
 }
 
-export function ConsentStep({ albumNote, onAgree }: ConsentStepProps) {
+export function ConsentStep({ onAgree }: ConsentStepProps) {
   const t = useT();
   return (
     <section
@@ -37,9 +36,6 @@ export function ConsentStep({ albumNote, onAgree }: ConsentStepProps) {
           </li>
         ))}
       </ul>
-      {albumNote && (
-        <p className="rounded-2xl bg-subtle px-4 py-3 text-sm text-ink-quiet">{albumNote}</p>
-      )}
       <button
         type="button"
         onClick={onAgree}

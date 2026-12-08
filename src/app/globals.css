@@ -76,6 +76,8 @@
   --animate-arrive: rise 0.9s var(--ease-glide) both;
   --animate-beacon: beacon 1.8s ease-out infinite;
   --animate-float: float 3.2s ease-in-out infinite;
+  --animate-lamp: lamp 2.4s ease-in-out infinite;
+  --animate-glint: glint 3.6s ease-in-out infinite;
 }
 
 /* Rise out of a soft blur, the way each line of the presentation arrives. */
@@ -93,6 +95,28 @@
   }
   to {
     box-shadow: 0 0 0 12px rgb(240 186 79 / 0);
+  }
+}
+
+/* Today's station on the track breathes like a lamp... */
+@keyframes lamp {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgb(240 186 79 / 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgb(240 186 79 / 0.95)) drop-shadow(0 0 14px rgb(240 186 79 / 0.6));
+  }
+}
+
+/* ...and a glint of light crosses it now and then, like a cut jewel. */
+@keyframes glint {
+  0%,
+  55% {
+    transform: translateX(-160%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(260%) rotate(25deg);
   }
 }
 

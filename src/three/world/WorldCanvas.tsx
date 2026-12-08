@@ -41,9 +41,10 @@ const MiniatureEffects = lazy(() =>
 
 /**
  * Highest pixels per screen point, step by step as the frame rate drops: the full tier goes
- * 1.5, 1.25, 1, then hands over to the lite tier, which goes 1, then 0.75.
+ * 1.5, 1.25, 1, then hands over to the lite tier, which goes 1.5, then 1, so phone screens
+ * stay sharp. It never drops below 1: fewer pixels than the screen look blocky.
  */
-const pixelSteps = { full: [1.5, 1.25, 1], lite: [1, 0.75] };
+const pixelSteps = { full: [1.5, 1.25, 1], lite: [1.5, 1] };
 
 export function WorldCanvas(props: WorldCanvasProps) {
   const { shot, tier, view, lighting, isPaused = false, children } = props;
