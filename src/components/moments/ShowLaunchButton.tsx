@@ -1,6 +1,7 @@
 // A big play button for one of the journey's shows (the stadium opening, your night in a
 // minute), sized for the night journey header: a gold play disc, the show's name and how long
-// it runs. The name stays on one line; the detail may wrap to a second line on phones.
+// it runs. On phones the name and the detail may each wrap to a second line (English names
+// run longer), never cut off.
 // Shows play only when tapped, never on their own. Owner: stream 4 (moments).
 import { PlayIcon } from "@/components/shell/icons";
 
@@ -21,7 +22,7 @@ export function ShowLaunchButton({ title, detail, onClick }: ShowLaunchButtonPro
         <PlayIcon className="size-4" />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-sm font-bold">{title}</span>
+        <span className="line-clamp-2 text-sm leading-tight font-bold text-balance">{title}</span>
         <span className="line-clamp-2 text-xs leading-snug text-ink-quiet">{detail}</span>
       </span>
     </button>
