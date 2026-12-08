@@ -1,13 +1,11 @@
-// Sound and vibration for the opening, following the sound setting the graduate chose:
-// readied the moment the opening appears (right after the tap that opened the journey, which
-// is what lets phones play sound), started with the show, silenced when the opening closes.
-// No spoken voice: the phone's text-to-speech sounded robotic, so the crowd, the floodlights
-// and the applause carry the moment, with the greeting on screen.
+// Sound and vibration for the opening (the music, the floodlights and the cheer, with no
+// spoken voice): readied the moment the opening appears (right after the tap that opened the
+// journey, which is what lets phones play sound), started with the show, silenced when the
+// opening closes.
 // Feature 34 (and 35, sound and haptics). Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { useCallback, useLayoutEffect, useRef } from "react";
-import { isSoundOn } from "@/components/moments/sound-setting";
 import { openingCues } from "./opening-script";
 import { prepareOpeningSound, type OpeningSound } from "./opening-sound";
 
@@ -19,7 +17,6 @@ export function useOpeningAudio() {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useLayoutEffect(() => {
-    if (!isSoundOn()) return;
     sound.current = prepareOpeningSound();
     const pending = timers.current;
     return () => {
@@ -29,16 +26,12 @@ export function useOpeningAudio() {
     };
   }, []);
 
-  return useCallback(
-    (fromSecond: number) => {
-      if (!isSoundOn()) return;
-      sound.current?.play(fromSecond);
-      const later = (cue: number, action: () => void) => {
-        if (cue >= fromSecond) timers.current.push(setTimeout(action, (cue - fromSecond) * 1000));
-      };
-      openingCues.mastsOn.forEach((cue) => later(cue, () => vibrate(25)));
-      later(openingCues.seatFound, () => vibrate([40, 60, 90]));
-    },
-    [],
-  );
+  return useCallback((fromSecond: number) => {
+    sound.current?.play(fromSecond);
+    const later = (cue: number, action: () => void) => {
+      if (cue >= fromSecond) timers.current.push(setTimeout(action, (cue - fromSecond) * 1000));
+    };
+    openingCues.mastsOn.forEach((cue) => later(cue, () => vibrate(25)));
+    later(openingCues.seatFound, () => vibrate([40, 60, 90]));
+  }, []);
 }

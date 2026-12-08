@@ -1,6 +1,6 @@
 // Screen texts for "Share and save" under each station: the family link, the calendar file, the
-// story card and "continue on your phone", in Arabic and English. Part of the share area ("share.<key>").
-// Features 25, 26, 27 and 47. Owner: stream 4 (moments, sharing and offline).
+// story card, in Arabic and English. Part of the share area ("share.<key>").
+// Features 25, 26 and 27. Owner: stream 4 (moments, sharing and offline).
 import { defineMessages } from "../define-messages";
 
 export const shareMenuMessages = defineMessages({
@@ -28,9 +28,6 @@ export const shareMenuMessages = defineMessages({
     storyFooter: "رحلة الخريج · {host}",
     storyDrawing: "نجهّز بطاقتك...",
     storyShare: "شارك بطاقة قصتي (سناب وحالة واتساب)",
-    continueQrAlt: "رمز QR لفتح رحلتك على الجوال",
-    continueTitle: "أكمل رحلتك على جوالك",
-    continueText: "امسح الرمز بكاميرا الجوال، فتفتح رحلتك على المحطة نفسها دون أن نسألك من جديد.",
   },
   en: {
     shareAndSave: "Share and save",
@@ -56,9 +53,5 @@ export const shareMenuMessages = defineMessages({
     storyFooter: "Graduate Journey · {host}",
     storyDrawing: "Preparing your card...",
     storyShare: "Share my story card (Snapchat and WhatsApp status)",
-    continueQrAlt: "QR code that opens your journey on your phone",
-    continueTitle: "Continue your journey on your phone",
-    continueText:
-      "Scan the code with your phone's camera and your journey opens at the same station, without asking you again.",
   },
 });

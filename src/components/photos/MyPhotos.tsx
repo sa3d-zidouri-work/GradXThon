@@ -63,12 +63,7 @@ export function MyPhotos() {
         </div>
       )}
 
-      {search.step === "consent" && (
-        <ConsentStep
-          albumNote={ownAlbum ? null : (sampleAlbum?.manifest.note ?? null)}
-          onAgree={search.agree}
-        />
-      )}
+      {search.step === "consent" && <ConsentStep onAgree={search.agree} />}
       {album && search.step === "reference" && (
         <ReferenceStep cast={cast} error={search.error} onPicture={search.searchWith} />
       )}

@@ -133,7 +133,6 @@ export function GuestTicketView() {
       >
         {t("tickets.familyGuide")}
       </Link>
-      <p className="text-sm text-ink-quiet">{t("tickets.demoNote")}</p>
     </main>
   );
 }

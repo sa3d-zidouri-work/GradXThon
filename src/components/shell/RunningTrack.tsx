@@ -48,7 +48,10 @@ export function RunningTrack(props: RunningTrackProps) {
   }, [lapDone, progress, reduceMotion]);
 
   return (
-    <div className="relative mx-auto aspect-[400/210] w-full max-w-[30rem]">
+    <div
+      data-running-track
+      className="relative mx-auto aspect-[400/210] w-full max-w-[min(30rem,var(--track-fit,30rem))]"
+    >
       <TrackShape className="absolute inset-0 size-full drop-shadow-[0_18px_36px_rgb(0_0_0/0.45)]">
         <motion.path
           d={lapPath()}
