@@ -2,6 +2,8 @@
 // The models came with one fixed satin color baked into their texture (orange for the man,
 // gray-silver for the woman), so the shader finds those pixels by hue, saturation and
 // brightness, and gives them the college color while keeping the satin's light and shade.
+// The man's satin was evened out to one strong orange when the file was prepared, so the match
+// asks for a saturation no skin tone reaches.
 // Feature 40. Owner: stream 8 (chapters and card objects).
 import type { Color, Material, WebGLProgramParametersWithUniforms } from "three";
 import type { SatinKind } from "./graduate-model-files";
@@ -12,7 +14,7 @@ import type { SatinKind } from "./graduate-model-files";
 const satinMatch: Record<SatinKind, string> = {
   colored: `
     float hueIn = smoothstep(0.0, 0.03, hsv.x) * (1.0 - smoothstep(0.085, 0.11, hsv.x));
-    return hueIn * smoothstep(0.4, 0.55, hsv.y) * smoothstep(0.3, 0.45, hsv.z);`,
+    return hueIn * smoothstep(0.72, 0.82, hsv.y) * smoothstep(0.08, 0.16, hsv.z);`,
   silver: `
     float light = smoothstep(0.38, 0.5, hsv.z) * (1.0 - smoothstep(0.88, 0.95, hsv.z));
     return (1.0 - smoothstep(0.08, 0.16, hsv.y)) * light;`,

@@ -6,7 +6,7 @@ what to do now, when, where, and one clear action, with a live 3D stadium and ca
 from the organizers' maps. Built for the KFUPM GradXThon, December 2026.
 
 **Live:** https://gradxthon-production.up.railway.app · **Judge tour:** add `/?tour` ·
-**Demo script:** [`docs/demo-script.md`](docs/demo-script.md)
+**Demo mode:** add `/?demo` · **Demo script:** [`docs/demo-script.md`](docs/demo-script.md)
 
 ## Run it
 
@@ -23,31 +23,34 @@ Node 22 or newer. `npm run build && npm run start` serves the production build, 
 ## Try it in two minutes
 
 - **Let it play:** open `/?tour` and press "ابدأ الجولة". A sample graduate is picked, and all
-  11 stations play by themselves in about two minutes: each one says what to notice and
-  glides down to its 3D scene. The tour ends on the shows below, ready to try by hand.
+  11 stations play by themselves in about three minutes: each one says what to notice and
+  glides down to its 3D scene. It ends on a QR code that opens the same journey on your phone,
+  then a screen of what makes it different and how it is built, and the shows below.
+- **Pitch mode:** open `/?demo` for the team and the idea, then "ابدأ رحلة … من المحطة 1"
+  starts the first sample graduate at station 1.
 - **Or drive it yourself:** type the sample student ID `s202077581`, press "ابدأ رحلتي", then
   use the clock ("آلة الزمن") in the header to jump to ceremony night. Tap a number on the
   running track, or swipe the card: station 9 is your seat, 10 the procession, 11 the exit.
 - **Switch the look or the language:** the moon in the header turns on the night look, and
   "EN" switches every screen, film and 3D label to English.
 
-| Show                            | Where                             | What happens                                                                                                |
-| ------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Opening film                    | First visit                       | Plays once as the journey opens and hands off to the live 3D stadium ("تخطي" skips it)                      |
-| Chapter and 3D object           | Every station                     | A short chapter opens each station once (replay any time); each card has its own small 3D object            |
-| الملعب يناديك (opening show)    | Under the header                  | The stadium lights up at night, a follow spot finds your own chair and your name appears with a cheer       |
-| ليلتك في دقيقة (night film)     | Under the header                  | Your whole ceremony night drawn on the campus map: lot, bus, gate, seat, march, exit, with a clock          |
-| اجلس في مقعدك (seat look)       | Station 9, under the 3D stadium   | Sit in your own chair; turn the phone (or drag) to look around; your name is on the big screens             |
-| بطاقة الخريج (graduation pass)  | Share menu under the station card | A hologram pass with your seat and gate that shimmers as the phone tilts; the QR opens the family page      |
-| Stride trail and done stamp     | Running track and every card      | Moving between stations runs a gold streak around the track; a finished station gets a stamp                |
-| Shake to celebrate              | Anywhere on a phone               | Shake the phone and the class celebrates with you: fireworks, caps and a cheer                              |
-| الليلة كاملة، حيّة (whole night) | Under the header                  | The whole ceremony night plays on the campus and stadium as one world: cars, buses, lots, crowds, the march |
-| زاوية المشاهدة (ride the march) | Station 10, under the procession  | Watch your march through your own eyes, from behind you, from the stands or from above                      |
-| Sit anywhere, see anyone        | Station 9, "اجلس في مقعدك"        | Tap any chair or family seat to sit there, or a college block to follow its line                            |
-| فكّ الاستاد (living model)       | Station 9, under the 3D stadium   | Stands, stage, screens, masts and gates lift apart with their names, then click back together               |
-| لقطتك في هذه المحطة (snapshot)  | End of every station card         | Frame a photo (or the stamp) in KFUPM colors for a post or a story, share it, and see the class wall        |
-| رحلتي بالصور (journey album)    | End of the journey                | Every station's snapshot in one album and one collage to share                                              |
-| صوري (find my photos)           | Station 11, `/photos`             | After the ceremony, one selfie finds every event photo you are in; the face check stays on the phone        |
+| Show                            | Where                             | What happens                                                                                                                                                                                                                                                                              |
+| ------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening film                    | First visit                       | Plays once as the journey opens and hands off to the live 3D stadium ("تخطي" skips it)                                                                                                                                                                                                    |
+| Chapter and 3D object           | Every station                     | A short chapter opens each station once (replay any time): seating's is a film made from the organizers' Class 55 stage photo, the rest play live in 3D. Each card has its own small 3D object; on strong devices the gown pickup card shows detailed 3D graduates in their college satin |
+| الملعب يناديك (opening show)    | Under the header                  | The stadium lights up at night, a follow spot finds your own chair and your name appears with a cheer                                                                                                                                                                                     |
+| ليلتك في دقيقة (night film)     | Under the header                  | Your whole ceremony night drawn on the campus map: lot, bus, gate, seat, march, exit, with a clock                                                                                                                                                                                        |
+| اجلس في مقعدك (seat look)       | Station 9, under the 3D stadium   | Sit in your own chair; turn the phone (or drag) to look around; your name is on the big screens                                                                                                                                                                                           |
+| بطاقة الخريج (graduation pass)  | Share menu under the station card | A hologram pass with your seat and gate that shimmers as the phone tilts; the QR opens the family page                                                                                                                                                                                    |
+| Stride trail and done stamp     | Running track and every card      | Moving between stations runs a gold streak around the track; a finished station gets a stamp                                                                                                                                                                                              |
+| Shake to celebrate              | Anywhere on a phone               | Shake the phone and the class celebrates with you: fireworks, caps and a cheer                                                                                                                                                                                                            |
+| الليلة كاملة، حيّة (whole night) | Under the header                  | The whole ceremony night plays on the campus and stadium as one world: cars, buses, lots, crowds, the march                                                                                                                                                                               |
+| زاوية المشاهدة (ride the march) | Station 10, under the procession  | Watch your march through your own eyes, from behind you, from the stands or from above                                                                                                                                                                                                    |
+| Sit anywhere, see anyone        | Station 9, "اجلس في مقعدك"        | Tap any chair or family seat to sit there, or a college block to follow its line                                                                                                                                                                                                          |
+| فكّ الاستاد (living model)       | Station 9, under the 3D stadium   | Stands, stage, screens, masts and gates lift apart with their names, then click back together                                                                                                                                                                                             |
+| لقطتك في هذه المحطة (snapshot)  | End of every station card         | Frame a photo (or the stamp) in KFUPM colors for a post or a story, share it, and see the class wall                                                                                                                                                                                      |
+| رحلتي بالصور (journey album)    | End of the journey                | Every station's snapshot in one album and one collage to share                                                                                                                                                                                                                            |
+| صوري (find my photos)           | Station 11, `/photos`             | After the ceremony, one selfie finds every event photo you are in; the face check stays on the phone                                                                                                                                                                                      |
 
 Sound and vibration start after the first tap (a browser rule); an iPhone on silent mutes
 web sound.

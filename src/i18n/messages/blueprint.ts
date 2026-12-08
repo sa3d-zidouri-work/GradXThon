@@ -17,7 +17,7 @@ export const blueprintMessages = defineMessages({
     seatPlace: "Row {row} · seat {number}",
     yourCollegeArea: "Your college's area",
     stage: "The stage",
-    yourStageCrossing: "You cross the stage",
+    yourStageCrossing: "You pass the stage",
     gateNumber: "Gate {id}",
   },
 });

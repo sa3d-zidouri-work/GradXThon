@@ -1,6 +1,7 @@
-// The three ways to make a station's snapshot: take a photo (the front camera on phones),
-// choose one from the device, or keep the station's stamp alone. The file inputs stay hidden
-// behind the buttons. Station snapshots feature. Owner: stream 4 (moments, sharing and offline).
+// The three ways to make a station's snapshot: take a photo with the in-app camera, choose one
+// from the device, or keep the station's stamp alone. The file inputs stay hidden behind the
+// buttons (the camera one opens the phone's camera app when a browser can't run the camera).
+// Station snapshots feature. Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { primaryButton, secondaryButton } from "@/components/cards/button-styles";

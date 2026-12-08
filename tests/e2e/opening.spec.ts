@@ -11,11 +11,14 @@ test("the opening plays once and skip closes it", async ({ page }) => {
 
   const opening = page.getByRole("dialog");
   await expect(opening).toBeVisible();
-  // CI runners draw the 3D in software: when it shows nothing for 7 s the opening steps aside
-  // by itself (pictureTimeLimitMs), sometimes just before the click lands. A missed click is
-  // fine only if the opening closed; otherwise the click's own error fails the test.
-  await opening
-    .getByRole("button", { name: "تخطي" })
+  // "تخطي" runs while the show plays; at its end "إلى رحلتي" takes its place. CI runners draw
+  // the 3D in software, so the show can reach its end before the click lands, or, when it
+  // shows nothing for 7 s, the opening steps aside by itself (pictureTimeLimitMs). A missed
+  // click is fine only if the opening closed; otherwise the click's own error fails the test.
+  const skip = opening.getByRole("button", { name: "تخطي" });
+  await skip
+    .or(opening.getByRole("button", { name: "إلى رحلتي" }))
+    .first()
     .click({ timeout: 10_000 })
     .catch((error: unknown) =>
       expect(opening)

@@ -1,6 +1,7 @@
 // Sound and vibration for the opening (the music, the floodlights and the cheer, with no
-// spoken voice): readied the moment the opening appears (right after the tap that opened the journey, which is what lets phones
-// play sound), started with the show, silenced when the opening closes.
+// spoken voice): readied the moment the opening appears (right after the tap that opened the
+// journey, which is what lets phones play sound), started with the show, silenced when the
+// opening closes.
 // Feature 34 (and 35, sound and haptics). Owner: stream 8 (chapters and card objects).
 "use client";
 

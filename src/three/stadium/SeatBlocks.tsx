@@ -1,5 +1,6 @@
 // The graduates' chairs on the field, every block from data/seating-layout.json, colored by
-// college. The graduate's own college glows and pulses, and a tap on any chair reports it.
+// college. The graduate's own college glows and pulses, a tap on any chair reports it, and
+// when asked, the mouse over a chair reports its seat (to outline its block).
 // Features 11 and 12. Owner: stream 5 (3D stadium and world).
 "use client";
 
@@ -7,6 +8,7 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Color, type InstancedMesh, type MeshStandardMaterial, Object3D } from "three";
 import type { College } from "@/contracts/domain";
+import { useWorldSettings } from "@/three/world/world-settings";
 import { makeChairGeometry } from "./chair-geometry";
 import { allSeats, type SeatBlock, type SeatSpot } from "./seat-layout";
 
@@ -15,10 +17,16 @@ interface SeatBlocksProps {
   colleges: College[];
   highlightCollegeCode?: string;
   onSeatTap?: (seat: SeatSpot) => void;
+  /** The seat under the mouse and where the pointer is on the canvas, or null when it leaves. */
+  onSeatHover?: SeatHover;
 }
 
-export function SeatBlocks({ blocks, colleges, highlightCollegeCode, onSeatTap }: SeatBlocksProps) {
-  const geometry = useMemo(() => makeChairGeometry(), []);
+type SeatHover = (seat: SeatSpot | null, pointer: { x: number; y: number }) => void;
+
+export function SeatBlocks(props: SeatBlocksProps) {
+  const { blocks, colleges, highlightCollegeCode, onSeatTap, onSeatHover } = props;
+  const isFull = useWorldSettings().tier === "full";
+  const geometry = useMemo(() => makeChairGeometry(isFull), [isFull]);
   const seats = useMemo(() => allSeats(blocks), [blocks]);
   const { glowing, plain } = useMemo(
     () => ({
@@ -44,11 +52,21 @@ export function SeatBlocks({ blocks, colleges, highlightCollegeCode, onSeatTap }
 
   return (
     <group>
-      <ChairInstances seats={plain} geometry={geometry} colorOf={colorOf} onSeatTap={onSeatTap}>
+      <ChairInstances
+        seats={plain}
+        geometry={geometry}
+        colorOf={colorOf}
+        {...{ onSeatTap, onSeatHover }}
+      >
         <meshStandardMaterial roughness={0.7} />
       </ChairInstances>
       {glowing.length > 0 && (
-        <ChairInstances seats={glowing} geometry={geometry} colorOf={colorOf} onSeatTap={onSeatTap}>
+        <ChairInstances
+          seats={glowing}
+          geometry={geometry}
+          colorOf={colorOf}
+          {...{ onSeatTap, onSeatHover }}
+        >
           <meshStandardMaterial ref={glowMaterial} roughness={0.5} emissive={glowColor} />
         </ChairInstances>
       )}
@@ -61,10 +79,12 @@ interface ChairInstancesProps {
   geometry: ReturnType<typeof makeChairGeometry>;
   colorOf: (collegeCode: string) => string;
   onSeatTap?: (seat: SeatSpot) => void;
+  onSeatHover?: SeatHover;
   children: ReactNode;
 }
 
-function ChairInstances({ seats, geometry, colorOf, onSeatTap, children }: ChairInstancesProps) {
+function ChairInstances(props: ChairInstancesProps) {
+  const { seats, geometry, colorOf, onSeatTap, onSeatHover, children } = props;
   const mesh = useRef<InstancedMesh>(null);
 
   useLayoutEffect(() => {
@@ -88,14 +108,28 @@ function ChairInstances({ seats, geometry, colorOf, onSeatTap, children }: Chair
     onSeatTap(seats[event.instanceId]);
   };
 
+  const handleHover = (event: ThreeEvent<PointerEvent>) => {
+    if (event.nativeEvent.pointerType !== "mouse" || event.instanceId === undefined) return;
+    event.stopPropagation();
+    onSeatHover?.(seats[event.instanceId], canvasShare(event));
+  };
+  const handleLeave = (event: ThreeEvent<PointerEvent>) => onSeatHover?.(null, canvasShare(event));
+
   return (
     <instancedMesh
       ref={mesh}
       args={[geometry, undefined, seats.length]}
       castShadow
       onClick={handleTap}
+      onPointerMove={onSeatHover && handleHover}
+      onPointerOut={onSeatHover && handleLeave}
     >
       {children}
     </instancedMesh>
   );
+}
+
+/** The pointer as a share of the canvas (0 to 1 across and down), from three's -1 to 1. */
+function canvasShare({ pointer }: ThreeEvent<PointerEvent>) {
+  return { x: (pointer.x + 1) / 2, y: (1 - pointer.y) / 2 };
 }

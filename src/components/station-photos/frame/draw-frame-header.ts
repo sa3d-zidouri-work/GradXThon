@@ -1,7 +1,7 @@
 // The top of a framed snapshot: the KFUPM lockup at the start edge, and the class with the
 // day the snapshot was taken at the other edge. Station snapshots feature.
 // Owner: stream 4 (moments, sharing and offline).
-import type { FrameContent } from "./draw-frame";
+import type { FrameWords } from "./draw-frame";
 import { roundedBox, writeFitted } from "./draw-parts";
 import type { FrameLayout } from "./frame-layout";
 import { bodyFont, type FrameLook } from "./frame-look";
@@ -17,7 +17,7 @@ export function edges(layout: FrameLayout, direction: "rtl" | "ltr") {
 
 export function drawHeader(
   context: Context,
-  content: FrameContent,
+  content: FrameWords,
   layout: FrameLayout,
   look: FrameLook,
 ) {

@@ -6,20 +6,18 @@
 
 import { use, useEffect, useMemo, type ReactNode } from "react";
 import { Box3, Color, type Material, Mesh, type Object3D } from "three";
-import type { Gender } from "@/contracts/domain";
 import { fitModel } from "./fit-model";
-import { graduateModelFiles, graduateModelLook, type SatinKind } from "./graduate-model-files";
+import { type GraduateModelFile, graduateModelLook, type SatinKind } from "./graduate-model-files";
 import { loadGraduateModel } from "./load-graduate-model";
 import { recolorSatin } from "./satin-recolor";
 
 interface GraduateModelProps {
-  gender: Gender;
+  file: GraduateModelFile;
   accent: string;
   fallback: ReactNode;
 }
 
-export function GraduateModel({ gender, accent, fallback }: GraduateModelProps) {
-  const file = graduateModelFiles[gender];
+export function GraduateModel({ file, accent, fallback }: GraduateModelProps) {
   const scene = use(loadGraduateModel(file.url));
   if (!scene) return fallback;
   return <FittedGraduate scene={scene} satin={file.satin} accent={accent} />;
@@ -62,6 +60,8 @@ function paintedCopy(scene: Object3D, satin: SatinKind, accent: string) {
     );
     part.material = Array.isArray(part.material) ? own : own[0];
   });
+  model.rotation.y = graduateModelLook.turn;
+  model.updateMatrixWorld(true);
   const box = new Box3().setFromObject(model);
   const fit = fitModel(
     { min: box.min.toArray(), max: box.max.toArray() },
