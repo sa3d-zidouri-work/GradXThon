@@ -6,7 +6,7 @@
 
 import { Suspense } from "react";
 import { useDeviceTier } from "@/three/world/device-tier";
-import { graduateModelFilesAdded } from "../graduate-model/graduate-model-files";
+import { graduateModelFiles } from "../graduate-model/graduate-model-files";
 import { GraduateModel } from "../graduate-model/GraduateModel";
 import { useGraduateGender } from "../use-graduate-gender";
 import { GownOnHanger } from "./GownOnHanger";
@@ -16,10 +16,11 @@ export function GraduateInGown({ accent }: ModelProps) {
   const gender = useGraduateGender();
   const tier = useDeviceTier();
   const hanger = <GownOnHanger accent={accent} />;
-  if (tier !== "full" || !graduateModelFilesAdded) return hanger;
+  const file = graduateModelFiles[gender];
+  if (tier !== "full" || !file) return hanger;
   return (
     <Suspense fallback={hanger}>
-      <GraduateModel gender={gender} accent={accent} fallback={hanger} />
+      <GraduateModel file={file} accent={accent} fallback={hanger} />
     </Suspense>
   );
 }

@@ -38,6 +38,8 @@ interface StadiumProps {
   /** What the screens show; the class title by default. */
   screenMessage?: ScreenMessage;
   onSeatTap?: (seat: SeatSpot) => void;
+  /** The chair under the mouse (null when it leaves), with the pointer's spot on the canvas. */
+  onSeatHover?: (seat: SeatSpot | null, pointer: { x: number; y: number }) => void;
   onStandTap?: (point: Vector3) => void;
 }
 
@@ -47,6 +49,7 @@ export function Stadium({
   highlightGateId,
   screenMessage,
   onSeatTap,
+  onSeatHover,
   onStandTap,
 }: StadiumProps) {
   const { tier, lighting } = useWorldSettings();
@@ -99,6 +102,7 @@ export function Stadium({
           colleges={data.colleges}
           highlightCollegeCode={highlightCollegeCode}
           onSeatTap={onSeatTap}
+          onSeatHover={onSeatHover}
         />
       </ModelPartGroup>
       <ModelPartGroup part={parts.officials}>

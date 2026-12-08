@@ -14,7 +14,6 @@ import { useJourneyData } from "@/i18n/use-journey-data";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { formatInZone } from "@/lib/time-zone";
 import { countByStation, postsAtStation, trendingStation } from "@/station-photos/wall-feed";
-import { wallIsSample } from "@/station-photos/wall-source";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
 import { TrendBanner } from "./TrendBanner";
@@ -146,7 +145,6 @@ function WallScreen({ now }: { now: number }) {
             ))}
           </div>
         )}
-        {wallIsSample && <p className="text-xs text-ink-quiet">{t("share.wallSample")}</p>}
       </div>
     </motion.div>
   );

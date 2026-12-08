@@ -40,6 +40,12 @@ const heroCameraFrom: Vec3 = [2.2, 0.6, 9];
 const heroCameraTo: Vec3 = [0.5, 1.0, 4.3];
 /** Size the drawing from the box's own layout size, so a moving or tilted box never crops it. */
 const layoutSize = { offsetSize: true };
+/**
+ * A card box is small, so even a lite phone draws it at the screen's full sharpness with smooth
+ * edges; only the large chapter stand-in is held to 1.5 pixels per point there.
+ */
+const sharpPixelRatio: [number, number] = [1, 2];
+const liteHeroPixelRatio: [number, number] = [1, 1.5];
 
 export function ObjectStage({
   variant,
@@ -57,8 +63,8 @@ export function ObjectStage({
   return (
     <Canvas
       frameloop={isAnimated ? "always" : "demand"}
-      dpr={tier === "full" ? [1, 2] : 1}
-      gl={{ alpha: true, antialias: tier === "full", powerPreference: "low-power" }}
+      dpr={isHero && tier === "lite" ? liteHeroPixelRatio : sharpPixelRatio}
+      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       camera={{ position: cameraStart, fov: isHero ? 34 : 30 }}
       resize={layoutSize}
     >

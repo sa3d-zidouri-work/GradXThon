@@ -1,5 +1,5 @@
-// What the opening says when the spot finds the graduate: on screen, on the stadium screens
-// and out loud, in Arabic or English (Arabic by default). With a known graduate (found by
+// What the opening shows when the spot finds the graduate: on screen and on the stadium
+// screens, in Arabic or English (Arabic by default). With a known graduate (found by
 // student ID) it names their exact row and seat; otherwise it greets them at their college's
 // seats and says how to get the exact one. Feature 34. Owner: stream 8 (chapters and card
 // objects).
@@ -18,8 +18,6 @@ export interface WelcomeWords {
   line: string;
   /** Small facts under the line: row and seat, college. */
   details: string[];
-  /** What the voice says. */
-  spoken: string;
   /** What the stadium screens show. */
   screen: ScreenMessage;
 }
@@ -42,9 +40,6 @@ export function welcomeWords(
   const collegeName = college?.name ?? "";
   const givenName = graduate?.name ?? profile.name;
   const name = givenName ?? displayName(profile, batch, language);
-  const greeting = givenName
-    ? say("chapters.greetingNamed", { name: givenName.split(" ")[0] })
-    : say("chapters.greeting");
   const screenTitle = say("chapters.screenWelcome");
 
   if (graduate) {
@@ -54,7 +49,6 @@ export function welcomeWords(
       name,
       line,
       details: [place, collegeName],
-      spoken: `${greeting} ${line}.`,
       screen: { title: screenTitle, name, subtitle: place },
     };
   }
@@ -64,7 +58,6 @@ export function welcomeWords(
     name,
     line,
     details: [collegeName, say("chapters.enterStudentId")],
-    spoken: `${greeting} ${line}.`,
     screen: { title: screenTitle, name, subtitle: collegeName },
   };
 }

@@ -25,7 +25,6 @@ export const ticketsMessages = defineMessages({
     whatsAppMessage:
       "{guest}، يسعدني حضورك حفل تخرجي. هذه تذكرتك، اعرضها عند بوابة الجامعة:\n{link}\n{graduate}",
     rehearsalBonus: "احضر البروفة لتحصل على دعوة إضافية مجانية.",
-    demoNote: "تذاكر تجريبية لأغراض الهاكاثون؛ في البوابة الحقيقية تصدرها الجامعة وتتحقق منها.",
     pageTitle: "تذكرة حفل التخرج",
     invitedBy: "بدعوة من",
     guest: "الضيف",
@@ -65,8 +64,6 @@ export const ticketsMessages = defineMessages({
     whatsAppMessage:
       "{guest}, I would love you to be at my graduation. Here is your ticket; show it at the university gate:\n{link}\n{graduate}",
     rehearsalBonus: "Attend the rehearsal to get one extra free invitation.",
-    demoNote:
-      "Demo tickets for the hackathon; at the real gate, the university issues and checks the tickets.",
     pageTitle: "Graduation ceremony ticket",
     invitedBy: "Invited by",
     guest: "Guest",

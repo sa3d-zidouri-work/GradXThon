@@ -1,8 +1,9 @@
 // The shared 3D canvas every station scene draws into: the camera rig (opening shot and
 // smooth flights), the living sky and its light (daylight when the page is in light mode,
 // unless the scene asks for its own lighting), and quality set by the device tier. It stops
-// animating while scrolled off screen, loads the full tier's effects only on that tier, and on
-// the lite tier lowers the pixel ratio if the frame rate still drops.
+// animating while scrolled off screen and loads the full tier's effects only on that tier. To
+// stay smooth it never draws more than 1.5 pixels per screen point, and when the frame rate
+// drops it lowers the pixel ratio step by step before the full tier gives up its effects.
 // Features 17, 28 and 44. Owner: stream 5 (3D stadium and world).
 "use client";
 
@@ -38,8 +39,12 @@ const MiniatureEffects = lazy(() =>
   import("./MiniatureEffects").then((module) => ({ default: module.MiniatureEffects })),
 );
 
-/** The lite tier draws at 1 pixel per screen point, or at 0.75 when even that runs slow. */
-const litePixelRatio = { normal: 1, struggling: 0.75 };
+/**
+ * Highest pixels per screen point, step by step as the frame rate drops: the full tier goes
+ * 1.5, 1.25, 1, then hands over to the lite tier, which goes 1.5, then 1, so phone screens
+ * stay sharp. It never drops below 1: fewer pixels than the screen look blocky.
+ */
+const pixelSteps = { full: [1.5, 1.25, 1], lite: [1.5, 1] };
 
 export function WorldCanvas(props: WorldCanvasProps) {
   const { shot, tier, view, lighting, isPaused = false, children } = props;
@@ -50,8 +55,16 @@ export function WorldCanvas(props: WorldCanvasProps) {
   const isLifeSize = isLifeSizeShot(view);
   const canvas = useRef<HTMLCanvasElement>(null);
   const isOnScreen = useOnScreen(canvas);
-  const [isLiteStruggling, setIsLiteStruggling] = useState(false);
-  const litePixelRatioNow = isLiteStruggling ? litePixelRatio.struggling : litePixelRatio.normal;
+  const steps = isFull ? pixelSteps.full : pixelSteps.lite;
+  const [step, setStep] = useState(0);
+  const pixelRatio = steps[Math.min(step, steps.length - 1)];
+  const slowDown = () => {
+    if (step < steps.length - 1) setStep(step + 1);
+    else if (isFull) {
+      setStep(0);
+      stepDownTier();
+    }
+  };
 
   return (
     <Canvas
@@ -59,7 +72,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
       // Off screen it draws only when something changes (so the first frame, and its shader
       // compiling, happens before the graduate scrolls here), then idles.
       frameloop={isPaused ? "never" : isOnScreen ? "always" : "demand"}
-      dpr={isFull ? [1, 2] : litePixelRatioNow}
+      dpr={[Math.min(1, pixelRatio), pixelRatio]}
       shadows={isFull}
       gl={{ antialias: !isFull, powerPreference: "high-performance" }}
       camera={{ position: shot.position, fov: shot.fov, near: 0.1, far: 6000 }}
@@ -79,7 +92,7 @@ export function WorldCanvas(props: WorldCanvasProps) {
             <MiniatureEffects tiltShift={!isLifeSize} night={levels.night} />
           </Suspense>
         )}
-        <PerformanceMonitor onDecline={isFull ? stepDownTier : () => setIsLiteStruggling(true)} />
+        <PerformanceMonitor onDecline={slowDown} />
       </WorldSettingsProvider>
     </Canvas>
   );

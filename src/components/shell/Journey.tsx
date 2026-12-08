@@ -1,5 +1,5 @@
-// The journey screen. Phones get one column: who you are, the whole night alive and the two
-// shows, the running track with the countdown, then the station card. Desktops keep the
+// The journey screen. Phones get one column: who you are, the running track with the
+// countdown, the whole night alive and the two shows, then the station card. Desktops keep the
 // track beside the card; the column rises in on arrival. Opens on today's station. Choosing
 // a station keeps its title clear of the prev/next bar, and the page ends with room for the
 // bar and the floating buttons; the journey ends with the graduate's album of station
@@ -40,6 +40,7 @@ import { TimeMachine } from "./TimeMachine";
 import { tourDockId } from "@/components/moments/tour/tour-page";
 import { TimeMachineBanner } from "./TimeMachineBanner";
 import { TodayCaption } from "./TodayCaption";
+import { useSideColumnFit } from "./use-side-column-fit";
 
 export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const data = useJourneyData();
@@ -52,6 +53,7 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
   const { changesByStation, markSeen } = useStationChanges(getJourneyData().stations);
   const isCalm = useReducedMotionConfig() ?? false;
   const journeyEnd = useRef<HTMLDivElement>(null);
+  const sideColumn = useSideColumnFit("[data-running-track]");
 
   const stations = getStationViews(data, profile, now, language);
   const today = stations.find((candidate) => candidate.isToday) ?? stations[0];
@@ -84,7 +86,10 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
       <TimeMachineBanner now={now} timeZone={meta.timeZone} />
       <LiveBanner now={now} />
       <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-10 lg:pt-10">
-        <aside className="flex min-w-0 stagger-rise flex-col gap-4 lg:sticky lg:top-14 lg:self-start">
+        <aside
+          ref={sideColumn}
+          className="flex min-w-0 stagger-rise flex-col gap-4 lg:sticky lg:top-14 lg:self-start"
+        >
           <JourneyHeader
             profile={profile}
             personName={personName}
@@ -92,15 +97,6 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             timeMachineOpen={timeMachineOpen}
             onToggleTimeMachine={() => setTimeMachineOpen(!timeMachineOpen)}
           />
-          {/* The judge tour's bar docks here on wide screens; the shows step aside meanwhile. */}
-          <div id={tourDockId} className="peer empty:hidden" />
-          <div className="flex flex-col gap-4 lg:peer-[:not(:empty)]:hidden">
-            <NightAliveButton />
-            <div className="flex gap-2 *:flex-1 *:basis-0">
-              <OpeningShowButton />
-              <NightFilmButton />
-            </div>
-          </div>
           {timeMachineOpen && <TimeMachine now={now} onJump={showCardAfterJump} />}
           <RunningTrack
             stations={stations}
@@ -120,6 +116,15 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
             selectedId={station.id}
             onBackToToday={() => chooseStation(null)}
           />
+          {/* The judge tour's bar docks here on wide screens; the shows step aside meanwhile. */}
+          <div id={tourDockId} className="peer empty:hidden" />
+          <div className="flex flex-col gap-4 lg:peer-[:not(:empty)]:hidden">
+            <NightAliveButton />
+            <div className="flex gap-2 *:flex-1 *:basis-0">
+              <OpeningShowButton />
+              <NightFilmButton />
+            </div>
+          </div>
         </aside>
 
         <main id={stationViewId} className="flex min-w-0 scroll-mt-16 flex-col gap-4">
