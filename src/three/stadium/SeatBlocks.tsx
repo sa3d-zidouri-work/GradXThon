@@ -109,7 +109,10 @@ function ChairInstances(props: ChairInstancesProps) {
   };
 
   const handleHover = (event: ThreeEvent<PointerEvent>) => {
-    if (event.nativeEvent.pointerType !== "mouse" || event.instanceId === undefined) return;
+    // No hover while a button is held: a drag turns the camera and should not redraw labels.
+    const isDragging = event.nativeEvent.buttons !== 0;
+    if (event.nativeEvent.pointerType !== "mouse" || isDragging || event.instanceId === undefined)
+      return;
     event.stopPropagation();
     onSeatHover?.(seats[event.instanceId], canvasShare(event));
   };
