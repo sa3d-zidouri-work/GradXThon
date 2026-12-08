@@ -27,7 +27,8 @@ export function TourBar({ player }: { player: TourPlayer }) {
   // the bottom, above the show.
   const isShowUp = useIsShowOnScreen();
   const dock = player.step.screen || isShowUp ? null : sideDock;
-  // Over a show the bar keeps only its buttons, so the show's own bottom buttons stay clear.
+  // Over a show the bar keeps only its buttons, and the show ends above it, so the show's
+  // own bottom buttons stay in view.
   const isCompact = isShowUp && !player.step.screen;
   const control =
     "flex-1 whitespace-nowrap rounded-lg border border-line px-2 py-1.5 text-sm pointer-coarse:min-h-10";
@@ -37,6 +38,7 @@ export function TourBar({ player }: { player: TourPlayer }) {
 
   const bar = (
     <div id={tourBarId} role="region" aria-label={t("moments.tourTitle")} className={placement}>
+      {isCompact && <style>{"[aria-modal]{bottom:4.5rem!important}"}</style>}
       <div className="mx-auto flex w-full max-w-xl flex-col gap-2">
         <p className={isCompact ? "sr-only" : "text-sm"}>
           <span className="font-bold text-brand">
