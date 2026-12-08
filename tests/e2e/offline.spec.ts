@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 
 test("after one visit the journey opens with no network", async ({ page, context }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /رحلة الخريج/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /رحلة الخريج/ })).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect
     .poll(() =>
@@ -18,7 +18,7 @@ test("after one visit the journey opens with no network", async ({ page, context
 
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole("heading", { name: /رحلة الخريج/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /رحلة الخريج/ })).toBeVisible();
 });
 
 test("the family link page is served", async ({ page }) => {
