@@ -5,10 +5,16 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getJourneyData } from "@/data";
-import { postsFromSampleFile, type SampleWallFile } from "@/station-photos/sample-wall";
+import {
+  pictureFolder,
+  postsFromSampleFile,
+  type SampleWallFile,
+} from "@/station-photos/sample-wall";
 
-const folder = join(process.cwd(), "public/wall/sample");
-const file = JSON.parse(readFileSync(join(folder, "wall.json"), "utf8")) as SampleWallFile;
+const file = JSON.parse(
+  readFileSync(join(process.cwd(), "public/wall/sample/wall.json"), "utf8"),
+) as SampleWallFile;
+const pictures = join(process.cwd(), "public", pictureFolder);
 const data = getJourneyData();
 const openings = Object.fromEntries(data.stations.map((station) => [station.id, station.opensAt]));
 
@@ -28,7 +34,7 @@ describe("sample class wall", () => {
 
   it("has every picture it names, and words in Arabic and English", () => {
     for (const post of file.posts) {
-      if (post.photo) expect(existsSync(join(folder, post.photo)), post.photo).toBe(true);
+      if (post.photo) expect(existsSync(join(pictures, post.photo)), post.photo).toBe(true);
       expect(post.caption.ar && post.caption.en, post.id).toBeTruthy();
     }
   });

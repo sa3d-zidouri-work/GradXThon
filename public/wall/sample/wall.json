@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "note": "Sample class wall for the prototype: fictional graduates (names from data/graduates.json), pictures made with AI for the photo-finder sample album. Not real people.",
+  "note": "Sample class wall for the prototype: fictional graduates (names from data/graduates.json). The pictures are the photo finder's sample album in public/photos/sample, made with AI. Not real people.",
   "posts": [
     {
       "id": "status-rahaf",
@@ -91,7 +91,7 @@
       "stationId": "gown-pickup",
       "studentId": "s202220602",
       "hoursAfterOpen": 4,
-      "photo": "pickup-abdullah.jpg",
+      "photo": "cast-abdullah.jpg",
       "caption": {
         "ar": "استلمت البشت! 🎓",
         "en": "Got my bisht! 🎓"
@@ -103,7 +103,7 @@
       "stationId": "gown-pickup",
       "studentId": "s202077581",
       "hoursAfterOpen": 7,
-      "photo": "pickup-rahaf.jpg",
+      "photo": "cast-rahaf.jpg",
       "caption": {
         "ar": "استلمت زيّ التخرج وجرّبته",
         "en": "Picked up my gown and tried it on"
@@ -115,7 +115,7 @@
       "stationId": "gown-pickup",
       "studentId": "s202087818",
       "hoursAfterOpen": 28,
-      "photo": "pickup-turki.jpg",
+      "photo": "cast-turki.jpg",
       "caption": {
         "ar": "المقاس مضبوط 👌",
         "en": "Perfect fit 👌"
@@ -163,7 +163,7 @@
       "stationId": "buses",
       "studentId": "s202220602",
       "hoursAfterOpen": 4.5,
-      "photo": "bus-family.jpg",
+      "photo": "walk-to-bus.jpg",
       "caption": {
         "ar": "مع أمي وأبي في الطريق إلى الحافلة",
         "en": "With Mom and Dad, on our way to the bus"
@@ -175,7 +175,7 @@
       "stationId": "gate",
       "studentId": "s202220602",
       "hoursAfterOpen": 2,
-      "photo": "gate-father.jpg",
+      "photo": "gate-family.jpg",
       "caption": {
         "ar": "عند بوابة الملعب مع أبي",
         "en": "At the stadium gate with my dad"
@@ -187,7 +187,7 @@
       "stationId": "gate",
       "studentId": "s201889403",
       "hoursAfterOpen": 2.5,
-      "photo": "gate-friends.jpg",
+      "photo": "exit-gate.jpg",
       "caption": {
         "ar": "وصلنا البوابة 🎓",
         "en": "Made it to the gate 🎓"
@@ -211,7 +211,7 @@
       "stationId": "seating",
       "studentId": "s202172644",
       "hoursAfterOpen": 35,
-      "photo": "seating-row.jpg",
+      "photo": "group-row.jpg",
       "caption": {
         "ar": "دفعتنا على أرض الملعب",
         "en": "Our class on the field"
@@ -223,7 +223,7 @@
       "stationId": "seating",
       "studentId": "s202077581",
       "hoursAfterOpen": 35.5,
-      "photo": "seating-selfie.jpg",
+      "photo": "stands-selfie.jpg",
       "caption": {
         "ar": "سيلفي من مقاعدنا قبل بداية الحفل",
         "en": "A selfie from our seats before it starts"
@@ -247,7 +247,7 @@
       "stationId": "procession",
       "studentId": "s202283618",
       "hoursAfterOpen": 1.2,
-      "photo": "march-families.jpg",
+      "photo": "families-cheering.jpg",
       "caption": {
         "ar": "عائلتي تهتف لي من المدرجات",
         "en": "My family cheering from the stands"
@@ -259,7 +259,7 @@
       "stationId": "procession",
       "studentId": "s202220602",
       "hoursAfterOpen": 1.5,
-      "photo": "march-wave.jpg",
+      "photo": "track-wave.jpg",
       "caption": {
         "ar": "لوّحت لأهلي في المدرجات 👋",
         "en": "Waved to my family in the stands 👋"
@@ -271,7 +271,7 @@
       "stationId": "after",
       "studentId": "s202239702",
       "hoursAfterOpen": 0.3,
-      "photo": "after-caps.jpg",
+      "photo": "caps-toss.jpg",
       "caption": {
         "ar": "تخرّجنا! 🎓",
         "en": "We graduated! 🎓"
@@ -283,7 +283,7 @@
       "stationId": "after",
       "studentId": "s202220602",
       "hoursAfterOpen": 0.5,
-      "photo": "after-friends.jpg",
+      "photo": "friends-field.jpg",
       "caption": {
         "ar": "مع صديقي تركي، أخيرًا تخرّجنا",
         "en": "With my friend Turki. We finally made it"
@@ -295,7 +295,7 @@
       "stationId": "after",
       "studentId": "s202077581",
       "hoursAfterOpen": 0.6,
-      "photo": "after-flowers.jpg",
+      "photo": "flowers-family.jpg",
       "caption": {
         "ar": "باقة ورد من عائلتي 💐",
         "en": "Flowers from my family 💐"
@@ -307,7 +307,7 @@
       "stationId": "after",
       "studentId": "s202087818",
       "hoursAfterOpen": 0.8,
-      "photo": "after-family.jpg",
+      "photo": "family-concourse.jpg",
       "caption": {
         "ar": "مع عائلتي بعد الحفل",
         "en": "With my family after the ceremony"

@@ -33,8 +33,8 @@ in pictures" holds a tile for every station and shares the whole journey as one 
 ## The sample wall
 
 `public/wall/sample/wall.json` holds 26 posts across all 11 stations. Posters are sample
-graduates from `data/graduates.json`; pictures are the fictional graduates made with AI for
-the photo-finder sample album. Each post is timed `hoursAfterOpen` after its station opens, so
+graduates from `data/graduates.json`; pictures come from the photo finder's sample album of
+fictional graduates made with AI (`public/photos/sample`). Each post is timed `hoursAfterOpen` after its station opens, so
 the wall follows the time machine: empty before the first station opens, full on ceremony
 night. The wall says on screen that these are sample snapshots of fictional graduates.
 

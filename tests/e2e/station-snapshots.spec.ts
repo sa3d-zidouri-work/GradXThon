@@ -33,7 +33,7 @@ test("a chosen photo is framed in both shapes and can be removed", async ({ page
   const snapshot = page.locator("#station-snapshot");
   await snapshot
     .locator('input[type="file"]:not([capture])')
-    .setInputFiles("public/wall/sample/after-caps.jpg");
+    .setInputFiles("public/photos/sample/caps-toss.jpg");
   const framed = snapshot.getByRole("img", { name: /^لقطة .* في محطة / });
   await expect(framed).toBeVisible();
   await snapshot.getByRole("button", { name: "قصة" }).click();
