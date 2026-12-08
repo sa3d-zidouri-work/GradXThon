@@ -12,6 +12,7 @@ import { ExitPanel } from "@/components/exit/ExitPanel";
 import { GatePanel } from "@/components/exit/GatePanel";
 import { ParkingPanel } from "@/components/exit/ParkingPanel";
 import { PrayerSpots } from "@/components/helper/PrayerSpots";
+import { MyPhotosTeaser } from "@/components/photos/MyPhotosTeaser";
 import { GraduationWishes } from "@/components/procession/GraduationWishes";
 import { ProcessionPanel } from "@/components/procession/ProcessionPanel";
 import { SeatingPanel } from "@/components/stadium/SeatingPanel";
@@ -53,7 +54,7 @@ const extrasByStationId: Record<string, StationExtras> = {
     scene: ProcessionScene,
     banner: GraduationWishes,
   },
-  after: { title: "registry.exitPlan", panels: [ExitPanel], scene: CampusScene },
+  after: { title: "registry.exitPlan", panels: [ExitPanel, MyPhotosTeaser], scene: CampusScene },
 };
 
 export function getStationExtras(stationId: string): StationExtras {
