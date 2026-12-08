@@ -1,6 +1,7 @@
 // Everything inside the seating station's 3D canvas: the stadium on its own ground, the
-// graduate's light pillar, taps on chairs (a two-step dive) or stands that open a seat view,
-// and, on the overview, a slow drift and an outline around the college block under the mouse.
+// graduate's light pillar and gold walk from their gate to their chair, taps on chairs (a
+// two-step dive) or stands that open a seat view, and, on the overview, a slow drift and an
+// outline around the college block under the mouse.
 // Features 12 and 13. Owner: stream 5 (3D stadium and world).
 "use client";
 
@@ -16,6 +17,7 @@ import { LightPillar } from "./LightPillar";
 import type { ScreenMessage } from "./screen-feed";
 import type { SeatSpot } from "./seat-layout";
 import { chairViewShot, standViewShot } from "./seat-view";
+import { SeatRouteLine } from "./SeatRouteLine";
 import { Stadium } from "./Stadium";
 import { useStadiumView } from "./stadium-view-store";
 import { Surroundings } from "./Surroundings";
@@ -84,6 +86,7 @@ export function SeatingWorld({
         onStandTap={openStand}
       />
       {!view && <BlockOutline blocks={data.seating.blocks} />}
+      {mySeat && !view && <SeatRouteLine data={data} gateId={gateId} seat={mySeat} />}
       {mySeat && !sittingInMySeat && <LightPillar position={[mySeat.x, mySeat.z]} />}
     </WorldCanvas>
   );

@@ -8,10 +8,7 @@ import { bishtPieces } from "./bisht-shape";
 import type { FigureVariant } from "./figure-pose";
 import { gownPieces } from "./gown-shape";
 
-/** Eye height of a standing figure, for the first-person ride. */
-export const figureEyeHeight = 1.62;
-/** How far a seated figure sits lower than a standing one. */
-export const seatedDrop = 0.45;
+export { figureEyeHeight, seatedDrop } from "./figure-sizes";
 
 /** gown: black cloth (and the agal, cap and shoes); satin: the college color; white: thobe
  * and ghutra; headwear: the hijab. */

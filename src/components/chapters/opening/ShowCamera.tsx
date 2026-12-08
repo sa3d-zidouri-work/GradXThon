@@ -1,6 +1,8 @@
 // Flies the camera through the opening: far above in the dark, the wide shot as the lights
 // come on, then the dive to just behind the graduate's chair. Once landed it hands the camera
-// to the scene's orbit controls, so the person can turn the stadium from there.
+// to the scene's orbit controls, so the person can turn the stadium from there. The show clock
+// starts only once every shader is compiled and the picture is steady, so the first seconds
+// never stutter or jump ahead.
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -12,18 +14,38 @@ import { cameraAt, cameraPoses, openingCues } from "./opening-script";
 interface ShowCameraProps {
   seat: [number, number];
   secondsNow: () => number;
-  /** Called once, on the first frame drawn, so the show starts when there is a picture. */
+  /** Called once, when the picture is ready and steady, so the show starts on it. */
   onFirstFrame: () => void;
 }
 
+/** Steady frames drawn after compiling before the show starts. */
+const steadyFrames = 2;
+/** The show starts after this long at the latest, even if compiling is still going. */
+const longestWaitMs = 2500;
+
 export function ShowCamera({ seat, secondsNow, onFirstFrame }: ShowCameraProps) {
-  const hasDrawn = useRef(false);
+  const waitingSince = useRef<number | null>(null);
+  const framesReady = useRef<number | null>(null);
+  const hasStarted = useRef(false);
   const hasLanded = useRef(false);
 
   useFrame((state) => {
-    if (!hasDrawn.current) {
-      hasDrawn.current = true;
-      onFirstFrame();
+    if (waitingSince.current === null) {
+      waitingSince.current = performance.now();
+      void state.gl
+        .compileAsync(state.scene, state.camera)
+        .catch(() => undefined)
+        .then(() => {
+          framesReady.current = 0;
+        });
+    }
+    if (!hasStarted.current) {
+      if (framesReady.current !== null) framesReady.current += 1;
+      const isSteady = (framesReady.current ?? 0) > steadyFrames;
+      if (isSteady || performance.now() - waitingSince.current > longestWaitMs) {
+        hasStarted.current = true;
+        onFirstFrame();
+      }
     }
     if (hasLanded.current) return;
     const seconds = secondsNow();

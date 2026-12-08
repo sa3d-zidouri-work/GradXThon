@@ -298,7 +298,9 @@
         "family enter",
         "guests enter",
         "parents enter",
-        "gate for guests"
+        "gate for guests",
+        "family use",
+        "do they enter"
       ],
       "answer": "{guests.stadium_gates}. {guests.arrival}"
     },
@@ -323,9 +325,11 @@
         "what to bring",
         "take with me",
         "what do i bring",
-        "what should i bring"
+        "what should i bring",
+        "need to bring",
+        "do i need to bring"
       ],
-      "answer": "Bring: {bring}. And check the dress code before you leave home."
+      "answer": "Bring {bring}, and check the dress code before you leave home."
     },
     {
       "id": "security",
@@ -423,7 +427,7 @@
       "id": "ceremony-program",
       "question": "What is the ceremony program?",
       "keywords": ["program", "programme", "agenda", "speeches", "royal anthem"],
-      "answer": "The ceremony starts at {ceremonyTime} with the Royal Anthem, then the official video and the families' video, and speeches by the university president, the chair of the board of trustees and the graduates. Then the graduates line up in the approved procession order and walk college by college to the exit gate, and the women graduates close the procession."
+      "answer": "The ceremony starts at {ceremonyTime} with the Royal Anthem, then the official video and the families' video, and speeches by the university president, the chair of the board of trustees and the graduates. Then the graduates line up in the approved procession order and walk college by college past the stage, and the women graduates close the procession. Men graduates leave by the men graduates' exit, and women graduates by the women graduates' exit."
     },
     {
       "id": "my-turn",
@@ -442,7 +446,7 @@
         "collect my certificate",
         "diploma"
       ],
-      "answer": "Certificates are not handed out at the ceremony, so the procession is your moment: you line up with your college in its turn ({marchOrder|as set in the line-up plan}) and walk the route past the stage to the exit gate. Open the station to see when your turn comes."
+      "answer": "Certificates are not handed out at the ceremony, so the procession is your moment: you line up with your college in its turn ({marchOrder|as set in the line-up plan}) and walk the route past the stage to your exit: the men graduates' exit or the women graduates' exit. Open the station to see when your turn comes."
     },
     {
       "id": "march-route",
@@ -453,8 +457,8 @@
     {
       "id": "exit-which",
       "question": "Where do I leave after the ceremony?",
-      "keywords": ["leave", "exit", "way out", "after the ceremony"],
-      "answer": "After passing the stage, the men graduates leave westwards by their exit on the south-west side of the stadium, towards the Building 60 car parks, and the women graduates carry on along the route to their exit in the south-east corner, towards the Building 54 car parks. Your exit: {details.exit}."
+      "keywords": ["leave", "exit", "way out", "after the ceremony", "which exit"],
+      "answer": "After passing the stage, the men graduates leave westwards by their exit on the south-west side of the stadium, towards the Lot 60 square, and the women graduates carry on along the route to their exit in the south-east corner, towards the Building 54 car parks. Your exit: {details.exit}."
     },
     {
       "id": "meet-family-men",

@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { useJourneyStore } from "@/state/journey-store";
 import { drawCameraOverlay, type FrameWords } from "../frame/draw-frame";
+import { releaseCanvas } from "../frame/canvas-to-file";
 import { readFrameLook } from "../frame/frame-look";
 
 export function useCameraOverlay(words: FrameWords): string | null {
@@ -25,6 +26,7 @@ export function useCameraOverlay(words: FrameWords): string | null {
       const picture = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png"),
       );
+      releaseCanvas(canvas);
       if (!isCurrent || !picture) return;
       url = URL.createObjectURL(picture);
       setOverlay(url);
