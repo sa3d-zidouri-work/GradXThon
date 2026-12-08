@@ -6,9 +6,9 @@ import { DeskCalendar } from "./models/DeskCalendar";
 import { Envelope } from "./models/Envelope";
 import { Fireworks } from "./models/Fireworks";
 import { Floodlight } from "./models/Floodlight";
-import { GownOnHanger } from "./models/GownOnHanger";
+import { GraduateInGown } from "./models/GraduateInGown";
 import { GraduateList } from "./models/GraduateList";
-import { MarchTrack } from "./models/MarchTrack";
+import { MarchCarpet } from "./models/MarchCarpet";
 import type { ModelProps } from "./models/model-props";
 import { ParkedCar } from "./models/ParkedCar";
 import { SeatRows } from "./models/SeatRows";
@@ -18,14 +18,14 @@ import { StadiumGate } from "./models/StadiumGate";
 const modelByStationId: Record<string, ComponentType<ModelProps>> = {
   "graduation-status": GraduateList,
   "gown-schedule": DeskCalendar,
-  "gown-pickup": GownOnHanger,
+  "gown-pickup": GraduateInGown,
   invitations: Envelope,
   rehearsal: Floodlight,
   parking: ParkedCar,
   buses: ShuttleBus,
   gate: StadiumGate,
   seating: SeatRows,
-  procession: MarchTrack,
+  procession: MarchCarpet,
   after: Fireworks,
 };
 
