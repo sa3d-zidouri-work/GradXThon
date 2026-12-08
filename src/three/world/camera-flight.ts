@@ -81,7 +81,7 @@ export function planFlight(from: LookAt, to: LookAt): FlightPlan {
     turn: shortTurn(fromOrbitNow.azimuth, toOrbitNow.azimuth),
     pullBack: fullPullBack * tripShare,
     lift: fullLift * tripShare,
-    duration: 1.1 + 0.6 * tripShare,
+    duration: 0.65 + 0.35 * tripShare,
   };
 }
 
