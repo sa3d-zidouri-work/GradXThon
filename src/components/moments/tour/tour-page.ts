@@ -2,8 +2,9 @@
 // visit, a film, the pass, the helper) is up, so the tour waits for it; whether a station's
 // chapter is still playing above its card; and how to glide down to the station's 3D scene
 // (the tallest canvas in the card, so its small 3D object is skipped) or, with no scene, its
-// first panel. Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
+// first panel (not the station photo block under every card). Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
 import { stationViewId } from "@/components/shell/station-view";
+import { snapshotSectionId } from "@/components/station-photos/StationSnapshot";
 import { translate } from "@/i18n/translate";
 
 /** The tour bar's DOM id, so the glide can keep the target clear of it. */
@@ -35,13 +36,14 @@ function findTarget(): Element | null {
   const tallest = [...card.querySelectorAll("canvas")]
     .filter((canvas) => heightOf(canvas) >= MIN_SCENE_HEIGHT_PX)
     .sort((first, second) => heightOf(second) - heightOf(first))[0];
-  return tallest ?? card.querySelector("section[aria-labelledby]");
+  return tallest ?? card.querySelector(`section[aria-labelledby]:not(#${snapshotSectionId})`);
 }
 
-/** Brings the target fully into view between the top banner and the tour bar. */
-export function glideToScene(): void {
+/** Brings the target fully into view between the top banner and the tour bar; false when the
+ * card has nothing to glide to yet. */
+export function glideToScene(): boolean {
   const target = findTarget();
-  if (!target) return;
+  if (!target) return false;
   const box = target.getBoundingClientRect();
   const barTop = document.getElementById(tourBarId)?.getBoundingClientRect().top;
   const bottomEdge = (barTop ?? window.innerHeight) - 12;
@@ -50,4 +52,5 @@ export function glideToScene(): void {
   const shift = fits ? box.bottom - bottomEdge : box.top - TOP_GAP_PX;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: window.scrollY + shift, behavior: calm ? "auto" : "smooth" });
+  return true;
 }

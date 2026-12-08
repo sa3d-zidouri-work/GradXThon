@@ -13,6 +13,10 @@ import { SEE_DELAY_SECONDS, type TourStep } from "./tour-steps";
 export type TourStatus = "idle" | "playing" | "paused" | "finished";
 
 const TICK_MS = 250;
+/** How long the page stays clear of chapters and shows before the glide, so the scene mounts. */
+const SCENE_SETTLE_MS = 750;
+/** How long the glide keeps looking for a scene or panel before it leaves the page as it is. */
+const GLIDE_GIVE_UP_MS = 4000;
 
 export function useTourPlayer(steps: TourStep[]) {
   const [status, setStatus] = useState<TourStatus>("idle");
@@ -40,13 +44,18 @@ export function useTourPlayer(steps: TourStep[]) {
     if (isOneColumn()) bringStationIntoView();
     else window.scrollTo({ top: 0, behavior: "smooth" });
     if (step.focus !== "see") return;
-    // Glide down once the station's chapter has folded away.
+    // Glide down once the station's chapter has folded away and the scene that replaces it
+    // has had a moment to appear.
     const shownAt = performance.now();
+    let clearSince: number | null = null;
     const glide = setInterval(() => {
-      const waitedMs = performance.now() - shownAt;
-      if (waitedMs < SEE_DELAY_SECONDS * 1000 || isChapterPlaying() || isShowOnScreen()) return;
+      const now = performance.now();
+      const busy = isChapterPlaying() || isShowOnScreen();
+      clearSince = busy ? null : (clearSince ?? now);
+      if (now - shownAt < SEE_DELAY_SECONDS * 1000 || clearSince === null) return;
+      if (now - clearSince < SCENE_SETTLE_MS) return;
+      if (!glideToScene() && now - clearSince < GLIDE_GIVE_UP_MS) return;
       clearInterval(glide);
-      glideToScene();
     }, TICK_MS);
     return () => clearInterval(glide);
   }, [isRunning, stepIndex, steps]);
