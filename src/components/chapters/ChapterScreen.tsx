@@ -7,7 +7,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent } from "react";
 import type { DeviceTier } from "@/contracts/scene";
-import { chapterSpeed, shownSeconds, type Chapter } from "./chapter-plan";
+import { filmTimeLimitMs, type Chapter } from "./chapter-plan";
 
 const StationObject = dynamic(
   () => import("@/three/objects/StationObject").then((module) => module.StationObject),
@@ -22,8 +22,7 @@ interface ChapterScreenProps {
 
 export function ChapterScreen({ chapter, tier, onEnded }: ChapterScreenProps) {
   const endChapter = useEffectEvent(onEnded);
-  const seconds = shownSeconds(chapter);
-  const limitMs = (chapter.video ? seconds + 4 : seconds) * 1000;
+  const limitMs = chapter.video ? filmTimeLimitMs(chapter) : chapter.durationSeconds * 1000;
   useEffect(() => {
     const timer = setTimeout(endChapter, limitMs);
     return () => clearTimeout(timer);
@@ -38,9 +37,6 @@ export function ChapterScreen({ chapter, tier, onEnded }: ChapterScreenProps) {
         autoPlay
         muted
         playsInline
-        onLoadedMetadata={(event) => {
-          event.currentTarget.playbackRate = chapterSpeed;
-        }}
         onEnded={onEnded}
         onError={onEnded}
       />
@@ -54,7 +50,7 @@ export function ChapterScreen({ chapter, tier, onEnded }: ChapterScreenProps) {
         variant="hero"
         tier={tier}
         isAnimated
-        heroSeconds={seconds}
+        heroSeconds={chapter.durationSeconds}
       />
     </div>
   );
