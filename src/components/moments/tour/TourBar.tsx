@@ -5,6 +5,7 @@
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { tourBarId } from "./tour-page";
@@ -12,10 +13,12 @@ import type { useTourPlayer } from "./use-tour-player";
 
 type TourPlayer = ReturnType<typeof useTourPlayer>;
 
-export function TourBar({ player, total }: { player: TourPlayer; total: number }) {
+export function TourBar({ player }: { player: TourPlayer }) {
   const name = useJourneyStore((state) => state.profile?.name);
+  const stations = useJourneyData().stations;
   const t = useT();
-  const progress = Math.min(((player.stepIndex + 1) / total) * 100, 100);
+  const progress = ((player.stepIndex + 1) / player.stepCount) * 100;
+  const stationNumber = stations.findIndex((station) => station.id === player.step.stationId) + 1;
   const control =
     "flex-1 whitespace-nowrap rounded border border-line px-2 py-1.5 text-sm pointer-coarse:min-h-10 sm:flex-none sm:px-3 sm:py-1";
 
@@ -28,11 +31,11 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
     >
       <p className="text-sm">
         <span className="font-bold text-brand">
-          {player.step.screen
+          {player.step.screen || player.step.press
             ? player.step.title
             : t("moments.tourStep", {
-                step: player.stepIndex + 1,
-                total,
+                step: stationNumber,
+                total: stations.length,
                 title: player.step.title,
               })}
         </span>

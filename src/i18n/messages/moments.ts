@@ -9,7 +9,7 @@ export const momentsMessages = defineMessages({
     close: "إغلاق",
     tourTitle: "جولة المحكّمين",
     tourIntro:
-      "اختر خريجًا من بيانات المنظمين، أو ابدأ مباشرة ونختار لك واحدًا، وشاهد المحطات كلها تمر وحدها في دقيقتين تقريبًا، من أول يوم حتى ليلة الحفل.",
+      "اختر خريجًا من بيانات المنظمين، أو ابدأ مباشرة ونختار لك واحدًا، وشاهد المحطات كلها تمر وحدها في ثلاث دقائق تقريبًا، من أول يوم حتى ليلة الحفل.",
     tourFinished: "انتهت الجولة. جرّب العروض بنفسك، أو أعدها بخريج آخر، أو عد إلى الوقت الحقيقي.",
     tourStart: "ابدأ الجولة",
     tourReplay: "أعد الجولة",
@@ -155,7 +155,7 @@ export const momentsMessages = defineMessages({
     close: "Close",
     tourTitle: "Judges' tour",
     tourIntro:
-      "Pick a graduate from the organizers' data, or just press start and we'll pick one for you, then watch every station play by itself in about two minutes, from the first day to ceremony night.",
+      "Pick a graduate from the organizers' data, or just press start and we'll pick one for you, then watch every station play by itself in about three minutes, from the first day to ceremony night.",
     tourFinished:
       "The tour is over. Try the shows yourself, replay it with another graduate, or go back to real time.",
     tourStart: "Start the tour",

@@ -1,6 +1,6 @@
 // The demo row in the judge tour's panel: one button per step of the organizers' pitch order
-// that has its own screen (team, start at station 1, the phone, what makes it different), so
-// the presenter can follow the order by hand. Owner: integration (demo).
+// that has its own screen or stop (team, start at station 1, the stadium stop, the phone, what
+// makes it different), so the presenter can follow the order by hand. Owner: integration (demo).
 "use client";
 
 import { useT } from "@/i18n/use-t";
@@ -10,7 +10,13 @@ import { useStartAtFirstStation } from "./use-start-at-first-station";
 const button =
   "rounded-full border border-line px-3 py-1.5 text-sm text-ink hover:border-brand pointer-coarse:min-h-10";
 
-export function DemoShortcuts({ onPick }: { onPick: () => void }) {
+interface DemoShortcutsProps {
+  onPick: () => void;
+  /** Plays the tour from its stadium stop, for the current graduate. */
+  onStadium?: () => void;
+}
+
+export function DemoShortcuts({ onPick, onStadium }: DemoShortcutsProps) {
   const t = useT();
   const show = useDemoScreen((state) => state.show);
   const start = useStartAtFirstStation();
@@ -38,6 +44,11 @@ export function DemoShortcuts({ onPick }: { onPick: () => void }) {
             }}
           >
             {t("demo.startAsGraduate", { name: start.name })}
+          </button>
+        )}
+        {onStadium && (
+          <button type="button" className={button} onClick={onStadium}>
+            {t("demo.dockStadium")}
           </button>
         )}
         <button type="button" className={button} onClick={() => open("phone")}>

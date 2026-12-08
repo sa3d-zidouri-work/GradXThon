@@ -1,8 +1,8 @@
 // The judge tour's script: one step per station, in order, each set to the first moment that
 // station becomes today's station. Each step leaves time for the station's chapter; a station
 // with a 3D scene or panel then glides down to it; the ceremony finale lingers longest. Then
-// the phone QR step and the closing screen. About two minutes in all. Plain TypeScript, tested. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
-// and offline).
+// the phone QR step and the closing screen. Plain TypeScript, tested.
+// Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
 import type { JourneyData } from "@/contracts/domain";
 import { getTodayStartTimes } from "@/engine";
 import { defaultLanguage, type Language } from "@/i18n/language";
@@ -25,6 +25,8 @@ export interface TourStep {
   focus: TourFocus;
   /** A demo screen this step shows instead of a station (the phone QR, the closing screen). */
   screen?: DemoScreen;
+  /** The label of a button on the station page the step presses (the stadium stop). */
+  press?: string;
 }
 
 /** Time for the station's 5-second chapter and a look at its card. */
