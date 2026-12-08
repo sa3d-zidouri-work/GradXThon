@@ -19,7 +19,7 @@ export const stadiumMessages = defineMessages({
     gate: "البوابة",
     seatNotLinked: "نعرض منتصف منطقة كليتك؛ يظهر صفك ومقعدك بالتحديد عند ربط بياناتك.",
     goldPillar: "العمود الذهبي في الاستاد يحدد مقعدك، وتراه عائلتك من المدرجات.",
-    namePreview: "اعرض اسمي على شاشات الاستاد كما سيظهر لحظة مروري بالمنصة",
+    namePreview: "اعرض اسمي على شاشات الاستاد لحظة مروري بالمنصة (إضافة من التطبيق)",
     mapLabel: "خريطة الاستاد: البوابات والمنصة ومناطق جلوس الكليات ومسارك إلى مقعدك",
     stage: "المنصة",
     seatViewAlt: "المنظر نحو المنصة من {place}",
@@ -62,7 +62,7 @@ export const stadiumMessages = defineMessages({
       "We show the middle of your college's area; your exact row and seat appear once your details are linked.",
     goldPillar:
       "The gold pillar in the stadium marks your seat, and your family can see it from the stands.",
-    namePreview: "Show my name on the stadium screens as it will appear when I cross the stage",
+    namePreview: "Show my name on the stadium screens when I pass the stage (an extra from the app)",
     mapLabel:
       "Stadium map: the gates, the stage, each college's seating area and your route to your seat",
     stage: "Stage",

@@ -256,7 +256,9 @@ export interface OpeningSound {
 export function prepareOpeningSound(): OpeningSound | null {
   if (typeof AudioContext === "undefined") return null;
   const context = new AudioContext();
-  void context.resume();
+  // Without a fresh tap (a journey opened from a link) the resume waits, and closing the
+  // opening first rejects it; the show then simply stays silent.
+  context.resume().catch(() => undefined);
   const out = context.createGain();
   out.gain.value = 0.9;
   out.connect(context.createDynamicsCompressor()).connect(context.destination);
