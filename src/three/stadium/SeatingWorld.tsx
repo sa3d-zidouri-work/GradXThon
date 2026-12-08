@@ -1,13 +1,17 @@
 // Everything inside the seating station's 3D canvas: the stadium on its own ground, the
-// graduate's light pillar, and taps on chairs or stands that open a seat view.
+// graduate's light pillar, taps on chairs or stands that open a seat view, and, on the
+// overview, an outline around the college block under the mouse.
 // Features 12 and 13. Owner: stream 5 (3D stadium and world).
 "use client";
 
+import { useEffect } from "react";
 import type { Vector3 } from "three";
 import type { JourneyData } from "@/contracts/domain";
 import type { DeviceTier } from "@/contracts/scene";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
+import { useBlockHover } from "./block-hover-store";
+import { BlockOutline } from "./BlockOutline";
 import { LightPillar } from "./LightPillar";
 import type { ScreenMessage } from "./screen-feed";
 import type { SeatSpot } from "./seat-layout";
@@ -38,6 +42,12 @@ export function SeatingWorld({
   const showView = useStadiumView((state) => state.showView);
   const { stage } = data.seating;
   const sittingInMySeat = place?.kind === "chair" && place.isYours;
+  const setHover = useBlockHover((state) => state.setHover);
+
+  // Block outlines belong to the overview: a seat view starts clean.
+  useEffect(() => setHover(null), [view, setHover]);
+  const hoverSeat = (seat: SeatSpot | null, pointer: { x: number; y: number }) =>
+    setHover(seat ? { blockId: seat.blockId, ...pointer } : null);
 
   const openChair = (seat: SeatSpot) => {
     const isYours =
@@ -62,8 +72,10 @@ export function SeatingWorld({
         highlightGateId={gateId}
         screenMessage={screenMessage}
         onSeatTap={openChair}
+        onSeatHover={view ? undefined : hoverSeat}
         onStandTap={openStand}
       />
+      {!view && <BlockOutline blocks={data.seating.blocks} />}
       {mySeat && !sittingInMySeat && <LightPillar position={[mySeat.x, mySeat.z]} />}
     </WorldCanvas>
   );

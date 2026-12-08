@@ -45,6 +45,7 @@ export const stadiumMessages = defineMessages({
     familySees: "هكذا ترى عائلتك مقعدك من المدرجات",
     standView: "المنظر من المدرجات، حيث يجلس الضيوف",
     rowAndSeat: "الصف {row}، المقعد {number}",
+    blockSeats: "عدد المقاعد: {count} · اضغط لترى المنصة من هنا",
   },
   en: {
     zoomIn: "Zoom in",
@@ -62,7 +63,8 @@ export const stadiumMessages = defineMessages({
       "We show the middle of your college's area; your exact row and seat appear once your details are linked.",
     goldPillar:
       "The gold pillar in the stadium marks your seat, and your family can see it from the stands.",
-    namePreview: "Show my name on the stadium screens when I pass the stage (an extra from the app)",
+    namePreview:
+      "Show my name on the stadium screens when I pass the stage (an extra from the app)",
     mapLabel:
       "Stadium map: the gates, the stage, each college's seating area and your route to your seat",
     stage: "Stage",
@@ -89,5 +91,6 @@ export const stadiumMessages = defineMessages({
     familySees: "This is how your family sees your seat from the stands",
     standView: "The view from the stands, where the guests sit",
     rowAndSeat: "Row {row}, seat {number}",
+    blockSeats: "{count} seats · click to see the stage from here",
   },
 });
