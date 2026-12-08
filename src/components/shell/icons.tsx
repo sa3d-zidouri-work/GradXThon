@@ -67,23 +67,6 @@ export function PencilIcon(props: IconProps) {
   );
 }
 
-export function SpeakerIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z" />
-      <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
-    </Icon>
-  );
-}
-
-export function StopIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
-    </Icon>
-  );
-}
-
 /** Mirrors an arrow drawn for Arabic when the page reads left to right (English). */
 const mirroredInEnglish = (className = "") => `ltr:-scale-x-100 ${className}`;
 

@@ -1,5 +1,5 @@
 // "Bring with you" as a checklist, in Arabic and English: tick each item as you pack it; ticks
-// stay on the phone.
+// stay on the phone. A station with nothing to bring says so in one quiet line.
 // Requirement: what to bring. Feature 41. Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -16,7 +16,17 @@ export function BringChecklist({ stationId, items }: { stationId: string; items:
   const packed = useBringChecklist((state) => state.packed[stationId]);
   const toggleItem = useBringChecklist((state) => state.toggleItem);
   const t = useT();
-  if (items.length === 0) return null;
+  // The organizers list nothing to bring for this station: say so, so every card answers it.
+  if (items.length === 0) {
+    return (
+      <section aria-labelledby={bringChecklistId(stationId)} className="flex flex-col gap-1">
+        <h3 id={bringChecklistId(stationId)} className="scroll-mt-24 text-lg font-bold">
+          {t("cards.bringTitle")}
+        </h3>
+        <p className="text-sm text-ink-quiet">{t("cards.nothingToBring")}</p>
+      </section>
+    );
+  }
 
   const packedCount = items.filter((item) => packed?.includes(item)).length;
   const allPacked = packedCount === items.length;

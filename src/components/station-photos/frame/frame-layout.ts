@@ -7,6 +7,9 @@ export type FrameFormat = "post" | "story";
 
 export const frameFormats: FrameFormat[] = ["post", "story"];
 
+/** How round the photo's corners are. */
+export const frameCorner = 36;
+
 export interface Box {
   x: number;
   y: number;

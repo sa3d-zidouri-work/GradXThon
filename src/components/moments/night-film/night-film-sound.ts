@@ -3,19 +3,14 @@
 // their name is called on the stage, and a rising arpeggio over the whole route at the end.
 // Part of "your night in a minute"; feature 35 (sound). Owner: stream 4 (moments).
 import { noise, readyAudio, tone } from "../celebration-sound";
-import { isSoundOn } from "../sound-setting";
 
 /** G major pentatonic climbing, one note per shot. */
 const shotNotes = [392, 440, 493.88, 587.33, 659.25, 783.99, 880];
 const finaleNotes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
 
-function audioIfOn(): AudioContext | null {
-  return isSoundOn() ? readyAudio() : null;
-}
-
 /** A whoosh for the flight, then the shot's note as the camera lands. */
 export function playShotCue(shotIndex: number, flightSeconds: number, isStage: boolean) {
-  const context = audioIfOn();
+  const context = readyAudio();
   if (!context) return;
   const start = context.currentTime + 0.02;
   if (flightSeconds > 0) noise(context, start, flightSeconds, 0.05, 260, 1600);
@@ -31,7 +26,7 @@ export function playShotCue(shotIndex: number, flightSeconds: number, isStage: b
 }
 
 export function playFinale(flightSeconds: number) {
-  const context = audioIfOn();
+  const context = readyAudio();
   if (!context) return;
   const lands = context.currentTime + 0.02 + flightSeconds;
   finaleNotes.forEach((note, index) => tone(context, note, lands + index * 0.12, 2, 0.05));

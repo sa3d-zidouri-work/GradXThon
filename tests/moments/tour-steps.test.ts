@@ -3,7 +3,7 @@
 // Feature 46 (judge tour). Owner: stream 4 (moments, sharing and offline).
 import { describe, expect, it } from "vitest";
 import { tourNote } from "@/components/moments/tour/tour-notes";
-import { isSameDay, planTourSteps } from "@/components/moments/tour/tour-steps";
+import { closingTourSteps, isSameDay, planTourSteps } from "@/components/moments/tour/tour-steps";
 import { getJourneyData } from "@/data";
 import { getStationStatus, getTodayStartTimes, pickTodayStation } from "@/engine";
 
@@ -56,5 +56,15 @@ describe("judge tour steps", () => {
     const tour = planTourSteps(data, withMaps);
     const seconds = tour.reduce((total, step) => total + step.seconds, 0);
     expect(seconds).toBeLessThanOrEqual(130);
+  });
+});
+
+describe("judge tour closing steps", () => {
+  const last = steps[steps.length - 1];
+  const closing = closingTourSteps(last, { phone: "phone", unique: "unique" });
+
+  it("shows the phone QR, then the closing screen, on the last station's moment", () => {
+    expect(closing.map((step) => step.screen)).toEqual(["phone", "unique"]);
+    expect(closing.every((step) => step.moment === last.moment)).toBe(true);
   });
 });

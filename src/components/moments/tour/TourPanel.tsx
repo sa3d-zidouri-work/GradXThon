@@ -1,9 +1,11 @@
-// The judge tour's start panel: what the tour does, the persona switcher, and start; once a
-// tour has finished, the shows to try by hand, replay and back to real time. In Arabic and
+// The judge tour's start panel: what the tour does, the demo shortcuts (team, station 1, the
+// stadium stop, phone, what makes it different), the persona switcher, and start; once a tour has finished, the
+// shows to try by hand, replay and back to real time. In Arabic and
 // English. Feature 46.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
+import { DemoShortcuts } from "@/components/demo/DemoShortcuts";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
@@ -13,20 +15,22 @@ import { TourEncore } from "./TourEncore";
 
 interface TourPanelProps {
   hasFinished: boolean;
-  onStart: () => void;
+  /** Where the stadium stop starts in the tour, or -1 without one. */
+  stadiumStepIndex: number;
+  onStart: (fromIndex?: number) => void;
   onClose: () => void;
 }
 
-export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
+export function TourPanel({ hasFinished, stadiumStepIndex, onStart, onClose }: TourPanelProps) {
   const hasProfile = useJourneyStore((state) => state.profile !== null);
   const setProfile = useJourneyStore((state) => state.setProfile);
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const data = useJourneyData();
   const t = useT();
   // A judge who presses start straight away gets a sample graduate picked for them.
-  const start = () => {
+  const start = (fromIndex = 0) => {
     if (!hasProfile) setProfile(randomGraduateProfile(data));
-    onStart();
+    onStart(fromIndex);
   };
 
   return (
@@ -40,9 +44,16 @@ export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
         {hasFinished ? t("moments.tourFinished") : t("moments.tourIntro")}
       </p>
       {hasFinished && <TourEncore />}
+      <DemoShortcuts
+        onPick={onClose}
+        onStadium={stadiumStepIndex >= 0 ? () => start(stadiumStepIndex) : undefined}
+      />
       <PersonaPicker />
       <div className="flex flex-wrap gap-2">
-        <button className="rounded bg-brand px-4 py-2 font-bold text-on-brand" onClick={start}>
+        <button
+          className="rounded bg-brand px-4 py-2 font-bold text-on-brand"
+          onClick={() => start()}
+        >
           {hasFinished ? t("moments.tourReplay") : t("moments.tourStart")}
         </button>
         {hasFinished && (

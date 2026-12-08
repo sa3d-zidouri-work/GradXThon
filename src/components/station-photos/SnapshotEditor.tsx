@@ -122,7 +122,7 @@ export function SnapshotEditor({ snapshot, station, picker, personName }: Snapsh
         <span className="font-bold">{t("share.photoOnWall")}</span>
       </label>
 
-      <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-bold">
+      <div className="grid grid-cols-3 items-center gap-x-3 text-center text-sm leading-tight font-bold">
         <button
           type="button"
           className="min-h-10 text-brand underline-offset-4 hover:underline"

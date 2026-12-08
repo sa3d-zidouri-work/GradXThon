@@ -13,12 +13,14 @@ export function TimeMachineBanner({ now, timeZone }: { now: number; timeZone: st
   const simulatedNow = useJourneyStore((state) => state.simulatedNow);
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
   const t = useT();
-  const locale = localeOf(useLanguage());
+  const language = useLanguage();
+  const locale = localeOf(language);
   if (simulatedNow === null) return null;
   const date = formatInZone(
     now,
     timeZone,
-    { weekday: "long", day: "numeric", month: "long" },
+    // English runs longer than Arabic: a short weekday keeps the time in view on phones.
+    { weekday: language === "en" ? "short" : "long", day: "numeric", month: "long" },
     locale,
   );
   const time = formatInZone(now, timeZone, { timeStyle: "short" }, locale);

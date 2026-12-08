@@ -38,7 +38,7 @@ export const shellMessages = defineMessages({
     studentId: "الرقم الجامعي",
     studentIdHint: "(اختياري، ونُكمل الباقي عنك)",
     studentFound: "أهلًا {name}، عرفنا كليتك ودرجتك ومقعدك.",
-    studentNotFound: "لم نجد هذا الرقم في البيانات التجريبية، فاختر بياناتك أدناه.",
+    studentNotFound: "لم نجد هذا الرقم، فاختر بياناتك أدناه.",
     classBadge: "الدفعة {batch}",
     heroPromise:
       "من تأكيد تخرجك حتى مسيرتك مع دفعتك: {count} محطة، نريك منها ما يخصك فقط، وفي وقته.",
@@ -103,8 +103,7 @@ export const shellMessages = defineMessages({
     studentId: "Student ID",
     studentIdHint: "(optional, and we fill in the rest for you)",
     studentFound: "Welcome, {name}. We found your college, degree and seat.",
-    studentNotFound:
-      "We couldn't find this ID in the sample data, so please choose your details below.",
+    studentNotFound: "We couldn't find this ID, so please choose your details below.",
     classBadge: "Class {batch}",
     heroPromise:
       "From confirming your graduation to walking with your class: {count} stations, and we show you only what is yours, right when you need it.",

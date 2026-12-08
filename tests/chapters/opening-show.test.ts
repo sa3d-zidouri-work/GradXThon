@@ -78,7 +78,6 @@ describe("the greeting", () => {
     const words = welcomeWords(profile, graduate, college, seat, data.meta.batch);
     expect(words.name).toBe(graduate.name);
     expect(words.details[0]).toBe(`صف ${graduate.seat.row} · مقعد ${graduate.seat.number}`);
-    expect(words.spoken).toContain(graduate.name.split(" ")[0]);
     expect(words.screen.name).toBe(graduate.name);
   });
 

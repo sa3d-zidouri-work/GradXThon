@@ -40,8 +40,12 @@ export function useFramedSnapshot(
         snapshot.photo ? createImageBitmap(snapshot.photo) : null,
       ]);
       const words = wordsFor({ order, title }, snapshot.takenAt);
-      const canvas = drawFrame({ ...words, photo }, format, look);
-      photo?.close();
+      let canvas: HTMLCanvasElement;
+      try {
+        canvas = drawFrame({ ...words, photo }, format, look);
+      } finally {
+        photo?.close();
+      }
       const file = await canvasToFile(canvas, `${id}-${format}.jpg`);
       if (!isCurrent) return;
       url = URL.createObjectURL(file);

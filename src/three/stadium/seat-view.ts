@@ -4,7 +4,7 @@
 // Features 12 and 13. Owner: stream 5 (3D stadium and world).
 import type { SeatingLayoutFile } from "@/contracts/data-files";
 import type { CameraShot, Vec3 } from "@/contracts/scene";
-import type { SeatSpot } from "./seat-layout";
+import { blockCorners, blockCenter, type SeatBlock, type SeatSpot } from "./seat-layout";
 import { stands, standsTopHeight } from "./stadium-shape";
 
 /** Eye height of someone sitting, above the seat's floor. */
@@ -28,6 +28,25 @@ export function viewTowardStage(id: string, eye: Vec3, stage: Stage): CameraShot
 export function chairViewShot(seat: SeatSpot, stage: Stage): CameraShot {
   const eye: Vec3 = [seat.x, sittingEyeHeight, seat.z];
   return viewTowardStage(`seat:${seat.blockId}:${seat.row}:${seat.number}`, eye, stage);
+}
+
+/** Meters behind and above the far end of a block for its close-up (the first dive stop). */
+const blockLookBack = 10;
+const blockLookHeight = 9;
+
+/**
+ * A close look at a college block from behind and above its far end, along its chairs toward
+ * the stage: where the dive from the overview pauses before it drops into one seat.
+ */
+export function blockViewShot(block: SeatBlock): CameraShot {
+  const [x, z] = blockCenter(block);
+  const farEnd = Math.max(...blockCorners(block, 0).map(([cornerX]) => cornerX));
+  return {
+    id: `block:${block.id}`,
+    position: [farEnd + blockLookBack, blockLookHeight, z],
+    target: [x, 0.6, z],
+    fov: 45,
+  };
 }
 
 /** The view from a tapped spot in the stands (where guests sit). */

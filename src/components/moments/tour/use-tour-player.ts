@@ -1,16 +1,27 @@
 // Plays the judge tour: moves the time machine and the open station step by step, lets each
-// station's chapter play, glides down to its 3D scene or panel, waits while a full-screen
-// show is up, and offers pause, next, previous and stop. Feature 46 (judge tour).
+// station's chapter play, glides down to its 3D scene or panel (and, in the stadium stop,
+// presses the button that opens the view), waits while a full-screen show is up, ends on the phone QR and the closing screen, and offers pause, next, previous
+// and stop. Feature 46 (judge tour).
 // Owner: stream 4 (moments, sharing and offline).
 import { useEffect, useState } from "react";
 import { bringStationIntoView, isOneColumn } from "@/components/shell/station-view";
+import { useDemoScreen } from "@/components/demo/demo-screens";
 import { useJourneyStore } from "@/state/journey-store";
-import { glideToScene, isChapterPlaying, isShowOnScreen } from "./tour-page";
+import { useLivingModel } from "@/components/moments/living-model/living-model-store";
+import { stopWalkWithMe } from "@/three/procession/procession-actions";
+import { useProcessionClock } from "@/three/procession/procession-clock";
+import { glideToScene, isChapterPlaying, isShowOnScreen, pressOnStation } from "./tour-page";
 import { SEE_DELAY_SECONDS, type TourStep } from "./tour-steps";
 
 export type TourStatus = "idle" | "playing" | "paused" | "finished";
 
 const TICK_MS = 250;
+/** How long the page stays clear of chapters and shows before the glide, so the scene mounts. */
+const SCENE_SETTLE_MS = 750;
+/** How long the glide keeps looking for a scene or panel before it leaves the page as it is. */
+const GLIDE_GIVE_UP_MS = 4000;
+/** How long the stadium stop waits for its button while the scene loads. */
+const PRESS_GIVE_UP_MS = 9000;
 
 export function useTourPlayer(steps: TourStep[]) {
   const [status, setStatus] = useState<TourStatus>("idle");
@@ -21,6 +32,16 @@ export function useTourPlayer(steps: TourStep[]) {
   useEffect(() => {
     if (!isRunning) return;
     const step = steps[stepIndex];
+    const demo = useDemoScreen.getState();
+    // The closing steps show a demo screen over the last station.
+    if (step.screen) {
+      demo.show(step.screen);
+      return;
+    }
+    demo.close();
+    // Views the stadium stop opened (the stadium apart, the walk) end with their step.
+    if (useLivingModel.getState().isApart) useLivingModel.getState().setApart(false);
+    if (useProcessionClock.getState().riding) stopWalkWithMe();
     const journey = useJourneyStore.getState();
     journey.setSimulatedNow(step.moment);
     journey.selectStation(step.stationId);
@@ -31,13 +52,24 @@ export function useTourPlayer(steps: TourStep[]) {
     if (isOneColumn()) bringStationIntoView();
     else window.scrollTo({ top: 0, behavior: "smooth" });
     if (step.focus !== "see") return;
-    // Glide down once the station's chapter has folded away.
+    // Glide down once the station's chapter has folded away and the scene that replaces it
+    // has had a moment to appear.
     const shownAt = performance.now();
+    let clearSince: number | null = null;
+    let hasGlided = false;
     const glide = setInterval(() => {
-      const waitedMs = performance.now() - shownAt;
-      if (waitedMs < SEE_DELAY_SECONDS * 1000 || isChapterPlaying() || isShowOnScreen()) return;
+      const now = performance.now();
+      const busy = isChapterPlaying() || isShowOnScreen();
+      clearSince = busy ? null : (clearSince ?? now);
+      if (now - shownAt < SEE_DELAY_SECONDS * 1000 || clearSince === null) return;
+      if (now - clearSince < SCENE_SETTLE_MS) return;
+      if (!hasGlided) {
+        hasGlided = glideToScene() || now - clearSince >= GLIDE_GIVE_UP_MS;
+        if (!hasGlided) return;
+      }
+      // The stadium stop's button appears once the scene has loaded, which the glide starts.
+      if (step.press && !pressOnStation(step.press) && now - clearSince < PRESS_GIVE_UP_MS) return;
       clearInterval(glide);
-      glideToScene();
     }, TICK_MS);
     return () => clearInterval(glide);
   }, [isRunning, stepIndex, steps]);
@@ -53,7 +85,7 @@ export function useTourPlayer(steps: TourStep[]) {
       const tickAt = performance.now();
       const sinceLastTickMs = tickAt - lastTickAt;
       lastTickAt = tickAt;
-      if (isShowOnScreen()) return;
+      if (!steps[stepIndex].screen && isShowOnScreen()) return;
       elapsedMs += sinceLastTickMs;
       if (elapsedMs < steps[stepIndex].seconds * 1000) return;
       clearInterval(timer);
@@ -67,15 +99,21 @@ export function useTourPlayer(steps: TourStep[]) {
   return {
     status,
     stepIndex,
+    stepCount: steps.length,
     step: steps[stepIndex],
-    start: () => {
-      setStepIndex(0);
+    /** Plays from the first step, or from `fromIndex` (the stadium stop shortcut). */
+    start: (fromIndex = 0) => {
+      setStepIndex(fromIndex);
       setStatus("playing");
     },
     pause: () => setStatus("paused"),
     resume: () => setStatus("playing"),
-    next: () => goTo(stepIndex + 1),
+    // Next on the last step ends the tour, so a paused tour can still finish.
+    next: () => (stepIndex + 1 < steps.length ? goTo(stepIndex + 1) : setStatus("finished")),
     previous: () => goTo(stepIndex - 1),
-    stop: () => setStatus("idle"),
+    stop: () => {
+      useDemoScreen.getState().close();
+      setStatus("idle");
+    },
   };
 }

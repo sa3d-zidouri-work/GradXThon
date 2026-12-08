@@ -1,4 +1,4 @@
-// Gives an album's title, note and captions in the chosen language: in English, the manifest's
+// Gives an album's title and captions in the chosen language: in English, the manifest's
 // English words are laid over the Arabic ones, for the manifest and its prebuilt face index
 // alike. A caption with no English wording stays Arabic. Feature: find all your photos
 // (Arabic and English). Owner: stream 11 (find my photos).
@@ -16,7 +16,6 @@ export function manifestInLanguage(manifest: AlbumManifest, language: Language):
   return {
     ...manifest,
     title: english.title,
-    note: english.note,
     photos: manifest.photos.map((photo) => ({
       ...photo,
       caption: english.captions[photo.id] ?? photo.caption,

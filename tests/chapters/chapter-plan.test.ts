@@ -93,7 +93,7 @@ describe("filmTimeLimitMs", () => {
 });
 
 describe("planBandChange", () => {
-  it("glides the film into its chip while the reader can see the band's top", () => {
+  it("glides the film shut while the reader can see the band's top", () => {
     expect(planBandChange({ bandTop: 0, isCalm: false })).toBe("glide");
     expect(planBandChange({ bandTop: 480, isCalm: false })).toBe("glide");
   });

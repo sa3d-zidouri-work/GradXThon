@@ -1,5 +1,5 @@
-// Line icons for station snapshots (camera, picture, stamp, share, download, party), drawn
-// inline like the shell's icons so they follow the text color in light and dark.
+// Line icons for station snapshots (camera, picture, stamp, share, download, party, switch
+// camera, timer), drawn inline like the shell's icons so they follow the text color.
 // Station snapshots feature. Owner: stream 4 (moments, sharing and offline).
 import type { ReactNode, SVGProps } from "react";
 
@@ -85,6 +85,25 @@ export function FlameIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M12 21c3.6 0 6-2.4 6-5.8 0-3.7-3-5.9-3.6-9.7-1.9 1.3-2.9 3.2-2.9 5.2-1-.6-1.7-1.7-1.9-2.9C7.6 9.4 6 11.6 6 15.2 6 18.6 8.4 21 12 21Z" />
+    </Icon>
+  );
+}
+
+export function SwitchCameraIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+      <path d="M9 12.5a3 3 0 0 1 5.2-1.6M15 14a3 3 0 0 1-5.2 1.6" />
+      <path d="M14.6 9.6v1.6H13M9.4 17v-1.6H11" />
+    </Icon>
+  );
+}
+
+export function TimerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="13.5" r="7" />
+      <path d="M12 10v3.5l2.2 1.6M10 3h4M18.4 6.6l1.3-1.3" />
     </Icon>
   );
 }

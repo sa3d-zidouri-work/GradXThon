@@ -1,18 +1,19 @@
 // A station's cinematic chapter above its card: it plays once by itself, can be skipped,
-// then folds calmly into a slim replay chip. In sight, the frame fades and glides down to the
-// chip's height; scrolled past, it fades where it stands while the page holds still; with
-// reduced motion it simply swaps (see use-steady-band). Its words are in Arabic or English.
+// then folds calmly away; the "watch the scene" button in the card's header plays it again.
+// In sight, the frame fades and glides shut; scrolled past, it fades where it stands while the
+// page holds still; with reduced motion it simply goes (see use-steady-band). Its words are
+// in Arabic or English.
 // Feature 33.
 // Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { motion, useReducedMotionConfig } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
 import { useT } from "@/i18n/use-t";
 import { hasSeenChapter, useChapterMemory } from "./chapter-memory";
 import { initialChapterMode, shownSeconds, type Chapter, type ChapterMode } from "./chapter-plan";
-import { ChapterReplayChip } from "./ChapterReplayChip";
+import { useChapterReplay } from "./chapter-replay";
 import { ChapterScreen } from "./ChapterScreen";
 import { AiMadeLabel, FilmCaption, Letterbox, ProgressLine, SkipButton } from "./FilmDecor";
 import { useSteadyBand } from "./use-steady-band";
@@ -25,7 +26,7 @@ interface ChapterBandProps {
   mayAutoplay: boolean;
 }
 
-/** folding = the film fades out over the chip that takes its place. */
+/** folding = the film fades out as the band shuts. */
 type BandMode = ChapterMode | "folding";
 
 /** Where the film sits while it folds: on top of the gliding band, or held in place. */
@@ -46,7 +47,6 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
   const bandRef = useRef<HTMLDivElement>(null);
   const prepareChange = useSteadyBand(bandRef, isCalm);
   const markSeen = useChapterMemory((memory) => memory.markSeen);
-  const hasSeen = useChapterMemory((memory) => memory.seenIds.includes(chapter.stationId));
 
   const finish = () => {
     if (mode !== "playing") return;
@@ -54,23 +54,26 @@ export function ChapterBand({ chapter, stationOrder, tier, mayAutoplay }: Chapte
     setFoldsInPlace(prepareChange());
     setMode(isCalm ? "resting" : "folding");
   };
-  const replay = () => {
-    prepareChange();
-    setPlayCount(playCount + 1);
-    setMode("playing");
-  };
+  // The card's "watch the scene" button asks here; the film opens and comes into view.
+  useEffect(
+    () =>
+      useChapterReplay.subscribe(({ request }) => {
+        if (request?.stationId !== chapter.stationId) return;
+        prepareChange();
+        setPlayCount((count) => count + 1);
+        setMode("playing");
+      }),
+    [chapter.stationId, prepareChange],
+  );
+  // Once the replayed film is on the page (and the page has held still), bring it into view.
+  useEffect(() => {
+    if (playCount === 0) return;
+    bandRef.current?.scrollIntoView({ behavior: isCalm ? "instant" : "smooth", block: "nearest" });
+  }, [playCount, isCalm]);
   const isFolding = mode === "folding";
 
   return (
     <div ref={bandRef} className="relative flex flex-col">
-      {mode !== "playing" && (
-        <ChapterReplayChip
-          caption={chapter.caption}
-          hasSeen={hasSeen}
-          fadesIn={isFolding}
-          onReplay={replay}
-        />
-      )}
       {mode !== "resting" && (
         <motion.section
           key={playCount}

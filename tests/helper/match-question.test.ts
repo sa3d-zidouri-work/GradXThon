@@ -49,6 +49,16 @@ describe("findBestItem", () => {
     expect(findBestItem(items, "وين اتجمع؟", asWoman)?.id).toBe("gather-women");
   });
 
+  it("sends a question about the family's gate to the guests' gates", () => {
+    expect(findBestItem(items, "أهلي من أي بوابة يدخلون؟", asMan)?.id).toBe("guest-gates");
+  });
+
+  it("answers which exit the women use with the exits, not their seats", () => {
+    const englishItems = getJourneyData("en").faq.items;
+    expect(findBestItem(englishItems, "Which exit do women use?", asMan)?.id).toBe("exit-which");
+    expect(findBestItem(items, "من أي مخرج تخرج الخريجات؟", asMan)?.id).toBe("exit-which");
+  });
+
   it("returns nothing when no keyword matches", () => {
     expect(findBestItem(items, "كيف الطقس في لندن", asMan)).toBeNull();
   });
