@@ -1,5 +1,6 @@
 // The start screen: gender, college and degree, asked once and saved on the phone, or filled
-// in from the student ID, in Arabic and English. Features 1 and 7.
+// in from the student ID, in Arabic and English; a looked-up name is dropped when the gender
+// is changed by hand. Features 1 and 7.
 // Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -36,6 +37,7 @@ export function Onboarding({ now }: { now: number }) {
   const [collegeCode, setCollegeCode] = useState(data.colleges[0].code);
   const [degree, setDegree] = useState<Degree>("bachelor");
   const [name, setName] = useState("");
+  const [recordName, setRecordName] = useState<string | null>(null);
   const [graduateId, setGraduateId] = useState<string | undefined>(undefined);
 
   const collegeChoices: Choice<string>[] = data.colleges.map((college) => ({
@@ -49,7 +51,17 @@ export function Onboarding({ now }: { now: number }) {
     setCollegeCode(graduate.collegeCode);
     setDegree(graduate.degree);
     setName(graduate.name);
+    setRecordName(graduate.name);
     setGraduateId(graduate.id);
+  }
+
+  /** A name filled in from a student record belongs to that graduate: switching between
+   * graduate and woman graduate by hand drops it, so a woman's name never meets a man's
+   * gown (or the other way around). A name typed by hand stays. */
+  function changeGender(value: Gender) {
+    answeredByHand(setGender)(value);
+    if (value !== gender && recordName !== null && name === recordName) setName("");
+    setRecordName(null);
   }
 
   /** Changing an answer by hand means the profile is no longer that graduate's record. */
@@ -100,7 +112,7 @@ export function Onboarding({ now }: { now: number }) {
           name="gender"
           choices={genderChoices}
           value={gender}
-          onChange={answeredByHand(setGender)}
+          onChange={changeGender}
           columns="grid-cols-2"
         />
         <ChoiceGroup
