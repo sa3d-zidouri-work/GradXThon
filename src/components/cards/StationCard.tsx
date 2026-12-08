@@ -22,7 +22,6 @@ import { GuestInfo } from "./GuestInfo";
 import { PersonalFacts } from "./PersonalFacts";
 import { Reveal } from "./Reveal";
 import { personalFacts } from "./personal-facts";
-import { stationSpeechText } from "./read-aloud";
 import { RulesList } from "./RulesList";
 import { StepsList } from "./StepsList";
 import { useCardParallax } from "./use-card-parallax";
@@ -66,7 +65,6 @@ export function StationCard(props: StationCardProps) {
           stationCount={props.stationCount}
           personName={props.personName}
           college={props.college}
-          speechText={stationSpeechText(station, timeZone, language)}
           timeZone={timeZone}
           changes={props.changes}
           onChangesSeen={props.onChangesSeen}

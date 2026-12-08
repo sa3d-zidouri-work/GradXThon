@@ -1,6 +1,6 @@
 // The top of a station card: where it sits in the journey, its status, the station's question,
-// the graduate's name and college, the 3D object and the read-aloud button, in Arabic and
-// English. The object has its own box at the card's end edge; the text flows beside it and
+// the graduate's name and college, the 3D object and the "watch the scene" button, in Arabic
+// and English. The object has its own box at the card's end edge; the text flows beside it and
 // then under it, so nothing ever sits on top of the object. The title's words rise out of a
 // mask as the card arrives. Features 4, 7, 40 (slot), 43 and 48.
 // Owner: stream 3 (app shell and cards).
@@ -14,7 +14,6 @@ import type { DataChange, StationView } from "@/contracts/engine";
 import { useLanguage, useT } from "@/i18n/use-t";
 import { CardObject } from "@/three/objects/CardObject";
 import { statusLabel } from "./card-text";
-import { ReadAloudButton } from "./ReadAloudButton";
 import { UpdatedBadge } from "./UpdatedBadge";
 
 const statusStyles: Record<StationView["status"], string> = {
@@ -28,7 +27,6 @@ interface CardHeaderProps {
   stationCount: number;
   personName: string;
   college: College | null;
-  speechText: string;
   timeZone: string;
   changes: DataChange[];
   onChangesSeen: () => void;
@@ -39,7 +37,7 @@ interface CardHeaderProps {
 }
 
 export function CardHeader(props: CardHeaderProps) {
-  const { station, stationCount, personName, college, speechText, timeZone } = props;
+  const { station, stationCount, personName, college, timeZone } = props;
   const t = useT();
   const language = useLanguage();
   return (
@@ -90,8 +88,7 @@ export function CardHeader(props: CardHeaderProps) {
           {college && <span className="text-ink-quiet"> · {college.name}</span>}
         </span>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <ReadAloudButton text={speechText} />
+      <div className="mt-3 flex flex-wrap gap-2 empty:hidden">
         <ChapterReplayButton stationId={station.id} />
       </div>
     </header>
