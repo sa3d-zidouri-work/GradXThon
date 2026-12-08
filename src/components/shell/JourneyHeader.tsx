@@ -1,19 +1,14 @@
 // Who this journey belongs to (name, college, degree, wrapping to a second line rather than
-// cut off) and the tools: time machine, language, light or dark look, easy-read and "edit my
-// details", in Arabic and English.
+// cut off), in Arabic and English. On phones the tools sit beside it; laptops show them in
+// the page's top corner instead (see JourneyTools).
 // Features 3, 7 and 43. Owner: stream 3 (app shell and cards).
 "use client";
 
 import type { College, Profile } from "@/contracts/domain";
 import { useLanguage, useT } from "@/i18n/use-t";
-import { useJourneyStore } from "@/state/journey-store";
-import { EasyReadToggle } from "./EasyReadToggle";
-import { IconButton } from "./IconButton";
-import { ClockIcon, PencilIcon } from "./icons";
+import { JourneyTools } from "./JourneyTools";
 import { readableTextColor } from "./readable-text-color";
 import { degreeLabel, initialOf } from "./shell-text";
-import { LanguageToggle } from "./LanguageToggle";
-import { ThemeToggle } from "./ThemeToggle";
 
 interface JourneyHeaderProps {
   profile: Profile;
@@ -25,7 +20,6 @@ interface JourneyHeaderProps {
 
 export function JourneyHeader(props: JourneyHeaderProps) {
   const { profile, personName, college, timeMachineOpen, onToggleTimeMachine } = props;
-  const setProfile = useJourneyStore((state) => state.setProfile);
   const t = useT();
   const language = useLanguage();
 
@@ -51,22 +45,11 @@ export function JourneyHeader(props: JourneyHeaderProps) {
           {college?.name} · {degreeLabel(profile.degree, language)}
         </p>
       </div>
-      <div className="ms-auto flex shrink-0 gap-1.5">
-        <IconButton
-          label={t("shell.timeMachine")}
-          aria-expanded={timeMachineOpen}
-          aria-controls="time-machine"
-          onClick={onToggleTimeMachine}
-        >
-          <ClockIcon className="size-5" />
-        </IconButton>
-        <LanguageToggle />
-        <ThemeToggle />
-        <EasyReadToggle />
-        <IconButton label={t("shell.editDetails")} onClick={() => setProfile(null)}>
-          <PencilIcon className="size-5" />
-        </IconButton>
-      </div>
+      <JourneyTools
+        timeMachineOpen={timeMachineOpen}
+        onToggleTimeMachine={onToggleTimeMachine}
+        className="ms-auto flex lg:hidden"
+      />
     </header>
   );
 }

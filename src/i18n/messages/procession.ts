@@ -63,7 +63,7 @@ export const processionMessages = defineMessages({
     live: "Live",
     followNow: "Now",
     onStage: "You're crossing the stage",
-    nowOnStage: "On stage:",
+    nowOnStage: "Passing the stage:",
     yourCrossing: "Your moment",
     collegeCrossing: "Your college's turn",
     mapLabel:
@@ -72,7 +72,7 @@ export const processionMessages = defineMessages({
     placeInLine: "Your place in the procession: {place} of {total}",
     collegeTurn: "Your college is number {order} of {colleges} in your group",
     leaveSeat: "You stand and line up",
-    passStage: "You cross the stage",
+    passStage: "You pass the stage",
     throughExitGate: "You leave through your exit",
     approximatePlace:
       "This is the time of the first graduate from your college; your exact time shows once your details are linked.",

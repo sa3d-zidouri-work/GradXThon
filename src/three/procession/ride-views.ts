@@ -6,7 +6,7 @@
 // Plain math, no 3D objects, so it can be tested. Feature 15. Owner: stream 6.
 import type { Vec3 } from "@/contracts/scene";
 import type { FigurePose } from "@/three/figures/figure-pose";
-import { figureEyeHeight, seatedDrop } from "@/three/figures/figure-shape";
+import { figureEyeHeight, seatedDrop } from "@/three/figures/figure-sizes";
 import { halfStraight, stands } from "@/three/stadium/stadium-shape";
 
 export type CameraView = "eyes" | "behind" | "stands" | "above";
@@ -41,7 +41,10 @@ export function directedView(msToCrossing: number): CameraView {
   return "above";
 }
 
-const forward = (pose: FigurePose): [number, number] => [Math.sin(pose.heading), Math.cos(pose.heading)];
+const forward = (pose: FigurePose): [number, number] => [
+  Math.sin(pose.heading),
+  Math.cos(pose.heading),
+];
 
 /** A seat in the family stands ahead of you, at a parent's eye height. */
 export function standsSeatAhead(pose: FigurePose): Vec3 {
@@ -50,7 +53,8 @@ export function standsSeatAhead(pose: FigurePose): Vec3 {
   const aheadZ = pose.z + dirZ * standsLead;
   const centerX = Math.min(halfStraight, Math.max(-halfStraight, aheadX));
   const away = Math.hypot(aheadX - centerX, aheadZ);
-  const [outX, outZ] = away > 1 ? [(aheadX - centerX) / away, aheadZ / away] : [0, aheadZ < 0 ? -1 : 1];
+  const [outX, outZ] =
+    away > 1 ? [(aheadX - centerX) / away, aheadZ / away] : [0, aheadZ < 0 ? -1 : 1];
   const radius = stands.frontRadius + standsRow * stands.rowDepth;
   const seatHeight = stands.frontWallHeight + standsRow * stands.rowRise + 1.2;
   return [centerX + outX * radius, seatHeight, outZ * radius];
@@ -70,7 +74,12 @@ export interface RideShot {
 }
 
 /** Where the camera stands and looks for one view; `seat` is the stands camera's seat. */
-export function rideShot(view: CameraView, pose: FigurePose, narrow: boolean, seat: Vec3): RideShot {
+export function rideShot(
+  view: CameraView,
+  pose: FigurePose,
+  narrow: boolean,
+  seat: Vec3,
+): RideShot {
   const [dirX, dirZ] = forward(pose);
   const ground = pose.y;
   if (view === "stands") {
@@ -83,7 +92,11 @@ export function rideShot(view: CameraView, pose: FigurePose, narrow: boolean, se
   const height = view === "eyes" ? eyes + lift : ground + lift;
   const ahead = lookAhead[view];
   return {
-    position: [pose.x - dirX * behind + dirZ * sideways, height, pose.z - dirZ * behind - dirX * sideways],
+    position: [
+      pose.x - dirX * behind + dirZ * sideways,
+      height,
+      pose.z - dirZ * behind - dirX * sideways,
+    ],
     target: [pose.x + dirX * ahead, ground + (view === "above" ? 0 : 1), pose.z + dirZ * ahead],
     zoom: null,
   };

@@ -23,6 +23,16 @@ test("a student ID fills the profile and the header greets the graduate", async 
   await expect(page.locator("header").getByText(knownName).first()).toBeVisible();
 });
 
+test("switching to the other gender drops a looked-up name", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel(/الرقم الجامعي/).fill(knownStudentId);
+  await expect(page.getByText(`أهلًا ${knownName}`)).toBeVisible();
+  const nameField = page.getByPlaceholder("اختياري، ليظهر على كل محطة");
+  await expect(nameField).toHaveValue(knownName);
+  await page.getByRole("radio", { name: "خريج", exact: true }).check();
+  await expect(nameField).toHaveValue("");
+});
+
 test("arrow keys move between stations", async ({ page }) => {
   await startAsKnownGraduate(page);
   const first = await cardTitle(page).textContent();

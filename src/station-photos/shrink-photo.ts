@@ -17,12 +17,17 @@ export async function shrinkPhoto(file: Blob): Promise<Blob> {
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   const context = canvas.getContext("2d");
+  if (context) context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close(); // the full-size picture is the biggest thing in memory: free it first
   if (!context) throw new Error("No 2D canvas");
-  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
   return new Promise((resolve, reject) =>
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error("No picture"))),
+      (blob) => {
+        canvas.width = 0; // Safari frees a canvas's memory only when it shrinks
+        canvas.height = 0;
+        if (blob) resolve(blob);
+        else reject(new Error("No picture"));
+      },
       "image/jpeg",
       quality,
     ),

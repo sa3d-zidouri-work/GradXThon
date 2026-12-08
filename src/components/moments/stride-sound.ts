@@ -3,7 +3,6 @@
 // finished station gets its stamp. Feature 35 (sound and haptics), for the swipe between
 // stations (feature 5). Owner: stream 4 (moments, sharing and offline).
 import { noise, readyAudio, tone } from "./celebration-sound";
-import { isSoundOn } from "./sound-setting";
 import { hasTouchedPage } from "./user-activation";
 
 function buzz(milliseconds: number) {
@@ -12,7 +11,6 @@ function buzz(milliseconds: number) {
 
 /** A whoosh that lasts as long as the run, then a tick as the runner reaches the station. */
 export function playStride(seconds: number): void {
-  if (!isSoundOn()) return;
   buzz(12);
   const context = readyAudio();
   if (!context) return;
@@ -23,7 +21,6 @@ export function playStride(seconds: number): void {
 
 /** The thump of a rubber stamp. */
 export function playStamp(): void {
-  if (!isSoundOn()) return;
   buzz(35);
   const context = readyAudio();
   if (!context) return;

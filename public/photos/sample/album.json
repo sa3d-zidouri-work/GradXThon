@@ -1,6 +1,5 @@
 {
   "title": "ألبوم تجريبي من ليلة الحفل",
-  "note": "هذا الألبوم تجريبي: صور مولدة بالذكاء الاصطناعي لخريجين غير حقيقيين، فلن تجد نفسك فيه. جرّب بأحدهم، أو أضف صورًا من جهازك.",
   "photos": [
     { "id": "gate-family", "src": "/photos/sample/gate-family.jpg", "caption": "عند بوابة الملعب" },
     {
@@ -32,7 +31,7 @@
       "src": "/photos/sample/flowers-family.jpg",
       "caption": "باقة ورد من العائلة"
     },
-    { "id": "exit-gate", "src": "/photos/sample/exit-gate.jpg", "caption": "عند بوابة الخروج" },
+    { "id": "exit-gate", "src": "/photos/sample/exit-gate.jpg", "caption": "عند المخرج" },
     {
       "id": "walk-to-bus",
       "src": "/photos/sample/walk-to-bus.jpg",
@@ -46,7 +45,6 @@
   ],
   "english": {
     "title": "Sample album from the ceremony night",
-    "note": "This album is a sample: AI-made photos of graduates who are not real, so you won't find yourself in it. Try as one of them, or add photos from your device.",
     "captions": {
       "gate-family": "At the stadium gate",
       "stands-selfie": "A selfie in the stands",
@@ -58,7 +56,7 @@
       "caps-toss": "The cap toss",
       "family-concourse": "With family after the ceremony",
       "flowers-family": "Flowers from the family",
-      "exit-gate": "At the exit gate",
+      "exit-gate": "At the exit",
       "walk-to-bus": "On the way to the bus"
     }
   }

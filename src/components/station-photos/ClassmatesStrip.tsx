@@ -19,7 +19,7 @@ export function ClassmatesStrip({ stationId, posts }: { stationId: string; posts
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-subtle p-3">
       {classmates.length > 0 && (
-        <div className="flex -space-x-3 rtl:space-x-reverse" aria-hidden="true">
+        <div className="flex -space-x-3" aria-hidden="true">
           {classmates.slice(0, shownFaces).map((post) =>
             post.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- small sample thumbnails
@@ -43,7 +43,9 @@ export function ClassmatesStrip({ stationId, posts }: { stationId: string; posts
       )}
       <p className="min-w-40 flex-1 text-sm font-medium">
         {classmates.length > 0
-          ? t("share.classmatesHere", { count: classmates.length })
+          ? classmates.length === 1
+            ? t("share.classmatesHereOne")
+            : t("share.classmatesHere", { count: classmates.length })
           : t("share.classmatesNone")}
       </p>
       <button

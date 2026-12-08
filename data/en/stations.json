@@ -219,7 +219,6 @@
       "next_deadline": {
         "label": "Ceremony starts"
       },
-      "note": "Which group uses which gate is a sample for the hackathon, based on the stadium gate map.",
       "source": "Class 56 ceremony information and instructions, and the stadium gate map"
     },
     {
@@ -261,7 +260,7 @@
       "phase": "In the stadium and after",
       "title": "After the ceremony",
       "question": "How do I leave, and what comes next?",
-      "summary": "After passing the stage, the men graduates leave by their exit on the south-west side towards the Building 60 car parks, and the women graduates carry on along the route to their exit in the south-east towards the Building 54 car parks. Then everyone meets their family outside the stadium.",
+      "summary": "After passing the stage, the men graduates leave by their exit on the south-west side towards the Lot 60 square, and the women graduates carry on along the route to their exit in the south-east towards the Building 54 car parks. Then everyone meets their family outside the stadium.",
       "steps": [
         "Leave by your exit (stadium_exit) with your college's procession.",
         "Head to the meeting point and meet your family.",

@@ -22,8 +22,8 @@
     },
     {
       "stationId": "gown-pickup",
-      "video": null,
-      "poster": null,
+      "video": "/media/chapters/gown-pickup.mp4",
+      "poster": "/media/chapters/gown-pickup.webp",
       "durationSeconds": 5,
       "caption": "زيّك بانتظارك"
     },
@@ -64,8 +64,8 @@
     },
     {
       "stationId": "seating",
-      "video": null,
-      "poster": null,
+      "video": "/media/chapters/seating.mp4",
+      "poster": "/media/chapters/seating.webp",
       "durationSeconds": 5,
       "caption": "مقعدك في الملعب"
     },

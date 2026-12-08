@@ -90,7 +90,15 @@ export function readFacts(source: FactSource): FactReader {
         : null,
     summary: () => station?.summary ?? null,
     note: () => station?.note ?? null,
-    bring: () => list(station?.bring.length ? station.bring : undefined),
+    // English list items start with a capital on the card; inside a sentence they do not.
+    bring: () =>
+      list(
+        station?.bring.length
+          ? station.bring.map((item) =>
+              language === "en" ? item.charAt(0).toLowerCase() + item.slice(1) : item,
+            )
+          : undefined,
+      ),
   };
 
   return (key) => {

@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import type { StationSceneProps } from "@/contracts/scene";
+import { BlockHoverLabel } from "@/components/stadium/BlockHoverLabel";
 import { FlatSeating } from "@/components/stadium/FlatSeating";
 import { SeatViewControls } from "@/components/stadium/SeatViewControls";
 import { getJourneyData } from "@/data";
@@ -53,6 +54,7 @@ export function SeatingScene({ profile, graduate, tier, now }: StationSceneProps
           mySeat={mySeat}
           screenMessage={screenMessage}
         />
+        <BlockHoverLabel data={data} />
       </div>
       <SeatViewControls
         data={data}
