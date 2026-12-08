@@ -25,6 +25,13 @@ test("the judge tour ends on the shows to try by hand", async ({ page }) => {
     await bar.getByRole("button", { name: "التالي" }).click();
     await expect(bar).toContainText(`المحطة ${step} من 11`);
   }
+  // After the stations: the phone QR screen, then the closing screen over the finished tour.
+  await bar.getByRole("button", { name: "التالي" }).click();
+  await expect(page.getByRole("dialog", { name: "جرّبها على جوالك" })).toBeVisible();
+  await bar.getByRole("button", { name: "التالي" }).click();
+  const closing = page.getByRole("dialog", { name: "ما يميّزنا" });
+  await expect(closing).toBeVisible();
+  await closing.getByRole("button", { name: "إغلاق" }).click();
   const encore = page.getByRole("region", { name: "جرّب العروض بنفسك" });
   await expect(encore).toBeVisible({ timeout: 20_000 });
   await expect(encore.getByRole("button", { name: /افتح بطاقة الخريج/ })).toBeVisible();

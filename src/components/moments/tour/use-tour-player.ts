@@ -1,9 +1,11 @@
 // Plays the judge tour: moves the time machine and the open station step by step, lets each
 // station's chapter play, glides down to its 3D scene or panel, waits while a full-screen
-// show is up, and offers pause, next, previous and stop. Feature 46 (judge tour).
+// show is up, ends on the phone QR and the closing screen, and offers pause, next, previous
+// and stop. Feature 46 (judge tour).
 // Owner: stream 4 (moments, sharing and offline).
 import { useEffect, useState } from "react";
 import { bringStationIntoView, isOneColumn } from "@/components/shell/station-view";
+import { useDemoScreen } from "@/components/demo/demo-screens";
 import { useJourneyStore } from "@/state/journey-store";
 import { glideToScene, isChapterPlaying, isShowOnScreen } from "./tour-page";
 import { SEE_DELAY_SECONDS, type TourStep } from "./tour-steps";
@@ -21,6 +23,13 @@ export function useTourPlayer(steps: TourStep[]) {
   useEffect(() => {
     if (!isRunning) return;
     const step = steps[stepIndex];
+    const demo = useDemoScreen.getState();
+    // The closing steps show a demo screen over the last station.
+    if (step.screen) {
+      demo.show(step.screen);
+      return;
+    }
+    demo.close();
     const journey = useJourneyStore.getState();
     journey.setSimulatedNow(step.moment);
     journey.selectStation(step.stationId);
@@ -53,7 +62,7 @@ export function useTourPlayer(steps: TourStep[]) {
       const tickAt = performance.now();
       const sinceLastTickMs = tickAt - lastTickAt;
       lastTickAt = tickAt;
-      if (isShowOnScreen()) return;
+      if (!steps[stepIndex].screen && isShowOnScreen()) return;
       elapsedMs += sinceLastTickMs;
       if (elapsedMs < steps[stepIndex].seconds * 1000) return;
       clearInterval(timer);
@@ -76,6 +85,9 @@ export function useTourPlayer(steps: TourStep[]) {
     resume: () => setStatus("playing"),
     next: () => goTo(stepIndex + 1),
     previous: () => goTo(stepIndex - 1),
-    stop: () => setStatus("idle"),
+    stop: () => {
+      useDemoScreen.getState().close();
+      setStatus("idle");
+    },
   };
 }

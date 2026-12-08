@@ -5,6 +5,7 @@ import { appMessages } from "./app";
 import { blueprintMessages } from "./blueprint";
 import { cardsMessages } from "./cards";
 import { chaptersMessages } from "./chapters";
+import { demoMessages } from "./demo";
 import { engineMessages } from "./engine";
 import { exitMessages } from "./exit";
 import { helperMessages } from "./helper";
@@ -25,6 +26,7 @@ export const catalog = {
   blueprint: blueprintMessages,
   cards: cardsMessages,
   chapters: chaptersMessages,
+  demo: demoMessages,
   engine: engineMessages,
   exit: exitMessages,
   helper: helperMessages,
