@@ -15,7 +15,7 @@ export const openingCues = {
   diveStart: 3.6,
   /** The follow spot starts looking for the graduate. */
   sweepStart: 4.6,
-  /** The spot stops on the chair: name on the screens, cheer, voice. */
+  /** The spot stops on the chair: name on the screens and a cheer. */
   seatFound: 8.4,
   /** The camera has landed over the chair; from here the person may turn it. */
   diveEnd: 8.8,
