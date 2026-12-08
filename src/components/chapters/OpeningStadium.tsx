@@ -51,7 +51,14 @@ export function OpeningStadium(props: OpeningStadiumProps) {
   const spotSource: Vec3 = [stage.center[0] + 4, spotHeight, stage.center[1]];
 
   return (
-    <WorldCanvas shot={shot} tier={tier} isPaused={isPaused} lighting={lightingAt(moment)} isShow>
+    <WorldCanvas
+      shot={shot}
+      tier={tier}
+      isPaused={isPaused}
+      lighting={lightingAt(moment)}
+      isShow
+      coversPage
+    >
       <Surroundings />
       <Stadium
         data={data}
