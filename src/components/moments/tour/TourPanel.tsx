@@ -1,9 +1,11 @@
-// The judge tour's start panel: what the tour does, the persona switcher, and start; once a
-// tour has finished, the shows to try by hand, replay and back to real time. In Arabic and
+// The judge tour's start panel: what the tour does, the demo shortcuts (team, station 1, phone,
+// what makes it different), the persona switcher, and start; once a tour has finished, the
+// shows to try by hand, replay and back to real time. In Arabic and
 // English. Feature 46.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
+import { DemoShortcuts } from "@/components/demo/DemoShortcuts";
 import { useJourneyData } from "@/i18n/use-journey-data";
 import { useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
@@ -40,6 +42,7 @@ export function TourPanel({ hasFinished, onStart, onClose }: TourPanelProps) {
         {hasFinished ? t("moments.tourFinished") : t("moments.tourIntro")}
       </p>
       {hasFinished && <TourEncore />}
+      <DemoShortcuts onPick={onClose} />
       <PersonaPicker />
       <div className="flex flex-wrap gap-2">
         <button className="rounded bg-brand px-4 py-2 font-bold text-on-brand" onClick={start}>

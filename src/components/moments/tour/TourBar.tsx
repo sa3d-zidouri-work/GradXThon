@@ -1,5 +1,6 @@
-// The judge tour's control bar while it plays: which station, whose journey, what to notice
-// there, a progress line, and previous, pause or play, next and stop, in Arabic and English.
+// The judge tour's control bar while it plays: which station (or closing screen), whose
+// journey, what to notice there, a progress line, and previous, pause or play, next and stop,
+// in Arabic and English. It sits above the demo screens, so the closing steps keep controls.
 // Feature 46 (judge tour).
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
@@ -14,7 +15,7 @@ type TourPlayer = ReturnType<typeof useTourPlayer>;
 export function TourBar({ player, total }: { player: TourPlayer; total: number }) {
   const name = useJourneyStore((state) => state.profile?.name);
   const t = useT();
-  const progress = ((player.stepIndex + 1) / total) * 100;
+  const progress = Math.min(((player.stepIndex + 1) / total) * 100, 100);
   const control =
     "flex-1 whitespace-nowrap rounded border border-line px-2 py-1.5 text-sm pointer-coarse:min-h-10 sm:flex-none sm:px-3 sm:py-1";
 
@@ -23,15 +24,17 @@ export function TourBar({ player, total }: { player: TourPlayer; total: number }
       id={tourBarId}
       role="region"
       aria-label={t("moments.tourTitle")}
-      className="fixed inset-x-4 bottom-20 z-30 mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-brand-deep/10 backdrop-blur"
+      className="fixed inset-x-4 bottom-20 z-[45] mx-auto flex max-w-xl flex-col gap-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg shadow-brand-deep/10 backdrop-blur"
     >
       <p className="text-sm">
         <span className="font-bold text-brand">
-          {t("moments.tourStep", {
-            step: player.stepIndex + 1,
-            total,
-            title: player.step.title,
-          })}
+          {player.step.screen
+            ? player.step.title
+            : t("moments.tourStep", {
+                step: player.stepIndex + 1,
+                total,
+                title: player.step.title,
+              })}
         </span>
         {name && <span className="text-ink-quiet"> · {t("moments.tourWhose", { name })}</span>}
       </p>
