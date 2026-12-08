@@ -1,5 +1,5 @@
-// Keeps the page calm while a station's chapter band changes height (the film folding into
-// its replay chip, or the chip opening into the film). In sight, the band glides to its new
+// Keeps the page calm while a station's chapter band changes height (the film folding away,
+// or opening again). In sight, the band glides to its new
 // height; once the reader has scrolled past its top, it changes at once and the page scrolls
 // by the same amount, so the card they are reading stays still. Feature 33.
 // Owner: stream 8 (chapters and card objects).
