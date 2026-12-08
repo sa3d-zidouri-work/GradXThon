@@ -1,0 +1,318 @@
+{
+  "sample": true,
+  "note": "Sample class wall for the prototype: fictional graduates (names from data/graduates.json). The pictures are the photo finder's sample album in public/photos/sample, made with AI. Not real people.",
+  "posts": [
+    {
+      "id": "status-rahaf",
+      "stationId": "graduation-status",
+      "studentId": "s202077581",
+      "hoursAfterOpen": 2,
+      "photo": null,
+      "caption": {
+        "ar": "اسمي في قائمة خريجي الدفعة 57، وأكّدت حضوري ✅",
+        "en": "My name is on the Class 57 list, and I confirmed I'm coming ✅"
+      },
+      "cheers": 41
+    },
+    {
+      "id": "status-ziyad",
+      "stationId": "graduation-status",
+      "studentId": "s201952904",
+      "hoursAfterOpen": 5,
+      "photo": null,
+      "caption": {
+        "ar": "عبّأت استبيان المقاس والضيوف. بدأ العد!",
+        "en": "Filled in the size and guests survey. The countdown is on!"
+      },
+      "cheers": 18
+    },
+    {
+      "id": "status-turki",
+      "stationId": "graduation-status",
+      "studentId": "s202087818",
+      "hoursAfterOpen": 26,
+      "photo": null,
+      "caption": {
+        "ar": "رسميًا من خريجي الدفعة 57",
+        "en": "Officially part of Class 57"
+      },
+      "cheers": 33
+    },
+    {
+      "id": "schedule-abdullah",
+      "stationId": "gown-schedule",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 3,
+      "photo": null,
+      "caption": {
+        "ar": "عرفت يوم استلام زيّي 🗓️",
+        "en": "Got my gown pickup day 🗓️"
+      },
+      "cheers": 15
+    },
+    {
+      "id": "schedule-maha",
+      "stationId": "gown-schedule",
+      "studentId": "s201889403",
+      "hoursAfterOpen": 20,
+      "photo": null,
+      "caption": {
+        "ar": "موعد استلام الزي صار في تقويمي",
+        "en": "My gown day is in my calendar"
+      },
+      "cheers": 9
+    },
+    {
+      "id": "invite-turki",
+      "stationId": "invitations",
+      "studentId": "s202087818",
+      "hoursAfterOpen": 6,
+      "photo": null,
+      "caption": {
+        "ar": "أرسلت دعوة الحفل لأمي وأبي 💌",
+        "en": "Sent the ceremony invitation to Mom and Dad 💌"
+      },
+      "cheers": 29
+    },
+    {
+      "id": "invite-asma",
+      "stationId": "invitations",
+      "studentId": "s202045043",
+      "hoursAfterOpen": 30,
+      "photo": null,
+      "caption": {
+        "ar": "تذكرتا عائلتي جاهزتان",
+        "en": "My family's two tickets are ready"
+      },
+      "cheers": 12
+    },
+    {
+      "id": "pickup-abdullah",
+      "stationId": "gown-pickup",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 4,
+      "photo": "cast-abdullah.jpg",
+      "caption": {
+        "ar": "استلمت البشت! 🎓",
+        "en": "Got my bisht! 🎓"
+      },
+      "cheers": 64
+    },
+    {
+      "id": "pickup-rahaf",
+      "stationId": "gown-pickup",
+      "studentId": "s202077581",
+      "hoursAfterOpen": 7,
+      "photo": "cast-rahaf.jpg",
+      "caption": {
+        "ar": "استلمت زيّ التخرج وجرّبته",
+        "en": "Picked up my gown and tried it on"
+      },
+      "cheers": 58
+    },
+    {
+      "id": "pickup-turki",
+      "stationId": "gown-pickup",
+      "studentId": "s202087818",
+      "hoursAfterOpen": 28,
+      "photo": "cast-turki.jpg",
+      "caption": {
+        "ar": "المقاس مضبوط 👌",
+        "en": "Perfect fit 👌"
+      },
+      "cheers": 37
+    },
+    {
+      "id": "rehearsal-ziyad",
+      "stationId": "rehearsal",
+      "studentId": "s201952904",
+      "hoursAfterOpen": 87,
+      "photo": null,
+      "caption": {
+        "ar": "خلصنا البروفة، جاهزين لليلة الحفل",
+        "en": "Rehearsal done. Ready for the big night"
+      },
+      "cheers": 22
+    },
+    {
+      "id": "rehearsal-lama",
+      "stationId": "rehearsal",
+      "studentId": "s202239702",
+      "hoursAfterOpen": 88,
+      "photo": null,
+      "caption": {
+        "ar": "عرفت مكاني في المسيرة",
+        "en": "I know my place in the march now"
+      },
+      "cheers": 17
+    },
+    {
+      "id": "parking-abdullah",
+      "stationId": "parking",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 32,
+      "photo": null,
+      "caption": {
+        "ar": "وصلنا المواقف مع العائلة",
+        "en": "Parked, with the family"
+      },
+      "cheers": 11
+    },
+    {
+      "id": "bus-abdullah",
+      "stationId": "buses",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 4.5,
+      "photo": "walk-to-bus.jpg",
+      "caption": {
+        "ar": "مع أمي وأبي في الطريق إلى الحافلة",
+        "en": "With Mom and Dad, on our way to the bus"
+      },
+      "cheers": 46
+    },
+    {
+      "id": "gate-abdullah",
+      "stationId": "gate",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 2,
+      "photo": "gate-family.jpg",
+      "caption": {
+        "ar": "عند بوابة الملعب مع أبي",
+        "en": "At the stadium gate with my dad"
+      },
+      "cheers": 52
+    },
+    {
+      "id": "gate-maha",
+      "stationId": "gate",
+      "studentId": "s201889403",
+      "hoursAfterOpen": 2.5,
+      "photo": "exit-gate.jpg",
+      "caption": {
+        "ar": "وصلنا البوابة 🎓",
+        "en": "Made it to the gate 🎓"
+      },
+      "cheers": 31
+    },
+    {
+      "id": "seating-yousef",
+      "stationId": "seating",
+      "studentId": "s201966220",
+      "hoursAfterOpen": 34.8,
+      "photo": null,
+      "caption": {
+        "ar": "جلست في مقعدي، والمنصة أمامنا",
+        "en": "In my seat, with the stage right in front"
+      },
+      "cheers": 8
+    },
+    {
+      "id": "seating-khalid",
+      "stationId": "seating",
+      "studentId": "s202172644",
+      "hoursAfterOpen": 35,
+      "photo": "group-row.jpg",
+      "caption": {
+        "ar": "دفعتنا على أرض الملعب",
+        "en": "Our class on the field"
+      },
+      "cheers": 40
+    },
+    {
+      "id": "seating-rahaf",
+      "stationId": "seating",
+      "studentId": "s202077581",
+      "hoursAfterOpen": 35.5,
+      "photo": "stands-selfie.jpg",
+      "caption": {
+        "ar": "سيلفي من مقاعدنا قبل بداية الحفل",
+        "en": "A selfie from our seats before it starts"
+      },
+      "cheers": 71
+    },
+    {
+      "id": "march-turki",
+      "stationId": "procession",
+      "studentId": "s202087818",
+      "hoursAfterOpen": 1,
+      "photo": "march-line.jpg",
+      "caption": {
+        "ar": "في صف المسيرة مع كليتي",
+        "en": "In the march line with my college"
+      },
+      "cheers": 88
+    },
+    {
+      "id": "march-sultan",
+      "stationId": "procession",
+      "studentId": "s202283618",
+      "hoursAfterOpen": 1.2,
+      "photo": "families-cheering.jpg",
+      "caption": {
+        "ar": "عائلتي تهتف لي من المدرجات",
+        "en": "My family cheering from the stands"
+      },
+      "cheers": 67
+    },
+    {
+      "id": "march-abdullah",
+      "stationId": "procession",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 1.5,
+      "photo": "track-wave.jpg",
+      "caption": {
+        "ar": "لوّحت لأهلي في المدرجات 👋",
+        "en": "Waved to my family in the stands 👋"
+      },
+      "cheers": 95
+    },
+    {
+      "id": "after-lama",
+      "stationId": "after",
+      "studentId": "s202239702",
+      "hoursAfterOpen": 0.3,
+      "photo": "caps-toss.jpg",
+      "caption": {
+        "ar": "تخرّجنا! 🎓",
+        "en": "We graduated! 🎓"
+      },
+      "cheers": 120
+    },
+    {
+      "id": "after-abdullah",
+      "stationId": "after",
+      "studentId": "s202220602",
+      "hoursAfterOpen": 0.5,
+      "photo": "friends-field.jpg",
+      "caption": {
+        "ar": "مع صديقي تركي، أخيرًا تخرّجنا",
+        "en": "With my friend Turki. We finally made it"
+      },
+      "cheers": 77
+    },
+    {
+      "id": "after-rahaf",
+      "stationId": "after",
+      "studentId": "s202077581",
+      "hoursAfterOpen": 0.6,
+      "photo": "flowers-family.jpg",
+      "caption": {
+        "ar": "باقة ورد من عائلتي 💐",
+        "en": "Flowers from my family 💐"
+      },
+      "cheers": 84
+    },
+    {
+      "id": "after-turki",
+      "stationId": "after",
+      "studentId": "s202087818",
+      "hoursAfterOpen": 0.8,
+      "photo": "family-concourse.jpg",
+      "caption": {
+        "ar": "مع عائلتي بعد الحفل",
+        "en": "With my family after the ceremony"
+      },
+      "cheers": 59
+    }
+  ]
+}

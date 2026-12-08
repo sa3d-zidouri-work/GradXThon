@@ -2,8 +2,9 @@
 // shows, the running track with the countdown, then the station card. Desktops keep the
 // track beside the card; the column rises in on arrival. Opens on today's station. Choosing
 // a station keeps its title clear of the prev/next bar, and the page ends with room for the
-// bar and the floating buttons. Stations and names come in the chosen language (Arabic or
-// English). Features 2 to 7 and 28 (layout).
+// bar and the floating buttons; the journey ends with the graduate's album of station
+// snapshots. Stations and names come in the chosen language (Arabic or English).
+// Features 2 to 7 and 28 (layout).
 // Owner: stream 3 (app shell and cards).
 "use client";
 
@@ -21,6 +22,7 @@ import { NightFilmButton } from "@/components/moments/night-film/NightFilmButton
 import { Celebration } from "@/components/moments/Celebration";
 import { ShakeToToss } from "@/components/moments/ShakeToToss";
 import { ShareMenu } from "@/components/share/ShareMenu";
+import { JourneyAlbum } from "@/components/station-photos/JourneyAlbum";
 import { getJourneyData } from "@/data";
 import { findCollege, findGraduate, getStationViews } from "@/engine";
 import { useJourneyData } from "@/i18n/use-journey-data";
@@ -138,7 +140,8 @@ export function Journey({ profile, now }: { profile: Profile; now: number }) {
           </StationCarousel>
           <Celebration stationId={station.id} isCeremonyDay={isCeremonyDay} />
           <ShakeToToss />
-          <div ref={journeyEnd} className="scroll-mt-16 empty:hidden">
+          <div ref={journeyEnd} className="flex scroll-mt-16 flex-col gap-4 empty:hidden">
+            <JourneyAlbum stations={stations} now={now} />
             <ShareMenu />
           </div>
         </main>
