@@ -1,7 +1,8 @@
 // The living night's name tags over the canvas: two page layers (far tags for the campus,
 // near tags around the stadium) pinned to their places by the campus label board (stream 7),
-// and the piece inside the canvas that moves them each frame and swaps the layers as the
-// camera climbs or comes down. Part of "the whole night, alive" (feature 16).
+// and the piece inside the canvas that moves them each frame, keeps them clear of the screen
+// edges and the HUD, and swaps the layers as the camera climbs or comes down.
+// Part of "the whole night, alive" (feature 16).
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
@@ -9,6 +10,7 @@ import { useFrame } from "@react-three/fiber";
 import type { RefObject } from "react";
 import type { LabelBoard } from "@/three/campus/label-board";
 import { cameraDistance } from "./camera-distance";
+import { keepTagsInView } from "./label-safe-area";
 import type { NightLabel } from "./night-labels";
 
 interface NightLabelLayerProps {
@@ -28,11 +30,12 @@ export function NightLabelLayer({ labels, board, layerRef }: NightLabelLayerProp
         <span
           key={label.id}
           dir="rtl"
+          data-yours={label.isYours ? "" : undefined}
           ref={(element) => (element ? board.attach(label.id, element, label.at) : undefined)}
           style={{ visibility: "hidden" }}
-          className={`absolute top-0 left-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap shadow-[0_0_14px_rgb(0_0_0/0.5)] backdrop-blur sm:text-xs ${
+          className={`absolute top-0 left-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap shadow-[0_0_14px_rgb(0_0_0/0.5)] backdrop-blur ${
             label.isYours
-              ? "bg-gold text-brand-deep"
+              ? "bg-gold text-on-gold"
               : "border border-white/25 bg-[#071030]/75 text-white/90"
           }`}
         >
@@ -59,8 +62,11 @@ export function NightLabelTracker({ far, near }: NightLabelTrackerProps) {
       [near, isNear],
       [far, !isNear],
     ] as const) {
-      if (layer.layer.current) layer.layer.current.style.opacity = shown ? "1" : "0";
-      if (shown) layer.board.place(camera, size.width, size.height);
+      const element = layer.layer.current;
+      if (element) element.style.opacity = shown ? "1" : "0";
+      if (!shown) continue;
+      layer.board.place(camera, size.width, size.height);
+      if (element) keepTagsInView(element);
     }
   });
   return null;

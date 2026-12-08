@@ -1,10 +1,12 @@
 // The helper's chat sheet: the conversation, suggested questions, and a box to type or speak
-// a question. Every answer can jump to its station. Feature 31.
+// a question. Every answer can jump to its station. Below md it is a full-width bottom sheet;
+// from md a floating panel on the side the helper's button sits. Feature 31.
 // Owner: stream 9 (helper, live mode and prayer).
 "use client";
 
 import { motion } from "motion/react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { bringStationIntoView, isOneColumn } from "@/components/shell/station-view";
 import type { Profile } from "@/contracts/domain";
 import { useJourneyStore } from "@/state/journey-store";
 import { HelperMessage } from "./HelperMessage";
@@ -48,7 +50,8 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
   function openStation(stationId: string) {
     selectStation(stationId);
     onClose();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (isOneColumn()) bringStationIntoView();
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
@@ -71,7 +74,7 @@ export function HelperPanel({ profile, now, onClose }: HelperPanelProps) {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 48, opacity: 0 }}
         transition={{ type: "spring", stiffness: 380, damping: 32 }}
-        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col gap-3 rounded-t-2xl border border-line bg-card p-4 shadow-2xl outline-none sm:inset-x-auto sm:end-4 sm:bottom-4 sm:w-[26rem] sm:rounded-2xl ${
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col gap-3 rounded-t-2xl border-t border-line bg-card p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl outline-none md:inset-x-auto md:end-4 md:bottom-4 md:w-[26rem] md:rounded-2xl md:border md:pb-4 lg:start-4 lg:end-auto ${
           easyRead ? "text-lg" : ""
         }`}
       >

@@ -10,7 +10,7 @@ import { pointOnTrack, stationFraction, toPercent } from "./track-geometry";
 
 const statusStyles: Record<StationView["status"], string> = {
   done: "bg-green text-page",
-  open: "bg-gold text-page animate-beacon",
+  open: "bg-gold text-on-gold animate-beacon",
   upcoming: "bg-subtle text-ink-quiet ring-1 ring-line-strong",
 };
 

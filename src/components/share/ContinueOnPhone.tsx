@@ -11,7 +11,7 @@ export function ContinueOnPhone({ link }: { link: JourneyLink }) {
   const qrImage = useQrImage(`/?${journeyLinkQuery(link)}`, brandColor, "#ffffff");
 
   return (
-    <div className="hidden items-center gap-4 rounded-lg border border-line p-3 md:flex">
+    <div className="hidden items-center gap-4 rounded-2xl border border-line p-4 md:flex">
       {qrImage && (
         // A generated data URL; next/image would add nothing here.
         // eslint-disable-next-line @next/next/no-img-element

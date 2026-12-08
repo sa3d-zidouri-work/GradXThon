@@ -1,18 +1,28 @@
 // Thousands of graduates drawn as instances, a few draw calls per variant (men and women
 // dress differently, see figure-shape.ts), each with the satin in their college color and
-// their own pose. Walking figures step: the body rises and sways a little and the shoes
-// move with the distance walked (figure-look.ts). A scene says where each figure is through
+// their own pose. Walkers really walk: shoes step with the distance walked, the cloth and
+// sleeves swing on the graphics card (body-motion.ts), they stand up and sit down and glance
+// at the stage in passing (crowd-motion.ts). A scene says where each figure is through
 // poseFigure; animated crowds are posed every frame, still crowds (the seated class) once.
 // The gowned figure used everywhere; feature 10. Owner: stream 6 (procession and figures).
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef } from "react";
-import { Color, DoubleSide, type InstancedMesh, Matrix4, Object3D } from "three";
-import { figureLook, footStep, stepMotion } from "./figure-look";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import {
+  Color,
+  DoubleSide,
+  InstancedBufferAttribute,
+  type InstancedMesh,
+  type WebGLProgramParametersWithUniforms,
+} from "three";
+import { getJourneyData } from "@/data";
+import { bodyMotionName, crowdBodyMotion } from "./body-motion";
+import { createCrowdMotion, placeCrowd } from "./crowd-motion";
+import { figureLook } from "./figure-look";
 import { glowInInstanceColor, pieceShade } from "./figure-materials";
-import { createFigurePose, type FigurePose, type FigureVariant } from "./figure-pose";
-import { type FigurePiece, getFigurePieces, seatedDrop } from "./figure-shape";
+import type { FigurePose, FigureVariant } from "./figure-pose";
+import { getFigurePieces } from "./figure-shape";
 
 interface GownedCrowdProps {
   count: number;
@@ -27,40 +37,38 @@ interface GownedCrowdProps {
   castShadow?: boolean;
 }
 
-// Reused for every figure on every frame, so posing thousands of figures makes no garbage.
-const scratchPose = createFigurePose();
-const scratchBody = new Object3D();
-const scratchFoot = new Matrix4();
+/** Where walkers glance while passing: the stage. */
+function stageCenter(): [number, number] {
+  const [x, z] = getJourneyData().seating.stage.center;
+  return [x, z];
+}
 
-/** Poses the figures listed in `indices` into one variant's meshes; `lastWalked` holds how
- * far each had walked the previous time, to tell walking figures from standing ones. */
-function placeFigures(
-  meshes: InstancedMesh[],
-  pieces: FigurePiece[],
-  indices: number[],
-  lastWalked: Float32Array,
-  poseFigure: GownedCrowdProps["poseFigure"],
-) {
-  indices.forEach((figure, slot) => {
-    scratchPose.visible = true;
-    poseFigure(figure, scratchPose);
-    const { walked, seated } = scratchPose;
-    const stance = seated ? "seated" : walked !== lastWalked[slot] ? "walking" : "standing";
-    lastWalked[slot] = walked;
-    const { lift, rock } = stepMotion(walked, seated);
-    const drop = seated ? seatedDrop : 0;
-    scratchBody.position.set(scratchPose.x, scratchPose.y + lift - drop, scratchPose.z);
-    scratchBody.rotation.set(0, scratchPose.heading, rock);
-    scratchBody.scale.setScalar(scratchPose.visible ? 1 : 0);
-    scratchBody.updateMatrix();
-    pieces.forEach(({ foot }, index) => {
-      if (!foot) return meshes[index].setMatrixAt(slot, scratchBody.matrix);
-      const step = footStep(walked, foot, stance);
-      scratchFoot.makeTranslation(0, step.lift - lift + drop, step.forward);
-      meshes[index].setMatrixAt(slot, scratchFoot.premultiply(scratchBody.matrix));
+/** The satin's shader: the body motion plus a glow in each figure's own college color. */
+function satinShader(shader: WebGLProgramParametersWithUniforms) {
+  crowdBodyMotion(shader);
+  glowInInstanceColor(shader);
+}
+
+/** One variant's pieces, each a copy sharing one per-figure body motion attribute, so the
+ * shared shapes stay untouched; the shoes are moved by their own matrices instead. */
+function useMovingPieces(variant: FigureVariant, count: number) {
+  const moving = useMemo(() => {
+    const bodyMotion = new InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    const pieces = getFigurePieces(variant).map((piece) => {
+      if (piece.foot) return piece;
+      const geometry = piece.geometry.clone();
+      geometry.setAttribute(bodyMotionName, bodyMotion);
+      return { ...piece, geometry };
     });
-  });
-  for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
+    return { bodyMotion, pieces, motion: createCrowdMotion(count) };
+  }, [variant, count]);
+  useEffect(
+    () => () => {
+      for (const piece of moving.pieces) if (!piece.foot) piece.geometry.dispose();
+    },
+    [moving],
+  );
+  return moving;
 }
 
 interface VariantCrowdProps extends Omit<GownedCrowdProps, "count" | "variants"> {
@@ -76,10 +84,10 @@ function VariantCrowd({
   animated,
   castShadow,
 }: VariantCrowdProps) {
-  const pieces = getFigurePieces(variant);
+  const { bodyMotion, pieces, motion } = useMovingPieces(variant, indices.length);
   const meshes = useRef<(InstancedMesh | null)[]>([]);
   const satinSlot = pieces.findIndex((piece) => piece.material === "satin");
-  const lastWalked = useMemo(() => new Float32Array(indices.length), [indices]);
+  const glanceAt = useMemo(() => stageCenter(), []);
 
   useLayoutEffect(() => {
     const satin = meshes.current[satinSlot];
@@ -91,7 +99,8 @@ function VariantCrowd({
 
   const placeAll = () => {
     const drawn = meshes.current.filter((mesh): mesh is InstancedMesh => mesh !== null);
-    if (drawn.length === pieces.length) placeFigures(drawn, pieces, indices, lastWalked, poseFigure);
+    if (drawn.length !== pieces.length) return;
+    placeCrowd({ meshes: drawn, pieces, indices, motion, bodyMotion, poseFigure, glanceAt, now: performance.now() });
   };
   useLayoutEffect(placeAll);
   useFrame(() => {
@@ -100,7 +109,7 @@ function VariantCrowd({
 
   return (
     <group>
-      {pieces.map(({ material, geometry }, slot) => (
+      {pieces.map(({ material, geometry, foot }, slot) => (
         <instancedMesh
           key={slot}
           ref={(mesh) => {
@@ -113,7 +122,7 @@ function VariantCrowd({
           <meshStandardMaterial
             {...pieceShade(material, "#ffffff")}
             side={DoubleSide}
-            onBeforeCompile={material === "satin" ? glowInInstanceColor : undefined}
+            onBeforeCompile={material === "satin" ? satinShader : foot ? undefined : crowdBodyMotion}
           />
         </instancedMesh>
       ))}

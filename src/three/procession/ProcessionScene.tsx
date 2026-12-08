@@ -11,6 +11,7 @@ import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
 import { getJourneyData } from "@/data";
 import { Stadium } from "@/three/stadium/Stadium";
+import { Surroundings } from "@/three/stadium/Surroundings";
 import { yourMomentMessage } from "@/three/stadium/your-moment-screens";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
@@ -48,6 +49,7 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
         <ProcessionMap2D plan={plan} seating={data.seating} />
       ) : (
         <WorldCanvas shot={shot} tier={tier}>
+          <Surroundings />
           <Stadium
             data={data}
             highlightCollegeCode={profile.collegeCode}
@@ -57,10 +59,7 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
           <ProcessionCrowd plan={plan} stride={tier === "lite" ? processionLook.liteStride : 1} />
           <FlagBearers plan={plan} />
           <YouInProcession plan={plan} />
-          <StageMoment
-            plan={plan}
-            paceSeconds={data.procession.paceSecondsPerGraduate}
-          />
+          <StageMoment plan={plan} paceSeconds={data.procession.paceSecondsPerGraduate} />
           <RideAlongCamera plan={plan} shot={shot} />
         </WorldCanvas>
       )}

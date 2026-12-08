@@ -1,6 +1,6 @@
 // One stadium gate built from its part (gate-house-shape): stone pillars and lintel, canopy,
-// turnstiles, open gate leaves and fence, with the lit band in the gate's color and the number
-// sign on both faces. Detailed 3D landmark parts (features 11, 18).
+// turnstiles, open gate leaves and fence, with the lit band in the gate's color and the round
+// number sign on both faces of the lintel. Detailed 3D landmark parts (features 11, 18).
 // Owner: landmark parts (src/three/parts).
 "use client";
 
@@ -9,7 +9,7 @@ import { gateHouseShape, gateSize } from "./gate-house-shape";
 import { makeGateSign } from "./gate-sign";
 
 interface GateHouseProps {
-  /** The gate number, shown on a round sign on both faces above the lintel. */
+  /** The gate number, shown on a round sign on both faces of the lintel. */
   gateNumber: number;
   /** Color of the lit band (gold for the graduate's own gate). */
   bandColor: string;
@@ -58,9 +58,13 @@ export function GateHouse({ gateNumber, bandColor, bandGlow, nightGlow }: GateHo
           toneMapped={false}
         />
       </mesh>
-      {[0, Math.PI].map((turn) => (
-        <mesh key={turn} position={[0, gateSize.signY, 0]} rotation={[0, turn, 0]}>
-          <planeGeometry args={[2.6, 2.6]} />
+      {[1, -1].map((face) => (
+        <mesh
+          key={face}
+          position={[0, gateSize.lintelY, face * gateSize.signFaceZ]}
+          rotation={[0, face > 0 ? 0 : Math.PI, 0]}
+        >
+          <planeGeometry args={[gateSize.signDiameter, gateSize.signDiameter]} />
           <meshBasicMaterial map={sign} transparent toneMapped={false} />
         </mesh>
       ))}

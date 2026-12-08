@@ -1,5 +1,6 @@
-// The little night stage every miniature stands on: a round plinth with a gold ring, a warm
-// key light and a cool rim light, framed for a card or, larger, for a chapter.
+// The little stage every miniature stands on: a round plinth with a gold ring, a warm key light
+// and a cool rim light, framed for a card or, larger, for a chapter. On a card in the light look
+// the plinth is KFUPM beige stone; at night, and behind a chapter, it is night blue.
 // Features 33 and 40. Owner: stream 8 (chapters and card objects).
 "use client";
 
@@ -7,6 +8,7 @@ import { Sparkles } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
+import { useJourneyStore } from "@/state/journey-store";
 import { ClayMaterial, GlowMaterial } from "./materials";
 import { objectPalette } from "./palette";
 import { CameraAim, CameraPushIn, Sway } from "./stage-motion";
@@ -24,12 +26,20 @@ interface ObjectStageProps {
   children: ReactNode;
 }
 
-const modelCenter: Vec3 = [0, 0.75, 0];
-const cardCamera: Vec3 = [0, 1.6, 4.6];
+/**
+ * Every card miniature stands within the plinth's radius (1.12) and below the highest firework
+ * (2.1). Aimed at this point from this spot, the camera keeps that whole space, sway included,
+ * inside the square box with about 8% to spare, so all eleven models are framed alike and none
+ * touches the box's edge.
+ */
+const cardTarget: Vec3 = [0, 0.82, 0];
+const cardCamera: Vec3 = [0, 1.86, 5.6];
 /** The hero frame aims below the model, so it sits high and leaves room for the caption. */
 const heroTarget: Vec3 = [0, 0.35, 0];
 const heroCameraFrom: Vec3 = [2.2, 0.6, 9];
 const heroCameraTo: Vec3 = [0.5, 1.0, 4.3];
+/** Size the drawing from the box's own layout size, so a moving or tilted box never crops it. */
+const layoutSize = { offsetSize: true };
 
 export function ObjectStage({
   variant,
@@ -39,6 +49,8 @@ export function ObjectStage({
   children,
 }: ObjectStageProps) {
   const isHero = variant === "hero";
+  const isLight = useJourneyStore((state) => state.theme) === "light" && !isHero;
+  const base = isLight ? objectPalette.stone : objectPalette.nightRaised;
   const pushesIn = isHero && isAnimated;
   const cameraStart = isHero ? (pushesIn ? heroCameraFrom : heroCameraTo) : cardCamera;
 
@@ -48,9 +60,10 @@ export function ObjectStage({
       dpr={tier === "full" ? [1, 2] : 1}
       gl={{ alpha: true, antialias: tier === "full", powerPreference: "low-power" }}
       camera={{ position: cameraStart, fov: isHero ? 34 : 30 }}
+      resize={layoutSize}
     >
-      <NightLights />
-      <Plinth />
+      <StageLights ground={isLight ? objectPalette.paperShade : objectPalette.night} />
+      <Plinth color={base} />
       {isAnimated ? <Sway>{children}</Sway> : children}
       {pushesIn ? (
         <CameraPushIn
@@ -60,7 +73,7 @@ export function ObjectStage({
           seconds={heroSeconds}
         />
       ) : (
-        <CameraAim target={isHero ? heroTarget : modelCenter} />
+        <CameraAim target={isHero ? heroTarget : cardTarget} />
       )}
       {isHero && tier === "full" && (
         <Sparkles
@@ -76,22 +89,23 @@ export function ObjectStage({
   );
 }
 
-function NightLights() {
+/** Sky fill from above, light bounced from the ground the plinth stands on, key and rim. */
+function StageLights({ ground }: { ground: string }) {
   return (
     <>
-      <hemisphereLight args={[objectPalette.skyFill, objectPalette.night, 1.5]} />
+      <hemisphereLight args={[objectPalette.skyFill, ground, 1.5]} />
       <directionalLight position={[2.5, 4, 3]} intensity={2.2} color={objectPalette.keyLight} />
       <directionalLight position={[-3, 2.5, -3]} intensity={2} color={objectPalette.coolRim} />
     </>
   );
 }
 
-function Plinth() {
+function Plinth({ color }: { color: string }) {
   return (
     <group>
       <mesh position={[0, -0.08, 0]}>
         <cylinderGeometry args={[1.05, 1.12, 0.16, 48]} />
-        <ClayMaterial color={objectPalette.nightRaised} />
+        <ClayMaterial color={color} />
       </mesh>
       <mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.99, 1.02, 64]} />

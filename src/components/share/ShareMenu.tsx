@@ -28,7 +28,7 @@ export function ShareMenu() {
   return (
     <section
       aria-labelledby="share-menu-title"
-      className="flex flex-col gap-3 rounded-lg border border-line p-4"
+      className="flex flex-col gap-3 rounded-[2rem] border border-line bg-card p-5 sm:p-7"
     >
       <h2 id="share-menu-title" className="text-lg font-bold">
         شارك واحفظ

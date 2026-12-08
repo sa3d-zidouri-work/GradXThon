@@ -5,6 +5,7 @@
 "use client";
 
 import { useState } from "react";
+import { secondaryButton } from "@/components/cards/button-styles";
 import type { Profile } from "@/contracts/domain";
 import { journeyLinkQuery } from "./share-link";
 
@@ -33,10 +34,7 @@ export function FamilyShareButton({ profile }: { profile: Profile }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <button
-        className="rounded border border-brand px-4 py-2 text-brand"
-        onClick={shareWithFamily}
-      >
+      <button type="button" className={secondaryButton} onClick={shareWithFamily}>
         {copied ? "نُسخ الرابط، أرسله إلى عائلتك" : "أرسل دليل الحفل إلى عائلتك"}
       </button>
       {linkToShow && (

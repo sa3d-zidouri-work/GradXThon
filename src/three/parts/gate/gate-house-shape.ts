@@ -1,17 +1,23 @@
 // The stadium gate as a part: two stone pillars with plinths, caps and lanterns, a lintel
 // that carries the lit band and the number sign, a canopy over four turnstile lanes, two open
 // barred gate leaves and fence runs on both sides. Local frame: x along the fence, +z into the
-// stadium, y up, centered on the gate. Detailed 3D landmark parts (features 11, 18).
+// stadium, y up, centered on the gate. The whole gate stays under the stands' top walkway
+// sightline, so from any field chair it hides behind the bowl instead of floating above it.
+// Detailed 3D landmark parts (features 11, 18).
 // Owner: landmark parts (src/three/parts).
 import type { BufferGeometry } from "three";
 import { box, buildOnce, post, strut, weldByMaterial } from "../part-kit";
 
 export const gateSize = {
   pillarX: 4.6,
-  pillarHeight: 7,
-  lintelY: 7.4,
-  /** Height of the number sign's center above the lintel. */
-  signY: 9.4,
+  pillarHeight: 5.2,
+  lintelY: 5.6,
+  /** The round number sign hangs on both faces of the lintel, just in front of its cap. */
+  signFaceZ: 0.84,
+  signDiameter: 1.8,
+  /** Highest point of the gate: under the stands' sightline seen from the field (about 7.3 m). */
+  topY: 6.6,
+  canopyY: 4.4,
   fenceReach: 15,
   laneCount: 4,
 };
@@ -38,8 +44,9 @@ function bands(): BufferGeometry[] {
 }
 
 function canopy() {
-  const roof = [box([10, 0.22, 5.4], [0, 5.3, 2.2])];
-  const steel = [-3.9, 3.9].flatMap((x) => [post(0.09, 0.09, 5.2, [x, 2.6, 4.6], 6)]);
+  const { canopyY } = gateSize;
+  const roof = [box([10, 0.22, 5.4], [0, canopyY, 2.2])];
+  const steel = [-3.9, 3.9].map((x) => post(0.09, 0.09, canopyY - 0.1, [x, canopyY / 2, 4.6], 6));
   return { roof, steel };
 }
 

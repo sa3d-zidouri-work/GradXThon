@@ -21,7 +21,7 @@ export function TodayCaption({ today, selectedId, onBackToToday }: TodayCaptionP
         <button
           type="button"
           onClick={onBackToToday}
-          className="shrink-0 animate-rise rounded-full border border-gold/50 px-3 py-1.5 font-medium text-gold transition-colors hover:bg-gold hover:text-page"
+          className="shrink-0 animate-rise rounded-full border border-gold/60 px-3 py-1.5 font-medium text-gold-ink transition-colors hover:bg-gold hover:text-on-gold"
         >
           عُد إلى محطة اليوم
         </button>

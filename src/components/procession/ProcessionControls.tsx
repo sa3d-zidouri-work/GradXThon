@@ -1,7 +1,7 @@
 // The procession's controls over the scene: the clock, the live tag, your moment,
 // play and pause, a scrubber across the whole procession, playback speed, and the
-// walk-with-me ride. On a phone-wide scene (the controls are a @container) the chips and the
-// bar shrink to one slim row each, so the walker the ride follows stays in view.
+// walk-with-me ride with the views it watches from. On a phone-wide scene (the controls
+// are a @container) the chips and the bar shrink to slim rows, so the walker stays in view.
 // Features 10, 14 (view) and 15. Owner: stream 6.
 "use client";
 
@@ -20,6 +20,7 @@ import {
 import { useProcessionClock } from "@/three/procession/procession-clock";
 import { playbackSpeeds } from "@/three/procession/procession-look";
 import type { ProcessionPlan } from "@/three/procession/procession-plan";
+import { rideViews } from "@/three/procession/ride-views";
 import { processionTexts as texts } from "./procession-texts";
 
 interface ProcessionControlsProps {
@@ -41,7 +42,8 @@ const button =
 
 export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionControlsProps) {
   const time = useProcessionClock((clock) => Math.floor(clock.time / 1000) * 1000);
-  const { from, to, playing, speed, riding, seek, setPlaying, setSpeed } = useProcessionClock();
+  const { from, to, playing, speed, riding, rideView, seek, setPlaying, setSpeed, setRideView } =
+    useProcessionClock();
   const clockTime = (moment: number) =>
     formatInZone(moment, timeZone, { hour: "numeric", minute: "2-digit" });
   const crossing = yourCrossingAt(plan);
@@ -83,53 +85,74 @@ export function ProcessionControls({ plan, now, timeZone, canRide }: ProcessionC
         </p>
       )}
 
-      <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg bg-page/85 p-1.5 @max-md:p-1 @max-md:text-xs">
-        <button
-          type="button"
-          className={button}
-          aria-label={playing ? texts.pause : texts.play}
-          onClick={() => setPlaying(!playing)}
-        >
-          {playing ? "❚❚" : "▶"}
-        </button>
-        <input
-          type="range"
-          className="h-6 min-w-32 flex-1 cursor-pointer accent-brand pointer-coarse:h-10 @max-md:min-w-14"
-          aria-label={texts.timeline}
-          min={from}
-          max={to}
-          step={1000}
-          value={time}
-          onChange={(event) => seek(Number(event.target.value))}
-        />
-        <button
-          type="button"
-          className={`${button} tabular-nums`}
-          aria-label={`${texts.speeds} ×${speed}`}
-          onClick={() => setSpeed(nextSpeed(speed))}
-        >
-          ×{Math.round(speed)}
-        </button>
-        {plan.yourPlace && (
-          <button type="button" className={button} onClick={() => jumpToYourMoment(plan)}>
-            {texts.yourMoment}
-          </button>
+      <div className="flex flex-col gap-1">
+        {riding && (
+          <div
+            role="group"
+            aria-label={texts.rideViews}
+            className="pointer-events-auto flex gap-1 self-center rounded-lg bg-page/85 p-1 @max-md:text-xs"
+          >
+            {rideViews.map((view) => (
+              <button
+                key={view}
+                type="button"
+                className={button}
+                aria-pressed={rideView === view}
+                onClick={() => setRideView(view)}
+              >
+                {texts.rideView[view]}
+              </button>
+            ))}
+          </div>
         )}
-        {canRide && plan.yourPlace && (
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1 rounded-lg bg-page/85 p-1.5 @max-md:p-1 @max-md:text-xs">
           <button
             type="button"
             className={button}
-            aria-pressed={riding}
-            onClick={() => (riding ? stopWalkWithMe() : startWalkWithMe(plan))}
+            aria-label={playing ? texts.pause : texts.play}
+            onClick={() => setPlaying(!playing)}
           >
-            {riding ? texts.endWalk : texts.walkWithMe}
+            {playing ? "❚❚" : "▶"}
           </button>
-        )}
-        {duringProcession && !live && (
-          <button type="button" className={button} onClick={() => followRealTime(now)}>
-            {texts.followNow}
+          <input
+            type="range"
+            className="h-6 min-w-32 flex-1 cursor-pointer accent-brand pointer-coarse:h-10 @max-md:min-w-14"
+            aria-label={texts.timeline}
+            min={from}
+            max={to}
+            step={1000}
+            value={time}
+            onChange={(event) => seek(Number(event.target.value))}
+          />
+          <button
+            type="button"
+            className={`${button} tabular-nums`}
+            aria-label={`${texts.speeds} ×${speed}`}
+            onClick={() => setSpeed(nextSpeed(speed))}
+          >
+            ×{Math.round(speed)}
           </button>
-        )}
+          {plan.yourPlace && (
+            <button type="button" className={button} onClick={() => jumpToYourMoment(plan)}>
+              {texts.yourMoment}
+            </button>
+          )}
+          {canRide && plan.yourPlace && (
+            <button
+              type="button"
+              className={button}
+              aria-pressed={riding}
+              onClick={() => (riding ? stopWalkWithMe() : startWalkWithMe(plan))}
+            >
+              {riding ? texts.endWalk : texts.walkWithMe}
+            </button>
+          )}
+          {duringProcession && !live && (
+            <button type="button" className={button} onClick={() => followRealTime(now)}>
+              {texts.followNow}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
