@@ -38,8 +38,14 @@ const MiniatureEffects = lazy(() =>
   import("./MiniatureEffects").then((module) => ({ default: module.MiniatureEffects })),
 );
 
-/** The lite tier draws at 1 pixel per screen point, or at 0.75 when even that runs slow. */
-const litePixelRatio = { normal: 1, struggling: 0.75 };
+/**
+ * The lite tier draws at up to 1.5 pixels per screen point, so phone screens stay sharp, and
+ * at 1 when that runs slow. It never drops below 1: fewer pixels than the screen look blocky.
+ */
+const litePixelRatio: Record<"normal" | "struggling", [number, number] | number> = {
+  normal: [1, 1.5],
+  struggling: 1,
+};
 
 export function WorldCanvas(props: WorldCanvasProps) {
   const { shot, tier, view, lighting, isPaused = false, children } = props;

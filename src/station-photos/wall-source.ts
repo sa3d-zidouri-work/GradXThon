@@ -6,6 +6,3 @@ import { sampleWall } from "./sample-wall";
 import type { WallSource } from "./types";
 
 export const classWall: WallSource = sampleWall;
-
-/** True while the wall shows sample posts, so the screen can say they are not real people. */
-export const wallIsSample = classWall === sampleWall;

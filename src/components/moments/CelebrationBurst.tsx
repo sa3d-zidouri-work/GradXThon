@@ -14,7 +14,6 @@ import { playCelebrationSound } from "./celebration-sound";
 import { CelebrationMessage } from "./CelebrationMessage";
 import { FlatConfetti } from "./effects/FlatConfetti";
 import { vibrateFor } from "./haptics";
-import { isSoundOn } from "./sound-setting";
 import { useCalmMotion } from "./use-calm-motion";
 
 const CelebrationScene = dynamic(
@@ -48,10 +47,8 @@ export function CelebrationBurst(props: CelebrationBurstProps) {
 
   useEffect(() => {
     const burstTimes = fireworkBurstTimes(budget.fireworks);
-    if (isSoundOn()) {
-      playCelebrationSound(size, burstTimes);
-      vibrateFor(size, burstTimes);
-    }
+    playCelebrationSound(size, burstTimes);
+    vibrateFor(size, burstTimes);
     const timer = setTimeout(() => setIsOver(true), budget.durationMs);
     return () => clearTimeout(timer);
   }, [size, budget.fireworks, budget.durationMs]);
