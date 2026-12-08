@@ -9,6 +9,7 @@ import { useEffect, useRef } from "react";
 import type { StationSceneProps } from "@/contracts/scene";
 import { ProcessionControls } from "@/components/procession/ProcessionControls";
 import { ProcessionMap2D } from "@/components/procession/ProcessionMap2D";
+import { FullScreenStage } from "@/components/stadium/FullScreenStage";
 import { getJourneyData } from "@/data";
 import { useLanguage } from "@/i18n/use-t";
 import { Stadium } from "@/three/stadium/Stadium";
@@ -51,31 +52,33 @@ export function ProcessionScene({ profile, graduate, tier, now }: StationScenePr
   useEffect(() => stopWalkWithMe, []);
 
   return (
-    <div ref={scene} className="relative h-full w-full">
-      {tier === "flat" ? (
-        <ProcessionMap2D plan={plan} seating={data.seating} />
-      ) : (
-        <WorldCanvas shot={shot} tier={tier}>
-          <Surroundings />
-          <Stadium
-            data={data}
-            highlightCollegeCode={profile.collegeCode}
-            screenMessage={screenMessage}
-          />
-          <RouteCarpet route={data.procession.route} />
-          <ProcessionCrowd plan={plan} stride={tier === "lite" ? processionLook.liteStride : 1} />
-          <FlagBearers plan={plan} />
-          <YouInProcession plan={plan} />
-          <StageMoment plan={plan} paceSeconds={data.procession.paceSecondsPerGraduate} />
-          <RideAlongCamera plan={plan} shot={shot} />
-        </WorldCanvas>
-      )}
-      <ProcessionControls
-        plan={plan}
-        now={now}
-        timeZone={data.meta.timeZone}
-        canRide={tier !== "flat"}
-      />
-    </div>
+    <FullScreenStage buttonPlace="end-2 top-12">
+      <div ref={scene} className="relative h-full w-full">
+        {tier === "flat" ? (
+          <ProcessionMap2D plan={plan} seating={data.seating} />
+        ) : (
+          <WorldCanvas shot={shot} tier={tier}>
+            <Surroundings />
+            <Stadium
+              data={data}
+              highlightCollegeCode={profile.collegeCode}
+              screenMessage={screenMessage}
+            />
+            <RouteCarpet route={data.procession.route} />
+            <ProcessionCrowd plan={plan} stride={tier === "lite" ? processionLook.liteStride : 1} />
+            <FlagBearers plan={plan} />
+            <YouInProcession plan={plan} />
+            <StageMoment plan={plan} paceSeconds={data.procession.paceSecondsPerGraduate} />
+            <RideAlongCamera plan={plan} shot={shot} />
+          </WorldCanvas>
+        )}
+        <ProcessionControls
+          plan={plan}
+          now={now}
+          timeZone={data.meta.timeZone}
+          canRide={tier !== "flat"}
+        />
+      </div>
+    </FullScreenStage>
   );
 }
