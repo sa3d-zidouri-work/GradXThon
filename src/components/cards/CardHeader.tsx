@@ -88,7 +88,7 @@ export function CardHeader(props: CardHeaderProps) {
           {college && <span className="text-ink-quiet"> · {college.name}</span>}
         </span>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 empty:hidden">
         <ChapterReplayButton stationId={station.id} />
       </div>
     </header>
