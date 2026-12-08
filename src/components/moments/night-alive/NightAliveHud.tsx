@@ -68,7 +68,7 @@ export function NightAliveHud(props: NightAliveHudProps) {
     <>
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-[#030716] via-[#030716]/70 to-transparent px-4 pt-[max(0.9rem,env(safe-area-inset-top))] pb-12 text-white sm:px-8">
         <div data-hud-edge="top" className="grid grid-cols-[1fr_auto_1fr] items-start gap-2">
-          <p className="min-w-0 truncate pt-2 text-sm font-bold sm:text-lg">{text.name}</p>
+          <p className="line-clamp-2 min-w-0 pt-2 text-sm leading-tight font-bold text-balance sm:text-lg">{text.name}</p>
           <div className="flex flex-col items-center gap-1.5">
             <ShowClock
               faceRef={clockRef}
