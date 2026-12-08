@@ -1,52 +1,59 @@
-// The slot registry: which extra panels and which 3D scene each station shows, and the title of
-// the station's "see it" step that holds them. Each slot lives in the folder of the stream that
-// owns it. Station ids come from data/stations.json.
+// The slot registry: which extra panels and which 3D scene each station shows, the title of
+// the station's "see it" step that holds them (a message key, so it reads in Arabic and
+// English), and the banner some stations open with. Each slot lives in the folder of the
+// stream that owns it. Station ids come from data/stations.json.
 // Owner: integration.
 "use client";
 
-import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import type { StationPanelProps, StationSceneProps } from "@/contracts/scene";
 import { BusPanel } from "@/components/exit/BusPanel";
 import { ExitPanel } from "@/components/exit/ExitPanel";
 import { GatePanel } from "@/components/exit/GatePanel";
 import { ParkingPanel } from "@/components/exit/ParkingPanel";
-import { PrayerTimesCard } from "@/components/helper/PrayerTimesCard";
+import { PrayerSpots } from "@/components/helper/PrayerSpots";
+import { GraduationWishes } from "@/components/procession/GraduationWishes";
 import { ProcessionPanel } from "@/components/procession/ProcessionPanel";
 import { SeatingPanel } from "@/components/stadium/SeatingPanel";
 import { GuestTicketsPanel } from "@/components/tickets/GuestTicketsPanel";
+import type { MessageKey } from "@/i18n/messages";
+import { lazyStationScene } from "@/three/world/lazy-station-scene";
 
-// 3D scenes load only in the browser and only when their station is on screen.
-const SeatingScene = dynamic(
-  () => import("@/three/stadium/SeatingScene").then((module) => module.SeatingScene),
-  { ssr: false },
+// 3D scenes load only in the browser, and only when the station's map step comes near.
+const SeatingScene = lazyStationScene(() =>
+  import("@/three/stadium/SeatingScene").then((module) => module.SeatingScene),
 );
-const ProcessionScene = dynamic(
-  () => import("@/three/procession/ProcessionScene").then((module) => module.ProcessionScene),
-  { ssr: false },
+const ProcessionScene = lazyStationScene(() =>
+  import("@/three/procession/ProcessionScene").then((module) => module.ProcessionScene),
 );
-const CampusScene = dynamic(
-  () => import("@/three/campus/CampusScene").then((module) => module.CampusScene),
-  { ssr: false },
+const CampusScene = lazyStationScene(() =>
+  import("@/three/campus/CampusScene").then((module) => module.CampusScene),
 );
 
 export interface StationExtras {
-  /** The heading of the station's map step, such as "شاهد مقعدك". */
-  title: string;
+  /** The message key of the station's map step heading, such as "registry.seeSeat". */
+  title: MessageKey | "";
   panels: ComponentType<StationPanelProps>[];
   scene: ComponentType<StationSceneProps> | null;
+  /** Shown right under the station's heading, before its steps. */
+  banner?: ComponentType<StationPanelProps>;
 }
 
 const noExtras: StationExtras = { title: "", panels: [], scene: null };
 
 const extrasByStationId: Record<string, StationExtras> = {
-  invitations: { title: "ادعُ ضيوفك", panels: [GuestTicketsPanel], scene: null },
-  parking: { title: "موقفك على الخريطة", panels: [ParkingPanel], scene: CampusScene },
-  buses: { title: "حافلتك وخطها", panels: [BusPanel], scene: CampusScene },
-  gate: { title: "طريقك إلى البوابة", panels: [GatePanel, PrayerTimesCard], scene: CampusScene },
-  seating: { title: "شاهد مقعدك", panels: [SeatingPanel], scene: SeatingScene },
-  procession: { title: "عِش لحظة المسيرة", panels: [ProcessionPanel], scene: ProcessionScene },
-  after: { title: "خطة خروجك", panels: [ExitPanel], scene: CampusScene },
+  invitations: { title: "registry.inviteGuests", panels: [GuestTicketsPanel], scene: null },
+  parking: { title: "registry.parkingOnMap", panels: [ParkingPanel], scene: CampusScene },
+  buses: { title: "registry.busAndLine", panels: [BusPanel], scene: CampusScene },
+  gate: { title: "registry.wayToGate", panels: [GatePanel, PrayerSpots], scene: CampusScene },
+  seating: { title: "registry.seeSeat", panels: [SeatingPanel], scene: SeatingScene },
+  procession: {
+    title: "registry.liveProcession",
+    panels: [ProcessionPanel],
+    scene: ProcessionScene,
+    banner: GraduationWishes,
+  },
+  after: { title: "registry.exitPlan", panels: [ExitPanel], scene: CampusScene },
 };
 
 export function getStationExtras(stationId: string): StationExtras {
@@ -54,7 +61,7 @@ export function getStationExtras(stationId: string): StationExtras {
 }
 
 /** The stations that have a map step, in journey order, for the maps sheet. */
-export function stationsWithMaps(stationIds: string[]): { id: string; title: string }[] {
+export function stationsWithMaps(stationIds: string[]): { id: string; title: MessageKey | "" }[] {
   return stationIds
     .filter((id) => extrasByStationId[id])
     .map((id) => ({ id, title: extrasByStationId[id].title }));

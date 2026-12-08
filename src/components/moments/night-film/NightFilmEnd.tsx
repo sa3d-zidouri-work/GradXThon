@@ -1,11 +1,13 @@
 // The night film's last frame, over the whole gold route: "this is your night", how far the
 // graduate walks and rides and how many places they pass, then watch again, live ceremony
-// night now on the time machine, or close. Part of "your night in a minute".
+// night now on the time machine, or close, in Arabic or English. Part of "your night in a
+// minute".
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { motion } from "motion/react";
-import { nightFilmText as text } from "./night-film-text";
+import { useLanguage } from "@/i18n/use-t";
+import { nightFilmWords } from "./night-film-text";
 
 interface NightFilmEndProps {
   firstName: string | null;
@@ -18,6 +20,7 @@ interface NightFilmEndProps {
 }
 
 export function NightFilmEnd(props: NightFilmEndProps) {
+  const text = nightFilmWords(useLanguage());
   const facts = [
     text.walked(Math.round(props.walkedMeters / 10) * 10),
     ...(props.rodeMeters > 0 ? [text.rode(props.rodeMeters)] : []),

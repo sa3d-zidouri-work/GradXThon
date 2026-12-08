@@ -15,7 +15,8 @@ export interface CompassReading {
   position: LatLon | null;
   /** Degrees clockwise from north that the top of the phone points to. */
   heading: number | null;
-  error: string | null;
+  /** True when the phone could not give a position. */
+  locationFailed: boolean;
 }
 
 /** Asks for motion access where the browser needs a tap for it; call from a click. */
@@ -29,7 +30,7 @@ export function useCompass(isOn: boolean): CompassReading {
   const [reading, setReading] = useState<CompassReading>({
     position: null,
     heading: null,
-    error: null,
+    locationFailed: false,
   });
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function useCompass(isOn: boolean): CompassReading {
           ...current,
           position: { latitude: coords.latitude, longitude: coords.longitude },
         })),
-      () => setReading((current) => ({ ...current, error: "تعذّر تحديد موقعك." })),
+      () => setReading((current) => ({ ...current, locationFailed: true })),
       { enableHighAccuracy: true },
     );
     return () => {

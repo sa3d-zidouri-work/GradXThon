@@ -4,8 +4,9 @@
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
-import { getJourneyData } from "@/data";
 import { findCollege } from "@/engine";
+import { useJourneyData } from "@/i18n/use-journey-data";
+import { useLanguage } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { useNow } from "@/state/use-now";
 import { celebrationWords } from "./celebration-message";
@@ -16,21 +17,18 @@ import { useFirstTime } from "./use-first-time";
 export function Celebration({
   stationId,
   isCeremonyDay,
-  finishedByGraduate = false,
 }: {
   stationId: string;
   isCeremonyDay: boolean;
-  /** The graduate finished it themselves, so it celebrates even before it opens. */
-  finishedByGraduate?: boolean;
 }) {
   const now = useNow();
   const profile = useJourneyStore((state) => state.profile);
-  const data = getJourneyData();
+  const data = useJourneyData();
+  const language = useLanguage();
   const station = data.stations.find((candidate) => candidate.id === stationId);
   const size =
     station && now !== null
-      ? (pickCelebrationSize(station, now, data.meta.ceremonyStartsAt, isCeremonyDay) ??
-        (finishedByGraduate ? "small" : null))
+      ? pickCelebrationSize(station, now, data.meta.ceremonyStartsAt, isCeremonyDay)
       : null;
   const key = `${stationId}:${size}`;
   const isFirstTime = useFirstTime(key);
@@ -42,6 +40,7 @@ export function Celebration({
     stationTitle: station.title,
     batch: data.meta.batch,
     name: profile?.name,
+    language,
   });
   return (
     <CelebrationBurst
@@ -49,6 +48,7 @@ export function Celebration({
       size={size}
       words={words}
       collegeColor={collegeColor}
+      throwsCaps={profile?.gender === "female"}
       seed={station.order * 97 + size.length}
     />
   );

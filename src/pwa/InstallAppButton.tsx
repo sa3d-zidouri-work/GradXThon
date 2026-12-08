@@ -4,6 +4,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useT } from "@/i18n/use-t";
 import { isIosSafari, isRunningInstalled, showInstallOffer, useCanInstall } from "./install-prompt";
 
 type InstallWay = "installed" | "ios-steps" | "other";
@@ -17,6 +18,7 @@ function detectInstallWay(): InstallWay {
 
 export function InstallAppButton() {
   const canInstall = useCanInstall();
+  const t = useT();
   const installWay = useSyncExternalStore(neverChanges, detectInstallWay, () => "installed");
 
   if (installWay === "installed") return null;
@@ -26,17 +28,12 @@ export function InstallAppButton() {
         className="rounded border border-brand px-3 py-2 text-brand"
         onClick={() => showInstallOffer()}
       >
-        ثبّت الرحلة على جهازك لتعمل دون إنترنت
+        {t("pwa.install")}
       </button>
     );
   }
   if (installWay === "ios-steps") {
-    return (
-      <p className="text-sm text-ink-quiet">
-        لتعمل الرحلة دون إنترنت ليلة الحفل: اضغط زر المشاركة في سفاري، ثم «إضافة إلى الشاشة
-        الرئيسية».
-      </p>
-    );
+    return <p className="text-sm text-ink-quiet">{t("pwa.iosSteps")}</p>;
   }
   return null;
 }

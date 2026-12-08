@@ -1,5 +1,6 @@
 // What the helper sends to /api/ask and what it gets back. The page depends only on these
-// shapes, so a language model can answer behind the same route later.
+// shapes, so a language model can answer behind the same route later. "lang" picks the
+// language of the answer: "ar" (the default, so older callers keep working) or "en".
 // Feature 31. Owner: stream 9 (helper, live mode and prayer).
 import { z } from "zod";
 
@@ -21,6 +22,8 @@ export const askRequestSchema = z.object({
     .nullable(),
   /** The moment the graduate is living in (real or from the time machine), epoch ms. */
   now: z.number(),
+  /** The language to answer in; Arabic when left out. */
+  lang: z.enum(["ar", "en"]).optional(),
 });
 
 export type AskRequest = z.infer<typeof askRequestSchema>;

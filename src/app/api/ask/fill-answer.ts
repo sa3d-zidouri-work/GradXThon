@@ -1,5 +1,5 @@
 // Fills the placeholders in an FAQ answer with the graduate's own facts. "{gate}" becomes the
-// fact; "{seat|في منطقة كليتك}" uses the text after "|" when the fact is unknown.
+// fact; "{seat|in your college's area}" uses the text after "|" when the fact is unknown.
 // Feature 31 (personal answers). Owner: stream 9 (helper, live mode and prayer).
 
 const placeholderPattern = /\{([\w.]+)(?:\|([^}]*))?\}/g;

@@ -1,5 +1,5 @@
-// The blueprint drawing: one SVG of the campus and stadium in meters, drawn in the
-// university's colors like the organizers' gates schematic. The camera (BlueprintHero) moves
+// The blueprint drawing: one SVG of the campus and stadium in meters. Parking is blue, the
+// stadium green, and what the station is about is gold. The night film's camera moves
 // the "world" group; lines keep their screen width at any zoom, and labels keep their screen
 // size through the --u variable (screen pixels per meter, inverted). Feature 28.
 // Owner: stream 3 (app shell and cards).
@@ -83,19 +83,21 @@ function Seats({ blocks, focus }: Pick<BlueprintWorldProps, "blocks" | "focus">)
 }
 
 function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWorldProps) {
-  const hasLine = focus.lineId !== null;
   return (
     <g ref={worldRef}>
       <Grid />
       <rect x={-3000} y={-3000} width={6000} height={6000} fill="url(#bp-grid)" />
-      <g className="stroke-[#e9e2d2]" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         {shapes.roads.map((road) => (
-          <path key={road.id} d={road.d} strokeWidth={road.width} />
+          <path
+            key={road.id}
+            d={road.d}
+            strokeWidth={road.width + 4}
+            className="stroke-[#d6cebb]"
+          />
         ))}
-      </g>
-      <g fill="none" className="stroke-line-strong" strokeDasharray="6 8" style={thin}>
         {shapes.roads.map((road) => (
-          <path key={road.id} d={road.d} style={thin} />
+          <path key={road.id} d={road.d} strokeWidth={road.width} className="stroke-white" />
         ))}
       </g>
       {shapes.lots.map((lot) => (
@@ -103,19 +105,25 @@ function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWor
           key={lot.id}
           d={lot.d}
           style={thin}
+          strokeLinejoin="round"
           className={
             lot.id === focus.lotId
-              ? "bp-pulse-fill fill-gold/40 stroke-gold"
-              : "fill-[#dfe9ef] stroke-[#9db4c2]"
+              ? "bp-pulse-fill fill-gold stroke-[#8a6410]"
+              : "fill-[#7fa9d6] stroke-[#3f6f9f]"
           }
-          strokeWidth={lot.id === focus.lotId ? 2.5 : 1}
+          strokeWidth={lot.id === focus.lotId ? 2.5 : 1.25}
         />
       ))}
       {shapes.buildings.map((building) => (
-        <g key={building.id}>
-          <path d={building.d} transform="translate(3 4)" className="fill-ink/10" />
-          <path d={building.d} className="fill-[#d7dcd6] stroke-brand/60" style={thin} />
-        </g>
+        <path
+          key={building.id}
+          d={building.d}
+          style={thin}
+          className={
+            building.isStadium ? "fill-[#bfd6d3] stroke-brand" : "fill-[#e0dccf] stroke-[#aaa391]"
+          }
+          strokeWidth={building.isStadium ? 2 : 1}
+        />
       ))}
       <Stadium shapes={shapes} focus={focus} />
       {shapes.blocks.map((block) => (
@@ -130,18 +138,20 @@ function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWor
         />
       ))}
       <Seats blocks={blocks} focus={focus} />
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {shapes.lines.map((line) => (
+      {shapes.lines
+        .filter((line) => line.id === focus.lineId)
+        .map((line) => (
           <path
             key={line.id}
             d={line.d}
+            fill="none"
             stroke={line.color}
-            strokeWidth={line.id === focus.lineId ? 5 : 2.5}
-            strokeOpacity={hasLine && line.id !== focus.lineId ? 0.2 : 0.85}
+            strokeWidth={5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
             style={thin}
           />
         ))}
-      </g>
       {focus.showsMarch && (
         <path
           d={shapes.march}
@@ -157,7 +167,7 @@ function BlueprintWorldDrawing({ shapes, focus, blocks, worldRef }: BlueprintWor
           d={path.map(([x, y], at) => `${at === 0 ? "M" : "L"}${x} ${y}`).join("")}
           fill="none"
           className="bp-walk stroke-green"
-          strokeWidth={3.5}
+          strokeWidth={4}
           strokeLinecap="round"
           style={thin}
         />

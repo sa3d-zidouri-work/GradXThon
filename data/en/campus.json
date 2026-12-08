@@ -1,0 +1,23 @@
+{
+  "buildings": [
+    { "id": "36", "name": "Sports Stadium (Building 36)" },
+    { "id": "54", "name": "Building 54 (men graduates' gathering)" },
+    { "id": "60", "name": "Building 60 (women graduates' gathering)" },
+    { "id": "27", "name": "Medical Center (Building 27)" },
+    { "id": "68", "name": "Deanships Building (Building 68)" },
+    { "id": "39", "name": "Physical Education Complex (Building 39)" },
+    { "id": "303", "name": "Station 303" }
+  ],
+  "landmarks": [
+    { "id": "station-303", "name": "Station 303" },
+    { "id": "drop-point-1", "name": "Stadium point 1 (drop-off and pick-up)" },
+    { "id": "drop-point-2", "name": "Stadium point 2 (drop-off and pick-up)" },
+    { "id": "vehicle-gate-1", "name": "Vehicle gate 1 (families)" },
+    { "id": "vehicle-gate-2", "name": "Vehicle gate 2 (individuals)" },
+    { "id": "vehicle-gate-3", "name": "Vehicle gate 3 (VIP guests)" }
+  ],
+  "exitPlans": [
+    { "exitName": "Men graduates' exit", "meetingPoint": { "name": "Lot 60 square" } },
+    { "exitName": "Women graduates' exit", "meetingPoint": { "name": "Building 54 square" } }
+  ]
+}

@@ -1,19 +1,29 @@
-// Arabic wording for seats and seat views: who sits in a block, and what a seat view shows.
+// The wording for seats and seat views, in Arabic and English: who sits in a block, and what
+// a seat view shows. Arabic is the default, so callers that pass no language read Arabic.
 // Features 12 and 13. Owner: stream 5 (3D stadium and world).
 import type { College } from "@/contracts/domain";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import type { SeatBlock } from "@/three/stadium/seat-layout";
 import type { SeatViewPlace } from "@/three/stadium/stadium-view-store";
 
-const groupNames = { men: "الخريجون", women: "الخريجات" } as const;
-const degreeNames = { bachelor: "بكالوريوس", graduate: "دراسات عليا" } as const;
+const groupKeys = { men: "stadium.groupMen", women: "stadium.groupWomen" } as const;
+const degreeKeys = {
+  bachelor: "stadium.degreeBachelor",
+  graduate: "stadium.degreeGraduate",
+} as const;
 
-/** "كلية الحوسبة والرياضيات · الخريجون · بكالوريوس" */
-export function blockLabel(block: SeatBlock, colleges: College[]): string {
+/** "College of Computing and Mathematics · Men · Bachelor's" */
+export function blockLabel(
+  block: SeatBlock,
+  colleges: College[],
+  language: Language = defaultLanguage,
+): string {
   const college = colleges.find((candidate) => candidate.code === block.collegeCode);
   return [
     college?.name ?? block.collegeCode,
-    groupNames[block.group],
-    degreeNames[block.degreeGroup],
+    translate(language, groupKeys[block.group]),
+    translate(language, degreeKeys[block.degreeGroup]),
   ].join(" · ");
 }
 
@@ -22,12 +32,17 @@ export function placeCaption(
   place: SeatViewPlace | null,
   blocks: SeatBlock[],
   colleges: College[],
+  language: Language = defaultLanguage,
 ): string {
-  if (!place) return "اضغط على أي كرسي أو أي مكان في المدرجات لترى المنصة من هناك";
-  if (place.kind === "family") return "هكذا ترى عائلتك مقعدك من المدرجات";
-  if (place.kind === "stand") return "المنظر من المدرجات، حيث يجلس الضيوف";
+  if (!place) return translate(language, "stadium.tapHint");
+  if (place.kind === "family") return translate(language, "stadium.familySees");
+  if (place.kind === "stand") return translate(language, "stadium.standView");
   const block = blocks.find((candidate) => candidate.id === place.blockId);
-  const where = `الصف ${place.row}، المقعد ${place.number}`;
-  const owner = place.isYours ? "مقعدك" : block ? blockLabel(block, colleges) : place.blockId;
+  const where = translate(language, "stadium.rowAndSeat", { row: place.row, number: place.number });
+  const owner = place.isYours
+    ? translate(language, "stadium.yourSeat")
+    : block
+      ? blockLabel(block, colleges, language)
+      : place.blockId;
   return `${owner} · ${where}`;
 }

@@ -1,6 +1,6 @@
 {
   "estimate": true,
-  "note": "Lots and categories from the organizers' approved parking and bus map for Class 57 (Dec 7 2026), capacities by category from the tech guide's parking table (page 20: VVIP 172, VIP 827, P1 500, P71 1,170, P2-1 100, guests 5,274, overflow P74 1,150) and the briefing's family fill order (59, 42, 73, then on). Polygons are traced from that map by scripts/data/campus. Per-lot capacities are unknown. Estimates: every polygon's exact outline and the fill order after 73.",
+  "note": "Lots and categories from the organizers' approved parking and bus map for Class 57 (Dec 7 2026), capacities by category from the tech guide's parking table (page 20: VVIP 172, VIP 827, P1 500, P71 1,170, P2-1 100, guests 5,274, overflow P74 1,150). The guests' 5,274 is Class 56's total over lots P2-2, P8, P9, P10, P42, P59, P64, P72, P73 and P81, not the Class 57 family lot set, so it only weighs how cars spread (estimate) and the briefing's family fill order (59, 42, 73, then on). Polygons are traced from that map by scripts/data/campus. Per-lot capacities are unknown. Estimates: every polygon's exact outline and the fill order after 73.",
   "categories": [
     {
       "id": "family",

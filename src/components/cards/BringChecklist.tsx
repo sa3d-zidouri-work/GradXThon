@@ -1,26 +1,34 @@
-// "أحضر معك" as a checklist: tick each item as you pack it; ticks stay on the phone.
+// "Bring with you" as a checklist, in Arabic and English: tick each item as you pack it; ticks
+// stay on the phone.
 // Requirement: what to bring. Feature 41. Owner: stream 3 (app shell and cards).
 "use client";
 
 import { CheckIcon } from "@/components/shell/icons";
+import { useT } from "@/i18n/use-t";
 import { useBringChecklist } from "./bring-checklist-store";
+
+/** The id of a station's checklist heading, so the finish button can lead back to it. */
+export function bringChecklistId(stationId: string): string {
+  return `bring-${stationId}`;
+}
 
 export function BringChecklist({ stationId, items }: { stationId: string; items: string[] }) {
   const packed = useBringChecklist((state) => state.packed[stationId]);
   const toggleItem = useBringChecklist((state) => state.toggleItem);
+  const t = useT();
   if (items.length === 0) return null;
 
   const packedCount = items.filter((item) => packed?.includes(item)).length;
   const allPacked = packedCount === items.length;
 
   return (
-    <section aria-labelledby={`bring-${stationId}`} className="flex flex-col gap-3">
+    <section aria-labelledby={bringChecklistId(stationId)} className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
-        <h3 id={`bring-${stationId}`} className="text-lg font-bold">
-          أحضر معك
+        <h3 id={bringChecklistId(stationId)} className="scroll-mt-24 text-lg font-bold">
+          {t("cards.bringTitle")}
         </h3>
         <span className="text-sm text-ink-quiet tabular-nums">
-          {packedCount} من {items.length}
+          {t("cards.packedOfTotal", { packed: packedCount, total: items.length })}
         </span>
       </div>
       <ul className="grid gap-2 sm:grid-cols-2">
@@ -46,7 +54,7 @@ export function BringChecklist({ stationId, items }: { stationId: string; items:
           className="flex animate-rise items-center gap-2 text-sm font-medium text-green"
         >
           <CheckIcon className="size-4" />
-          جاهز، كل شيء معك.
+          {t("cards.allPacked")}
         </p>
       )}
     </section>

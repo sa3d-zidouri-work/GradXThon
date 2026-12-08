@@ -1,11 +1,13 @@
 // The graduation pass: a card with the graduate's name, college, ceremony date, gate and seat,
 // and a QR code their family scans for the guest guide. A band of foil and the seal shimmer
-// like a real hologram as the card leans with the phone or the mouse. Feature 26 (story card), as a pass.
+// like a real hologram as the card leans with the phone or the mouse. In Arabic or English.
+// Feature 26 (story card), as a pass.
 // Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { motion, useMotionTemplate, useTransform, type MotionValue } from "motion/react";
 import { CapIcon } from "@/components/shell/icons";
+import { useT } from "@/i18n/use-t";
 import { brandColor } from "@/lib/theme-colors";
 import type { PassContent } from "./pass-content";
 import { useQrImage } from "./use-qr-image";
@@ -25,6 +27,7 @@ interface GraduationPassProps {
 }
 
 export function GraduationPass({ content, tilt }: GraduationPassProps) {
+  const t = useT();
   const qrImage = useQrImage(`/family?${content.familyQuery}`, brandColor, "#f7f3e6");
   const rotateY = useTransform(tilt.x, (lean) => lean * maxTurn);
   const rotateX = useTransform(tilt.y, (lean) => -lean * maxTurn);
@@ -39,7 +42,7 @@ export function GraduationPass({ content, tilt }: GraduationPassProps) {
 
   return (
     <motion.article
-      aria-label={`بطاقة الخريج: ${content.name}`}
+      aria-label={t("share.passLabel", { name: content.name })}
       className="relative aspect-[5/8] w-[min(84vw,22rem,58dvh)] overflow-hidden rounded-[1.75rem] border border-white/25 text-[#f7f3e6] shadow-[0_30px_80px_rgb(0_0_0/0.6),0_0_60px_rgb(245_197_66/0.18)]"
       style={{
         rotateX,
@@ -52,13 +55,13 @@ export function GraduationPass({ content, tilt }: GraduationPassProps) {
         <header className="flex items-center justify-between text-sm font-bold text-gold">
           <span className="flex items-center gap-1.5">
             <CapIcon className="size-5" />
-            حفل التخرج
+            {t("share.passCeremony")}
           </span>
           <span>{content.batchLabel}</span>
         </header>
 
         <div className="mt-6 flex flex-col gap-1">
-          <p className="text-xs tracking-wide text-white/70">بطاقة الخريج</p>
+          <p className="text-xs tracking-wide text-white/70">{t("share.passTitle")}</p>
           <h2 className="text-3xl leading-tight font-bold text-gold drop-shadow-[0_2px_12px_rgb(245_197_66/0.35)]">
             {content.name}
           </h2>
@@ -79,12 +82,9 @@ export function GraduationPass({ content, tilt }: GraduationPassProps) {
           {qrImage && (
             // A generated data URL; next/image would add nothing here.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={qrImage} alt="رمز QR لدليل العائلة" className="size-16 rounded-md" />
+            <img src={qrImage} alt={t("share.passQrAlt")} className="size-16 rounded-md" />
           )}
-          <p className="text-xs leading-relaxed text-white/80">
-            لعائلتك: يمسحون الرمز فيعرفون بوابتهم وموعدهم ومكان جلوسك.
-            {content.isEstimate && " المقاعد تقديرية."}
-          </p>
+          <p className="text-xs leading-relaxed text-white/80">{t("share.passFamilyNote")}</p>
         </footer>
       </div>
 

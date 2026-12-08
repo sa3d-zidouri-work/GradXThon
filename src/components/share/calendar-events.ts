@@ -1,9 +1,12 @@
 // The dates a graduate keeps: the rehearsal, the ceremony, their own gown pickup day, and
 // every deadline in the stations, without repeats. Titles and notes come from the stations
-// in the data. Plain TypeScript, tested. Feature 27 (add to calendar).
+// in the data, in the data's language; the two fixed titles follow the chosen language.
+// Plain TypeScript, tested. Feature 27 (add to calendar).
 // Owner: stream 4 (moments, sharing and offline).
 import type { Graduate, JourneyData, Station } from "@/contracts/domain";
 import { pickTodayStation } from "@/engine";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { zonedLocalToEpoch } from "@/lib/time-zone";
 
 export interface CalendarEvent {
@@ -24,8 +27,10 @@ const DEADLINE_MINUTES = 15;
 export function journeyCalendarEvents(
   data: JourneyData,
   graduate: Graduate | null,
+  language: Language = defaultLanguage,
 ): CalendarEvent[] {
   const { meta } = data;
+  const { batch } = meta;
   // The station that matters at a moment is the one the journey opens on at that moment.
   const stationAt = (moment: number) => pickTodayStation(data.stations, moment);
   const rehearsal = stationAt(meta.rehearsal.startsAt);
@@ -33,7 +38,7 @@ export function journeyCalendarEvents(
   const fixed: CalendarEvent[] = [
     {
       id: "rehearsal",
-      title: `${rehearsal.title} | الدفعة ${meta.batch}`,
+      title: translate(language, "share.calendarRehearsalTitle", { title: rehearsal.title, batch }),
       startsAt: meta.rehearsal.startsAt,
       endsAt: meta.rehearsal.endsAt,
       allDay: false,
@@ -42,7 +47,7 @@ export function journeyCalendarEvents(
     },
     {
       id: "ceremony",
-      title: `حفل تخرج الدفعة ${meta.batch}`,
+      title: translate(language, "share.calendarCeremonyTitle", { batch }),
       startsAt: meta.ceremonyStartsAt,
       endsAt: Math.max(ceremony.closesAt, meta.ceremonyStartsAt + 60 * MINUTE),
       allDay: false,

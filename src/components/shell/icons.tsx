@@ -1,5 +1,6 @@
 // Small line icons used by the shell and the station cards, drawn inline so they need no
-// icon library and follow the text color. Owner: stream 3 (app shell and cards).
+// icon library and follow the text color; the arrows mirror when the page reads left to right
+// (English). Owner: stream 3 (app shell and cards).
 import type { ReactNode, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -83,19 +84,22 @@ export function StopIcon(props: IconProps) {
   );
 }
 
-/** Points to the start of the line: right in Arabic, so it means "previous". */
-export function ArrowStartIcon(props: IconProps) {
+/** Mirrors an arrow drawn for Arabic when the page reads left to right (English). */
+const mirroredInEnglish = (className = "") => `ltr:-scale-x-100 ${className}`;
+
+/** Points to the start of the line: right in Arabic, left in English, so it means "previous". */
+export function ArrowStartIcon({ className, ...props }: IconProps) {
   return (
-    <Icon {...props}>
+    <Icon className={mirroredInEnglish(className)} {...props}>
       <path d="M5 12h14M13 6l6 6-6 6" />
     </Icon>
   );
 }
 
-/** Points to the end of the line: left in Arabic, so it means "next". */
-export function ArrowEndIcon(props: IconProps) {
+/** Points to the end of the line: left in Arabic, right in English, so it means "next". */
+export function ArrowEndIcon({ className, ...props }: IconProps) {
   return (
-    <Icon {...props}>
+    <Icon className={mirroredInEnglish(className)} {...props}>
       <path d="M19 12H5M11 6l-6 6 6 6" />
     </Icon>
   );
@@ -136,44 +140,6 @@ export function SparkIcon(props: IconProps) {
   );
 }
 
-export function RouteIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="6" cy="18" r="2.2" />
-      <circle cx="18" cy="6" r="2.2" />
-      <path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" />
-    </Icon>
-  );
-}
-
-export function MapIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m3.5 6.5 5.5-2.5 6 2.5 5.5-2.5v13l-5.5 2.5-6-2.5-5.5 2.5v-13Z" />
-      <path d="M9 4v13M15 6.5v13" />
-    </Icon>
-  );
-}
-
-export function FamilyIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="8" cy="8" r="2.8" />
-      <circle cx="16.5" cy="9" r="2.2" />
-      <path d="M3 19c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M13.5 19c.4-2.4 1.6-3.8 3-3.8s2.6 1.4 3 3.8" />
-    </Icon>
-  );
-}
-
-export function ChatIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H8l-3 2.5Z" />
-      <path d="M9 9.5h6M9 12.5h4" />
-    </Icon>
-  );
-}
-
 export function PlayIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -186,6 +152,40 @@ export function CloseIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="m6 6 12 12M18 6 6 18" />
+    </Icon>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </Icon>
+  );
+}
+
+export function LockIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2.5" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+    </Icon>
+  );
+}
+
+export function MoonIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+    </Icon>
+  );
+}
+
+export function SunIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
     </Icon>
   );
 }

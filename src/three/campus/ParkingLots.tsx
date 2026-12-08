@@ -1,24 +1,31 @@
-// The parking lots on the campus, colored by how full they are at the moment shown, with
-// the graduate's own lot outlined in gold and gently pulsing. Features 16, 21.
+// The parking lots on the campus, each tinted on the asphalt in the color the organizers' map
+// gives it (its bus line's color, see lot-colors), with the graduate's own lot filled and
+// outlined in gold and gently pulsing. Features 16, 21.
 // Owner: stream 7 (campus, buses and exit).
 "use client";
 
 import { Line } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
-import type { MeshStandardMaterial } from "three";
+import { Color, type MeshStandardMaterial } from "three";
 import type { JourneyData } from "@/contracts/domain";
-import { fillColor } from "@/components/exit/fill-color";
 import type { ParkingLot } from "@/components/exit/plan-types";
 import { groundShape } from "./ground-geometry";
+import { lotColorOf, lotColorsByLine } from "./lot-colors";
 
 interface LotProps {
   lot: ParkingLot;
-  share: number | null | undefined;
+  /** The lot's color on the organizers' map. */
+  tint: string;
   isYours: boolean;
 }
 
-function Lot({ lot, share, isYours }: LotProps) {
+const yourLotColor = "#f5c542";
+/** Asphalt gray: the map's color is mixed into it, so lots read as paved ground, not water. */
+const asphalt = "#55565a";
+const tintShare = 0.55;
+
+function Lot({ lot, tint, isYours }: LotProps) {
   const shape = useMemo(() => groundShape(lot.polygon), [lot]);
   const outline = useMemo(
     () => [...lot.polygon, lot.polygon[0]].map(([x, z]) => [x, 0.3, z] as [number, number, number]),
@@ -30,7 +37,13 @@ function Lot({ lot, share, isYours }: LotProps) {
       material.current.emissiveIntensity = 0.45 + 0.3 * Math.sin(clock.elapsedTime * 3);
     }
   });
-  const color = fillColor(share);
+  const color = useMemo(
+    () =>
+      isYours
+        ? yourLotColor
+        : `#${new Color(asphalt).lerp(new Color(tint), tintShare).getHexString()}`,
+    [isYours, tint],
+  );
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]} receiveShadow>
@@ -38,11 +51,16 @@ function Lot({ lot, share, isYours }: LotProps) {
         <meshStandardMaterial
           ref={material}
           color={color}
-          emissive={isYours ? "#f5c542" : color}
-          emissiveIntensity={0.25}
+          emissive={color}
+          emissiveIntensity={isYours ? 0.45 : 0.08}
+          roughness={1}
         />
       </mesh>
-      <Line points={outline} color={isYours ? "#f5c542" : "#e8e4da"} lineWidth={isYours ? 3 : 1} />
+      <Line
+        points={outline}
+        color={isYours ? yourLotColor : "#e8e4da"}
+        lineWidth={isYours ? 3 : 1}
+      />
     </group>
   );
 }
@@ -50,15 +68,20 @@ function Lot({ lot, share, isYours }: LotProps) {
 interface ParkingLotsProps {
   data: JourneyData;
   yourLotId: string | null;
-  fills: Map<string, number | null>;
 }
 
-export function ParkingLots({ data, yourLotId, fills }: ParkingLotsProps) {
+export function ParkingLots({ data, yourLotId }: ParkingLotsProps) {
   const lots = data.parking.lots.filter((lot) => lot.polygon.length >= 3);
+  const colors = useMemo(() => lotColorsByLine(data), [data]);
   return (
     <group>
       {lots.map((lot) => (
-        <Lot key={lot.id} lot={lot} share={fills.get(lot.id)} isYours={lot.id === yourLotId} />
+        <Lot
+          key={lot.id}
+          lot={lot}
+          tint={lotColorOf(colors, lot.id)}
+          isYours={lot.id === yourLotId}
+        />
       ))}
     </group>
   );

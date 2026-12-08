@@ -6,26 +6,23 @@
 import { useMemo } from "react";
 import type { StationSceneProps } from "@/contracts/scene";
 import { CampusMap } from "@/components/exit/CampusMap";
-import { estimateAllLotFills } from "@/components/exit/lot-fill";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { getCampusView } from "./campus-view";
 import { CampusWorld } from "./CampusWorld";
 
-export function CampusScene({ station, profile, graduate, tier, now }: StationSceneProps) {
-  const data = getJourneyData();
+export function CampusScene({ station, profile, graduate, tier }: StationSceneProps) {
+  const data = useJourneyData();
   const view = useMemo(
     () => getCampusView(data, profile, graduate, station.id),
     [data, profile, graduate, station.id],
   );
-  const fills = estimateAllLotFills(data, now);
 
-  if (tier === "flat") return <CampusMap data={data} view={view} fills={fills} />;
+  if (tier === "flat") return <CampusMap data={data} view={view} />;
   return (
     <CampusWorld
       data={data}
       view={view}
       stationId={station.id}
-      fills={fills}
       collegeCode={profile.collegeCode}
       tier={tier}
     />

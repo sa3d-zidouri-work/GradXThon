@@ -1,14 +1,16 @@
 // The live 3D stadium of the opening, "the stadium finds you": dark at first, the floodlights
 // switch on mast by mast, the show starts, a follow spot sweeps the chairs and stops on the
 // graduate's own, a light pillar rises from it and the screens show their name. When an
-// opening clip exists it plays first and ends on the wide shot, where this picks up.
+// opening clip exists it plays first and ends on the wide shot, where this picks up. Names
+// come from the data in the chosen language.
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
 import { useMemo } from "react";
 import type { DeviceTier, Vec3 } from "@/contracts/scene";
-import { getJourneyData } from "@/data";
+import { useJourneyData } from "@/i18n/use-journey-data";
 import { Stadium } from "@/three/stadium/Stadium";
+import { Surroundings } from "@/three/stadium/Surroundings";
 import { getCameraShot } from "@/three/world/camera-shots";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { DarkStart } from "./opening/DarkStart";
@@ -38,7 +40,7 @@ interface OpeningStadiumProps {
 
 export function OpeningStadium(props: OpeningStadiumProps) {
   const { tier, guest, moment, secondsNow, onFirstFrame, isPaused } = props;
-  const data = getJourneyData();
+  const data = useJourneyData();
   const shot = getCameraShot(data, openingShotId);
   const { stage } = data.seating;
   const isFound = moment >= openingCues.seatFound;
@@ -50,6 +52,7 @@ export function OpeningStadium(props: OpeningStadiumProps) {
 
   return (
     <WorldCanvas shot={shot} tier={tier} isPaused={isPaused} lighting={lightingAt(moment)}>
+      <Surroundings />
       <Stadium
         data={data}
         highlightCollegeCode={isFound ? guest.collegeCode : undefined}

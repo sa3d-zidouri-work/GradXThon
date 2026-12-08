@@ -4,7 +4,7 @@
 import type { GroundPoint } from "@/contracts/data-files";
 import { photoMinutes } from "@/components/exit/exit-waves";
 import { minute, walkingMetersPerSecond, type ExitWalker } from "./exit-simulation";
-import { pointAlongPath } from "./ground-geometry";
+import { pointAlongPath } from "./ground-points";
 
 export type WalkerState = "inside" | "walking" | "waiting" | "gone";
 

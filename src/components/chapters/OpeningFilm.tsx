@@ -2,15 +2,17 @@
 // hands off to the live 3D stadium in the same frame; without one, the live show fills the
 // screen at once: the stadium lights up, a follow spot finds the graduate's own chair, and
 // their name appears with a cheer. Then it steps aside for the journey, or for ceremony night
-// on the time machine, where the stadium stations come alive ("تخطي" at any time).
+// on the time machine, where the stadium stations come alive ("skip" while the show runs; it
+// steps aside once the show's own way-on buttons appear). The voice speaks the chosen language.
 // Feature 34. Owner: stream 8 (chapters and card objects).
 "use client";
 
-import { motion, useIsPresent } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DeviceTier } from "@/contracts/scene";
 import { getJourneyData } from "@/data";
+import { useLanguage, useT } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { filmTimeLimitMs, type OpeningChapter, type OpeningPlan } from "./chapter-plan";
 import { AiMadeLabel, FilmCaption, Letterbox } from "./FilmDecor";
@@ -49,8 +51,10 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
   const isClosing = !useIsPresent();
   const guest = useOpeningGuest();
   const { moment, secondsNow } = useShowMoment(startedAt, offset);
-  const startSound = useOpeningAudio(guest?.words.spoken ?? "");
+  const startSound = useOpeningAudio(guest?.words.spoken ?? "", useLanguage());
+  const t = useT();
   const setSimulatedNow = useJourneyStore((state) => state.setSimulatedNow);
+  const hasWayOn = phase === "show" && guest !== null && moment >= openingCues.seatFound;
   const liveTheNight = () => {
     setSimulatedNow(getJourneyData().meta.ceremonyStartsAt);
     onClose();
@@ -101,6 +105,8 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
   return (
     <motion.div
       role="dialog"
+      // Always ceremony night, whatever the page look: its tokens switch to the dark values.
+      data-theme="dark"
       aria-modal
       aria-label={opening.caption}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black text-white"
@@ -154,12 +160,19 @@ export function OpeningFilm({ opening, plan, tier, onClose }: OpeningFilmProps) 
           onLiveTheNight={liveTheNight}
         />
       )}
-      <button
-        className="absolute end-4 top-[max(1rem,env(safe-area-inset-top))] rounded-full bg-white/15 px-4 py-1.5 text-sm backdrop-blur hover:bg-white/25"
-        onClick={onClose}
-      >
-        تخطي
-      </button>
+      <AnimatePresence>
+        {!hasWayOn && (
+          <motion.button
+            key="skip"
+            className="absolute end-4 top-[max(1rem,env(safe-area-inset-top))] flex h-11 min-w-11 items-center justify-center rounded-full border border-white/30 bg-black/55 px-5 text-sm font-semibold text-white backdrop-blur hover:bg-black/75"
+            onClick={onClose}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {t("chapters.skip")}
+          </motion.button>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

@@ -1,13 +1,17 @@
 // The camera controls of every 3D scene: drag to orbit, pinch or scroll to zoom, and smooth
-// flights between named views. The controls are the scene's default controls, so any scene
-// can also call useThree((state) => state.controls).setLookAt(...) itself.
+// flights between named views, shaped like the presentation's camera (use-camera-flight.ts).
+// With reduced motion or easy-read the camera cuts to the new view instead. The controls are
+// the scene's default controls, so any scene can also call
+// useThree((state) => state.controls).setLookAt(...) itself.
 // Features 11 and 12. Owner: stream 5 (3D stadium and world).
 "use client";
 
 import { CameraControls } from "@react-three/drei";
 import { useEffect, useRef } from "react";
-import { PerspectiveCamera } from "three";
 import type { CameraShot } from "@/contracts/scene";
+import { useJourneyStore } from "@/state/journey-store";
+import { usePrefersReducedMotion } from "@/three/objects/motion-preferences";
+import { placeCamera, useCameraFlight } from "./use-camera-flight";
 
 interface CameraRigProps {
   /** The view the scene opens on. */
@@ -19,20 +23,18 @@ interface CameraRigProps {
 export function CameraRig({ shot, view }: CameraRigProps) {
   const controls = useRef<CameraControls>(null);
   const goal = view ?? shot;
-  const hasOpened = useRef(false);
+  const shown = useRef<CameraShot | null>(null);
+  const prefersLessMotion = usePrefersReducedMotion();
+  const isEasyRead = useJourneyStore((state) => state.easyRead);
+  const fly = useCameraFlight(controls);
 
   useEffect(() => {
     const rig = controls.current;
-    if (!rig) return;
-    const [px, py, pz] = goal.position;
-    const [tx, ty, tz] = goal.target;
-    rig.setLookAt(px, py, pz, tx, ty, tz, hasOpened.current);
-    hasOpened.current = true;
-    if (rig.camera instanceof PerspectiveCamera && rig.camera.fov !== goal.fov) {
-      rig.camera.fov = goal.fov;
-      rig.camera.updateProjectionMatrix();
-    }
-  }, [goal]);
+    if (!rig || shown.current === goal) return;
+    if (shown.current && !prefersLessMotion && !isEasyRead) fly(goal);
+    else placeCamera(rig, goal);
+    shown.current = goal;
+  }, [goal, prefersLessMotion, isEasyRead, fly]);
 
   return (
     <CameraControls

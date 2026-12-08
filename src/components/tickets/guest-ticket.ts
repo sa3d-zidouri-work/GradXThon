@@ -1,10 +1,11 @@
-// Free guest tickets: the organizers let each graduate invite two people to the ceremony for
-// free (Dec 7 clarification). This builds a ticket from the graduate and a guest's name, puts
+// Guest tickets: the organizers let each graduate invite two people to the ceremony for free,
+// and more tickets are bought from the university (Dec 7 clarification). This builds a ticket from the graduate and a guest's name, puts
 // it in a link the guest opens on their phone, reads that link back, and gathers what a guest
 // needs on the night from the data (gate, arrival, parking, bus, rules).
 // Plain TypeScript, tested. Feature: guest tickets (invitations station). Owner: stream 4.
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
 import { journeyLinkQuery, readJourneyLink } from "@/components/share/share-link";
+import type { Language } from "@/i18n/language";
 
 export interface GuestTicket {
   /** 1 for the first ticket, 2 for the second. */
@@ -16,8 +17,8 @@ export interface GuestTicket {
 
 const MAX_GUEST_NAME_LENGTH = 40;
 
-/** A graduate's free tickets: their own count when known, else the class's base allowance
- *  (the smallest count any graduate has in the organizers' data). */
+/** A graduate's tickets: their own count from the organizers' record (guest_tickets) when known,
+ *  else the class's base allowance (the smallest count any graduate has, two free). */
 export function freeTicketCount(data: JourneyData, graduate: Graduate | null): number {
   if (graduate) return graduate.guestTickets;
   return Math.min(...data.graduates.map((candidate) => candidate.guestTickets));
@@ -58,9 +59,10 @@ export function createGuestTicket(
   };
 }
 
-/** The ticket page's query: the graduate's journey link plus the guest, slot and code. */
-export function ticketLinkQuery(ticket: GuestTicket): string {
-  const query = new URLSearchParams(journeyLinkQuery({ profile: ticket.profile }));
+/** The ticket page's query: the graduate's journey link (with the language it was sent in)
+ *  plus the guest, slot and code. */
+export function ticketLinkQuery(ticket: GuestTicket, language?: Language): string {
+  const query = new URLSearchParams(journeyLinkQuery({ profile: ticket.profile, language }));
   query.set("guest", ticket.guestName);
   query.set("slot", String(ticket.slot));
   query.set("ticket", ticket.code);

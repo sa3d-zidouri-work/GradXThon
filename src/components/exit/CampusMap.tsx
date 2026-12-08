@@ -1,11 +1,16 @@
 // The flat campus map for devices without WebGL: the same lots, bus lines, buildings, safe
-// walking paths and pins as the 3D campus, north up, zoomed to the station's place.
-// Features 16, 18, 21, 22, 24 (and 28 tiers).
+// walking paths and pins as the 3D campus, north up, zoomed to the station's place. Like
+// the 3D tags, a lot that one of your stops already names gets no second tag. Its words are in
+// Arabic or English. Features 16, 18, 21, 22, 24 (and 28 tiers).
 // Owner: stream 7 (campus, buses and exit).
+"use client";
+
 import type { GroundPoint } from "@/contracts/data-files";
 import type { JourneyData } from "@/contracts/domain";
+import { useT } from "@/i18n/use-t";
+import { lotsNamedByYourStops } from "@/three/campus/campus-labels";
 import type { CampusView } from "@/three/campus/campus-view";
-import { fillColor } from "./fill-color";
+import { lotColorOf, lotColorsByLine } from "@/three/campus/lot-colors";
 import { boxAround, northUpProjection, toSvgPoints } from "./map-projection";
 
 const smallestMapSide = 280;
@@ -13,14 +18,16 @@ const smallestMapSide = 280;
 interface CampusMapProps {
   data: JourneyData;
   view: CampusView;
-  fills: Map<string, number | null>;
 }
 
-export function CampusMap({ data, view, fills }: CampusMapProps) {
+export function CampusMap({ data, view }: CampusMapProps) {
+  const t = useT();
   const project = northUpProjection(data.campus.frameBearingDeg);
   const points = (path: GroundPoint[]) => toSvgPoints(path, project);
   const box = boxAround(view.mapFocus.map(project), smallestMapSide);
   const textSize = box.width / 26;
+  const namedByStop = lotsNamedByYourStops(data, view);
+  const lotColors = lotColorsByLine(data);
   const { length, width } = data.seating.field;
   const field: GroundPoint[] = [
     [-length / 2, -width / 2],
@@ -51,7 +58,7 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
   return (
     <svg
       role="img"
-      aria-label="خريطة الحرم الجامعي: المواقف وخطوط الحافلات"
+      aria-label={t("exit.campusMap")}
       viewBox={`${box.minX} ${box.minY} ${box.width} ${box.height}`}
       className="h-full w-full bg-[#1d2333]"
     >
@@ -77,11 +84,13 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
       <polygon points={points(field)} fill="#2f7d3b" />
       {data.parking.lots
         .filter((lot) => lot.polygon.length >= 3)
+        .filter((lot) => lot.id === view.yourLotId || !namedByStop.has(lot.id))
         .map((lot) => (
           <polygon
             key={lot.id}
             points={points(lot.polygon)}
-            fill={fillColor(fills.get(lot.id))}
+            fill={lot.id === view.yourLotId ? "#f5c542" : lotColorOf(lotColors, lot.id)}
+            fillOpacity={lot.id === view.yourLotId ? 1 : 0.7}
             stroke={lot.id === view.yourLotId ? "#f5c542" : "#e8e4da"}
             strokeWidth={lot.id === view.yourLotId ? 4 : 1}
           />
@@ -134,6 +143,7 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
       })}
       {data.parking.lots
         .filter((lot) => lot.polygon.length >= 3)
+        .filter((lot) => lot.id === view.yourLotId || !namedByStop.has(lot.id))
         .map((lot) => (
           <g key={lot.id}>
             {label(centerOfOutline(lot.polygon), lot.id, lot.id === view.yourLotId)}
@@ -153,7 +163,7 @@ export function CampusMap({ data, view, fills }: CampusMapProps) {
         fontSize={textSize}
         fill="#aab1c8"
       >
-        ↑ الشمال
+        {t("exit.north")}
       </text>
     </svg>
   );

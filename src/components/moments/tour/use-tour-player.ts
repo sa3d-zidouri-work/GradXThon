@@ -1,12 +1,16 @@
-// Plays the judge tour: moves the time machine and the open station step by step, with
-// pause, next, previous and stop. Feature 46 (judge tour). Owner: stream 4 (moments, sharing
-// and offline).
+// Plays the judge tour: moves the time machine and the open station step by step, lets each
+// station's chapter play, glides down to its 3D scene or panel, waits while a full-screen
+// show is up, and offers pause, next, previous and stop. Feature 46 (judge tour).
+// Owner: stream 4 (moments, sharing and offline).
 import { useEffect, useState } from "react";
 import { bringStationIntoView, isOneColumn } from "@/components/shell/station-view";
 import { useJourneyStore } from "@/state/journey-store";
-import type { TourStep } from "./tour-steps";
+import { glideToScene, isChapterPlaying, isShowOnScreen } from "./tour-page";
+import { SEE_DELAY_SECONDS, type TourStep } from "./tour-steps";
 
 export type TourStatus = "idle" | "playing" | "paused" | "finished";
+
+const TICK_MS = 250;
 
 export function useTourPlayer(steps: TourStep[]) {
   const [status, setStatus] = useState<TourStatus>("idle");
@@ -26,16 +30,37 @@ export function useTourPlayer(steps: TourStep[]) {
     // the track and the card side by side from the top.
     if (isOneColumn()) bringStationIntoView();
     else window.scrollTo({ top: 0, behavior: "smooth" });
+    if (step.focus !== "see") return;
+    // Glide down once the station's chapter has folded away.
+    const shownAt = performance.now();
+    const glide = setInterval(() => {
+      const waitedMs = performance.now() - shownAt;
+      if (waitedMs < SEE_DELAY_SECONDS * 1000 || isChapterPlaying() || isShowOnScreen()) return;
+      clearInterval(glide);
+      glideToScene();
+    }, TICK_MS);
+    return () => clearInterval(glide);
   }, [isRunning, stepIndex, steps]);
 
-  // Move on when the step's time is up.
+  // Move on when the step's time is up; the clock stops while a full-screen show is up. It
+  // counts real time between ticks, so a busy 3D scene that delays the ticks on a slow device
+  // does not stretch the step.
   useEffect(() => {
     if (status !== "playing") return;
-    const timer = setTimeout(() => {
+    let elapsedMs = 0;
+    let lastTickAt = performance.now();
+    const timer = setInterval(() => {
+      const tickAt = performance.now();
+      const sinceLastTickMs = tickAt - lastTickAt;
+      lastTickAt = tickAt;
+      if (isShowOnScreen()) return;
+      elapsedMs += sinceLastTickMs;
+      if (elapsedMs < steps[stepIndex].seconds * 1000) return;
+      clearInterval(timer);
       if (stepIndex + 1 < steps.length) setStepIndex(stepIndex + 1);
       else setStatus("finished");
-    }, steps[stepIndex].seconds * 1000);
-    return () => clearTimeout(timer);
+    }, TICK_MS);
+    return () => clearInterval(timer);
   }, [status, stepIndex, steps]);
 
   const goTo = (index: number) => setStepIndex(Math.min(Math.max(index, 0), steps.length - 1));

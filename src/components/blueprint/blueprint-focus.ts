@@ -1,12 +1,18 @@
 // What the blueprint shows for each station: where the camera rests and what lights up (your
-// lot, your bus line, your walk, your seat, the stage and the march). The campus stations
-// reuse the campus scene's own plan, so the map and the 3D view always agree.
+// lot, your bus line, your walk, your seat, the stage and the march). The station pictures
+// and the night film both read it. The campus stations reuse the campus scene's own plan, so
+// the picture and the 3D view always agree. Pins are named in Arabic or English.
 // Feature 28 (layout and motion). Owner: stream 3 (app shell and cards).
 import type { GroundPoint } from "@/contracts/data-files";
 import type { Graduate, JourneyData, Profile } from "@/contracts/domain";
+import { lotLabel } from "@/components/exit/lot-label";
+import { findYourLot } from "@/components/exit/your-lot";
+import { defaultLanguage, type Language } from "@/i18n/language";
+import { translate } from "@/i18n/translate";
 import { getCampusView } from "@/three/campus/campus-view";
 import { seatForProfile } from "@/three/stadium/seat-layout";
 import { frameGround, type BlueprintCamera } from "./blueprint-camera";
+import { centerOf } from "./blueprint-shapes";
 
 export interface BlueprintPin {
   at: GroundPoint;
@@ -16,34 +22,41 @@ export interface BlueprintPin {
 export interface BlueprintFocus {
   camera: BlueprintCamera;
   lotId: string | null;
+  /** Lots of this parking category carry a full label; the rest only their number. */
+  lotCategoryId: string | null;
   lineId: string | null;
   paths: GroundPoint[][];
   pins: BlueprintPin[];
-  seat: GroundPoint | null;
   blockId: string | null;
+  /** Your seat on the ground, for the light pillar in the 3D miniature. */
+  seat: GroundPoint | null;
   showsMarch: boolean;
   showsStage: boolean;
 }
 
-/** Buildings within this distance of the field make up the campus view. */
-const nearbyMeters = 420;
+/** How far each station's drawing leans back, in degrees. Labels stay level: no turn. */
+const tilts: Record<string, number> = {
+  rehearsal: 38,
+  parking: 26,
+  buses: 30,
+  gate: 34,
+  seating: 44,
+  procession: 48,
+  after: 32,
+};
+const usualTilt = 32;
 
-const none: Omit<BlueprintFocus, "camera"> = {
+const none = {
   lotId: null,
+  lotCategoryId: null,
   lineId: null,
   paths: [],
   pins: [],
-  seat: null,
   blockId: null,
+  seat: null,
   showsMarch: false,
   showsStage: false,
 };
-
-function campusAround(data: JourneyData): GroundPoint[] {
-  return data.campus.buildings
-    .flatMap((building) => building.footprint)
-    .filter(([x, y]) => Math.hypot(x, y) < nearbyMeters);
-}
 
 function fieldCorners(data: JourneyData): GroundPoint[] {
   const { length, width } = data.seating.field;
@@ -62,68 +75,91 @@ function stageCorners(data: JourneyData): GroundPoint[] {
   ];
 }
 
-/** Each station leans and turns the drawing a little differently, so moving feels alive. */
-const angles: Record<string, { tilt: number; spin: number }> = {
-  "graduation-status": { tilt: 30, spin: -14 },
-  "gown-schedule": { tilt: 34, spin: -4 },
-  "gown-pickup": { tilt: 36, spin: 8 },
-  invitations: { tilt: 32, spin: 16 },
-  rehearsal: { tilt: 42, spin: 10 },
-  parking: { tilt: 34, spin: -10 },
-  buses: { tilt: 30, spin: 4 },
-  gate: { tilt: 40, spin: -16 },
-  seating: { tilt: 50, spin: -8 },
-  procession: { tilt: 48, spin: 18 },
-  after: { tilt: 36, spin: -6 },
-};
+function parkingFocus(
+  data: JourneyData,
+  profile: Profile,
+  tilt: number,
+  language: Language,
+): BlueprintFocus {
+  const lot = findYourLot(data, profile.gender);
+  const everyLot = data.parking.lots.flatMap((each) => each.polygon);
+  return {
+    ...none,
+    camera: frameGround([...everyLot, ...fieldCorners(data)], { tilt, padding: 0.12 }),
+    lotId: lot?.id ?? null,
+    lotCategoryId: lot?.categoryId ?? null,
+    pins: lot
+      ? [
+          {
+            at: centerOf(lot.polygon),
+            name: translate(language, "blueprint.yourLot", { lot: lotLabel(data, lot.id) }),
+          },
+        ]
+      : [],
+  };
+}
+
+function seatingFocus(
+  data: JourneyData,
+  profile: Profile,
+  graduate: Graduate | null,
+  tilt: number,
+  language: Language,
+): BlueprintFocus {
+  const seat = seatForProfile(data.seating.blocks, profile, graduate);
+  if (!seat) return { ...none, camera: frameGround(fieldCorners(data), { tilt }) };
+  const at: GroundPoint = [seat.x, seat.z];
+  const name = graduate
+    ? translate(language, "blueprint.seatPlace", { row: seat.row, number: seat.number })
+    : translate(language, "blueprint.yourCollegeArea");
+  return {
+    ...none,
+    camera: frameGround([at], { tilt, minSpan: 48 }),
+    blockId: seat.blockId,
+    seat: at,
+    pins: [{ at, name }],
+  };
+}
 
 export function stationFocus(
   data: JourneyData,
   profile: Profile,
   graduate: Graduate | null,
   stationId: string,
+  language: Language = defaultLanguage,
 ): BlueprintFocus {
-  const angle = angles[stationId] ?? { tilt: 32, spin: 0 };
-  const seat = seatForProfile(data.seating.blocks, profile, graduate);
-  const seatPoint: GroundPoint | null = seat ? [seat.x, seat.z] : null;
-
-  if (stationId === "seating" && seatPoint) {
+  const tilt = tilts[stationId] ?? usualTilt;
+  if (stationId === "parking") return parkingFocus(data, profile, tilt, language);
+  if (stationId === "seating") return seatingFocus(data, profile, graduate, tilt, language);
+  if (stationId === "rehearsal") {
     return {
       ...none,
-      camera: frameGround([seatPoint], { ...angle, minSpan: 34 }),
-      seat: seatPoint,
-      blockId: seat?.blockId ?? null,
-      pins: [{ at: seatPoint, name: "مقعدك" }],
+      camera: frameGround(fieldCorners(data), { tilt, padding: 0.5 }),
+      pins: [{ at: data.seating.stage.center, name: translate(language, "blueprint.stage") }],
+      showsMarch: true,
+      showsStage: true,
     };
   }
   if (stationId === "procession") {
     const points = [...stageCorners(data), data.procession.stageCrossing];
     return {
       ...none,
-      camera: frameGround(points, { ...angle, minSpan: 90, padding: 0.6 }),
-      seat: seatPoint,
-      showsMarch: true,
-      showsStage: true,
-      pins: [{ at: data.procession.stageCrossing, name: "مرورك بالمنصة" }],
-    };
-  }
-  if (stationId === "rehearsal") {
-    return {
-      ...none,
-      camera: frameGround(fieldCorners(data), { ...angle, padding: 0.5 }),
+      camera: frameGround(points, { tilt, minSpan: 90, padding: 0.6 }),
+      pins: [
+        {
+          at: data.procession.stageCrossing,
+          name: translate(language, "blueprint.yourStageCrossing"),
+        },
+      ],
       showsMarch: true,
       showsStage: true,
     };
   }
+  // The campus stations (buses, gate, after); any other station sees the stadium from afar.
   const view = getCampusView(data, profile, graduate, stationId);
-  const isCampusStation = ["parking", "buses", "gate", "after"].includes(stationId);
-  if (!isCampusStation) {
-    return { ...none, camera: frameGround(campusAround(data), { ...angle, padding: 0.15 }) };
-  }
   return {
     ...none,
-    camera: frameGround(view.mapFocus, { ...angle, minSpan: 160, padding: 0.35 }),
-    lotId: stationId === "parking" ? view.yourLotId : null,
+    camera: frameGround(view.mapFocus, { tilt, minSpan: 160, padding: 0.5 }),
     lineId: stationId === "buses" || stationId === "after" ? view.yourLineId : null,
     paths: view.walkPaths,
     pins: view.pins,
