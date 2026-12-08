@@ -21,6 +21,9 @@ test("the judge tour ends on the shows to try by hand", async ({ page }) => {
   await page.goto("/?tour");
   await page.getByRole("button", { name: "ابدأ الجولة" }).click();
   const bar = page.getByRole("region", { name: "جولة المحكّمين" });
+  // Paused, the tour moves only on "التالي", so a slow machine's own step timer cannot skip a
+  // step between two clicks.
+  await bar.getByRole("button", { name: "إيقاف مؤقت" }).click();
   for (let step = 2; step <= 8; step += 1) {
     await bar.getByRole("button", { name: "التالي" }).click();
     await expect(bar).toContainText(`المحطة ${step} من 11`);
@@ -38,6 +41,8 @@ test("the judge tour ends on the shows to try by hand", async ({ page }) => {
   await bar.getByRole("button", { name: "التالي" }).click();
   const closing = page.getByRole("dialog", { name: "ما يميّزنا" });
   await expect(closing).toBeVisible();
+  // Played again, the closing step runs out and the tour finishes.
+  await bar.getByRole("button", { name: "متابعة" }).click();
   await closing.getByRole("button", { name: "إغلاق" }).click();
   const encore = page.getByRole("region", { name: "جرّب العروض بنفسك" });
   await expect(encore).toBeVisible({ timeout: 20_000 });
