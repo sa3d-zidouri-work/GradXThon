@@ -40,7 +40,7 @@ export function NightFilmHud(props: NightFilmHudProps) {
   return (
     <>
       <div className="pointer-events-none absolute inset-x-0 top-0 grid grid-cols-[1fr_auto_1fr] items-start gap-2 bg-linear-to-b from-brand-deep from-20% via-brand-deep/70 to-transparent px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-14 text-white sm:px-8">
-        <p className="min-w-0 truncate pt-2 text-sm font-semibold text-white/85">{text.name}</p>
+        <p className="line-clamp-2 min-w-0 pt-2 text-sm leading-tight font-semibold text-balance text-white/85">{text.name}</p>
         <div className="flex flex-col items-center gap-1.5">
           <ShowClock
             faceRef={clockRef}
