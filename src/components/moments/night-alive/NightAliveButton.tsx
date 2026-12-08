@@ -1,10 +1,12 @@
 // Opens "the whole night, alive" on a tap, over the whole page; it never plays on its own.
 // Usage: <NightAliveButton />; it reads the profile from the journey store and shows
-// nothing before onboarding.
+// nothing before onboarding. The show and its 3D world load only when it is opened, so no
+// page pays for three.js up front.
 // Part of "the whole night, alive". Owner: stream 4 (moments, sharing and offline).
 "use client";
 
 import { AnimatePresence } from "motion/react";
+import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { findGraduate } from "@/engine";
@@ -13,7 +15,10 @@ import { useLanguage } from "@/i18n/use-t";
 import { useJourneyStore } from "@/state/journey-store";
 import { ShowLaunchButton } from "../ShowLaunchButton";
 import { nightAliveWords } from "./night-alive-text";
-import { NightAlive } from "./NightAlive";
+
+const NightAlive = dynamic(() => import("./NightAlive").then((module) => module.NightAlive), {
+  ssr: false,
+});
 
 const noChanges = () => () => {};
 
